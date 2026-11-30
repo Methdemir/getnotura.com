@@ -1,5 +1,6 @@
 ---
 import MomentBackMark from "../components/momentback/MomentBackMark.astro";
+import { playListings } from "../config/store-availability";
 import { momentBackRobotsPolicy } from "../config/site-release";
 import {
   getMomentBackCopy,
@@ -31,6 +32,24 @@ const canonicalPath = momentBackPath(locale, page);
 const alternates = momentBackAlternates(page);
 const home = momentBackPath(locale, "home");
 const photoKeys: MomentBackPhotoKey[] = ["hero", "tour", "pets", "sport", "weather"];
+const socialImage = absolute("/momentback/og-image.png");
+const appStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "MomentBack – Replay Camera",
+  operatingSystem: "Android 12L or later",
+  applicationCategory: "MultimediaApplication",
+  description: copy.home.meta.description,
+  url: absolute(home),
+  image: socialImage,
+  inLanguage: locale === "en" ? "en" : "tr",
+  sameAs: playListings.momentback,
+  offers: {
+    "@type": "Offer",
+    price: 0,
+    url: playListings.momentback,
+  },
+};
 
 const navigation =
   page === "home"
@@ -69,6 +88,13 @@ const navigation =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absolute(canonicalPath)} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={locale === "tr" ? "MomentBack – Android için geri kayıt kamerası" : "MomentBack – Instant replay camera for Android"}
+    />
     <meta property="og:locale" content={meta.ogLocale} />
     {
       momentBackLocales
@@ -77,9 +103,15 @@ const navigation =
           <meta property="og:locale:alternate" content={momentBackLocaleMeta[candidate].ogLocale} />
         ))
     }
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta
+      name="twitter:image:alt"
+      content={locale === "tr" ? "MomentBack – Android için geri kayıt kamerası" : "MomentBack – Instant replay camera for Android"}
+    />
+    {page === "home" && <script is:inline type="application/ld+json" set:html={JSON.stringify(appStructuredData)} />}
   </head>
   <body>
     <a class="mb-skip" href="#main-content">{copy.skipToContent}</a>

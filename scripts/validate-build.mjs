@@ -64,6 +64,14 @@ const inspectableFiles = files.filter((file) => /\.(?:html|css)$/i.test(file) &&
 const inspectableText = (
   await Promise.all(inspectableFiles.map((file) => readFile(file, "utf8")))
 ).join("\n");
+const jsonLdBlocks = [
+  ...inspectableText.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
+];
+for (const [, json] of jsonLdBlocks) JSON.parse(json);
+const clientText = inspectableText.replace(
+  /<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,
+  "",
+);
 const bannedOutput = [
   /<script\b/i,
   /google-analytics/i,
@@ -74,7 +82,7 @@ const bannedOutput = [
   /fonts\.gstatic\.com/i,
 ];
 for (const pattern of bannedOutput) {
-  if (pattern.test(inspectableText)) {
+  if (pattern.test(clientText)) {
     throw new Error(`Forbidden client output matched ${pattern}.`);
   }
 }

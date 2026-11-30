@@ -13,12 +13,12 @@
     "mergekin/gizlilik/index.html": "36c31e03bc7f2eb7ab373ee84d48df3fb26f5381a8a4bbadc994b60ef4ad3467",
     "mergekin/index.html": "22a1f367d4a3b7e7b81b68b4a5015dc153960ca138e0ba42acdd58f7ffa221b2",
     "mergekin/privacy/index.html": "026cf6560edb2108315a2bd6d4f20e2cbf275c970291e7997290e89213ba9a88",
-    "momentback/index.html": "1e542aab4bd207a2a86dacce73ae72a4cbf5d0497c7131bde5d8efd9a4754376",
-    "momentback/privacy/index.html": "4b3f3ffb48f7dd5008900d87347c0d2afba6c7aa6b488e7e711bf46949560bc6",
-    "momentback/terms/index.html": "c001625c7ef4b3fa4950a0f2211ff07a9aac7de55c7efe05b437a97c844a0f8a",
-    "momentback/tr/index.html": "8254ab24c9027cb3752a490c2b10070ccd5d0618059339ecd4084e44d200023b",
-    "momentback/tr/privacy/index.html": "392a5f939dae8989cdec16cf5bdd6889c3d95bac2583dcd534f24db1197ae24a",
-    "momentback/tr/terms/index.html": "29a9804e12791a4ee3db33a8b808361c16626c933af50e88f2a2312f1092f379",
+    "momentback/index.html": "d34a4eee78c6592be2a7388a35990889abf553aeeab06c0134c0684b18cd6b64",
+    "momentback/privacy/index.html": "620eb9da2335a8ff69df1e6444e4e350e4f11eb21441ade1228f66058f11fb0d",
+    "momentback/terms/index.html": "0c88a688c2bd7b883cc1ed6ca80f3e42896cba10111dcbfae80f650d3771f691",
+    "momentback/tr/index.html": "e365dcde5082ab161e12c9c5e85a2148495e3a03574f2defe9e78678f5557681",
+    "momentback/tr/privacy/index.html": "e91043cfae8a8a16e86a1d1e2cc7d0d1ffd9d2d49597eec00a95fdc0117f25c6",
+    "momentback/tr/terms/index.html": "963acbcdb6eab52fc5dc6de057ca3a0641bdb0badce0d97c4716a0c5477d579f",
     "vergi-hesabim/index.html": "78013bfc2452b54c802ab9ada4eefe87ece506a54f85046345a049d81afddafd",
     "vergi-hesabim/privacy/index.html": "8e65820db6ea631a90ce8a45f4185d44f07c11a7c7a6da7e7b53f592b6737cac",
     "takip/index.html": "4fb1c016a5b4c2c1e27408ad51b851838b05f72ad45370b0f5fd1a878e33b606",
@@ -43,5 +43,10 @@
       "vergi-hesabim/index.html",
       "vergi-hesabim/privacy/index.html"
     ]
+  },
+  "momentBackSeoUpdate": {
+    "date": "2026-11-30",
+    "sourceBase": "studio-production@913c6e3",
+    "note": "Approved MomentBack-only metadata, structured-data and social-image update. Only the six MomentBack HTML hashes above are refreshed; all other product hashes remain unchanged."
   }
 }

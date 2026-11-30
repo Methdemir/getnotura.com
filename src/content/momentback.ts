@@ -306,21 +306,21 @@ const en: MomentBackCopy = {
   },
   home: {
     meta: {
-      title: "MomentBack — Replay Camera for Android",
+      title: "MomentBack – Instant Replay Camera & Pre-Record Video for Android",
       description:
-        "MomentBack holds the last seconds your camera has already seen. Press SAVE after the moment happens and it becomes a clip on your phone. No account, no cloud, Android.",
+        "MomentBack keeps a rolling video buffer on Android so you can save the last 30 seconds after a moment. Free to download; Pro is optional.",
     },
-    eyebrow: "Replay Camera · Android",
+    eyebrow: "Pre-record video · Android",
     heading: {
       plain: "Save the moment.",
       serif: "After it happens.",
     },
     lede:
-      "You are always late to the record button. MomentBack keeps the last seconds the camera has already seen, so the clip starts before you reacted.",
+      "MomentBack holds a temporary rolling video buffer while the camera is armed. Tap SAVE after the event and your clip starts with the seconds already captured.",
     cta: "Get it on Google Play",
     ctaNote: "Free to download. Pro is an optional one-time purchase.",
     secondary: "See the real screens",
-    platform: ["Android 10+", "No account", "Works offline"],
+    platform: ["Android 12L+", "No account", "Works offline"],
     hud: {
       ready: "READY · 30s",
       fillSuffix: "/30s",
@@ -541,7 +541,7 @@ const en: MomentBackCopy = {
         { label: "Camera", value: "Front and back · tap to focus · pinch to zoom" },
         { label: "Clips", value: "Length, date and size · share · delete" },
         { label: "Quick Save", value: "From the notification, without opening the app" },
-        { label: "Requires", value: "Android 10 or later, phone, portrait" },
+        { label: "Requires", value: "Android 12L (API 32) or later, phone, portrait" },
         { label: "Interface languages", value: "11" },
       ],
     },
@@ -602,9 +602,9 @@ const en: MomentBackCopy = {
   },
   privacy: {
     meta: {
-      title: "Privacy Policy — MomentBack",
+      title: "MomentBack Privacy Policy | Camera & Video Data",
       description:
-        "How MomentBack handles the camera, the optional microphone, the seconds it holds, the clips you save and the one-time Pro purchase. No account, no cloud, no analytics.",
+        "How MomentBack handles camera and optional microphone access, its temporary replay buffer, saved clips and Pro purchases. No account, ads or video uploads.",
     },
     heading: "Privacy Policy",
     intro:
@@ -703,9 +703,9 @@ const en: MomentBackCopy = {
   },
   terms: {
     meta: {
-      title: "Terms of Use — MomentBack",
+      title: "MomentBack Terms of Use | Android Camera",
       description:
-        "The terms for using MomentBack, the replay camera for Android: your licence, your responsibilities when recording, device and battery realities, and what the app does not promise.",
+        "Terms for using MomentBack, a video pre-recording camera. Covers recording responsibilities, device compatibility, battery use and the optional one-time Pro purchase.",
     },
     heading: "Terms of Use",
     intro:
@@ -750,7 +750,7 @@ const en: MomentBackCopy = {
         id: "devices",
         heading: "Devices, Android versions and results",
         paragraphs: [
-          "MomentBack requires Android 10 or later and is built for phones in portrait orientation. It is not offered for tablets, foldable large-screen layouts, televisions or desktop environments.",
+          "The currently published version of MomentBack requires Android 12L (API 32) or later and is built for phones in portrait orientation. It is not offered for tablets, foldable large-screen layouts, televisions or desktop environments.",
           "What the app can actually deliver depends on your hardware. Video encoders differ between phones, and a device that cannot sustain the selected resolution or frame rate will be given a lower one; the app reports the setting you chose separately from what the hardware delivered rather than silently rewriting your choice.",
           "Some limits come from the video format itself rather than from the device. A single clip carries one orientation, so turning the phone during a session trims the replay back to the turn. Free storage is also a hard limit: capture can be ended automatically when the device is close to running out of space, so that the clip in progress can still be written.",
         ],
@@ -848,23 +848,23 @@ const tr: MomentBackCopy = {
   },
   home: {
     meta: {
-      title: "MomentBack — Android için Replay Camera",
+      title: "MomentBack – Android için geri kayıt kamerası",
       description:
-        "MomentBack, kameranın çoktan gördüğü son saniyeleri tutar. An yaşandıktan sonra KAYDET'e basarsınız, klip telefonunuza kaydedilir. Hesap yok, bulut yok, Android.",
+        "MomentBack, video ön kaydıyla son görüntüleri geçici bir tamponda tutar. Olaydan sonra KAYDET'e dokunup son 30 saniyeyi videoya alın.",
     },
     // Already uppercase: these render through text-transform, and Turkish
     // casing would turn the English product names into ANDROİD / CLİPS.
-    eyebrow: "REPLAY CAMERA · ANDROID",
+    eyebrow: "VİDEO ÖN KAYDI · ANDROID",
     heading: {
       plain: "Anı kaydet.",
       serif: "Yaşandıktan sonra.",
     },
     lede:
-      "Kayıt tuşuna hep geç kalırsınız. MomentBack, kameranın zaten gördüğü son saniyeleri tutar; klip, siz tepki vermeden önce başlar.",
+      "MomentBack, kayıt hazırken son görüntüleri geçici bir video tamponunda tutar. Olaydan sonra KAYDET'e dokunun; klip önceden tutulan saniyelerle başlar.",
     cta: "Google Play'den indir",
     ctaNote: "Ücretsiz indirilir. Pro, isteğe bağlı tek seferlik bir satın almadır.",
     secondary: "Gerçek ekranlara bak",
-    platform: ["Android 10+", "Hesap yok", "Çevrimdışı çalışır"],
+    platform: ["Android 12L+", "Hesap yok", "Çevrimdışı çalışır"],
     hud: {
       ready: "HAZIR · 30 sn",
       fillSuffix: "/30 sn",
@@ -1084,7 +1084,7 @@ const tr: MomentBackCopy = {
         { label: "Kamera", value: "Ön ve arka · dokunarak odak · sıkıştırarak yakınlaştırma" },
         { label: "Klipler", value: "Süre, tarih ve boyut · paylaş · sil" },
         { label: "Hızlı Kaydet", value: "Bildirimden, uygulamayı açmadan" },
-        { label: "Gereksinim", value: "Android 10 veya üzeri, telefon, dikey" },
+        { label: "Gereksinim", value: "Android 12L (API 32) veya üzeri, telefon, dikey" },
         { label: "Arayüz dili", value: "11" },
       ],
     },
@@ -1145,9 +1145,9 @@ const tr: MomentBackCopy = {
   },
   privacy: {
     meta: {
-      title: "Gizlilik Politikası — MomentBack",
+      title: "MomentBack Gizlilik Politikası | Kamera ve Video Verileri",
       description:
-        "MomentBack'in kamerayı, isteğe bağlı mikrofonu, tuttuğu saniyeleri, kaydettiğiniz klipleri ve tek seferlik Pro satın alımını nasıl ele aldığı. Hesap yok, bulut yok, analitik yok.",
+        "MomentBack'te kamera ve isteğe bağlı mikrofon, geçici video tamponu, kaydedilen klipler ve Google Play üzerinden Pro satın alımı hakkında bilgi.",
     },
     heading: "Gizlilik Politikası",
     intro:
@@ -1246,9 +1246,9 @@ const tr: MomentBackCopy = {
   },
   terms: {
     meta: {
-      title: "Kullanım Koşulları — MomentBack",
+      title: "MomentBack Kullanım Koşulları | Android Kamera",
       description:
-        "Android için replay kamera MomentBack'in kullanım koşulları: lisansınız, kayıt sırasındaki sorumluluklarınız, cihaz ve batarya gerçekleri ve uygulamanın vaat etmedikleri.",
+        "MomentBack'i kullanma, kayıt sorumluluğu, cihaz uyumluluğu, pil tüketimi ve Pro satın alımına ilişkin koşullar.",
     },
     heading: "Kullanım Koşulları",
     intro:
@@ -1293,7 +1293,7 @@ const tr: MomentBackCopy = {
         id: "devices",
         heading: "Cihazlar, Android sürümleri ve sonuçlar",
         paragraphs: [
-          "MomentBack Android 10 veya üzerini gerektirir ve dikey yönde telefonlar için geliştirilmiştir. Tabletler, katlanabilir geniş ekran düzenleri, televizyonlar veya masaüstü ortamları için sunulmaz.",
+          "MomentBack'in şu anda yayımlanan sürümü Android 12L (API 32) veya üzerini gerektirir ve dikey yönde telefonlar için geliştirilmiştir. Tabletler, katlanabilir geniş ekran düzenleri, televizyonlar veya masaüstü ortamları için sunulmaz.",
           "Uygulamanın gerçekte sunabildiği şey donanımınıza bağlıdır. Video kodlayıcılar telefondan telefona değişir; seçilen çözünürlüğü veya kare hızını sürdüremeyen bir cihaza daha düşüğü verilir. Uygulama, seçtiğiniz ayarı donanımın gerçekleştirdiği ayardan ayrı olarak bildirir; tercihinizi sessizce değiştirmez.",
           "Bazı sınırlar cihazdan değil, video biçiminin kendisinden gelir. Tek bir klip tek bir yön taşır; bu yüzden oturum sırasında telefonu çevirmek geri kaydı o ana kadar kırpar. Boş depolama alanı da kesin bir sınırdır: cihaz alanı tükenmeye yaklaştığında, o sırada işlenen klip yine de yazılabilsin diye kayıt otomatik olarak sonlandırılabilir.",
         ],
