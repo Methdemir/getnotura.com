@@ -10,6 +10,7 @@ export const playListings = {
   "vergi-hesabim": "https://play.google.com/store/apps/details?id=com.taxai.vergi_hesabi",
   "999kb": "https://play.google.com/store/apps/details?id=com.kb999.game",
   mergekin: "https://play.google.com/store/apps/details?id=com.sarperstudios.mergekin.echodefense",
+  jutsu: "https://play.google.com/store/apps/details?id=com.sarperstudios.ninjajutsu",
 } as const;
 
 export type PlayListedApp = keyof typeof playListings;

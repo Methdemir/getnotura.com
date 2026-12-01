@@ -10,6 +10,11 @@ import StudioLayout from "../layouts/StudioLayout.astro";
 import { playListing } from "../config/store-availability";
 
 const mailto = `mailto:${studio.email}`;
+const onPlay = studioApps.filter((app) => playListing(app.id)).length;
+const inDevelopment = studioApps.length - onPlay;
+const countWords = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const countWord = (n: number) => countWords[n] ?? String(n);
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const principles = [
   {
     heading: "Say where information goes",
@@ -36,13 +41,14 @@ const principles = [
       <h1 id="hero-title">Small apps that do one job properly.</h1>
       <div>
         <p class="ss-lede">
-          {studio.name} is an independent developer in {studio.location} making focused mobile apps: a
-          nutrition tracker, a replay camera, a tax calculator, a pocket arcade, a hand-sign camera and two
-          games in development.
+          {studio.name} is an independent developer in {studio.location} making focused Android apps: a
+          replay camera, a tax calculator, a pocket arcade, a hand-sign camera and a merge strategy game, with
+          a guessing game in development.
         </p>
         <p class="ss-status">
           <span class="ss-status__dot" aria-hidden="true"></span>
-          Seven apps, none in the stores yet. Each one's product page and privacy policy is published here.
+          {capitalize(countWord(onPlay))} apps on Google Play{inDevelopment > 0 ? `, ${countWord(inDevelopment)} in development` : ""}.
+          Each one's product page and privacy policy is published here.
         </p>
       </div>
     </div>

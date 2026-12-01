@@ -5,9 +5,9 @@
     "999kb/privacy/index.html": "7c75134381d6f42c05fb20aac10fa50d5c98fe7d119af086ec8e781af36bebe2",
     "999kb/tr/index.html": "f9ed952208932544bbda63b08d61c058ed18a52ac061b511d9c505920afba58a",
     "999kb/tr/privacy/index.html": "802576a0def5b971e6e8f29a188b3dfcec362353506299635c06899ce1db8ac0",
-    "jutsu/index.html": "9e9691f7f2eae7f6f52f78c5047f8390f7fb1fab378dd58fcb282aeb3300ce67",
+    "jutsu/index.html": "96978c6358c67ef5850b68727f3138016e4e0b9ca3ebabb4c8d2bced89fdd95f",
     "jutsu/privacy/index.html": "a73d299df152241da2bd1df6eb644bb80f2963b9ee35ef785fe4db4dee8071a9",
-    "jutsu/tr/index.html": "a87ba806fdff3d952b83cd87c36bff7c3418b185dfc04792a89deb4553439276",
+    "jutsu/tr/index.html": "c0cf7da8ac37c5b4b2bf2643a7dc10ff3aa0c81deb325b91c15720a3ca32d886",
     "jutsu/tr/privacy/index.html": "7a848fbcdd8279b19e2ecde5526620a7d45630fe08e9a882c5099cb867c10f87",
     "kimo/index.html": "dd9f84f995d819983d09016d3f4446d96a9d6b0292be6e08793df25cb1304447",
     "mergekin/gizlilik/index.html": "36c31e03bc7f2eb7ab373ee84d48df3fb26f5381a8a4bbadc994b60ef4ad3467",
@@ -48,5 +48,14 @@
     "date": "2026-11-30",
     "sourceBase": "studio-production@913c6e3",
     "note": "Approved MomentBack-only metadata, structured-data and social-image update. Only the six MomentBack HTML hashes above are refreshed; all other product hashes remain unchanged."
+  },
+  "jutsuStoreLinkUpdate": {
+    "date": "2026-12-01",
+    "sourceBase": "studio-production@dadb45b",
+    "note": "Jutsu (com.sarperstudios.ninjajutsu) is on Google Play since 2026-11-23: its listing was added to playListings, the two Jutsu home pages now show the Play link and on-Play status. Only these two hashes are refreshed; the Jutsu privacy pages and all other product hashes are unchanged.",
+    "files": [
+      "jutsu/index.html",
+      "jutsu/tr/index.html"
+    ]
   }
 }

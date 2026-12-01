@@ -1,5 +1,6 @@
 ---
 import { appPath, studio, type AppLocale, type AppPage } from "../../content/studio";
+import PlayLink from "../PlayLink.astro";
 
 interface Props {
   app: AppPage;
@@ -44,6 +45,7 @@ const figureCaption =
         <span class="ss-status__dot" aria-hidden="true"></span>
         {copy.status}
       </p>
+      <PlayLink app={app.id} locale={locale} class="ss-play" />
       <ul class="ss-facts-strip" aria-label={copy.factsHeading}>
         {
           copy.facts.map((fact) => (
@@ -130,3 +132,29 @@ const figureCaption =
     </dl>
   </div>
 </section>
+
+<style>
+  /* Google Play link; PlayLink renders it only once a listing exists. */
+  :global(.ss-play) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    margin-top: 1.25rem;
+    padding: 0 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--ss-on-field);
+    color: var(--ss-field) !important;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  :global(.ss-play:hover) {
+    background: #ffffff;
+  }
+
+  :global(.ss-play:focus-visible) {
+    outline: 3px solid var(--ss-on-field);
+    outline-offset: 3px;
+  }
+</style>

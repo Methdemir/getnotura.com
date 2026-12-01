@@ -83,7 +83,7 @@ export const studioApps: StudioApp[] = [
     privacyHref: "/jutsu/privacy/",
     line: "Make hand signs at the camera and watch the effect fire on screen.",
     kind: "Entertainment · Android",
-    status: "Coming soon",
+    status: "On Google Play",
     mark: "/jutsu/icon-64.png",
   },
   {
@@ -509,7 +509,7 @@ const jutsu: AppPage = {
         heading: "Make the hand signs. The camera does the rest.",
         lede:
           "Jutsu watches your hands through the front camera, recognises a sequence of hand signs in real time, and fires an animated effect on screen when the sequence is complete. Recognition runs on your phone.",
-        status: "Not in the store yet. The Google Play link will appear here when the listing opens.",
+        status: "On Google Play.",
         factsHeading: "At a glance",
         facts: [
           { label: "Techniques", value: "12" },
@@ -550,7 +550,7 @@ const jutsu: AppPage = {
         developer: {
           publisher: "Publisher",
           platform: "Platform",
-          platformValue: "Android · store listing not open yet",
+          platformValue: "Android · on Google Play",
           contact: "Contact",
           privacy: "Privacy",
         },
@@ -664,7 +664,7 @@ const jutsu: AppPage = {
         heading: "El işaretlerini yap. Gerisini kamera halleder.",
         lede:
           "Jutsu, ön kamerayla ellerini izler, el işaretlerinden oluşan bir diziyi gerçek zamanlı tanır ve dizi tamamlanınca ekranda animasyonlu bir efekt tetikler. Tanıma telefonunda yapılır.",
-        status: "Henüz mağazada değil. Google Play sayfası açıldığında bağlantısı burada yer alacak.",
+        status: "Google Play'de.",
         factsHeading: "Bir bakışta",
         facts: [
           { label: "Teknik", value: "12" },
@@ -705,7 +705,7 @@ const jutsu: AppPage = {
         developer: {
           publisher: "Yayıncı",
           platform: "Platform",
-          platformValue: "Android · mağaza sayfası henüz yok",
+          platformValue: "Android · Google Play'de",
           contact: "İletişim",
           privacy: "Gizlilik",
         },
