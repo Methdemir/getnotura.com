@@ -320,7 +320,7 @@ const en: MomentBackCopy = {
     cta: "Get it on Google Play",
     ctaNote: "Free to download. Pro is an optional one-time purchase.",
     secondary: "See the real screens",
-    platform: ["Android 12L+", "No account", "Works offline"],
+    platform: ["Android 10+", "No account", "Works offline"],
     hud: {
       ready: "READY · 30s",
       fillSuffix: "/30s",
@@ -541,7 +541,7 @@ const en: MomentBackCopy = {
         { label: "Camera", value: "Front and back · tap to focus · pinch to zoom" },
         { label: "Clips", value: "Length, date and size · share · delete" },
         { label: "Quick Save", value: "From the notification, without opening the app" },
-        { label: "Requires", value: "Android 12L (API 32) or later, phone, portrait" },
+        { label: "Requires", value: "Android 10 or later, phone, portrait" },
         { label: "Interface languages", value: "11" },
       ],
     },
@@ -750,7 +750,7 @@ const en: MomentBackCopy = {
         id: "devices",
         heading: "Devices, Android versions and results",
         paragraphs: [
-          "The currently published version of MomentBack requires Android 12L (API 32) or later and is built for phones in portrait orientation. It is not offered for tablets, foldable large-screen layouts, televisions or desktop environments.",
+          "MomentBack requires Android 10 or later and is built for phones in portrait orientation. It is not offered for tablets, foldable large-screen layouts, televisions or desktop environments.",
           "What the app can actually deliver depends on your hardware. Video encoders differ between phones, and a device that cannot sustain the selected resolution or frame rate will be given a lower one; the app reports the setting you chose separately from what the hardware delivered rather than silently rewriting your choice.",
           "Some limits come from the video format itself rather than from the device. A single clip carries one orientation, so turning the phone during a session trims the replay back to the turn. Free storage is also a hard limit: capture can be ended automatically when the device is close to running out of space, so that the clip in progress can still be written.",
         ],
@@ -864,7 +864,7 @@ const tr: MomentBackCopy = {
     cta: "Google Play'den indir",
     ctaNote: "Ücretsiz indirilir. Pro, isteğe bağlı tek seferlik bir satın almadır.",
     secondary: "Gerçek ekranlara bak",
-    platform: ["Android 12L+", "Hesap yok", "Çevrimdışı çalışır"],
+    platform: ["Android 10+", "Hesap yok", "Çevrimdışı çalışır"],
     hud: {
       ready: "HAZIR · 30 sn",
       fillSuffix: "/30 sn",
@@ -1084,7 +1084,7 @@ const tr: MomentBackCopy = {
         { label: "Kamera", value: "Ön ve arka · dokunarak odak · sıkıştırarak yakınlaştırma" },
         { label: "Klipler", value: "Süre, tarih ve boyut · paylaş · sil" },
         { label: "Hızlı Kaydet", value: "Bildirimden, uygulamayı açmadan" },
-        { label: "Gereksinim", value: "Android 12L (API 32) veya üzeri, telefon, dikey" },
+        { label: "Gereksinim", value: "Android 10 veya üzeri, telefon, dikey" },
         { label: "Arayüz dili", value: "11" },
       ],
     },
@@ -1293,7 +1293,7 @@ const tr: MomentBackCopy = {
         id: "devices",
         heading: "Cihazlar, Android sürümleri ve sonuçlar",
         paragraphs: [
-          "MomentBack'in şu anda yayımlanan sürümü Android 12L (API 32) veya üzerini gerektirir ve dikey yönde telefonlar için geliştirilmiştir. Tabletler, katlanabilir geniş ekran düzenleri, televizyonlar veya masaüstü ortamları için sunulmaz.",
+          "MomentBack, Android 10 veya üzerini gerektirir ve dikey yönde telefonlar için geliştirilmiştir. Tabletler, katlanabilir geniş ekran düzenleri, televizyonlar veya masaüstü ortamları için sunulmaz.",
           "Uygulamanın gerçekte sunabildiği şey donanımınıza bağlıdır. Video kodlayıcılar telefondan telefona değişir; seçilen çözünürlüğü veya kare hızını sürdüremeyen bir cihaza daha düşüğü verilir. Uygulama, seçtiğiniz ayarı donanımın gerçekleştirdiği ayardan ayrı olarak bildirir; tercihinizi sessizce değiştirmez.",
           "Bazı sınırlar cihazdan değil, video biçiminin kendisinden gelir. Tek bir klip tek bir yön taşır; bu yüzden oturum sırasında telefonu çevirmek geri kaydı o ana kadar kırpar. Boş depolama alanı da kesin bir sınırdır: cihaz alanı tükenmeye yaklaştığında, o sırada işlenen klip yine de yazılabilsin diye kayıt otomatik olarak sonlandırılabilir.",
         ],
