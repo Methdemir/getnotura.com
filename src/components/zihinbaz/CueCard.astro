@@ -1,0 +1,53 @@
+---
+/**
+ * Gece Stüdyosu soru kartı (Cue-Card) demonstrasyonu.
+ * Uygulamadaki fildişi soru kartını ve beş cevap seçeneğini stilize biçimde
+ * gösterir; ekran görüntüsü değildir.
+ */
+interface Props {
+  question: string;
+  stepLabel: string;
+  caption: string;
+}
+
+const { question, stepLabel, caption } = Astro.props;
+const answers = [
+  { label: "Evet", tone: "yes" },
+  { label: "Sanırım evet", tone: "neutral" },
+  { label: "Bilmiyorum", tone: "neutral" },
+  { label: "Sanırım hayır", tone: "neutral" },
+  { label: "Hayır", tone: "no" },
+] as const;
+---
+
+<figure class="zh-cue">
+  <div class="zh-cue__sheet" aria-label="Örnek soru kartı">
+    <div class="zh-cue__top">
+      <span class="zh-cue__tag">
+        <img src="/zihinbaz/icon-64.png" width="24" height="24" alt="" />
+        Puhu · {stepLabel}
+      </span>
+      <span class="zh-cue__leds" aria-hidden="true">
+        <span class="is-lit"></span>
+        <span class="is-lit"></span>
+        <span class="is-lit"></span>
+        <span class="is-lit"></span>
+        <span></span>
+        <span></span>
+      </span>
+    </div>
+    <p class="zh-cue__question">{question}</p>
+    <ul class="zh-cue__answers" aria-label="Cevap seçenekleri">
+      {
+        answers.map((item) => (
+          <li data-tone={item.tone}>{item.label}</li>
+        ))
+      }
+    </ul>
+    <div class="zh-cue__meta">
+      <span>2.541 karakter · 247 soru</span>
+      <span>Çevrimdışı motor</span>
+    </div>
+  </div>
+  <figcaption class="zh-cue__caption">{caption}</figcaption>
+</figure>

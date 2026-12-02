@@ -43,3 +43,13 @@ export const mergekinReleaseStatus = "public" as const;
 
 export const mergekinRobotsPolicy =
   mergekinReleaseStatus === "public" ? "index,follow" : "noindex,follow";
+
+/**
+ * Zihinbaz (Sarper Studios) at /zihinbaz/: Turkish-only character & celebrity
+ * guessing game product page and privacy policy. Public on its own schedule so
+ * store reviewers and players can read the policy.
+ */
+export const zihinbazReleaseStatus = "public" as const;
+
+export const zihinbazRobotsPolicy =
+  zihinbazReleaseStatus === "public" ? "index,follow" : "noindex,follow";

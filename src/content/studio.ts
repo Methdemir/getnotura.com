@@ -97,13 +97,14 @@ export const studioApps: StudioApp[] = [
     mark: "/mergekin/icon-192.png",
   },
   {
-    id: "kimo",
-    name: "Kim O?",
-    href: "/kimo/",
-    line: "A guessing game about Turkish pop culture. Page coming soon.",
+    id: "zihinbaz",
+    name: "Zihinbaz",
+    href: "/zihinbaz/",
+    privacyHref: "/zihinbaz/privacy/",
+    line: "A Turkish pop-culture character guessing game. Think of someone; Puhu finds them.",
     kind: "Games · Android · Turkish",
     status: "In development",
-    mark: "/studio/kimo.svg",
+    mark: "/zihinbaz/icon-192.png",
   },
 ];
 

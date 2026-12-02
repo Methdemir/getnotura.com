@@ -205,6 +205,39 @@ for (const vergiPath of vergiPages) {
   }
 }
 
+/**
+ * Zihinbaz is a Turkish-only product surface (like Vergi Hesabım): product page
+ * and privacy policy, each lang="tr", self-canonical, no hreflang, indexable,
+ * one h1, and listed in sitemap.xml.
+ */
+const zihinbazPages = ["/zihinbaz/", "/zihinbaz/privacy/"];
+for (const zihinbazPath of zihinbazPages) {
+  const file = pageFile(zihinbazPath);
+  if (!(await exists(file))) {
+    throw new Error(`Missing generated page: ${zihinbazPath}`);
+  }
+  const html = await readFile(file, "utf8");
+  if (html.match(/<html\b[^>]*lang="([^"]+)"/i)?.[1] !== "tr") {
+    throw new Error(`${zihinbazPath} must be lang="tr".`);
+  }
+  const canonicals = linkTags(html, "canonical");
+  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(zihinbazPath)) {
+    throw new Error(`${zihinbazPath} must carry exactly one self-canonical.`);
+  }
+  if (linkTags(html, "alternate").length) {
+    throw new Error(`${zihinbazPath} is Turkish-only and must not declare hreflang alternates.`);
+  }
+  if (!/<meta\b[^>]*name="robots"[^>]*content="index,follow"/i.test(html)) {
+    throw new Error(`${zihinbazPath} must be index,follow.`);
+  }
+  if ((html.match(/<h1\b/gi) ?? []).length !== 1) {
+    throw new Error(`${zihinbazPath} must contain exactly one h1.`);
+  }
+  if (!sitemapPaths.has(zihinbazPath)) {
+    throw new Error(`Zihinbaz page missing from sitemap: ${zihinbazPath}`);
+  }
+}
+
 /** The studio site publishes no redirect rules. */
 if (await exists(path.join(dist, "_redirects"))) throw new Error("_redirects must not exist: the studio site publishes no redirects.");
 

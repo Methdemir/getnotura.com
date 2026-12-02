@@ -3,6 +3,7 @@ import { appPages, appPath, type AppLocale } from "../content/studio";
 import { mergekin } from "../content/mergekin";
 import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
+import { zihinbaz } from "../content/zihinbaz";
 
 /** Every public Sarper Studios page, one canonical URL each. */
 const ORIGIN = "https://sarperstudios.com";
@@ -63,7 +64,7 @@ export const GET: APIRoute = () => {
 ${[
   plainEntry("/"),
   ...mergekinEntries,
-  plainEntry("/kimo/"),
+  ...Object.values(zihinbaz.paths).map(plainEntry),
   ...momentBackEntries,
   ...Object.values(vergiHesabim.paths).map(plainEntry),
   ...appEntries,
