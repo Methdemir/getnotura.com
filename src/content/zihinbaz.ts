@@ -12,7 +12,7 @@ export const zihinbaz = {
   slogan: "Sen düşün, ben bulayım.",
   publisher: "Sarper Studios",
   supportEmail: "support@sarperstudios.com",
-  androidPackage: "com.metindemir.kimo",
+  androidPackage: "com.sarperstudios.zihinbaz",
   characterCount: "2.541",
   questionCount: "247",
   effectiveDate: "2 Aralık 2026",
@@ -97,11 +97,16 @@ export const privacyGlance = [
     where: "Açık ansiklopedi arşivleri (Wikimedia) / CDN",
     local: false,
   },
-  { what: "Hesap, giriş veya reklam kimliği (AAID/IDFA)", where: "Kullanılmaz", local: true },
+  {
+    what: "Reklamlar",
+    where: "Google AdMob altyapısı · ilk sürümde kapalı",
+    local: false,
+  },
+  { what: "Hesap veya oturum açma", where: "Kullanılmaz", local: true },
 ] as const;
 
 export const privacyIntro =
-  "Bu politika, Sarper Studios tarafından yayımlanan Zihinbaz Android uygulamasının bilgilerinizi nasıl ele aldığını açıklar. Uygulama hesap açmanızı veya giriş yapmanızı istemez, kişisel kimlik bilginizi toplamaz ve ilk sürümde reklam göstermez.";
+  "Bu politika, Sarper Studios tarafından yayımlanan Zihinbaz Android uygulamasının bilgilerinizi nasıl ele aldığını açıklar. Uygulama hesap açmanızı veya giriş yapmanızı istemez ve kişisel kimlik bilginizi toplamaz.";
 
 export const privacySections: PolicySection[] = [
   {
@@ -148,7 +153,13 @@ export const privacySections: PolicySection[] = [
     heading: "Hesap durumu ve reklamlar",
     paragraphs: [
       "Zihinbaz'ı kullanmak için hesap açmanız veya oturum açmanız gerekmez.",
-      "Uygulamanın mevcut sürümünde reklam gösterilmez ve reklam SDK'sı başlatılmaz. Gelecek sürümlerde reklam eklenirse bu politika önceden güncellenir ve gerekli onay ekranları sunulur.",
+      "Uygulama Google AdMob reklam altyapısıyla ücretsiz sunulmak üzere tasarlanmıştır; ilk sürümde reklam gösterimi kapalı tutulur. Reklam gösterimi etkinleştirildiğinde Google AdMob reklam sunumu ve ölçümü için cihaz ve reklam tanımlayıcılarını kendi gizlilik politikasına göre işleyebilir; gereken bölgelerde reklam izni Google'ın onay ekranıyla alınır.",
+    ],
+    links: [
+      {
+        href: "https://policies.google.com/privacy",
+        label: "Google gizlilik politikası",
+      },
     ],
   },
   {
