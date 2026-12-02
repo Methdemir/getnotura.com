@@ -13,7 +13,7 @@ import { zihinbaz } from "../content/zihinbaz";
  * relationships a crawler sees here match the `hreflang` tags on the pages.
  *
  * Scope: the Sarper Studios root, Vergi Hesabım, 999KB Arcade,
- * Jutsu, MERGEKIN and Kim O?. `/momentback/` is published on its own schedule and is deliberately
+ * Jutsu, MERGEKIN and Zihinbaz. `/momentback/` is published on its own schedule and is deliberately
  * not enumerated here.
  */
 const ORIGIN = "https://sarperstudios.com";
