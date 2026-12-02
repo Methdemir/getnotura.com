@@ -1,0 +1,127 @@
+---
+import CueCard from "../../components/zihinbaz/CueCard.astro";
+import {
+  howItWorksSteps,
+  zihinbaz,
+  zihinbazFeatures,
+  zihinbazPath,
+} from "../../content/zihinbaz";
+import ZihinbazLayout from "../../layouts/ZihinbazLayout.astro";
+
+const mailto = `mailto:${zihinbaz.supportEmail}`;
+---
+
+<ZihinbazLayout
+  page="home"
+  title="Zihinbaz — Karakter ve Ünlü Tahmin Oyunu | Sarper Studios"
+  description="Aklından bir ünlü veya karakter tut, evet-hayır sorularıyla tahmin edelim. Türkiye popüler kültürüne özel 2.541 karakterlik çevrimdışı tahmin oyunu."
+>
+  <section class="zh-hero" aria-labelledby="zh-hero-title">
+    <div class="zh-shell zh-hero__grid">
+      <div>
+        <p class="zh-eyebrow">Gece Stüdyosu · Türkiye Popüler Kültürü</p>
+        <h1 id="zh-hero-title">{zihinbaz.name}</h1>
+        <p class="zh-slogan">{zihinbaz.slogan}</p>
+        <p class="zh-lede">
+          Aklından bir ünlü veya karakter tut; bilge baykuş Puhu evet-hayır sorularıyla kim olduğunu bulsun.
+          {zihinbaz.characterCount} karakter, {zihinbaz.questionCount} soru ve çevrimdışı çalışan tahmin motoru —
+          hesap yok, reklam yok.
+        </p>
+        <p class="zh-status">
+          <span class="zh-status__dot" aria-hidden="true"></span>
+          Henüz mağazada değil. Google Play sayfası açıldığında bağlantısı burada yer alacak.
+        </p>
+      </div>
+      <div>
+        <CueCard
+          stepLabel="Soru 4"
+          question="Sahneye çıkıp şarkı söylüyor mu?"
+          caption="Uygulamadaki soru kartının stilize çizimidir; ekran görüntüsü değildir."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="zh-bay" id="nasil" aria-labelledby="nasil-title">
+    <div class="zh-shell zh-split">
+      <h2 id="nasil-title">Üç adımda tahmin.</h2>
+      <ol class="zh-ledger">
+        {
+          howItWorksSteps.map((item) => (
+            <li>
+              <span class="zh-ledger__step">{item.step}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="zh-bay zh-bay--plum" id="ozellikler" aria-labelledby="ozellikler-title">
+    <div class="zh-shell">
+      <h2 id="ozellikler-title">Türkiye'ye özel arşiv, telefonda çalışan motor.</h2>
+      <div class="zh-pair">
+        {
+          zihinbazFeatures.map((feature) => (
+            <div class="zh-pair__item">
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="zh-bay" aria-labelledby="gizlilik-ozet-title">
+    <div class="zh-shell zh-split">
+      <h2 id="gizlilik-ozet-title">Hesap yok. Reklam yok. Kişisel veri yok.</h2>
+      <div class="zh-prose">
+        <p>
+          Zihinbaz'ı oynamak için kayıt olmanız gerekmez; ilk sürümde reklam gösterilmez. Kültür Albümü, seri ve
+          ses/titreşim tercihleriniz telefonunuzda saklanır.
+        </p>
+        <p>
+          Tahmin kalitesini geliştirmek için yalnızca cihazda rastgele üretilen anonim bir kurulum kimliğiyle temel
+          oyun istatistikleri ve isteğe bağlı "Puhu'ya Öğret" gönderimleri iletilir. Adınız, e-postanız veya reklam
+          kimliğiniz toplanmaz.
+        </p>
+        <p><a class="zh-link" href={zihinbazPath("privacy")}>Gizlilik politikasının tamamını okuyun</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="zh-bay zh-bay--raised" aria-labelledby="gelistirici-title">
+    <div class="zh-shell zh-split">
+      <h2 id="gelistirici-title">Geliştirici</h2>
+      <dl class="zh-facts">
+        <div>
+          <dt>Yayıncı</dt>
+          <dd>{zihinbaz.publisher}</dd>
+        </div>
+        <div>
+          <dt>Uygulama</dt>
+          <dd>{zihinbaz.name}</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Android · mağaza sayfası henüz yok</dd>
+        </div>
+        <div>
+          <dt>Paket adı</dt>
+          <dd><code>{zihinbaz.androidPackage}</code></dd>
+        </div>
+        <div>
+          <dt>Destek</dt>
+          <dd><a href={mailto}>{zihinbaz.supportEmail}</a></dd>
+        </div>
+        <div>
+          <dt>Gizlilik</dt>
+          <dd><a href={zihinbazPath("privacy")}>Gizlilik politikası</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</ZihinbazLayout>

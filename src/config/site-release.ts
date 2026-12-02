@@ -11,8 +11,8 @@ export const defaultRobotsPolicy =
 
 /**
  * MomentBack is a separate product surface under the same domain, published on
- * its own schedule: the app is not in the store yet, but /momentback/ is a real
- * public product page and is meant to be findable. It therefore does not
+ * its own schedule: the app and /momentback/ product page are public and meant
+ * to be findable. It therefore does not
  * inherit Notura's preview-wide noindex above. Flip this to "preview" to pull
  * the three MomentBack pages back out of search.
  */
@@ -56,3 +56,13 @@ export const mergekinReleaseStatus = "public" as const;
 
 export const mergekinRobotsPolicy =
   mergekinReleaseStatus === "public" ? "index,follow" : "noindex,follow";
+
+/**
+ * Zihinbaz (Sarper Studios) at /zihinbaz/: Turkish-only character & celebrity
+ * guessing game product page and privacy policy. Public on its own schedule so
+ * store reviewers and players can read the policy.
+ */
+export const zihinbazReleaseStatus = "public" as const;
+
+export const zihinbazRobotsPolicy =
+  zihinbazReleaseStatus === "public" ? "index,follow" : "noindex,follow";

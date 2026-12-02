@@ -188,6 +188,12 @@ const inspectableFiles = files.filter((file) => /\.(?:html|css)$/i.test(file) &&
 const inspectableText = (
   await Promise.all(inspectableFiles.map((file) => readFile(file, "utf8")))
 ).join("\n");
+const jsonLdBlocks = [...inspectableText.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+for (const [, json] of jsonLdBlocks) JSON.parse(json);
+const clientText = inspectableText.replace(
+  /<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,
+  "",
+);
 const bannedOutput = [
   /<script\b/i,
   /google-analytics/i,
@@ -198,7 +204,7 @@ const bannedOutput = [
   /fonts\.gstatic\.com/i,
 ];
 for (const pattern of bannedOutput) {
-  if (pattern.test(inspectableText)) {
+  if (pattern.test(clientText)) {
     throw new Error(`Forbidden client output matched ${pattern}.`);
   }
 }
@@ -217,8 +223,14 @@ for (const pattern of bannedOutput) {
 const storeConfig = await readFile(path.join(root, "src/config/store-availability.ts"), "utf8");
 const declaresAvailableChannel = /state:\s*"available"/.test(storeConfig);
 const storeHosts = [/play\.google\.com/i, /apps\.apple\.com/i];
+// MomentBack has its own verified live Play listing and release lifecycle;
+// Notura's shared store channel remains unavailable until its separate launch.
+const textWithoutVerifiedMomentBackListing = inspectableText.replace(
+  /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.sarperstudios\.momentback/gi,
+  "",
+);
 for (const pattern of storeHosts) {
-  if (pattern.test(inspectableText) && !declaresAvailableChannel) {
+  if (pattern.test(textWithoutVerifiedMomentBackListing) && !declaresAvailableChannel) {
     throw new Error(
       `Output contains ${pattern} but no channel in store-availability.ts is marked available.`,
     );
@@ -320,6 +332,39 @@ for (const vergiPath of vergiPages) {
   }
   if ((html.match(/<h1\b/gi) ?? []).length !== 1) {
     throw new Error(`${vergiPath} must contain exactly one h1.`);
+  }
+}
+
+/**
+ * Zihinbaz is a Turkish-only product surface (like Vergi Hesabım): product page
+ * and privacy policy, each lang="tr", self-canonical, no hreflang, indexable,
+ * one h1, and listed in sitemap.xml.
+ */
+const zihinbazPages = ["/zihinbaz/", "/zihinbaz/privacy/"];
+for (const zihinbazPath of zihinbazPages) {
+  const file = pageFile(zihinbazPath);
+  if (!(await exists(file))) {
+    throw new Error(`Missing generated page: ${zihinbazPath}`);
+  }
+  const html = await readFile(file, "utf8");
+  if (html.match(/<html\b[^>]*lang="([^"]+)"/i)?.[1] !== "tr") {
+    throw new Error(`${zihinbazPath} must be lang="tr".`);
+  }
+  const canonicals = linkTags(html, "canonical");
+  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(zihinbazPath)) {
+    throw new Error(`${zihinbazPath} must carry exactly one self-canonical.`);
+  }
+  if (linkTags(html, "alternate").length) {
+    throw new Error(`${zihinbazPath} is Turkish-only and must not declare hreflang alternates.`);
+  }
+  if (!/<meta\b[^>]*name="robots"[^>]*content="index,follow"/i.test(html)) {
+    throw new Error(`${zihinbazPath} must be index,follow.`);
+  }
+  if ((html.match(/<h1\b/gi) ?? []).length !== 1) {
+    throw new Error(`${zihinbazPath} must contain exactly one h1.`);
+  }
+  if (!sitemapPaths.has(zihinbazPath)) {
+    throw new Error(`Zihinbaz page missing from sitemap: ${zihinbazPath}`);
   }
 }
 

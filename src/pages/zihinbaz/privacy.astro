@@ -1,0 +1,100 @@
+---
+import {
+  privacyFootnote,
+  privacyGlance,
+  privacyIntro,
+  privacySections,
+  zihinbaz,
+} from "../../content/zihinbaz";
+import ZihinbazLayout from "../../layouts/ZihinbazLayout.astro";
+
+const mailto = `mailto:${zihinbaz.supportEmail}`;
+---
+
+<ZihinbazLayout
+  page="privacy"
+  title="Gizlilik Politikası — Zihinbaz | Sarper Studios"
+  description="Zihinbaz Android uygulamasının gizlilik politikası: telefonunuzda tutulan kayıtlar, anonim oyun istatistikleri, Puhu'ya Öğret gönderimleri ve portre görselleri."
+>
+  <article class="zh-doc">
+    <header class="zh-doc__head">
+      <div class="zh-shell zh-doc__head-grid">
+        <div>
+          <h1>Gizlilik Politikası</h1>
+          <p class="zh-doc__product">{zihinbaz.name} · Android</p>
+          <p class="zh-doc__date">
+            Yürürlük tarihi: <time datetime={zihinbaz.effectiveDateIso}>{zihinbaz.effectiveDate}</time>
+          </p>
+        </div>
+        <p class="zh-lede zh-doc__intro">{privacyIntro}</p>
+      </div>
+    </header>
+
+    <div class="zh-shell zh-doc__glance">
+      <section class="zh-glance-card" aria-labelledby="bir-bakista">
+        <h2 id="bir-bakista">Bir bakışta: bilgileriniz nerede?</h2>
+        <ul class="zh-glance-list">
+          {
+            privacyGlance.map((row) => (
+              <li>
+                <span>{row.what}</span>
+                <span class:list={["zh-glance-list__where", { "is-local": row.local }]}>{row.where}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <div class="zh-shell zh-doc__body">
+      <nav class="zh-toc" aria-labelledby="zh-toc-title">
+        <h2 id="zh-toc-title">İçindekiler</h2>
+        <ol>
+          {
+            privacySections.map((section) => (
+              <li><a href={`#${section.id}`}>{section.heading}</a></li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="zh-sections">
+        {
+          privacySections.map((section) => (
+            <section id={section.id} aria-labelledby={`${section.id}-baslik`}>
+              <h2 id={`${section.id}-baslik`}>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.list && (
+                <ul>
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {section.after?.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.links && (
+                <p>
+                  {section.links.map((link) => (
+                    <a class="zh-link" href={link.href} rel="noopener">
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              )}
+              {section.id === "iletisim" && (
+                <p class="zh-contact">
+                  <a href={mailto}>{zihinbaz.supportEmail}</a>
+                </p>
+              )}
+            </section>
+          ))
+        }
+        <p class="zh-footnote">{privacyFootnote}</p>
+      </div>
+    </div>
+  </article>
+</ZihinbazLayout>

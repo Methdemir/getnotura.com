@@ -1,0 +1,89 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import { zihinbazRobotsPolicy } from "../config/site-release";
+import { zihinbaz, zihinbazPath, type ZihinbazPage } from "../content/zihinbaz";
+import "../styles/zihinbaz.css";
+
+interface Props {
+  page: ZihinbazPage;
+  title: string;
+  description: string;
+}
+
+const { page, title, description } = Astro.props;
+const canonicalPath = zihinbazPath(page);
+const home = zihinbazPath("home");
+const mailto = `mailto:${zihinbaz.supportEmail}`;
+
+const navigation = [
+  { href: page === "home" ? "#nasil" : `${home}#nasil`, label: "Nasıl oynanır" },
+  { href: page === "home" ? "#ozellikler" : `${home}#ozellikler`, label: "Özellikler" },
+  { href: zihinbazPath("privacy"), label: "Gizlilik" },
+  { href: mailto, label: "Destek" },
+];
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogLocale="tr_TR"
+      robots={zihinbazRobotsPolicy}
+      siteName={zihinbaz.name}
+      iconHref="/zihinbaz/icon-192.png"
+      themeColor="#0B1026"
+      colorScheme="dark"
+    />
+  </head>
+  <body class="zh">
+    <a class="zh-skip" href="#icerik">İçeriğe geç</a>
+
+    <header class="zh-head">
+      <div class="zh-shell zh-head__inner">
+        <a class="zh-brand" href={home} aria-current={page === "home" ? "page" : undefined}>
+          <img class="zh-brand__mark" src="/zihinbaz/icon-64.png" width="32" height="32" alt="" />
+          <span class="zh-brand__name">{zihinbaz.name}</span>
+          <span class="zh-brand__by">{zihinbaz.publisher}</span>
+        </a>
+        <nav class="zh-nav" aria-label="Zihinbaz">
+          <ul>
+            {
+              navigation.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.href === canonicalPath ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="zh-foot">
+      <div class="zh-shell zh-foot__inner">
+        <div class="zh-foot__brand">
+          <p class="zh-foot__name">{zihinbaz.name}</p>
+          <p>{zihinbaz.slogan} Türkiye popüler kültürü için karakter ve ünlü tahmin oyunu.</p>
+        </div>
+        <nav aria-label="Alt bağlantılar">
+          <ul class="zh-foot__links">
+            <li><a href={home}>Ürün sayfası</a></li>
+            <li><a href={zihinbazPath("privacy")}>Gizlilik politikası</a></li>
+            <li><a href="/">Sarper Studios</a></li>
+            <li><a href={mailto}>{zihinbaz.supportEmail}</a></li>
+          </ul>
+        </nav>
+        <p class="zh-foot__legal">© 2026 {zihinbaz.publisher}</p>
+      </div>
+    </footer>
+  </body>
+</html>

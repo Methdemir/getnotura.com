@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { appPages, appPath, type AppLocale } from "../content/studio";
 import { mergekin } from "../content/mergekin";
 import { vergiHesabim } from "../content/vergi-hesabim";
+import { zihinbaz } from "../content/zihinbaz";
 
 /**
  * The sitemap, generated from the same route config the pages and the build
@@ -64,7 +65,7 @@ export const GET: APIRoute = () => {
 ${[
   plainEntry("/"),
   ...mergekinEntries,
-  plainEntry("/kimo/"),
+  ...Object.values(zihinbaz.paths).map(plainEntry),
   ...Object.values(vergiHesabim.paths).map(plainEntry),
   ...appEntries,
 ].join("\n")}
