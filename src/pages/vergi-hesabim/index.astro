@@ -10,16 +10,16 @@ const moduleRows = vergiModules.map((module) => ({ label: module.title, value: m
 
 <VergiHesabimLayout
   page="home"
-  title="Vergi Hesabım — maaş, KDV, MTV ve tapu hesabı | Sarper Studios"
-  description="Vergi Hesabım, maaş, KDV, araç vergisi, tapu harcı, kira geliri ve gecikme zammını telefonunuzda hesaplayan Android uygulamasıdır. Geliştirici: Sarper Studios."
+  title="Vergi Hesabım — vergi ve maaş hesabı, KDV takibi | Sarper Studios"
+  description="Vergi Hesabım; maaş, KDV, MTV, tapu harcı, kira geliri, gelir vergisi, damga vergisi, gecikme/tecil faizi ve VUK hadlerini telefonunuzda hesaplayan, aylık KDV takibi sunan Android uygulamasıdır. Geliştirici: Sarper Studios."
 >
   <section class="vh-hero" aria-labelledby="vh-hero-title">
     <div class="vh-shell vh-hero__grid">
       <div class="vh-hero__copy">
         <h1 id="vh-hero-title">Vergi hesabı, telefonunuzda.</h1>
         <p class="vh-lede">
-          Vergi Hesabım; maaş, KDV, araç vergisi, tapu harcı, kira geliri ve gecikme zammını Türkiye'deki
-          kurallara göre hesaplayan bir Android uygulamasıdır. Hesap için internet gerekmez.
+          Vergi Hesabım; 13 vergi ve maaş hesabını Türkiye'deki kurallara göre telefonunuzda yapan,
+          aylık KDV takibi ve şifreli yedek sunan bir Android uygulamasıdır. Hesap için internet gerekmez.
         </p>
         <div class="vh-store">
           <PlayLink app="vergi-hesabim" locale="tr" class="vh-play" />
@@ -29,10 +29,10 @@ const moduleRows = vergiModules.map((module) => ({ label: module.title, value: m
       <div class="vh-hero__figure">
         <Receipt
           id="hesaplar-fis"
-          heading="Vergi Hesabım · 6 hesap"
+          heading="Vergi Hesabım · 13 hesap"
           rows={moduleRows}
           total={{ label: "Hesabın yapıldığı yer", value: "Telefonunuz" }}
-          caption="Uygulamadaki altı hesap. Çizimdir, ekran görüntüsü değildir."
+          caption="Uygulamadaki 13 hesap. Çizimdir, ekran görüntüsü değildir."
         />
       </div>
     </div>
@@ -40,7 +40,7 @@ const moduleRows = vergiModules.map((module) => ({ label: module.title, value: m
 
   <section class="vh-bay" id="hesaplar" aria-labelledby="hesaplar-title">
     <div class="vh-shell vh-split">
-      <h2 id="hesaplar-title">Altı hesap, tek soru: ne kadar?</h2>
+      <h2 id="hesaplar-title">13 hesap, tek soru: ne kadar?</h2>
       <ol class="vh-ledger">
         {
           vergiModules.map((module) => (

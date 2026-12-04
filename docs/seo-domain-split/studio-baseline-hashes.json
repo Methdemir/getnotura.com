@@ -16,8 +16,8 @@
     "momentback/terms/index.html": "ccb2ccc15d6a8980acd5104544d84598903f9b528dc4bb8830ff305f3b7c96ab",
     "momentback/tr/privacy/index.html": "e91043cfae8a8a16e86a1d1e2cc7d0d1ffd9d2d49597eec00a95fdc0117f25c6",
     "momentback/tr/terms/index.html": "6e018e6bb30aac0001cca4d451eaa3ccd2ff3cdee688578e63f9d3e13984cd6f",
-    "vergi-hesabim/index.html": "78013bfc2452b54c802ab9ada4eefe87ece506a54f85046345a049d81afddafd",
-    "vergi-hesabim/privacy/index.html": "8e65820db6ea631a90ce8a45f4185d44f07c11a7c7a6da7e7b53f592b6737cac",
+    "vergi-hesabim/index.html": "332fd04dea23d7573bdc1f556ad639d3f7cbcad49062a6f25aaf157c77d0e545",
+    "vergi-hesabim/privacy/index.html": "d776538230fad41835d42a693e7a6617caf87322acdfe4ce7d2d4bcb14ab9289",
     "takip/index.html": "4fb1c016a5b4c2c1e27408ad51b851838b05f72ad45370b0f5fd1a878e33b606",
     "app-ads.txt": "e16eb956f2576d7dee40d2795f717ffc33bd526c982604fe65df7d8575cd5821",
     "momentback/index.html": "1c45b4a1882b5192051f379eae54f70958bfdf4d83cf14d00655916b3f3af824",
@@ -64,5 +64,14 @@
       "momentback/tr/index.html"
     ],
     "note": "MomentBack Web 2.0 (Concept D) home pages re-pinned after the redesign. validate-build.mjs also checks all 11 locale homes semantically (copy, app button words, demo controls, no-JS fallback, brand mark, policy links, Play listing)."
+  },
+  "vergiHesabimV2Update": {
+    "date": "2026-12-04",
+    "sourceBase": "studio-production@175ddb0",
+    "note": "Vergi Hesabım V2 product page (13 calculators) and privacy policy update (encrypted VAT tracker, password-protected backup, offline/speech clarifications, effective 28 Nov 2026). Only the two Vergi Hesabım HTML hashes are refreshed; all other product hashes remain unchanged.",
+    "files": [
+      "vergi-hesabim/index.html",
+      "vergi-hesabim/privacy/index.html"
+    ]
   }
 }

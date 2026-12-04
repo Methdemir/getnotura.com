@@ -18,8 +18,8 @@ export const vergiHesabim = {
   publisher: "Sarper Studios",
   supportEmail: "support@sarperstudios.com",
   androidPackage: "com.taxai.vergi_hesabi",
-  effectiveDate: "9 Kasım 2026",
-  effectiveDateIso: "2026-11-09",
+  effectiveDate: "28 Kasım 2026",
+  effectiveDateIso: "2026-11-28",
   paths: {
     home: "/vergi-hesabim/",
     privacy: "/vergi-hesabim/privacy/",
@@ -30,14 +30,21 @@ export type VergiPage = keyof typeof vergiHesabim.paths;
 
 export const vergiPath = (page: VergiPage) => vergiHesabim.paths[page];
 
-/** The six calculators, in the app's own order and wording (module_registry.dart). */
+/** The 13 calculators, in the app's own order and wording (module_registry.dart). */
 export const vergiModules = [
   { title: "Maaş", question: "Brüt maaşım net ne kadar?" },
   { title: "KDV", question: "Fiyata KDV ekle veya çıkar" },
-  { title: "Araç vergisi (MTV)", question: "Arabamın yıllık vergisi" },
+  { title: "Araç vergisi (MTV)", question: "Motorlu taşıtın yıllık vergisi" },
   { title: "Tapu harcı", question: "Ev alıp satarken ödenecek harç" },
   { title: "Kira geliri (GMSİ)", question: "Yıllık gelir vergisi" },
   { title: "Gecikme zammı", question: "Geç ödenen vergi borcu" },
+  { title: "Gelir vergisi tarifesi", question: "Yıllık matraha göre vergi dilimleri" },
+  { title: "Kira stopajı", question: "İş yeri kirasında brüt, net ve kesinti" },
+  { title: "Damga vergisi", question: "Sözleşme ve beyanname tutarları" },
+  { title: "Serbest meslek makbuzu", question: "Brüt ücret, stopaj, KDV ve tahsilat" },
+  { title: "Gecikme faizi", question: "VUK 112 kapsamında sonradan tarh edilen vergi" },
+  { title: "Tecil faizi", question: "Onaylı taksitler için genel tecil veya Seri B/21" },
+  { title: "VUK ceza ve hadleri", question: "Yıllık parasal tutarları maddesine göre arayın" },
 ] as const;
 
 export interface PolicyLink {
@@ -57,6 +64,7 @@ export interface PolicySection {
 /** "Bir bakışta": where each kind of information goes. */
 export const privacyGlance = [
   { what: "Hesaplarınız ve son 10 hesap", where: "Telefonunuzda", local: true },
+  { what: "KDV takibi ve şifreli yedek", where: "Telefonunuzda · şifreli veritabanı", local: true },
   { what: "Tema ve reklam aralığı kayıtları", where: "Telefonunuzda", local: true },
   {
     what: "Yazarak veya sesle yardım metni",
@@ -93,6 +101,14 @@ export const privacySections: PolicySection[] = [
     ],
   },
   {
+    id: "kdv-takibi",
+    heading: "KDV takibi ve şifreli yedek",
+    paragraphs: [
+      "KDV takibinde işletme, dönem, devreden KDV, beyan ve ödeme kayıtlarınız cihazda şifreli veritabanında saklanır. Veritabanı anahtarının saklanmasında Android Keystore kullanılır. Takip özelliği bu kayıtları sunucuya göndermez.",
+      "KDV takip kayıtlarını Android dosya seçicisinden parola korumalı şifreli bir dosyaya aktarabilir ve boş bir takip veritabanına geri yükleyebilirsiniz. Dışa aktardığınız dosyanın ve parolanın korunmasından siz sorumlusunuz. Uygulamayı kaldırdığınızda uygulama içindeki kayıtlar silinir; dışa aktardığınız dosya siz silene kadar cihazda kalabilir ve dosya yöneticisinden silinebilir.",
+    ],
+  },
+  {
     id: "yardim",
     heading: "Yazarak ve sesle yardım (isteğe bağlı)",
     paragraphs: [
@@ -113,7 +129,7 @@ export const privacySections: PolicySection[] = [
     heading: "Sesle yazma",
     paragraphs: [
       "Sesle yazarken konuşmanızı telefonunuzun kendi ses tanıma servisi (çoğunlukla Google) metne çevirir. Vergi Hesabım ses kaydetmez ve mikrofon izni istemez; yalnızca ortaya çıkan metni alır. Bu metin, yazdığınız metin gibi yukarıdaki yardım akışında kullanılır.",
-      "Ses tanıma servisini sağlayan şirket, konuşmanızı kendi koşullarına göre işler.",
+      "Ses tanıma servisi kendi hizmetine göre internet kullanabilir ve konuşmanızı kendi koşullarına göre işler.",
     ],
   },
   {
@@ -150,7 +166,7 @@ export const privacySections: PolicySection[] = [
     id: "internet",
     heading: "İnternet bağlantısı",
     paragraphs: [
-      "Uygulamanın hesaplama işlevleri internet gerektirmez. Uygulama interneti yalnızca isteğe bağlı yazarak veya sesle yardım özelliği ve reklamların yüklenmesi için kullanır. İnternet yoksa hesaplar reklamsız ve yardımsız olarak tam çalışır.",
+      "Uygulamanın elle hesaplama işlevleri ve KDV takibi internet gerektirmez. Uygulama interneti yalnızca isteğe bağlı yazarak veya sesle yardım özelliği, reklamların yüklenmesi ve resmî kaynak bağlantılarının açılması için kullanır. Sesle yazma telefonunuzun ses tanıyıcısına bağlıdır ve tanıyıcı kendi hizmetine göre internet kullanabilir. İnternet yoksa elle hesaplama ve KDV takibi reklamsız olarak tam çalışır.",
     ],
   },
   {
@@ -175,7 +191,7 @@ export const privacySections: PolicySection[] = [
     id: "haklar",
     heading: "Haklarınız ve verilerin silinmesi",
     paragraphs: [
-      "Hesap geçmişinizi Geçmiş ekranından silebilir ya da uygulamayı kaldırarak telefonunuzdaki tüm yerel verileri silebilirsiniz. Yardım ve reklam hizmetlerinin işlediği veriler için OpenAI ve Google'ın gizlilik politikalarındaki haklara ve silme yollarına başvurabilirsiniz. Sorularınız ve talepleriniz için bize e-posta ile yazabilirsiniz.",
+      "Hesap geçmişinizi Geçmiş ekranından, KDV takip kayıtlarınızı uygulama içinden silebilir ya da uygulamayı kaldırarak telefonunuzdaki tüm yerel verileri silebilirsiniz. Dışa aktardığınız şifreli yedek dosyalarını telefonunuzun dosya yöneticisinden silebilirsiniz. Yardım ve reklam hizmetlerinin işlediği veriler için OpenAI ve Google'ın gizlilik politikalarındaki haklara ve silme yollarına başvurabilirsiniz. Sorularınız ve talepleriniz için bize e-posta ile yazabilirsiniz.",
     ],
   },
   {
