@@ -79,6 +79,10 @@ export interface EditorialSection {
     paragraphs?: string[];
     bullets?: EditorialBullet[];
   };
+  references?: {
+    title: string;
+    items: { label: string; url: string; note: string }[];
+  };
 }
 
 export interface EditorialPage {
@@ -225,10 +229,25 @@ export const editorialPages: EditorialPage[] = [
             ],
             [
               "Dedicated Android replay camera (MomentBack)",
-              "Holds a rolling 15–30 s buffer free (60–120 s Pro) in private phone storage; saves one MP4 on SAVE.",
+              "Holds a temporary rolling 15–30 s buffer free (60–120 s Pro) in private phone storage; writes a permanent MP4 only on SAVE.",
               "Uses the phone you already carry; no ads, no account, no cloud upload; quick notification controls.",
               "Camera and encoder stay active while armed, which uses battery and may warm the phone.",
             ],
+          ],
+        },
+        references: {
+          title: "Official documentation referenced",
+          items: [
+            {
+              label: "GoPro Support — HindSight Information",
+              url: "https://community.gopro.com/s/article/HindSight-Information",
+              note: "Official GoPro documentation on pre-record video buffering (independent comparison; no affiliation).",
+            },
+            {
+              label: "NVIDIA App — ShadowPlay & Instant Replay",
+              url: "https://www.nvidia.com/en-us/software/nvidia-app/",
+              note: "Official NVIDIA page for PC GPU Instant Replay recording (independent comparison; no affiliation).",
+            },
           ],
         },
       },
@@ -237,24 +256,24 @@ export const editorialPages: EditorialPage[] = [
         tocLabel: "Step-by-step on Android",
         heading: "Step-by-step: saving the last 30 seconds with MomentBack",
         paragraphs: [
-          "Once MomentBack is installed on Android 10 or later, the entire workflow takes three taps and requires no editor or timeline scrubbing:",
+          "Once MomentBack is installed on Android 10 or later, the workflow follows four simple steps with no editor or timeline scrubbing:",
         ],
         steps: [
           {
-            lead: "1. Open MomentBack before the action begins.",
-            body: "Choose 15 s or 30 s (free) or 60 s / 120 s (Pro), plus 720p30 or 1080p30 (or 1080p60 / 4K30 on compatible cameras with Pro). Wait until the camera shows READY and your buffer window fills.",
+            lead: "Open MomentBack before the action begins.",
+            body: "Choose 15 s or 30 s (free) or 60 s / 120 s (Pro), plus 720p30 or 1080p30 (or 1080p60 / 4K30 on compatible cameras with Pro). Wait until the camera shows READY and your temporary rolling buffer fills.",
           },
           {
-            lead: "2. Watch normally while capture stays armed.",
-            body: "Use front or rear camera, tap to focus, or pinch to zoom. Audio recording is optional—when Record audio is off, the microphone is never opened. Once armed from the camera screen, capture continues even if you switch apps or lock the screen.",
+            lead: "Watch normally while temporary buffering stays armed.",
+            body: "Use front or rear camera, tap to focus, or pinch to zoom. Audio recording is optional—when Record audio is off, the microphone is never opened. Once armed from the camera screen, temporary buffering continues in private app storage even if you switch apps or lock the screen; no permanent MP4 is written yet.",
           },
           {
-            lead: "3. Tap SAVE right after the moment happens.",
-            body: "MomentBack keeps the preceding seconds counted back from your tap and continues recording so the aftermath is not cut off. If your screen is locked or you are in another app, tap QUICK SAVE in the capture notification.",
+            lead: "Tap SAVE right after the moment happens.",
+            body: "MomentBack seals the preceding seconds counted back from your tap into a permanent MP4 clip and continues recording forward so the aftermath is not cut off. If your screen is locked or you are in another app, tap QUICK SAVE in the capture notification.",
           },
           {
-            lead: "4. Tap STOP when the moment is over.",
-            body: "Tapping STOP on the camera screen finishes the MP4 into Movies/MomentBack and immediately starts a fresh rolling buffer. Tapping STOP in the notification turns capture completely off—it will not restart until you open the app again.",
+            lead: "Tap STOP when the moment is over.",
+            body: "Tapping STOP on the camera screen finishes the permanent MP4 in Movies/MomentBack and immediately starts a fresh temporary rolling buffer. Tapping STOP in the notification turns capture completely off—it will not restart until you open the app again.",
           },
         ],
         showScreens: {
@@ -332,7 +351,7 @@ export const editorialPages: EditorialPage[] = [
     faq: [
       {
         q: "Can MomentBack save the last 30 seconds if the app was closed?",
-        a: "No. MomentBack can only keep footage captured after you opened the app and armed the camera. Once armed, capture can continue while you switch apps or lock the screen until you tap STOP in the notification.",
+        a: "No. MomentBack can only keep footage captured after you opened the app and armed the camera. Once armed, temporary buffering in private storage can continue while you switch apps or lock the screen—without writing a permanent MP4 until you tap SAVE or QUICK SAVE—until you tap STOP in the notification.",
       },
       {
         q: "Will a rolling video buffer fill up my Android storage?",
@@ -457,10 +476,25 @@ export const editorialPages: EditorialPage[] = [
             ],
             [
               "Özel Android geri kayıt kamerası (MomentBack)",
-              "Ücretsiz 15–30 sn (Pro 60–120 sn) tamponu cihazda tutar; KAYDET ile tek MP4 yazar.",
+              "Ücretsiz 15–30 sn (Pro 60–120 sn) geçici tamponu özel alanda tutar; yalnız KAYDET ile kalıcı MP4 yazar.",
               "Zaten cebinizdeki telefonu kullanır; reklamsız, hesapsız, bulutsuz ve bildirimden Hızlı Kaydet’li.",
               "Çekim hazırken kamera ve kodlayıcı çalıştığı için pil tüketir ve telefonu ısıtabilir.",
             ],
+          ],
+        },
+        references: {
+          title: "Resmî kaynak bağlantıları",
+          items: [
+            {
+              label: "GoPro Destek — HindSight Bilgileri",
+              url: "https://community.gopro.com/s/article/HindSight-Information",
+              note: "GoPro’nun ön kayıt tamponu resmî dokümantasyonu (yalnızca işlevsel kıyaslama; marka bağı yoktur).",
+            },
+            {
+              label: "NVIDIA App — ShadowPlay ve Instant Replay",
+              url: "https://www.nvidia.com/en-us/software/nvidia-app/",
+              note: "PC GPU anlık tekrar kaydı için resmî NVIDIA sayfası (yalnızca işlevsel kıyaslama; marka bağı yoktur).",
+            },
           ],
         },
       },
@@ -469,24 +503,24 @@ export const editorialPages: EditorialPage[] = [
         tocLabel: "Adım adım kullanım",
         heading: "MomentBack ile son 30 saniyeyi kaydetme adımları",
         paragraphs: [
-          "Android 10 ve üzeri bir telefonda kurulum sonrası süreç üç adımda tamamlanır; video düzenleyici veya zaman çizelgesi kesme işi yoktur:",
+          "Android 10 ve üzeri bir telefonda kurulum sonrası akış dört basit adımda tamamlanır; video düzenleyici veya zaman çizelgesi kesme işi yoktur:",
         ],
         steps: [
           {
-            lead: "1. Olay başlamadan önce MomentBack’i açın.",
-            body: "Ücretsiz 15 sn veya 30 sn (Pro ile 60 sn / 120 sn) geri kayıt süresini ve 720p30 ya da 1080p30 (Pro ve uyumlu kameralarda 1080p60 / 4K30) modunu seçin. Kamera HAZIR durumuna gelip tampon dolana kadar bekleyin.",
+            lead: "Olay başlamadan önce MomentBack’i açın.",
+            body: "Ücretsiz 15 sn veya 30 sn (Pro ile 60 sn / 120 sn) geri kayıt süresini ve 720p30 ya da 1080p30 (Pro ve uyumlu kameralarda 1080p60 / 4K30) modunu seçin. Kamera HAZIR durumuna gelip geçici tampon bellek dolana kadar bekleyin.",
           },
           {
-            lead: "2. Çekim hazırken anı normal izleyin.",
-            body: "Ön/arka kamera seçebilir, dokunarak odaklayabilir ve iki parmakla yakınlaştırabilirsiniz. Ses kaydı isteğe bağlıdır; kapalıyken mikrofon hiç açılmaz. Görünür kamera ekranından başlatıldıktan sonra başka uygulamaya geçseniz veya ekranı kilitleseniz de çekim sürer.",
+            lead: "Geçici tampon hazırken anı normal izleyin.",
+            body: "Ön/arka kamera seçebilir, dokunarak odaklayabilir ve iki parmakla yakınlaştırabilirsiniz. Ses kaydı isteğe bağlıdır; kapalıyken mikrofon hiç açılmaz. Görünür kamera ekranından başlatıldıktan sonra başka uygulamaya geçseniz veya ekranı kilitleseniz de geçici tampon bellekte ön kayıt sürer; siz KAYDET’e basana kadar kalıcı MP4 dosyası yazılmaz.",
           },
           {
-            lead: "3. Olay yaşandığında KAYDET’e basın.",
-            body: "MomentBack bastığınız andan geriye doğru seçtiğiniz süreyi klibe dahil eder ve devamını kaydetmeyi sürdürür. Ekran kilitliyse veya başka uygulamadaysanız bildirimdeki HIZLI KAYDET düğmesini kullanabilirsiniz.",
+            lead: "Olay yaşandığında KAYDET’e basın.",
+            body: "MomentBack bastığınız andan geriye doğru seçtiğiniz geçici tamponu kalıcı MP4 klibinin başına alır ve devamını kaydetmeyi sürdürür. Ekran kilitliyse veya başka uygulamadaysanız bildirimdeki HIZLI KAYDET düğmesini kullanabilirsiniz.",
           },
           {
-            lead: "4. Yeterli olunca DURDUR’a basın.",
-            body: "Kamera ekranındaki DURDUR düğmesi klibi Movies/MomentBack klasörüne tek bir MP4 olarak bitirir ve hemen yeni bir tampon başlatır. Bildirimdeki DURDUR ise çekimi tamamen kapatır; kendiliğinden yeniden başlamaz.",
+            lead: "Yeterli olunca DURDUR’a basın.",
+            body: "Kamera ekranındaki DURDUR düğmesi kalıcı MP4 klibini Movies/MomentBack klasörüne tamamlar ve hemen yeni bir geçici tampon başlatır. Bildirimdeki DURDUR ise çekimi tamamen kapatır; kendiliğinden yeniden başlamaz.",
           },
         ],
         showScreens: {
@@ -564,7 +598,7 @@ export const editorialPages: EditorialPage[] = [
     faq: [
       {
         q: "Uygulama kapalıyken yaşanan bir anın son 30 saniyesini kurtarabilir mi?",
-        a: "Hayır. MomentBack yalnızca kamera uygulamasını açıp çekimi hazır hâle getirdikten sonraki görüntüleri tutabilir. Çekim başlatıldıktan sonra başka uygulamaya geçseniz veya ekranı kilitleseniz de bildirimden DURDUR diyene kadar tampon çalışmaya devam eder.",
+        a: "Hayır. MomentBack yalnızca kamera uygulamasını açıp çekimi hazır hâle getirdikten sonraki görüntüleri geçici tamponda tutabilir. Çekim başlatıldıktan sonra başka uygulamaya geçseniz veya ekranı kilitleseniz de bildirimden DURDUR diyene kadar geçici tampon çalışmaya devam eder; kalıcı MP4 dosyası ise yalnız KAYDET veya HIZLI KAYDET’e bastığınızda yazılır.",
       },
       {
         q: "Sürekli tampon tutması telefonun hafızasını doldurur mu?",
@@ -636,7 +670,7 @@ export const editorialPages: EditorialPage[] = [
         heading: "Why standard phone video misses the bite",
         paragraphs: [
           "The strike is the best part of a fishing clip—and the hardest part to time. By the time your rod bends and you reach for the phone, the surface explosion is already over. Recording continuously for two hours is just as painful: storage fills up, you have to scrub through endless still water later, and finding the actual 20-second catch becomes a chore.",
-          "A rolling video buffer changes the order of events. While MomentBack is open and armed on a small dock tripod, clamp, or bank mount, it continuously holds the last 30 seconds (free) or up to 120 seconds (Pro) in private temporary storage. Calm minutes simply overwrite themselves. When the fish hits, you land it first—then tap SAVE.",
+          "A rolling video buffer changes the order of events. While MomentBack is open and armed on a small dock tripod, clamp, or bank mount, it continuously holds the last 30 seconds (free) or up to 120 seconds (Pro) in private temporary storage—writing no permanent file to your Gallery. Calm minutes simply overwrite themselves. When the fish hits, tap SAVE as soon as possible—before your chosen replay window expires—so the strike stays inside the clip while permanent MP4 recording continues through the fight.",
         ],
       },
       {
@@ -648,20 +682,20 @@ export const editorialPages: EditorialPage[] = [
         ],
         steps: [
           {
-            lead: "1. Mount the phone and arm capture before the action.",
-            body: "Aim your Android phone (portrait orientation) at the water, rod tip, and landing zone. Open MomentBack and wait until READY appears—remember, footage before arming cannot be recovered.",
+            lead: "Mount the phone and arm capture before the action.",
+            body: "Aim your Android phone (portrait orientation) at the water, rod tip, and landing zone. Open MomentBack and wait until READY appears—remember, temporary buffering starts only after arming, and footage before that cannot be recovered.",
           },
           {
-            lead: "2. Pick the buffer length that matches your catch.",
-            body: "30 seconds (free) covers quick surface hits and dock bites when you tap SAVE promptly. If a fight takes longer before your hands are free, one-time Pro unlocks 60- and 120-second buffers so you can net the fish before walking over to tap SAVE.",
+            lead: "Pick a replay window—and press SAVE as soon as possible after the bite.",
+            body: "30 seconds (free) covers quick surface hits when you or a partner can tap SAVE promptly. One-time Pro unlocks 60- and 120-second buffers for extra breathing room. Because older seconds are overwritten continuously, always tap SAVE before your chosen window elapses—during a long fight that exceeds your selected buffer length, the initial strike will roll out of the buffer and be lost if you wait too long.",
           },
           {
-            lead: "3. Save the strike and keep recording the landing.",
-            body: "Tapping SAVE keeps the preceding window counted back from your tap and keeps recording forward while you hold up the fish or release it. You can also tap QUICK SAVE from the notification without unlocking into the full app.",
+            lead: "Let the permanent MP4 keep recording through the landing.",
+            body: "Tapping SAVE seals the preceding window counted back from your tap into a permanent MP4 clip and keeps recording forward while you net, hold up, or release the fish. You can also tap QUICK SAVE from the notification without unlocking into the full app.",
           },
           {
-            lead: "4. Know your two STOP buttons.",
-            body: "Tap STOP on the camera screen to finish the clip into Movies/MomentBack and automatically arm a fresh buffer for the next cast. When you pack up your gear, tap STOP in the notification to turn capture completely off.",
+            lead: "Know your two STOP buttons.",
+            body: "Tap STOP on the camera screen to finish the permanent MP4 in Movies/MomentBack and automatically arm a fresh temporary buffer for the next cast. When you pack up your gear, tap STOP in the notification to turn capture completely off.",
           },
         ],
         callout: {
@@ -673,7 +707,7 @@ export const editorialPages: EditorialPage[] = [
             },
             {
               lead: "Locking the screen:",
-              body: "Once capture is started from the visible camera screen, MomentBack continues running if you lock the screen—reducing screen draw while camera and encoder stay active. Stop capture in the notification during long breaks.",
+              body: "Once capture is started from the visible camera screen, temporary buffering continues in private storage if you lock the screen—still writing no permanent MP4 until you tap SAVE or QUICK SAVE—while camera and encoder remain active. Stop capture in the notification during long breaks.",
             },
             {
               lead: "Optional audio:",
@@ -690,6 +724,16 @@ export const editorialPages: EditorialPage[] = [
           "Anglers often look up GoPro HindSight when searching for a way to film strikes retroactively. Dedicated action cameras remain the right tool when you need waterproof submersion, chest rigs, or rugged kayak mounts. MomentBack is not affiliated with GoPro and does not replace waterproof hardware.",
           "Where an Android replay camera fits is everyday bank, pier, and casual boat fishing: you already have a sharp camera in your pocket, you do not want to buy or charge extra gear, and you want quick MP4 clips ready to share right from Movies/MomentBack—with no subscription and no ads.",
         ],
+        references: {
+          title: "Official documentation referenced",
+          items: [
+            {
+              label: "GoPro Support — HindSight Information",
+              url: "https://community.gopro.com/s/article/HindSight-Information",
+              note: "Official GoPro pre-record buffer guide (independent functional comparison; no affiliation).",
+            },
+          ],
+        },
       },
       {
         id: "miller-story",
@@ -753,7 +797,7 @@ export const editorialPages: EditorialPage[] = [
       },
       {
         q: "Is 30 seconds enough to land a fish and press SAVE?",
-        a: "For fast bites or when a friend is next to the phone, free 30-second replays work well because you tap SAVE right after the strike and recording keeps going during the fight. If you fish solo and want to net the fish before touching the phone, one-time Pro unlocks 60- and 120-second buffers.",
+        a: "Always tap SAVE as soon as possible after the strike—before your chosen replay window expires. Free 30-second replays work well when you or a friend tap SAVE promptly after the bite, because permanent MP4 recording then keeps running through the whole fight until STOP. One-time Pro unlocks 60- and 120-second buffers for extra margin, but if a long fight exceeds your chosen window before you tap SAVE, the initial strike will already have been overwritten.",
       },
       {
         q: "Will MomentBack save the strike if I forgot to open the app?",
@@ -817,7 +861,7 @@ export const editorialPages: EditorialPage[] = [
         heading: "Standart telefon kamerası balık vuruşunu neden yakalayamaz?",
         paragraphs: [
           "Balıkçılık videosunun en heyecanlı saniyeleri oltanın büküldüğü ve balığın suyu yardığı ilk andır. Ama o an yaşanırken telefonun kilidini açıp kayda basmaya çalışmak neredeyse imkânsızdır. Saatlerce kesintisiz kayıt almak ise depolamayı doldurur ve akşam saatlerce boş su içinden o 20 saniyeyi aramanıza yol açar.",
-          "Döngüsel geri kayıt bu sırayı tersine çevirir. Küçük bir tripod veya kıyı tutucusunda açık bekleyen MomentBack, son 30 saniyeyi (Pro ile 120 saniyeye kadar) uygulamanın özel geçici alanında sürekli yeniler. Sakin dakikalar kendi üzerine yazılır. Balık vurduğunda önce balığa odaklanır, ardından KAYDET’e basarsınız.",
+          "Döngüsel geri kayıt bu sırayı tersine çevirir. Küçük bir tripod veya kıyı tutucusunda açık bekleyen MomentBack, son 30 saniyeyi (Pro ile 120 saniyeye kadar) uygulamanın özel geçici alanında sürekli yeniler; siz KAYDET’e basana kadar galeriye kalıcı dosya yazmaz. Sakin dakikalar kendi üzerine yazılır. Balık vurduğunda seçtiğiniz tampon süresi dolmadan mümkün olan en kısa sürede KAYDET’e basın; böylece ilk vuruş tamponda korunurken kalıcı MP4 kaydı mücadele boyunca devam eder.",
         ],
       },
       {
@@ -829,20 +873,20 @@ export const editorialPages: EditorialPage[] = [
         ],
         steps: [
           {
-            lead: "1. Telefonu sabitleyip av başlamadan kamerayı hazır edin.",
-            body: "Android telefonunuzu (dikey konumda) suya ve olta ucuna çevirin. MomentBack’i açıp HAZIR yazısını görün—unutmayın, kamera başlatılmadan önceki görüntü kurtarılamaz.",
+            lead: "Telefonu sabitleyip av başlamadan kamerayı hazır edin.",
+            body: "Android telefonunuzu (dikey konumda) suya ve olta ucuna çevirin. MomentBack’i açıp HAZIR yazısını görün—unutmayın, geçici tampon bellek ancak kamera başlatıldıktan sonra dolmaya başlar; öncesi kurtarılamaz.",
           },
           {
-            lead: "2. Av tarzınıza uygun geri kayıt süresini seçin.",
-            body: "Yanınızda biri varsa veya vuruş sonrası hemen dokunabiliyorsanız ücretsiz 30 saniye yeterlidir. Tek başınıza avlanıyor ve telefona gitmeden önce balığı kepçeye almak istiyorsanız, tek seferlik Pro ile 60 ve 120 saniyelik tamponlar açılır.",
+            lead: "Tampon süresini seçin ve vuruş sonrası mümkün olan en kısa sürede KAYDET’e basın.",
+            body: "Ücretsiz 30 saniye hızlı vuruşlarda veya yanınızda biri varken uygundur; tek seferlik Pro ise 60 ve 120 saniyelik tamponlarla daha fazla hareket payı sunar. Ancak eski saniyeler sürekli üzerine yazıldığı için seçtiğiniz tampon süresi dolmadan KAYDET’e basmanız gerekir—tampon süresini aşan uzun mücadelelerde geç kalınırsa ilk vuruş anı tamponun dışına çıkıp kaybolabilir.",
           },
           {
-            lead: "3. Vuruş sonrası KAYDET’e basın, devamı da klipte kalsın.",
-            body: "KAYDET’e bastığınız andan geriye doğru tampon saklanır ve çekim sürer; böylece balığı sudan çıkarışınız veya geri salışınız kesilmeden aynı klipte devam eder. Ekran kilitliyse bildirimdeki HIZLI KAYDET düğmesi de kullanılabilir.",
+            lead: "Kalıcı MP4 kaydının kepçe ve salma anına kadar sürmesine izin verin.",
+            body: "KAYDET’e bastığınız andan geriye doğru geçici tampon kalıcı MP4 klibinin başına eklenir ve çekim sürer; böylece balığı sudan çıkarışınız veya geri salışınız kesilmeden aynı klipte kalır. Ekran kilitliyse bildirimdeki HIZLI KAYDET düğmesi de kullanılabilir.",
           },
           {
-            lead: "4. İki farklı DURDUR düğmesini bilin.",
-            body: "Kamera ekranındaki DURDUR klibi Movies/MomentBack’e kaydedip sıradaki atış için yeni tampon başlatır. Avı bitirirken veya mola verirken bildirimdeki DURDUR ile çekimi tamamen kapatın.",
+            lead: "İki farklı DURDUR düğmesini bilin.",
+            body: "Kamera ekranındaki DURDUR kalıcı MP4 klibini Movies/MomentBack’e tamamlayıp sıradaki atış için yeni geçici tampon başlatır. Avı bitirirken veya mola verirken bildirimdeki DURDUR ile çekimi tamamen kapatın.",
           },
         ],
         callout: {
@@ -854,7 +898,7 @@ export const editorialPages: EditorialPage[] = [
             },
             {
               lead: "Ekranı kilitleme:",
-              body: "Çekim görünür kamera ekranından başlatıldıktan sonra ekranı kilitleseniz bile kayıt sürer; ekran gücü azalır ancak kamera ve kodlayıcı çalışmaya devam eder. Uzun aralarda bildirimden durdurun.",
+              body: "Çekim görünür kamera ekranından başlatıldıktan sonra ekranı kilitleseniz bile geçici tampon bellekte ön kayıt sürer—siz KAYDET veya HIZLI KAYDET’e basana kadar kalıcı MP4 dosyası yazılmaz—ancak kamera ve kodlayıcı aktif kalır. Uzun aralarda bildirimden durdurun.",
             },
             {
               lead: "Rüzgârlı havada isteğe bağlı ses:",
@@ -871,6 +915,16 @@ export const editorialPages: EditorialPage[] = [
           "Balıkçılar olaydan önceki saniyeleri yakalamak için sıkça GoPro HindSight özelliğini araştırır. Suya girme, kano veya sert hava koşullarında su geçirmez aksiyon kamerası donanımı hâlâ doğru araçtır. MomentBack’in GoPro ile hiçbir bağlantısı yoktur ve su geçirmez donanımın yerini tutmaz.",
           "MomentBack’in çözdüğü yer günlük kıyı ve iskele avlarıdır: ek bir kamera satın almadan veya taşımadan, cebinizdeki Android telefonla boş su kaydetmeden vuruş anlarını reklamsız ve aboneliksiz olarak doğrudan MP4 şeklinde saklamak.",
         ],
+        references: {
+          title: "Resmî kaynak bağlantısı",
+          items: [
+            {
+              label: "GoPro Destek — HindSight Bilgileri",
+              url: "https://community.gopro.com/s/article/HindSight-Information",
+              note: "GoPro ön kayıt tamponu resmî dokümantasyonu (yalnızca işlevsel kıyaslama; marka bağı yoktur).",
+            },
+          ],
+        },
       },
       {
         id: "miller-hikayesi",
@@ -934,7 +988,7 @@ export const editorialPages: EditorialPage[] = [
       },
       {
         q: "Balığı kepçeye alıp KAYDET’e basmak için 30 saniye yeterli olur mu?",
-        a: "Hızlı vuruşlarda veya yanınızda biri varken ücretsiz 30 saniye rahatça yeter; vuruş sonrası KAYDET’e basınca çekim zaten sürmeye devam eder. Tek başınıza avlanıyor ve önce balığı sudan çıkarıp sonra telefona ulaşmak istiyorsanız tek seferlik Pro 60 ve 120 saniyelik tampon açar.",
+        a: "Seçtiğiniz tampon süresi dolmadan mümkün olan en kısa sürede KAYDET’e basmanız gerekir. Vuruş sonrası 30 saniye içinde KAYDET’e basıldığında ücretsiz sürümde ilk vuruş klibe alınır ve kalıcı MP4 kaydı tüm mücadele boyunca DURDUR’a kadar devam eder. Tek seferlik Pro 60 ve 120 saniyelik tamponla ek süre tanır; ancak tampon süresini aşan uzun mücadelelerde KAYDET’e geç basılırsa ilk vuruş anı tamponun dışına çıkıp kaybolabilir.",
       },
       {
         q: "Uygulamayı açmayı unuttuysam vuruşu sonradan kurtarabilir miyim?",
@@ -1010,20 +1064,20 @@ export const editorialPages: EditorialPage[] = [
         ],
         steps: [
           {
-            lead: "1. Prop your phone and open MomentBack before playtime.",
-            body: "Choose 15 s or 30 s free (or 60 s / 120 s with one-time Pro) and wait for READY. Tap to focus on the rug, windowsill, or yard patch where your pet plays, or pinch to zoom.",
+            lead: "Prop your phone and open MomentBack before playtime.",
+            body: "Choose 15 s or 30 s free (or 60 s / 120 s with one-time Pro) and wait for READY so the temporary buffer fills. Tap to focus on the rug, windowsill, or yard patch where your pet plays, or pinch to zoom.",
           },
           {
-            lead: "2. Decide whether you want room sound.",
+            lead: "Decide whether you want room sound.",
             body: "Keep audio on for barks and purrs, or switch Record audio off if a TV or family conversation is running in the background—when audio is off, the microphone is never opened.",
           },
           {
-            lead: "3. Tap SAVE right after the funny moment.",
-            body: "The preceding seconds counted back from your tap are kept automatically, and recording keeps going so you also capture the aftermath (the landing, the proud trot, or the guilty stare).",
+            lead: "Tap SAVE right after the funny moment.",
+            body: "The preceding seconds counted back from your tap are sealed into a permanent MP4 clip automatically, and recording keeps going so you also capture the aftermath (the landing, the proud trot, or the guilty stare).",
           },
           {
-            lead: "4. Tap camera STOP for the next moment—or notification STOP when done.",
-            body: "STOP on the camera screen writes one clean MP4 into Movies/MomentBack and arms a fresh rolling buffer right away. When playtime ends, tap STOP in the notification so the camera turns completely off.",
+            lead: "Tap camera STOP for the next moment—or notification STOP when done.",
+            body: "STOP on the camera screen finishes the permanent MP4 in Movies/MomentBack and arms a fresh temporary rolling buffer right away. When playtime ends, tap STOP in the notification so the camera turns completely off.",
           },
         ],
         showScreens: {
@@ -1091,7 +1145,7 @@ export const editorialPages: EditorialPage[] = [
       },
       {
         q: "What if I am using another app while my phone is propped up?",
-        a: "Once capture is armed from the visible camera screen, recording continues if you switch apps or lock the screen, and you can trigger QUICK SAVE right from the capture notification.",
+        a: "Once capture is armed from the visible camera screen, temporary buffering continues in private storage if you switch apps or lock the screen—no permanent MP4 is written until you trigger QUICK SAVE right from the capture notification.",
       },
       {
         q: "Is there a subscription to save pet videos?",
@@ -1163,20 +1217,20 @@ export const editorialPages: EditorialPage[] = [
         ],
         steps: [
           {
-            lead: "1. Oyun başlamadan telefonu yerleştirip MomentBack’i açın.",
-            body: "Ücretsiz 15 sn veya 30 sn (tek seferlik Pro ile 60 sn / 120 sn) seçip HAZIR durumunu bekleyin. Dokunarak odaklayın, gerekirse iki parmakla yakınlaştırın.",
+            lead: "Oyun başlamadan telefonu yerleştirip MomentBack’i açın.",
+            body: "Ücretsiz 15 sn veya 30 sn (tek seferlik Pro ile 60 sn / 120 sn) seçip geçici tamponun HAZIR olmasını bekleyin. Dokunarak odaklayın, gerekirse iki parmakla yakınlaştırın.",
           },
           {
-            lead: "2. Ortam sesine siz karar verin.",
+            lead: "Ortam sesine siz karar verin.",
             body: "Oyun seslerini almak için sesi açık bırakabilir; arka planda televizyon veya sohbet varsa Sesi kaydet’i kapatabilirsiniz—kapalıyken mikrofon hiç kullanılmaz.",
           },
           {
-            lead: "3. Komik an yaşanınca KAYDET’e basın.",
-            body: "Bastığınız andan geriye doğru tampon saklanır ve çekim sürmeye devam eder; böylece iniş anı veya şaşkın bakış da klipte eksiksiz kalır.",
+            lead: "Komik an yaşanınca KAYDET’e basın.",
+            body: "Bastığınız andan geriye doğru geçici tampon kalıcı MP4 klibinin başına alınır ve kayıt sürmeye devam eder; böylece iniş anı veya şaşkın bakış da klipte eksiksiz kalır.",
           },
           {
-            lead: "4. Sıradaki an için kamera DURDUR, oyun bitince bildirim DURDUR.",
-            body: "Kamera ekranındaki DURDUR klibi Movies/MomentBack’e kaydeder ve hemen yeni bir tampon başlatır. Oyun bittiğinde pil harcamaması için bildirimdeki DURDUR ile çekimi tamamen kapatın.",
+            lead: "Sıradaki an için kamera DURDUR, oyun bitince bildirim DURDUR.",
+            body: "Kamera ekranındaki DURDUR kalıcı MP4 klibini Movies/MomentBack’e tamamlar ve hemen yeni bir geçici tampon başlatır. Oyun bittiğinde pil harcamaması için bildirimdeki DURDUR ile çekimi tamamen kapatın.",
           },
         ],
         showScreens: {
@@ -1244,7 +1298,7 @@ export const editorialPages: EditorialPage[] = [
       },
       {
         q: "Telefon sabit dururken başka uygulamaya geçsem kayıt kesilir mi?",
-        a: "Görünür kamera ekranından başlatıldıktan sonra başka uygulamaya geçseniz veya ekranı kilitleseniz de çekim devam eder; bildirimdeki HIZLI KAYDET ile o anı saklayabilirsiniz.",
+        a: "Görünür kamera ekranından başlatıldıktan sonra başka uygulamaya geçseniz veya ekranı kilitleseniz de geçici tampon bellekte ön kayıt devam eder; bildirimdeki HIZLI KAYDET’e basana kadar kalıcı MP4 dosyası yazılmaz.",
       },
       {
         q: "Evcil hayvan videoları kaydetmek için abonelik gerekiyor mu?",

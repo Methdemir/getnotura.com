@@ -448,6 +448,19 @@ const navPaths =
                     )}
                   </aside>
                 )}
+
+                {sec.references && (
+                  <aside class="ed-refs">
+                    <p class="ed-refs-title">{sec.references.title}</p>
+                    <ul>
+                      {sec.references.items.map((ref) => (
+                        <li>
+                          <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.label}</a> — {ref.note}
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                )}
               </section>
             ))}
 
