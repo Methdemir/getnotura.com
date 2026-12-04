@@ -5,6 +5,7 @@ import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
 import { zihinbaz } from "../content/zihinbaz";
 import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
+import { editorialAlternates, editorialPages } from "../content/momentback-editorial";
 
 /** Every public Sarper Studios page, one canonical URL each. */
 const ORIGIN = "https://sarperstudios.com";
@@ -58,6 +59,17 @@ const momentBackHomeEntries = web2Locales.map(
   (locale) => `  <url>\n    <loc>${absolute(web2HomePath(locale))}</loc>\n${momentBackHomeAlternates}\n  </url>`,
 );
 
+/** MomentBack editorial guides and use cases: reciprocal EN + TR pairs. */
+const momentBackEditorialEntries = editorialPages.map((page) => {
+  const alternates = editorialAlternates(page.pairId)
+    .map(
+      (alternate) =>
+        `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${absolute(alternate.href)}" />`,
+    )
+    .join("\n");
+  return `  <url>\n    <loc>${absolute(page.path)}</loc>\n${alternates}\n  </url>`;
+});
+
 /** MomentBack privacy and terms: English and Turkish. */
 const momentBackEntries = (["privacy", "terms"] as const).flatMap((page: MomentBackPage) => {
   const alternates = momentBackAlternates(page).map((alternate) =>
@@ -76,6 +88,7 @@ ${[
   ...mergekinEntries,
   ...Object.values(zihinbaz.paths).map(plainEntry),
   ...momentBackHomeEntries,
+  ...momentBackEditorialEntries,
   ...momentBackEntries,
   ...Object.values(vergiHesabim.paths).map(plainEntry),
   ...appEntries,

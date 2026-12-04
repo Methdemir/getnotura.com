@@ -124,12 +124,28 @@ const allowedPlayUrls = new Set(
 if (allowedPlayUrls.size === 0) {
   throw new Error("store-availability.ts declares no Play listings.");
 }
+const allowedPlayHl = new Set(["en", "es", "fr", "pt-BR", "id", "de", "ja", "tr", "ko", "it", "pl"]);
 const playUrlsInOutput = new Set(
   [...inspectableText.matchAll(/https?:\/\/play\.google\.com[^"'\s<>)]*/gi)].map((m) => m[0].replaceAll("&amp;", "&")),
 );
 for (const url of playUrlsInOutput) {
-  if (!allowedPlayUrls.has(url)) {
+  if (allowedPlayUrls.has(url)) continue;
+  const parsed = new URL(url);
+  const basePlayUrl = `${parsed.origin}${parsed.pathname}?id=${parsed.searchParams.get("id") ?? ""}`;
+  if (basePlayUrl !== "https://play.google.com/store/apps/details?id=com.sarperstudios.momentback") {
     throw new Error(`Output links to ${url}, which is not a listing in store-availability.ts.`);
+  }
+  const extraKeys = [...parsed.searchParams.keys()].filter((k) => !["id", "hl", "referrer"].includes(k));
+  if (extraKeys.length) {
+    throw new Error(`Unexpected Google Play query parameter(s) ${extraKeys.join(", ")} in ${url}.`);
+  }
+  const hl = parsed.searchParams.get("hl");
+  if (hl && !allowedPlayHl.has(hl)) {
+    throw new Error(`Invalid Google Play hl parameter "${hl}" in ${url}.`);
+  }
+  const referrer = parsed.searchParams.get("referrer");
+  if (referrer && !/^utm_source=[a-z0-9_]+&utm_campaign=[a-z0-9_]+$/i.test(referrer)) {
+    throw new Error(`Invalid Google Play referrer UTM "${referrer}" in ${url}.`);
   }
 }
 if (/apps\.apple\.com/i.test(inspectableText)) {
@@ -585,7 +601,17 @@ function checkMomentBackHomeContent(homePath, lang, html) {
   if (!/<img\b[^>]*data-f="1"[^>]*\bsrc="\/momentback\/web2\/kf\//.test(html)) fail("first scene frame must have a real src for the no-JS fallback");
   if (!/<video\b[^>]*\bid="recvid"[^>]*\bcontrols\b/.test(html)) fail("the real recording must keep native controls for visitors without JavaScript");
   if (/class="watch"[^>]*>\s*<i\b/.test(html)) fail("the Miller trailer note must not look like a play button");
-  if (/href="[^"]*\/(?:guides?|rehber)\b/i.test(html)) fail("unpublished guide links must not be shown");
+  const publishedEditorialPaths = new Set([
+    "/momentback/guides/save-last-30-seconds-android/",
+    "/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/",
+    "/momentback/uses/fishing/",
+    "/momentback/tr/kullanim/balikcilik/",
+    "/momentback/uses/pets/",
+    "/momentback/tr/kullanim/evcil-hayvanlar/",
+  ]);
+  for (const m of html.matchAll(/href="([^"]*\/(?:guides?|uses?|rehberler?|kullanim)\/[^"]*)"/gi)) {
+    if (!publishedEditorialPaths.has(m[1])) fail(`unpublished editorial link must not be shown: ${m[1]}`);
+  }
   if (!html.includes('<link rel="icon" type="image/svg+xml" href="/momentback/mark.svg">')) fail("favicon must be the MomentBack mark");
   if (!/<a class="brand"[^>]*>\s*<svg[^>]*>[\s\S]*?M6\.6 5\.566A8\.4 8\.4 0 1 0 17\.4 5\.566/.test(html)) fail("header must use the real app mark geometry");
   const policy = lang === "tr" ? "/momentback/tr/" : "/momentback/";
@@ -604,8 +630,50 @@ function checkMomentBackHomeContent(homePath, lang, html) {
   }
   if (/http-equiv="refresh"/i.test(html)) fail("no redirects on MomentBack home pages");
   const play = [...html.matchAll(/href="(https:\/\/play\.google\.com\/[^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
-  if (play.length < 2 || play.some((url) => url !== "https://play.google.com/store/apps/details?id=com.sarperstudios.momentback")) fail("Play links must all point at the MomentBack listing");
+  const expectedCampaign = `web_home_${lang === "pt-BR" ? "pt_br" : lang}`;
+  const expectedPlay = `https://play.google.com/store/apps/details?id=com.sarperstudios.momentback&hl=${lang}&referrer=${encodeURIComponent(`utm_source=sarperstudios&utm_campaign=${expectedCampaign}`)}`;
+  if (play.length < 2 || play.some((url) => url !== expectedPlay)) fail(`Play links must match ${expectedPlay}`);
+  const expectedBadge = `/momentback/web2/badges/google-play-badge-${lang.toLowerCase()}.png`;
+  if (!html.includes(`src="${expectedBadge}"`)) fail(`localized Play badge ${expectedBadge} is missing`);
 }
+/**
+ * MomentBack Editorial Wave 1: 6 EN/TR guides and use-case pages, each zero-JS, self-canonical,
+ * reciprocal EN/TR + x-default hreflang, listed in sitemap, Article + BreadcrumbList JSON-LD,
+ * localized Play badge, and verified UTM Play URL.
+ */
+const editorialPairs = [
+  ["/momentback/guides/save-last-30-seconds-android/", "/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/", "web_guide_save30s"],
+  ["/momentback/uses/fishing/", "/momentback/tr/kullanim/balikcilik/", "web_use_fishing"],
+  ["/momentback/uses/pets/", "/momentback/tr/kullanim/evcil-hayvanlar/", "web_use_pets"],
+];
+for (const [enPath, trPath, campaignBase] of editorialPairs) {
+  const expectedAlts = new Map([
+    ["en", absolute(enPath)],
+    ["tr", absolute(trPath)],
+    ["x-default", absolute(enPath)],
+  ]);
+  for (const [pagePath, lang] of [[enPath, "en"], [trPath, "tr"]]) {
+    const html = await singlePage(pagePath, lang);
+    const alts = new Map(linkTags(html, "alternate").map((tag) => [getAttribute(tag, "hreflang"), getAttribute(tag, "href")]));
+    if (alts.size !== expectedAlts.size) throw new Error(`Incomplete hreflang set for ${pagePath}.`);
+    for (const [hl, href] of expectedAlts) {
+      if (alts.get(hl) !== href) throw new Error(`Invalid ${hl} alternate on ${pagePath}.`);
+    }
+    if (!sitemapPaths.has(pagePath)) throw new Error(`Editorial page missing from sitemap: ${pagePath}`);
+    if (!/"@type":"Article"/.test(html) || !/"@type":"BreadcrumbList"/.test(html)) {
+      throw new Error(`${pagePath} must carry Article and BreadcrumbList JSON-LD.`);
+    }
+    if (html.includes("/momentback/replay.js")) throw new Error(`Editorial page must stay zero-JS: ${pagePath}`);
+    const wantPlay = `https://play.google.com/store/apps/details?id=com.sarperstudios.momentback&hl=${lang}&referrer=${encodeURIComponent(`utm_source=sarperstudios&utm_campaign=${campaignBase}_${lang}`)}`;
+    const playLinks = [...html.matchAll(/href="(https:\/\/play\.google\.com\/[^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
+    if (playLinks.length < 2 || playLinks.some((u) => u !== wantPlay)) {
+      throw new Error(`${pagePath} Play links must match ${wantPlay}`);
+    }
+    const wantBadge = `/momentback/web2/badges/google-play-badge-${lang}.png`;
+    if (!html.includes(`src="${wantBadge}"`)) throw new Error(`${pagePath} missing localized badge ${wantBadge}`);
+  }
+}
+console.log("MomentBack Editorial Wave 1: 6 EN/TR pages verified (zero-JS, reciprocal hreflang, sitemap, Article/BreadcrumbList JSON-LD, badges & UTM Play links).");
 if (!(await exists(path.join(dist, "momentback", "web2", "og-image.jpg")))) throw new Error("Missing MomentBack share image.");
 for (const file of files.filter((f) => f.endsWith(".html"))) {
   const relativePath = "/" + path.relative(dist, file).replaceAll(path.sep, "/").replace(/index\.html$/, "");

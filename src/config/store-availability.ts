@@ -18,3 +18,33 @@ export type PlayListedApp = keyof typeof playListings;
 export function playListing(appId: string): string | undefined {
   return (playListings as Record<string, string>)[appId];
 }
+
+export type MomentBackPlayHl =
+  | "en"
+  | "es"
+  | "fr"
+  | "pt-BR"
+  | "id"
+  | "de"
+  | "ja"
+  | "tr"
+  | "ko"
+  | "it"
+  | "pl";
+
+/**
+ * Build a verified MomentBack Google Play URL with language (`hl`) and
+ * Play Console attribution (`referrer` carrying `utm_source` + `utm_campaign`,
+ * the two UTM dimensions confirmed exposed in Play Console Store listing visitors).
+ */
+export function momentBackPlayUrl(options: {
+  source: string;
+  campaign: string;
+  hl?: MomentBackPlayHl;
+}): string {
+  const url = new URL(playListings.momentback);
+  if (options.hl) url.searchParams.set("hl", options.hl);
+  const referrer = `utm_source=${encodeURIComponent(options.source)}&utm_campaign=${encodeURIComponent(options.campaign)}`;
+  url.searchParams.set("referrer", referrer);
+  return url.toString();
+}

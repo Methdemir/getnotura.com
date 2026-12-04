@@ -1,0 +1,520 @@
+---
+/**
+ * MomentBack Editorial Page (Guides & Use Cases) — Concept D ("Before the Moment").
+ * Zero client JavaScript: semantic HTML, CSS <details>, native <video controls>.
+ * Strictly verified Play UTM/hl links, localized official Play badges, Article + BreadcrumbList JSON-LD.
+ */
+import { momentBackPlayUrl, playListings } from "../../config/store-availability";
+import { momentBackRobotsPolicy } from "../../config/site-release";
+import { web2HomePath, web2LocaleMeta, web2PolicyPath } from "../../content/momentback-web2";
+import {
+  editorialAlternates,
+  editorialPages,
+  getEditorialPage,
+  type EditorialSlug,
+} from "../../content/momentback-editorial";
+import "../../styles/momentback-editorial.css";
+
+interface Props {
+  slug: EditorialSlug;
+}
+
+const { slug } = Astro.props;
+const page = getEditorialPage(slug);
+const locale = page.locale;
+const meta = web2LocaleMeta[locale];
+const home = web2HomePath(locale);
+const siteOrigin = Astro.site ?? new URL("https://sarperstudios.com");
+const absolute = (path: string) => new URL(path, siteOrigin).href;
+const canonicalUrl = absolute(page.path);
+const socialImage = absolute(page.ogImage);
+const alternates = editorialAlternates(page.pairId);
+const otherLocalePage = editorialPages.find((p) => p.pairId === page.pairId && p.locale !== locale)!;
+const relatedPages = editorialPages.filter((p) => p.locale === locale && p.slug !== page.slug);
+
+const playCanonical = playListings.momentback;
+const playCta = momentBackPlayUrl({
+  source: "sarperstudios",
+  campaign: page.campaignKey,
+  hl: meta.playHl,
+});
+
+const ui =
+  locale === "tr"
+    ? {
+        skip: "Ana içeriğe geç",
+        homeLabel: "MomentBack ana sayfa",
+        navHome: "Ana sayfa",
+        navGuide: "Son 30 sn Rehberi",
+        navFishing: "Balıkçılık",
+        navPets: "Evcil Hayvanlar",
+        getApp: "Uygulamayı indir",
+        tocTitle: "İçindekiler",
+        ctaHeading: "An yaşandıktan sonra kaydedin.",
+        ctaBody: "15 ve 30 saniye ücretsiz. Hesap, reklam ve bulut yüklemesi yok. Pro tek seferlik.",
+        ctaMeta: "Android 10 ve üzeri · Google Play",
+        badgeAlt: "Google Play’den alın",
+        relatedEyebrow: "Diğer sayfalar",
+        relatedH2: "Okumaya devam edin",
+        byline: "Sarper Studios’tan",
+        privacy: "Gizlilik",
+        terms: "Koşullar",
+        trademark: "Google Play ve Google Play logosu Google LLC’nin ticari markalarıdır.",
+        switchLabel: "English",
+        switchLang: "en",
+        updated: "Yayın tarihi",
+        categoryGuide: "Rehber",
+        categoryUse: "Kullanım senaryosu",
+      }
+    : {
+        skip: "Skip to main content",
+        homeLabel: "MomentBack home",
+        navHome: "Overview",
+        navGuide: "Last 30s Guide",
+        navFishing: "Fishing",
+        navPets: "Pets",
+        getApp: "Get the app",
+        tocTitle: "On this page",
+        ctaHeading: "Press SAVE after the moment.",
+        ctaBody: "Free 15 s and 30 s replays. No account, no ads, no cloud upload. One-time Pro.",
+        ctaMeta: "Android 10 and later · Google Play",
+        badgeAlt: "Get it on Google Play",
+        relatedEyebrow: "Keep reading",
+        relatedH2: "More from MomentBack",
+        byline: "by Sarper Studios",
+        privacy: "Privacy",
+        terms: "Terms",
+        trademark: "Google Play and the Google Play logo are trademarks of Google LLC.",
+        switchLabel: "Türkçe",
+        switchLang: "tr",
+        updated: "Published",
+        categoryGuide: "Guide",
+        categoryUse: "Use case",
+      };
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: page.h1,
+  description: page.description,
+  image: socialImage,
+  inLanguage: meta.htmlLang,
+  datePublished: page.publishedDate,
+  dateModified: page.publishedDate,
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  author: { "@type": "Organization", name: "Sarper Studios", url: absolute("/") },
+  publisher: { "@type": "Organization", name: "Sarper Studios", url: absolute("/") },
+  about: {
+    "@type": "SoftwareApplication",
+    name: "MomentBack – Replay Camera",
+    operatingSystem: "Android 10 or later",
+    applicationCategory: "MultimediaApplication",
+    url: absolute(home),
+    sameAs: playCanonical,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: playCanonical },
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: page.breadcrumbs.map((crumb, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: crumb.label,
+    item: absolute(crumb.href),
+  })),
+};
+
+const W = "/momentback/web2";
+const navPaths =
+  locale === "tr"
+    ? {
+        guide: "/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/",
+        fishing: "/momentback/tr/kullanim/balikcilik/",
+        pets: "/momentback/tr/kullanim/evcil-hayvanlar/",
+      }
+    : {
+        guide: "/momentback/guides/save-last-30-seconds-android/",
+        fishing: "/momentback/uses/fishing/",
+        pets: "/momentback/uses/pets/",
+      };
+---
+
+<!doctype html>
+<html lang={meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4efe6" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <meta name="robots" content={momentBackRobotsPolicy} />
+    <link rel="icon" type="image/svg+xml" href="/momentback/mark.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={absolute(a.href)} />)}
+    <link rel="preload" as="font" type="font/woff2" href={`${W}/fonts/Newsreader-400-latin.woff2`} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${W}/fonts/InstrumentSans-400-latin.woff2`} crossorigin />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MomentBack" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={page.ogAlt} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta property="og:locale:alternate" content={web2LocaleMeta[otherLocalePage.locale].ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={page.title} />
+    <meta name="twitter:description" content={page.description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={page.ogAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={home} aria-label={ui.homeLabel}>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#101214" /><g transform="translate(4 4)" fill="none"><path d="M6.6 5.566A8.4 8.4 0 1 0 17.4 5.566" stroke="#FDF4EA" stroke-width="2.8" stroke-linecap="round" /><path d="M13.88 2.6 19.96 3.14 15.46 8.5Z" fill="#FDF4EA" /><path d="M12 7.85a4.15 4.15 0 1 0 0 8.3 4.15 4.15 0 1 0 0-8.3Zm0 2.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 1 0 0-3.1Z" fill="#FF8A3D" fill-rule="evenodd" /></g></svg>
+          MomentBack
+        </a>
+        <nav aria-label={ui.navHome}>
+          <a href={home}>{ui.navHome}</a>
+          <a href={navPaths.guide} aria-current={page.path === navPaths.guide ? "page" : undefined}>{ui.navGuide}</a>
+          <a href={navPaths.fishing} aria-current={page.path === navPaths.fishing ? "page" : undefined}>{ui.navFishing}</a>
+          <a href={navPaths.pets} aria-current={page.path === navPaths.pets ? "page" : undefined}>{ui.navPets}</a>
+        </nav>
+        <div class="end">
+          <a href={otherLocalePage.path} lang={ui.switchLang} hreflang={ui.switchLang} style="font:500 14px/1 var(--f-text);text-decoration:none;padding:8px 4px">{ui.switchLabel}</a>
+          <a class="hbuy" href={playCta}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="currentColor" /></svg>{ui.getApp}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="ed-main">
+      <section class="ed-hero">
+        <div class="ed-wrap">
+          <nav aria-label="Breadcrumb">
+            <ol class="ed-crumb">
+              {page.breadcrumbs.map((crumb, idx) => (
+                <li>
+                  {idx < page.breadcrumbs.length - 1 ? (
+                    <a href={crumb.href}>{crumb.label}</a>
+                  ) : (
+                    <span aria-current="page">{crumb.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <div class="ed-hero-grid">
+            <div>
+              <p class="eyebrow">{page.eyebrow}</p>
+              <h1>{page.h1}</h1>
+              <p class="lede">{page.lede}</p>
+              <p class="ed-lead">{page.intro}</p>
+              <div class="cta">
+                <a class="badge" href={playCta}>
+                  <img src={meta.badge.src} width={meta.badge.width} height={meta.badge.height} alt={ui.badgeAlt} />
+                </a>
+              </div>
+              <p class="ed-meta-row">
+                <span>{page.category === "guide" ? ui.categoryGuide : ui.categoryUse}</span>
+                <span>·</span>
+                <span>{ui.updated}: <time datetime={page.publishedDate}>{page.publishedLabel}</time></span>
+                <span>·</span>
+                <span>{page.metaLine}</span>
+              </p>
+            </div>
+            <figure class="ed-figure">
+              <img
+                src={page.heroVisual.src}
+                srcset={page.heroVisual.srcset}
+                sizes="(max-width:960px) 100vw, 480px"
+                width={page.heroVisual.width}
+                height={page.heroVisual.height}
+                alt={page.heroVisual.alt}
+                fetchpriority="high"
+              />
+              <figcaption>{page.heroVisual.caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="ed-band" aria-label={page.factsAria}>
+        <div class="ed-wrap">
+          <dl class="ed-facts">
+            {page.facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <div class="ed-body">
+        <div class="ed-wrap ed-layout">
+          <article class="ed-prose">
+            {page.sections.map((sec) => (
+              <section id={sec.id} aria-labelledby={`${sec.id}-h`}>
+                <h2 id={`${sec.id}-h`}>{sec.heading}</h2>
+                {sec.paragraphs.map((p) => <p>{p}</p>)}
+
+                {sec.bullets && (
+                  <ul>
+                    {sec.bullets.map((b) => (
+                      <li>
+                        <strong>{b.lead}</strong> {b.body}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {sec.steps && (
+                  <ol>
+                    {sec.steps.map((s) => (
+                      <li>
+                        <strong>{s.lead}</strong> {s.body}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                {sec.diagram && (
+                  <figure class="ed-diagram" aria-label={sec.diagram.aria}>
+                    <div class="ed-diagram-head">
+                      <b>{sec.diagram.kicker}</b>
+                      <span>{sec.diagram.sub}</span>
+                    </div>
+                    <svg viewBox="0 0 760 190" role="img" aria-label={sec.diagram.aria}>
+                      <rect x="0" y="0" width="760" height="190" rx="10" fill="#0a2a30" />
+                      <line x1="36" y1="88" x2="724" y2="88" stroke="#2d5a62" stroke-width="2" stroke-dasharray="4 6" />
+                      <rect x="44" y="64" width="150" height="48" rx="6" fill="#133d45" stroke="#3c6f78" stroke-width="1.5" />
+                      <text x="119" y="85" text-anchor="middle" fill="#b4c8c6" font-family="IBM Plex Mono, monospace" font-size="11">{sec.diagram.tDiscarded}</text>
+                      <text x="119" y="102" text-anchor="middle" fill="#8ca8a5" font-family="Instrument Sans, sans-serif" font-size="11">{sec.diagram.tOverwritten}</text>
+
+                      <rect x="206" y="64" width="230" height="48" rx="6" fill="#12555a" stroke="#3cc8b4" stroke-width="2" />
+                      <text x="321" y="85" text-anchor="middle" fill="#3cc8b4" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">{sec.diagram.tHeld}</text>
+                      <text x="321" y="102" text-anchor="middle" fill="#eef3f1" font-family="Instrument Sans, sans-serif" font-size="11">{sec.diagram.tMomentInside}</text>
+
+                      <circle cx="378" cy="40" r="6" fill="#ff8a3d" />
+                      <line x1="378" y1="46" x2="378" y2="64" stroke="#ff8a3d" stroke-width="1.5" />
+                      <text x="378" y="26" text-anchor="middle" fill="#eef3f1" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">{sec.diagram.tMoment}</text>
+
+                      <rect x="442" y="64" width="186" height="48" rx="6" fill="#5e2a12" stroke="#ff8a3d" stroke-width="2" />
+                      <text x="535" y="85" text-anchor="middle" fill="#ff8a3d" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">{sec.diagram.tAfterSave}</text>
+                      <text x="535" y="102" text-anchor="middle" fill="#fdf4ea" font-family="Instrument Sans, sans-serif" font-size="11">{sec.diagram.tKeepsRolling}</text>
+
+                      <line x1="440" y1="54" x2="440" y2="132" stroke="#ff8a3d" stroke-width="2" />
+                      <rect x="394" y="134" width="92" height="24" rx="12" fill="#ff8a3d" />
+                      <text x="440" y="150" text-anchor="middle" fill="#1d1006" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="700">{sec.diagram.btnSave}</text>
+
+                      <line x1="630" y1="54" x2="630" y2="132" stroke="#eef3f1" stroke-width="2" />
+                      <rect x="584" y="134" width="92" height="24" rx="12" fill="#164e57" stroke="#eef3f1" stroke-width="1.5" />
+                      <text x="630" y="150" text-anchor="middle" fill="#ffffff" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="700">{sec.diagram.btnStop}</text>
+
+                      <rect x="642" y="64" width="84" height="48" rx="6" fill="#133d45" stroke="#3cc8b4" stroke-width="1.5" stroke-dasharray="4 3" />
+                      <text x="684" y="85" text-anchor="middle" fill="#3cc8b4" font-family="IBM Plex Mono, monospace" font-size="10.5">{sec.diagram.tFresh}</text>
+                      <text x="684" y="102" text-anchor="middle" fill="#b4c8c6" font-family="Instrument Sans, sans-serif" font-size="10.5">{sec.diagram.tBuffer}</text>
+
+                      <path d="M206 174 H628" stroke="#3cc8b4" stroke-width="2" />
+                      <text x="417" y="185" text-anchor="middle" fill="#b4c8c6" font-family="IBM Plex Mono, monospace" font-size="11">{sec.diagram.tOutput}</text>
+                    </svg>
+                    <figcaption class="ed-diagram-cap">{sec.diagram.caption}</figcaption>
+                  </figure>
+                )}
+
+                {sec.table && (
+                  <div class="ed-table-wrap">
+                    <table class="ed-table">
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => <th scope="col">{h}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row) => (
+                          <tr>
+                            {row.map((cell, idx) => (
+                              <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {sec.showScreens && (
+                  <div>
+                    <div class="ed-screens">
+                      {sec.showScreens.items.map((sc) => (
+                        <figure class="ed-screen-card">
+                          <img
+                            src={`${W}/screens/${sc.file}-en-480.webp`}
+                            srcset={`${W}/screens/${sc.file}-en-480.webp 480w, ${W}/screens/${sc.file}-en-900.webp 900w`}
+                            sizes="(max-width:680px) 92vw, 240px"
+                            width="480"
+                            height="948"
+                            loading="lazy"
+                            alt={sc.alt}
+                          />
+                          <figcaption>
+                            <b>{sc.title}</b>
+                            {sc.body}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                    <p class="ed-prov">{sec.showScreens.provenance}</p>
+                  </div>
+                )}
+
+                {sec.showRealVideo && (
+                  <div class="ed-real-box">
+                    <video
+                      controls
+                      src={`${W}/real/real-save-stop.mp4`}
+                      poster={`${W}/real/real-save-stop-poster.jpg`}
+                      muted
+                      playsinline
+                      preload="none"
+                      width="400"
+                      height="790"
+                      aria-label={sec.showRealVideo.aria}
+                    ></video>
+                    <div>
+                      <p class="eyebrow" style="color:var(--held)">{sec.showRealVideo.eyebrow}</p>
+                      <h3>{sec.showRealVideo.heading}</h3>
+                      <p>{sec.showRealVideo.body}</p>
+                    </div>
+                  </div>
+                )}
+
+                {sec.millerStory && (
+                  <aside class="ed-story" aria-label={sec.millerStory.aria}>
+                    <div class="ed-story-grid">
+                      <div class="ed-story-media">
+                        <img
+                          src={`${W}/miller/key-miss-900.webp`}
+                          srcset={`${W}/miller/key-miss-900.webp 900w, ${W}/miller/key-miss-1536.webp 1536w`}
+                          sizes="(max-width:960px) 50vw, 280px"
+                          width="1536"
+                          height="1024"
+                          loading="lazy"
+                          alt={sec.millerStory.missAlt}
+                        />
+                        <img
+                          src={`${W}/miller/key-catch-900.webp`}
+                          srcset={`${W}/miller/key-catch-900.webp 900w, ${W}/miller/key-catch-1536.webp 1536w`}
+                          sizes="(max-width:960px) 50vw, 280px"
+                          width="1536"
+                          height="1024"
+                          loading="lazy"
+                          alt={sec.millerStory.catchAlt}
+                        />
+                      </div>
+                      <div class="ed-story-copy">
+                        <span class="ed-story-tag">{sec.millerStory.tag}</span>
+                        <h3>{sec.millerStory.heading}</h3>
+                        <p>{sec.millerStory.body}</p>
+                        <p style="font-size:13px;color:var(--held)">{sec.millerStory.disclaimer}</p>
+                      </div>
+                    </div>
+                  </aside>
+                )}
+
+                {sec.callout && (
+                  <aside class="ed-callout">
+                    <p class="ed-callout-title">{sec.callout.title}</p>
+                    {sec.callout.paragraphs && sec.callout.paragraphs.map((p) => <p>{p}</p>)}
+                    {sec.callout.bullets && (
+                      <ul>
+                        {sec.callout.bullets.map((b) => (
+                          <li>
+                            <strong>{b.lead}</strong> {b.body}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </aside>
+                )}
+              </section>
+            ))}
+
+            <section class="ed-faq" id="faq" aria-labelledby="ed-faq-h">
+              <p class="eyebrow">{page.faqEyebrow}</p>
+              <h2 id="ed-faq-h">{page.faqHeading}</h2>
+              {page.faq.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </section>
+          </article>
+
+          <aside class="ed-aside">
+            <nav class="ed-toc" aria-label={ui.tocTitle}>
+              <p class="ed-toc-title">{ui.tocTitle}</p>
+              <ol>
+                {page.sections.map((sec) => (
+                  <li><a href={`#${sec.id}`}>{sec.tocLabel}</a></li>
+                ))}
+                <li><a href="#faq">{page.faqHeading}</a></li>
+              </ol>
+            </nav>
+
+            <div class="ed-cta-card">
+              <p class="eyebrow" style="color:var(--held)">MomentBack</p>
+              <h2>{ui.ctaHeading}</h2>
+              <p>{ui.ctaBody}</p>
+              <a class="badge" href={playCta}>
+                <img src={meta.badge.src} width={meta.badge.width} height={meta.badge.height} alt={ui.badgeAlt} loading="lazy" />
+              </a>
+              <span class="ed-small">{ui.ctaMeta}</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section class="ed-related" aria-labelledby="ed-rel-h">
+        <div class="ed-wrap">
+          <p class="eyebrow">{ui.relatedEyebrow}</p>
+          <h2 id="ed-rel-h" style="font-size:clamp(24px,2.4vw,32px);margin-top:8px">{ui.relatedH2}</h2>
+          <div class="ed-related-grid">
+            <a class="ed-rel-card" href={home}>
+              <span>{ui.navHome}</span>
+              <b>MomentBack – Replay Camera</b>
+              <p>{locale === "tr" ? "Canlı geri kayıt demosunu deneyin, 11 dil desteğini ve tüm teknik ayrıntıları inceleyin." : "Try the interactive river replay demo and see all specs across 11 languages."}</p>
+            </a>
+            {relatedPages.map((rel) => (
+              <a class="ed-rel-card" href={rel.path}>
+                <span>{rel.category === "guide" ? ui.categoryGuide : ui.categoryUse}</span>
+                <b>{rel.cardTitle}</b>
+                <p>{rel.cardSummary}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p style="margin:0"><svg class="fmark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#101214" /><g transform="translate(4 4)" fill="none"><path d="M6.6 5.566A8.4 8.4 0 1 0 17.4 5.566" stroke="#FDF4EA" stroke-width="2.8" stroke-linecap="round" /><path d="M13.88 2.6 19.96 3.14 15.46 8.5Z" fill="#FDF4EA" /><path d="M12 7.85a4.15 4.15 0 1 0 0 8.3 4.15 4.15 0 1 0 0-8.3Zm0 2.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 1 0 0-3.1Z" fill="#FF8A3D" fill-rule="evenodd" /></g></svg><b>MomentBack</b> {ui.byline} · <a href={home}>{ui.navHome}</a> · <a href={web2PolicyPath(locale, "privacy")}>{ui.privacy}</a> · <a href={web2PolicyPath(locale, "terms")}>{ui.terms}</a> · <a href="mailto:support@sarperstudios.com">support@sarperstudios.com</a></p>
+        <a href={otherLocalePage.path} lang={ui.switchLang} hreflang={ui.switchLang} style="font:500 14px/1 var(--f-text);text-decoration:none">{ui.switchLabel}</a>
+        <p style="margin:0;width:100%">{ui.trademark}</p>
+      </div>
+    </footer>
+  </body>
+</html>

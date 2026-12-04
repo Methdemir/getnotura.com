@@ -4,7 +4,7 @@
  * One component renders the whole page for any of the 11 locales.
  * Client script: /momentback/replay.js only (strings via data-msgs, no inline script).
  */
-import { playListings } from "../../config/store-availability";
+import { momentBackPlayUrl, playListings } from "../../config/store-availability";
 import { momentBackRobotsPolicy } from "../../config/site-release";
 import {
   getWeb2Copy,
@@ -34,7 +34,30 @@ const suggestData = JSON.stringify(Object.fromEntries(web2Locales.map((l) => [l,
   href: web2HomePath(l), lang: web2LocaleMeta[l].htmlLang, name: web2LocaleMeta[l].nativeName.replace(" (Brasil)", "").replace("Bahasa ", ""), ...getWeb2Copy(l).nav.suggest,
 }])));
 const play = playListings.momentback;
+const playCta = momentBackPlayUrl({
+  source: "sarperstudios",
+  campaign: `web_home_${meta.campaignKey}`,
+  hl: meta.playHl,
+});
 const W = "/momentback/web2";
+const momentLinks: Partial<Record<number, { href: string; label: string }>> =
+  locale === "en"
+    ? {
+        1: { href: "/momentback/uses/pets/", label: "Pets guide →" },
+        3: { href: "/momentback/uses/fishing/", label: "Fishing guide →" },
+      }
+    : locale === "tr"
+      ? {
+          1: { href: "/momentback/tr/kullanim/evcil-hayvanlar/", label: "Evcil hayvan rehberi →" },
+          3: { href: "/momentback/tr/kullanim/balikcilik/", label: "Balıkçılık rehberi →" },
+        }
+      : {};
+const guideLink =
+  locale === "en"
+    ? { href: "/momentback/guides/save-last-30-seconds-android/", label: "Read the guide: How to save the last 30 seconds of video on Android →" }
+    : locale === "tr"
+      ? { href: "/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/", label: "Rehberi okuyun: Android'de olaydan sonra son 30 saniye nasıl kaydedilir? →" }
+      : null;
 const socialImage = absolute("/momentback/web2/og-image.jpg");
 const structuredData = {
   "@context": "https://schema.org",
@@ -121,7 +144,7 @@ const demoJson = JSON.stringify(web2DemoStrings(c));
               ))}
             </ul>
           </details>
-          <a class="hbuy" href={play}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="currentColor" /></svg>{c.nav.getApp}</a>
+          <a class="hbuy" href={playCta}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="currentColor" /></svg>{c.nav.getApp}</a>
         </div>
       </div>
       <aside class="lsug" id="lsug" hidden data-nosnippet data-current={locale} data-suggest={suggestData}>
@@ -152,7 +175,7 @@ const demoJson = JSON.stringify(web2DemoStrings(c));
           <p class="sub-short">{c.hero.subShort}</p>
           <p class="sub">{c.hero.subA} <b>{c.hero.subB}</b>{c.hero.subC}</p>
           <div class="cta">
-            <a class="badge" href={play}><img src={`${W}/google-play-badge-en.png`} width="560" height="164" alt={c.hero.badgeAlt} /></a>
+            <a class="badge" href={playCta}><img src={meta.badge.src} width={meta.badge.width} height={meta.badge.height} alt={c.hero.badgeAlt} /></a>
             <span class="hint"><i aria-hidden="true"></i>{c.hero.hint}</span>
           </div>
           <p class="meta">{c.hero.meta}</p>
@@ -174,6 +197,7 @@ const demoJson = JSON.stringify(web2DemoStrings(c));
             <div class="marks" aria-hidden="true"><span class="ends"><span>{c.how.earlier}</span><span>{c.how.later}</span></span><span class="ms" id="msave" hidden>{c.hero.save}</span><span class="mt" id="mstop" hidden>{c.hero.stop}</span></div>
             <div class="legend"><span><i style="background:var(--held)"></i>{c.how.legendHeld}</span><span><i style="background:var(--save)"></i>{c.how.legendRec}</span><span>{c.how.legendOne}</span></div>
             <p class="tl-note">{c.how.note}</p>
+            {guideLink && <p class="tl-guide"><a href={guideLink.href}>{guideLink.label}</a></p>}
           </div>
         </div>
       </section>
@@ -199,8 +223,8 @@ const demoJson = JSON.stringify(web2DemoStrings(c));
         <p class="eyebrow">{c.moments.eyebrow}</p>
         <h2 id="mo-h" class="rv">{c.moments.h2}</h2>
         <div class="m-grid">
-          {moments.map((m, i) => { const it = c.moments.items[i]!; return (
-            <figure class={`mo ${m.cls} rv`}><img src={m.src} width={m.w} height={m.h} loading="lazy" alt={it.alt} /><figcaption><b>{it.title}</b><span>{it.body}</span></figcaption></figure>
+          {moments.map((m, i) => { const it = c.moments.items[i]!; const ml = momentLinks[i]; return (
+            <figure class={`mo ${m.cls} rv`}><img src={m.src} width={m.w} height={m.h} loading="lazy" alt={it.alt} /><figcaption><b>{it.title}</b><span>{it.body}</span>{ml && <a class="mo-link" href={ml.href}>{ml.label}</a>}</figcaption></figure>
           ); })}
         </div>
         <p class="fig">{c.moments.fig}</p>
@@ -242,7 +266,7 @@ const demoJson = JSON.stringify(web2DemoStrings(c));
             <p class="eyebrow">{c.price.eyebrow}</p>
             <h3>{c.price.h3}</h3>
             <div class="tiers"><div><b>{c.price.freeTitle}</b><span>{c.price.freeBody}</span></div><div><b>{c.price.proTitle}</b><span>{c.price.proBody}</span></div></div>
-            <a class="badge" href={play}><img src={`${W}/google-play-badge-en.png`} width="560" height="164" alt={c.hero.badgeAlt} loading="lazy" style="height:50px" /></a>
+            <a class="badge" href={playCta}><img src={meta.badge.src} width={meta.badge.width} height={meta.badge.height} alt={c.hero.badgeAlt} loading="lazy" style="height:50px" /></a>
             <p>{c.price.note}</p>
           </div>
           <dl class="spec rv">{c.spec.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
@@ -257,14 +281,14 @@ const demoJson = JSON.stringify(web2DemoStrings(c));
         <img src={`${W}/close-1536.webp`} srcset={`${W}/close-900.webp 900w, ${W}/close-1536.webp 1536w`} sizes="100vw" width="1536" height="1024" loading="lazy" alt={c.close.imgAlt} />
         <div class="in"><div class="wrap">
           <h2 id="close-h">{c.close.h2}<br /><em>{c.close.h2Em}</em></h2>
-          <div class="cta"><a class="badge" href={play}><img src={`${W}/google-play-badge-en.png`} width="560" height="164" alt={c.hero.badgeAlt} loading="lazy" /></a><p class="meta">{c.close.meta}</p></div>
+          <div class="cta"><a class="badge" href={playCta}><img src={meta.badge.src} width={meta.badge.width} height={meta.badge.height} alt={c.hero.badgeAlt} loading="lazy" /></a><p class="meta">{c.close.meta}</p></div>
         </div></div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p style="margin:0"><svg class="fmark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#101214" /><g transform="translate(4 4)" fill="none"><path d="M6.6 5.566A8.4 8.4 0 1 0 17.4 5.566" stroke="#FDF4EA" stroke-width="2.8" stroke-linecap="round" /><path d="M13.88 2.6 19.96 3.14 15.46 8.5Z" fill="#FDF4EA" /><path d="M12 7.85a4.15 4.15 0 1 0 0 8.3 4.15 4.15 0 1 0 0-8.3Zm0 2.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 1 0 0-3.1Z" fill="#FF8A3D" fill-rule="evenodd" /></g></svg><b>MomentBack</b> {c.footer.byline} · <a href={web2PolicyPath(locale, "privacy")}>{c.footer.privacy}</a> · <a href={web2PolicyPath(locale, "terms")}>{c.footer.terms}</a> · <a href="mailto:support@sarperstudios.com">support@sarperstudios.com</a></p>
+        <p style="margin:0"><svg class="fmark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#101214" /><g transform="translate(4 4)" fill="none"><path d="M6.6 5.566A8.4 8.4 0 1 0 17.4 5.566" stroke="#FDF4EA" stroke-width="2.8" stroke-linecap="round" /><path d="M13.88 2.6 19.96 3.14 15.46 8.5Z" fill="#FDF4EA" /><path d="M12 7.85a4.15 4.15 0 1 0 0 8.3 4.15 4.15 0 1 0 0-8.3Zm0 2.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 1 0 0-3.1Z" fill="#FF8A3D" fill-rule="evenodd" /></g></svg><b>MomentBack</b> {c.footer.byline} · {locale === "en" && <><a href="/momentback/guides/save-last-30-seconds-android/">Last 30s Guide</a> · <a href="/momentback/uses/fishing/">Fishing</a> · <a href="/momentback/uses/pets/">Pets</a> · </>}{locale === "tr" && <><a href="/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/">Son 30 sn Rehberi</a> · <a href="/momentback/tr/kullanim/balikcilik/">Balıkçılık</a> · <a href="/momentback/tr/kullanim/evcil-hayvanlar/">Evcil Hayvanlar</a> · </>}<a href={web2PolicyPath(locale, "privacy")}>{c.footer.privacy}</a> · <a href={web2PolicyPath(locale, "terms")}>{c.footer.terms}</a> · <a href="mailto:support@sarperstudios.com">support@sarperstudios.com</a></p>
         <details class="lang">
           <summary aria-label={`${c.nav.language}: ${meta.nativeName}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>{meta.nativeName}</summary>
           <ul>

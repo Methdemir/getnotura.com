@@ -20,8 +20,8 @@
     "vergi-hesabim/privacy/index.html": "d776538230fad41835d42a693e7a6617caf87322acdfe4ce7d2d4bcb14ab9289",
     "takip/index.html": "4fb1c016a5b4c2c1e27408ad51b851838b05f72ad45370b0f5fd1a878e33b606",
     "app-ads.txt": "e16eb956f2576d7dee40d2795f717ffc33bd526c982604fe65df7d8575cd5821",
-    "momentback/index.html": "1c45b4a1882b5192051f379eae54f70958bfdf4d83cf14d00655916b3f3af824",
-    "momentback/tr/index.html": "ca27983b14c82adbbdaca2134253aff786395c5f9f1ea43be2927d021685b869"
+    "momentback/index.html": "31b3c5f910f7cd5804db003f25044d62e2450ba88a148003df447164d2e2d0ee",
+    "momentback/tr/index.html": "881ef48be3fb11008b72f9830ca14c3ac3566f56aad236b69a9a355c9301f568"
   },
   "allowedLinkMigration": "Only the MomentBack footer cross-link block was removed on 2026-11-18; all other bytes stay identical.",
   "allowedLinkMigrationHashes": {},
@@ -63,7 +63,7 @@
       "momentback/index.html",
       "momentback/tr/index.html"
     ],
-    "note": "MomentBack Web 2.0 (Concept D) home pages re-pinned after the redesign. validate-build.mjs also checks all 11 locale homes semantically (copy, app button words, demo controls, no-JS fallback, brand mark, policy links, Play listing)."
+    "note": "MomentBack Organic Growth Phase 1: EN and TR home pages re-pinned after adding official localized Google Play badges (11 locales), verified Play hl + utm_source/utm_campaign attribution links, and internal links to the 3 published EN/TR Wave 1 pages. All other 19 studio/policy/tracker/app-ads hashes remain byte-for-byte unchanged."
   },
   "vergiHesabimV2Update": {
     "date": "2026-12-04",
