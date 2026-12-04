@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Instant Replay Camera for Android | Last 30 Seconds",
+    "description": "Instant replay camera for Android. While the camera is open it holds the last 30 seconds, so you can press SAVE after it happens. Free; Pro is a one-time purchase.",
+    "ogAlt": "MomentBack – Instant replay camera for Android"
+  },
+  "nav": {
+    "label": "Sections",
+    "how": "How it works",
+    "moments": "Moments",
+    "miller": "The Miller Moments",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "getApp": "Get the app",
+    "language": "Language",
+    "skip": "Skip to main content",
+    "home": "MomentBack home",
+    "suggest": {
+      "text": "This page is also available in English.",
+      "go": "View in English",
+      "close": "Dismiss"
+    }
+  },
+  "hero": {
+    "eyebrow": "Instant replay camera for Android",
+    "h1": "Some moments only happen",
+    "h1Em": "once.",
+    "lede": "Save the last 30 seconds. After they happen.",
+    "subShort": "Keep the camera open: it always holds the last 30 seconds.",
+    "subA": "While the camera is open, MomentBack holds the last 30 seconds on your phone.",
+    "subB": "Press SAVE when something happens",
+    "subC": ", and the clip already starts before it.",
+    "hint": "Watch the river. Press SAVE after the kingfisher dives.",
+    "meta": "Free · Pro is a one-time purchase · Android 10 and later",
+    "badgeAlt": "Get it on Google Play",
+    "sceneLabel": "Illustrated river scene where a kingfisher dives for a fish. Website demo.",
+    "frameAlt": "A kingfisher perched on a mossy branch above a calm river at dawn.",
+    "sceneNote": "Illustrated scene · website demo, 5× real time",
+    "restart": "↺ Start over",
+    "save": "SAVE",
+    "stop": "STOP"
+  },
+  "demo": {
+    "holding": "HOLDING {t} / 0:30",
+    "ready": "READY · 30s",
+    "clip": "CLIP {t}",
+    "playback": "PLAYBACK {a} / {b}",
+    "saved": "SAVED · {t}",
+    "idle": "The last 30 seconds are held on the phone and replaced all the time. Nothing is saved until you press SAVE; after SAVE, recording continues until STOP.",
+    "savedEarly": "Saved before the dive. Only what is held can be kept: the last {n} seconds. Recording continues. Press STOP when you have enough.",
+    "savedAfter": "Saved after the moment. The last {n} seconds are kept and recording continues. Press STOP when you have enough.",
+    "stopped": "Stopped. Playing back your clip from the start.",
+    "finishHas": "Saved: one {len} video, from {from} to {to}. It begins {n} seconds before you pressed SAVE, so the dive you reacted to is in it.",
+    "finishNot": "Saved: one {len} video, from {from} to {to}. It begins {n} seconds before you pressed SAVE. This time the dive is not in it.",
+    "passed": "The kingfisher came and went, and nothing was saved: the held seconds were simply replaced. Watch again and press SAVE after it dives.",
+    "reduced": "The kingfisher has just caught a fish, and the 30 seconds before it are held. Press SAVE."
+  },
+  "how": {
+    "h2": "The camera was already holding.",
+    "again": "Watch the scene again",
+    "held": "held",
+    "recording": "recording",
+    "earlier": "← earlier",
+    "later": "later →",
+    "legendHeld": "Held: the last 30 seconds, on the phone",
+    "legendRec": "After SAVE: recording until STOP",
+    "legendOne": "Together: one MP4",
+    "note": "A sped-up illustrated scene on this website. In the app you choose 15 or 30 seconds (60 or 120 with Pro), and nothing is saved until you press SAVE.",
+    "stripAlts": [
+      "Perched above the river.",
+      "The dive.",
+      "Into the water.",
+      "Out with a fish.",
+      "Back to the branch.",
+      "Perched again with the fish."
+    ]
+  },
+  "flow": {
+    "h2": "Three screens. One video.",
+    "intro": "The real app, in the order you meet it. No editor, no timeline to scrub, no account.",
+    "steps": [
+      {
+        "title": "Hold",
+        "body": "READY · 30s: the last 30 seconds are held on the phone. Nothing is in your Gallery.",
+        "alt": "MomentBack camera screen with READY · 30s, the 15s 30s 60s 120s replay lengths and the orange SAVE button, a kingfisher perched in the viewfinder."
+      },
+      {
+        "title": "Save",
+        "body": "“Last 30 seconds kept · Recording continues.” The round button is STOP.",
+        "alt": "After SAVE: CLIP 0:32, the banner Last 30 seconds kept · Recording continues, and the round STOP button, the kingfisher catching a fish in the viewfinder."
+      },
+      {
+        "title": "Keep",
+        "body": "One MP4 in Movies/MomentBack, listed in Clips. Watch, share or delete it.",
+        "alt": "The Clips sheet: the newest clip shows the kingfisher, with date, size, length, share and delete."
+      }
+    ],
+    "prov": "Interface captured from MomentBack on a Galaxy M21. The illustrated kingfisher scene is laid into the viewfinder and the newest clip’s thumbnail; on the Hold screen the replay lengths are shown in their Pro state.",
+    "realEyebrow": "Unedited screen recording",
+    "realH3": "The real thing, start to finish.",
+    "realBody": "The buffer fills, SAVE keeps the last 15 seconds, recording carries on, STOP saves a 0:19 clip, and it opens from Clips. Recorded on 17 November 2026 on an earlier build of the app; only trimmed and cropped to the screen.",
+    "realPlay": "Play the recording",
+    "realPause": "Pause the recording",
+    "realAria": "Unedited screen recording of MomentBack: the replay fills, SAVE is pressed, recording continues, STOP, Clip saved 0:19, the clip appears in Clips and plays."
+  },
+  "moments": {
+    "eyebrow": "Moments",
+    "h2": "Over before anyone says “look”.",
+    "items": [
+      {
+        "title": "First steps",
+        "body": "Nobody announces them. Keep the camera up and decide afterwards.",
+        "alt": "A toddler's bare feet mid-step between an adult's open hands on a wooden floor."
+      },
+      {
+        "title": "The leap",
+        "body": "The pot falls once. Funny exactly once.",
+        "alt": "A ginger cat mid-leap from a windowsill as a plant pot starts to tip."
+      },
+      {
+        "title": "The goal",
+        "body": "The kick that finally goes in.",
+        "alt": "A child's sneaker just after kicking a football in a backyard."
+      },
+      {
+        "title": "The bite",
+        "body": "The float went under while you were pouring the coffee.",
+        "alt": "Rings spreading on a lake beside a dock where a fish just jumped, the rod bent in its holder."
+      }
+    ],
+    "fig": "Generated illustrations, not footage from the app."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "The Fish Story",
+    "body": "The bass of Daniel’s life jumps, and Ben films his own shoes. Next Saturday, there is a phone on a tripod.",
+    "meta": "Episode 1 · animated comedy · in production · fictional characters",
+    "watch": "Trailer coming soon"
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "h2": "The fine print, in large print.",
+    "zeros": [
+      "accounts",
+      "ads",
+      "uploads"
+    ],
+    "items": [
+      {
+        "title": "Nothing is saved until you press SAVE.",
+        "body": "Held seconds stay in the app’s private storage, are overwritten continuously and are discarded when capture stops."
+      },
+      {
+        "title": "No account, no ads, no analytics.",
+        "body": "No sign-in, no profile and no MomentBack server. Google Play handles the optional Pro purchase."
+      },
+      {
+        "title": "Your videos stay on your phone.",
+        "body": "SAVE writes one MP4 to Movies/MomentBack. Nothing is uploaded; a clip leaves the phone only when you share it."
+      },
+      {
+        "title": "The microphone is optional.",
+        "body": "Turn off Record audio and the microphone is never opened."
+      }
+    ],
+    "policyLink": "Read the full privacy policy"
+  },
+  "price": {
+    "eyebrow": "Price",
+    "h3": "Free to start. Pro once.",
+    "freeTitle": "Free",
+    "freeBody": "15 s and 30 s replays at 720p or 1080p.",
+    "proTitle": "Pro, one-time purchase",
+    "proBody": "60 s and 120 s replays; 1080p60 and 4K30 on cameras that support them. No subscription.",
+    "note": "Google Play shows the Pro price for your country."
+  },
+  "spec": [
+    {
+      "label": "Replay length",
+      "value": "15 s and 30 s free · 60 s and 120 s with Pro"
+    },
+    {
+      "label": "Video",
+      "value": "720p30 Efficient · 1080p30 Standard"
+    },
+    {
+      "label": "Pro quality",
+      "value": "1080p60 and 4K30, only on cameras that support them"
+    },
+    {
+      "label": "Sound",
+      "value": "On or off · off means no microphone at all"
+    },
+    {
+      "label": "Camera",
+      "value": "Front and back · tap to focus · pinch to zoom"
+    },
+    {
+      "label": "Quick Save",
+      "value": "From the notification, without opening the app"
+    },
+    {
+      "label": "Requires",
+      "value": "Android 10 or later · phone · portrait"
+    },
+    {
+      "label": "Languages",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Questions",
+    "h2": "Straight answers.",
+    "items": [
+      {
+        "q": "Does the camera have to be open?",
+        "a": "Yes. MomentBack can only keep what the camera has seen since you opened it, up to your replay length. It cannot save anything from before that."
+      },
+      {
+        "q": "Does it save to my Gallery all the time?",
+        "a": "No. The last seconds are held in the app’s private storage and overwritten. A video appears in your Gallery only when you press SAVE."
+      },
+      {
+        "q": "What happens after I press SAVE?",
+        "a": "The held seconds are kept and recording continues until you press STOP. You get one MP4 in Movies/MomentBack."
+      },
+      {
+        "q": "Do I need internet or an account?",
+        "a": "No account, ever. Everything works offline. Only buying or restoring Pro uses Google Play."
+      },
+      {
+        "q": "Does it use battery?",
+        "a": "Yes. The camera and video encoder run while capture is armed, and the phone can get warm. Stop it when you are done."
+      },
+      {
+        "q": "What does Pro unlock?",
+        "a": "60 s and 120 s replays, and 1080p60 and 4K30 on cameras that support them. It is a one-time purchase with no subscription."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Keep the camera up.",
+    "h2Em": "Decide afterwards.",
+    "meta": "Free · Android 10 and later",
+    "imgAlt": "A phone on a small tripod on a mossy stone by the river, aimed at the branch where a kingfisher waits."
+  },
+  "footer": {
+    "byline": "by Sarper Studios",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "trademark": "Google Play and the Google Play logo are trademarks of Google LLC."
+  }
+}

@@ -1,0 +1,123 @@
+{
+ "de": {
+  "stateReady": "BEREIT",
+  "stateClip": "CLIP",
+  "actionSave": "SPEICHERN",
+  "actionStop": "STOPP",
+  "hintFirstRun": "Danach SPEICHERN drücken; STOPP beendet den Clip.",
+  "toastSavedWindow": "Letzte {duration} behalten · Aufnahme läuft weiter",
+  "navClips": "Clips",
+  "settingsReplayLength": "Replay-Länge",
+  "hintFinishClip": "Aufnahme läuft · Mit STOPP abschließen"
+ },
+ "en": {
+  "stateReady": "READY",
+  "stateClip": "CLIP",
+  "actionSave": "SAVE",
+  "actionStop": "STOP",
+  "hintFirstRun": "Tap SAVE right after it happens.",
+  "toastSavedWindow": "Last {duration} kept · Recording continues",
+  "navClips": "Clips",
+  "settingsReplayLength": "Replay length",
+  "hintFinishClip": "Recording continues · Tap STOP to finish"
+ },
+ "es": {
+  "stateReady": "LISTO",
+  "stateClip": "CLIP",
+  "actionSave": "GUARDAR",
+  "actionStop": "DETENER",
+  "hintFirstRun": "Pulsa GUARDAR después; DETENER termina el clip.",
+  "toastSavedWindow": "Últimos {duration} retenidos · La captura continúa",
+  "navClips": "Clips",
+  "settingsReplayLength": "Duración del replay",
+  "hintFinishClip": "La captura continúa · DETENER para terminar"
+ },
+ "fr": {
+  "stateReady": "PRÊT",
+  "stateClip": "CLIP",
+  "actionSave": "ENREGISTRER",
+  "actionStop": "ARRÊTER",
+  "hintFirstRun": "Après le moment, ENREGISTRER ; ARRÊTER termine le clip.",
+  "toastSavedWindow": "Dernières {duration} conservées · Capture en cours",
+  "navClips": "Clips",
+  "settingsReplayLength": "Durée du replay",
+  "hintFinishClip": "Capture en cours · ARRÊTER pour terminer"
+ },
+ "id": {
+  "stateReady": "SIAP",
+  "stateClip": "KLIP",
+  "actionSave": "SIMPAN",
+  "actionStop": "BERHENTI",
+  "hintFirstRun": "Tekan SIMPAN setelah momen; BERHENTI menyelesaikan klip.",
+  "toastSavedWindow": "{duration} terakhir ditahan · Perekaman berlanjut",
+  "navClips": "Klip",
+  "settingsReplayLength": "Durasi replay",
+  "hintFinishClip": "Perekaman berlanjut · BERHENTI untuk selesai"
+ },
+ "it": {
+  "stateReady": "PRONTO",
+  "stateClip": "CLIP",
+  "actionSave": "SALVA",
+  "actionStop": "STOP",
+  "hintFirstRun": "Premi SALVA dopo il momento; STOP completa la clip.",
+  "toastSavedWindow": "Ultimi {duration} conservati · La ripresa continua",
+  "navClips": "Clip",
+  "settingsReplayLength": "Durata replay",
+  "hintFinishClip": "Ripresa in corso · STOP per completare"
+ },
+ "ja": {
+  "stateReady": "準備完了",
+  "stateClip": "クリップ",
+  "actionSave": "保存",
+  "actionStop": "停止",
+  "hintFirstRun": "出来事の後に保存。停止でクリップを完成します。",
+  "toastSavedWindow": "直前の{duration}を保持・撮影は続行中",
+  "navClips": "クリップ",
+  "settingsReplayLength": "リプレイ時間",
+  "hintFinishClip": "撮影中・停止でクリップを完成"
+ },
+ "ko": {
+  "stateReady": "준비됨",
+  "stateClip": "클립",
+  "actionSave": "저장",
+  "actionStop": "중지",
+  "hintFirstRun": "순간이 지난 뒤 저장, 중지를 눌러 클립을 완성하세요.",
+  "toastSavedWindow": "최근 {duration} 보존 · 촬영 계속 중",
+  "navClips": "클립",
+  "settingsReplayLength": "리플레이 길이",
+  "hintFinishClip": "촬영 계속 중 · 중지를 눌러 완료"
+ },
+ "pl": {
+  "stateReady": "GOTOWE",
+  "stateClip": "KLIP",
+  "actionSave": "ZAPISZ",
+  "actionStop": "ZATRZYMAJ",
+  "hintFirstRun": "Po zdarzeniu naciśnij ZAPISZ; ZATRZYMAJ kończy klip.",
+  "toastSavedWindow": "Ostatnie {duration} zachowane · Nagrywanie trwa",
+  "navClips": "Klipy",
+  "settingsReplayLength": "Długość replayu",
+  "hintFinishClip": "Nagrywanie trwa · ZATRZYMAJ kończy klip"
+ },
+ "pt_BR": {
+  "stateReady": "PRONTO",
+  "stateClip": "CLIPE",
+  "actionSave": "SALVAR",
+  "actionStop": "PARAR",
+  "hintFirstRun": "Toque em SALVAR depois; PARAR conclui o clipe.",
+  "toastSavedWindow": "Últimos {duration} retidos · A gravação continua",
+  "navClips": "Clipes",
+  "settingsReplayLength": "Duração do replay",
+  "hintFinishClip": "Gravação em andamento · PARAR para concluir"
+ },
+ "tr": {
+  "stateReady": "HAZIR",
+  "stateClip": "KLİP",
+  "actionSave": "KAYDET",
+  "actionStop": "DURDUR",
+  "hintFirstRun": "Olay olur olmaz KAYDET’e dokunun.",
+  "toastSavedWindow": "Son {duration} korundu · Çekim sürüyor",
+  "navClips": "Klipler",
+  "settingsReplayLength": "Geri kayıt süresi",
+  "hintFinishClip": "Çekim sürüyor · Bitirmek için DURDUR"
+ }
+}

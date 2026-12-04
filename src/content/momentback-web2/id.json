@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Kamera Replay Android | Simpan 30 Detik Terakhir",
+    "description": "Kamera replay instan untuk Android. Saat kamera terbuka, 30 detik terakhir ditahan agar Anda bisa mengetuk SIMPAN setelah momen terjadi. Gratis; Pro sekali bayar.",
+    "ogAlt": "MomentBack – Kamera replay instan untuk Android"
+  },
+  "nav": {
+    "label": "Bagian",
+    "how": "Cara kerja",
+    "moments": "Momen",
+    "miller": "The Miller Moments",
+    "privacy": "Privasi",
+    "faq": "Tanya jawab",
+    "getApp": "Unduh aplikasi",
+    "language": "Bahasa",
+    "skip": "Langsung ke konten utama",
+    "home": "Beranda MomentBack",
+    "suggest": {
+      "text": "Halaman ini juga tersedia dalam Bahasa Indonesia.",
+      "go": "Lihat dalam Bahasa Indonesia",
+      "close": "Tutup"
+    }
+  },
+  "hero": {
+    "eyebrow": "Kamera replay instan untuk Android",
+    "h1": "Ada momen yang hanya terjadi",
+    "h1Em": "sekali.",
+    "lede": "Simpan 30 detik terakhir. Setelah momen itu terjadi.",
+    "subShort": "Biarkan kamera terbuka: 30 detik terakhir selalu ditahan.",
+    "subA": "Selama kamera terbuka, MomentBack menahan 30 detik terakhir di ponsel Anda.",
+    "subB": "Ketuk SIMPAN saat sesuatu terjadi",
+    "subC": ", dan klipnya sudah dimulai dari sebelum momen itu.",
+    "hint": "Perhatikan sungai. Ketuk SIMPAN setelah burung raja udang menukik.",
+    "meta": "Gratis · Pro pembelian sekali bayar · Android 10 atau lebih baru",
+    "badgeAlt": "Dapatkan di Google Play",
+    "sceneLabel": "Adegan ilustrasi sungai saat burung raja udang menukik menangkap ikan. Demo situs.",
+    "frameAlt": "Seekor burung raja udang bertengger di dahan berlumut di atas sungai tenang saat fajar.",
+    "sceneNote": "Adegan ilustrasi · demo situs, 5× kecepatan nyata",
+    "restart": "↺ Mulai ulang",
+    "save": "SIMPAN",
+    "stop": "BERHENTI"
+  },
+  "demo": {
+    "holding": "MENAHAN {t} / 0:30",
+    "ready": "SIAP · 30 dtk",
+    "clip": "KLIP {t}",
+    "playback": "PEMUTARAN {a} / {b}",
+    "saved": "TERSIMPAN · {t}",
+    "idle": "30 detik terakhir ditahan di ponsel dan terus diperbarui. Tidak ada yang disimpan sampai Anda mengetuk SIMPAN; setelah SIMPAN, perekaman berlanjut hingga BERHENTI.",
+    "savedEarly": "Disimpan sebelum tukikan. Hanya yang sedang ditahan yang bisa disimpan: {n} detik terakhir. Perekaman berlanjut. Ketuk BERHENTI jika sudah cukup.",
+    "savedAfter": "Disimpan setelah momen terjadi. {n} detik terakhir dipertahankan dan perekaman berlanjut. Ketuk BERHENTI jika sudah cukup.",
+    "stopped": "Dihentikan. Memutar ulang klip Anda dari awal.",
+    "finishHas": "Tersimpan: satu video {len}, dari {from} hingga {to}. Dimulai {n} detik sebelum Anda mengetuk SIMPAN, jadi tukikan tadi ikut terekam.",
+    "finishNot": "Tersimpan: satu video {len}, dari {from} hingga {to}. Dimulai {n} detik sebelum Anda mengetuk SIMPAN. Kali ini tukikan tidak ikut terekam.",
+    "passed": "Burung raja udang datang dan pergi tanpa ada yang disimpan: detik yang ditahan hanya tertimpa begitu saja. Tonton lagi dan ketuk SIMPAN setelah ia menukik.",
+    "reduced": "Burung raja udang baru saja menangkap ikan, dan 30 detik sebelumnya masih ditahan. Ketuk SIMPAN."
+  },
+  "how": {
+    "h2": "Kamera sudah menahannya sejak awal.",
+    "again": "Tonton adegan lagi",
+    "held": "ditahan",
+    "recording": "merekam",
+    "earlier": "← sebelumnya",
+    "later": "sesudahnya →",
+    "legendHeld": "Ditahan: 30 detik terakhir, di ponsel",
+    "legendRec": "Setelah SIMPAN: merekam sampai BERHENTI",
+    "legendOne": "Digabung: satu file MP4",
+    "note": "Adegan ilustrasi yang dipercepat di situs ini. Di aplikasi Anda dapat memilih 15 atau 30 detik (60 atau 120 detik dengan Pro), dan tidak ada yang disimpan sampai Anda mengetuk SIMPAN.",
+    "stripAlts": [
+      "Bertengger di atas sungai.",
+      "Tukikan.",
+      "Masuk ke air.",
+      "Muncul membawa ikan.",
+      "Kembali ke dahan.",
+      "Bertengger lagi bersama ikan."
+    ]
+  },
+  "flow": {
+    "h2": "Tiga layar. Satu video.",
+    "intro": "Aplikasi aslinya, sesuai urutan saat Anda memakainya. Tanpa editor, tanpa linimasa untuk dipotong, tanpa akun.",
+    "steps": [
+      {
+        "title": "Tahan",
+        "body": "SIAP · 30 dtk: 30 detik terakhir ditahan di ponsel. Tidak ada yang masuk ke Galeri Anda.",
+        "alt": "Layar kamera MomentBack dengan status SIAP · 30 dtk, pilihan durasi replay 15 dtk 30 dtk 60 dtk 120 dtk, dan tombol oranye SIMPAN, dengan burung raja udang bertengger di jendela bidik."
+      },
+      {
+        "title": "Simpan",
+        "body": "“30 detik terakhir ditahan · Perekaman berlanjut”. Tombol bulatnya adalah BERHENTI.",
+        "alt": "Setelah SIMPAN: KLIP 0:32, spanduk 30 detik terakhir ditahan · Perekaman berlanjut, dan tombol bulat BERHENTI, dengan burung raja udang menangkap ikan di jendela bidik."
+      },
+      {
+        "title": "Tersimpan",
+        "body": "Satu file MP4 di Movies/MomentBack, tampil di Klip. Tonton, bagikan, atau hapus.",
+        "alt": "Daftar Klip: klip terbaru menampilkan burung raja udang, lengkap dengan tanggal, ukuran, durasi, tombol bagikan, dan hapus."
+      }
+    ],
+    "prov": "Antarmuka diambil dari MomentBack di Galaxy M21. Adegan ilustrasi burung raja udang ditempatkan pada jendela bidik dan gambar mini klip terbaru; pada layar Tahan, pilihan durasi replay ditampilkan dalam kondisi Pro.",
+    "realEyebrow": "Rekaman layar tanpa edit",
+    "realH3": "Aplikasi aslinya, dari awal hingga akhir.",
+    "realBody": "Buffer terisi, SIMPAN mempertahankan 15 detik terakhir, perekaman berlanjut, BERHENTI menyimpan klip 0:19, lalu klip dibuka dari Klip. Direkam pada 17 November 2026 pada versi aplikasi sebelumnya; hanya dipangkas dan dipotong mengikuti layar.",
+    "realPlay": "Putar rekaman",
+    "realPause": "Jeda rekaman",
+    "realAria": "Rekaman layar tanpa edit dari MomentBack: replay terisi, SIMPAN ditekan, perekaman berlanjut, BERHENTI, klip tersimpan 0:19, klip muncul di Klip dan diputar."
+  },
+  "moments": {
+    "eyebrow": "Momen",
+    "h2": "Berlalu sebelum ada yang sempat bilang “lihat”.",
+    "items": [
+      {
+        "title": "Langkah pertama",
+        "body": "Tidak pernah diumumkan dulu. Biarkan kamera terbuka dan putuskan sesudahnya.",
+        "alt": "Kaki telanjang balita yang sedang melangkah di antara tangan terbuka orang dewasa di atas lantai kayu."
+      },
+      {
+        "title": "Lompatan itu",
+        "body": "Pot bunga jatuh sekali. Lucunya juga hanya sekali.",
+        "alt": "Seekor kucing oranye yang sedang melompat dari ambang jendela saat pot tanaman mulai miring."
+      },
+      {
+        "title": "Gol itu",
+        "body": "Tendangan yang akhirnya masuk.",
+        "alt": "Sepatu kets seorang anak sesaat setelah menendang bola di halaman belakang."
+      },
+      {
+        "title": "Tarikan pancing",
+        "body": "Pelampung tenggelam tepat saat Anda menuang kopi.",
+        "alt": "Riak air menyebar di danau dekat dermaga tempat ikan baru saja melompat, dengan joran melengkung di dudukannya."
+      }
+    ],
+    "fig": "Ilustrasi buatan, bukan rekaman dari aplikasi."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "Kisah Ikan",
+    "body": "Ikan bass terbesar seumur hidup Daniel melompat, sementara Ben malah merekam sepatunya sendiri. Sabtu berikutnya, sudah ada ponsel di atas tripod.",
+    "meta": "Episode 1 · komedi animasi · dalam produksi · tokoh fiktif",
+    "watch": "Trailer segera hadir"
+  },
+  "privacy": {
+    "eyebrow": "Privasi",
+    "h2": "Tulisan kecil, kami tulis besar.",
+    "zeros": [
+      "akun",
+      "iklan",
+      "unggahan"
+    ],
+    "items": [
+      {
+        "title": "Tidak ada yang disimpan sampai Anda mengetuk SIMPAN.",
+        "body": "Detik yang ditahan tersimpan di ruang privat aplikasi, terus ditimpa secara bergantian, dan dibuang saat perekaman dihentikan."
+      },
+      {
+        "title": "Tanpa akun, tanpa iklan, tanpa analitik.",
+        "body": "Tanpa login, tanpa profil, dan tanpa server MomentBack. Google Play menangani pembelian Pro opsional."
+      },
+      {
+        "title": "Video Anda tetap di ponsel Anda.",
+        "body": "SIMPAN menulis satu file MP4 ke Movies/MomentBack. Tidak ada yang diunggah; klip hanya keluar dari ponsel saat Anda membagikannya."
+      },
+      {
+        "title": "Mikrofon bersifat opsional.",
+        "body": "Matikan perekaman suara dan mikrofon tidak akan pernah dibuka."
+      }
+    ],
+    "policyLink": "Baca kebijakan privasi lengkap"
+  },
+  "price": {
+    "eyebrow": "Harga",
+    "h3": "Gratis untuk memulai. Pro cukup sekali.",
+    "freeTitle": "Gratis",
+    "freeBody": "Replay 15 detik dan 30 detik pada 720p atau 1080p.",
+    "proTitle": "Pro, pembelian sekali bayar",
+    "proBody": "Replay 60 detik dan 120 detik; 1080p60 dan 4K30 pada kamera yang mendukungnya. Tanpa langganan.",
+    "note": "Google Play menampilkan harga Pro untuk negara Anda."
+  },
+  "spec": [
+    {
+      "label": "Durasi replay",
+      "value": "15 dtk dan 30 dtk gratis · 60 dtk dan 120 dtk dengan Pro"
+    },
+    {
+      "label": "Video",
+      "value": "720p30 Efisien · 1080p30 Standar"
+    },
+    {
+      "label": "Kualitas Pro",
+      "value": "1080p60 dan 4K30, hanya pada kamera yang mendukung"
+    },
+    {
+      "label": "Suara",
+      "value": "Aktif atau mati · mati berarti mikrofon sama sekali tidak digunakan"
+    },
+    {
+      "label": "Kamera",
+      "value": "Depan dan belakang · ketuk untuk fokus · cubit untuk zoom"
+    },
+    {
+      "label": "Simpan Cepat",
+      "value": "Langsung dari notifikasi, tanpa membuka aplikasi"
+    },
+    {
+      "label": "Persyaratan",
+      "value": "Android 10 atau lebih baru · ponsel · potret"
+    },
+    {
+      "label": "Bahasa",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Pertanyaan",
+    "h2": "Jawaban langsung.",
+    "items": [
+      {
+        "q": "Apakah kamera harus sudah terbuka?",
+        "a": "Ya. MomentBack hanya bisa menyimpan apa yang telah dilihat kamera sejak Anda membukanya, hingga batas durasi replay Anda. Aplikasi tidak bisa menyimpan kejadian sebelum itu."
+      },
+      {
+        "q": "Apakah aplikasi terus menyimpan ke Galeri saya?",
+        "a": "Tidak. Detik-detik terakhir ditahan di ruang privat aplikasi dan terus ditimpa. Video baru muncul di Galeri Anda saat Anda mengetuk SIMPAN."
+      },
+      {
+        "q": "Apa yang terjadi setelah saya mengetuk SIMPAN?",
+        "a": "Detik yang ditahan tetap disimpan dan perekaman berlanjut hingga Anda mengetuk BERHENTI. Anda mendapat satu file MP4 di Movies/MomentBack."
+      },
+      {
+        "q": "Apakah saya perlu internet atau akun?",
+        "a": "Tidak perlu akun, selamanya. Semuanya berjalan offline. Hanya pembelian atau pemulihan Pro yang memakai Google Play."
+      },
+      {
+        "q": "Apakah memakai baterai?",
+        "a": "Ya. Kamera dan encoder video berjalan selama perekaman siaga, dan ponsel bisa terasa hangat. Hentikan jika sudah selesai."
+      },
+      {
+        "q": "Apa yang dibuka oleh Pro?",
+        "a": "Replay 60 detik dan 120 detik, serta 1080p60 dan 4K30 pada kamera yang mendukungnya. Pembelian sekali bayar tanpa langganan."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Biarkan kamera terbuka.",
+    "h2Em": "Putuskan sesudahnya.",
+    "meta": "Gratis · Android 10 atau lebih baru",
+    "imgAlt": "Sebuah ponsel di tripod kecil di atas batu berlumut di tepi sungai, diarahkan ke dahan tempat burung raja udang menunggu."
+  },
+  "footer": {
+    "byline": "oleh Sarper Studios",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "trademark": "Google Play dan logo Google Play adalah merek dagang dari Google LLC."
+  }
+}

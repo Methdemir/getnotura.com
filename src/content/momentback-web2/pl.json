@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Kamera replay Android | Zapisz ostatnie 30 s",
+    "description": "Kamera natychmiastowego replayu na Androida. Gdy jest otwarta, przechowuje ostatnie 30 sekund – naciśnij ZAPISZ już po fakcie. Za darmo; Pro to jednorazowy zakup.",
+    "ogAlt": "MomentBack – Kamera natychmiastowego replayu na Androida"
+  },
+  "nav": {
+    "label": "Sekcje",
+    "how": "Jak to działa",
+    "moments": "Chwile",
+    "miller": "The Miller Moments",
+    "privacy": "Prywatność",
+    "faq": "Pytania",
+    "getApp": "Pobierz aplikację",
+    "language": "Język",
+    "skip": "Przejdź do treści głównej",
+    "home": "Strona główna MomentBack",
+    "suggest": {
+      "text": "Ta strona jest dostępna także po polsku.",
+      "go": "Zobacz po polsku",
+      "close": "Zamknij"
+    }
+  },
+  "hero": {
+    "eyebrow": "Kamera natychmiastowego replayu na Androida",
+    "h1": "Niektóre chwile zdarzają się tylko",
+    "h1Em": "raz.",
+    "lede": "Zapisz ostatnie 30 sekund. Już po fakcie.",
+    "subShort": "Miej kamerę otwartą: zawsze przechowuje ostatnie 30 sekund.",
+    "subA": "Gdy kamera jest otwarta, MomentBack przechowuje ostatnie 30 sekund na Twoim telefonie.",
+    "subB": "Dotknij ZAPISZ, gdy coś się wydarzy",
+    "subC": ", a klip zacznie się już przed tą chwilą.",
+    "hint": "Obserwuj rzekę. Dotknij ZAPISZ, gdy zimorodek zanurkuje.",
+    "meta": "Za darmo · Pro to jednorazowy zakup · Android 10 lub nowszy",
+    "badgeAlt": "Pobierz z Google Play",
+    "sceneLabel": "Ilustrowana scena nad rzeką, w której zimorodek nurkuje po rybę. Demo na stronie.",
+    "frameAlt": "Zimorodek siedzący na omszałej gałęzi nad spokojną rzeką o świcie.",
+    "sceneNote": "Scena ilustrowana · demo na stronie, 5× szybciej",
+    "restart": "↺ Zacznij od nowa",
+    "save": "ZAPISZ",
+    "stop": "ZATRZYMAJ"
+  },
+  "demo": {
+    "holding": "BUFOR {t} / 0:30",
+    "ready": "GOTOWE · 30 s",
+    "clip": "KLIP {t}",
+    "playback": "ODTWARZANIE {a} / {b}",
+    "saved": "ZAPISANO · {t}",
+    "idle": "Ostatnie 30 sekund jest przechowywane w telefonie i stale nadpisywane. Nic nie zapisuje się, dopóki nie dotkniesz ZAPISZ; potem nagrywanie trwa aż do ZATRZYMAJ.",
+    "savedEarly": "Zapisano przed nurkowaniem. Można zachować tylko to, co jest w buforze: ostatnie {n} s. Nagrywanie trwa. Dotknij ZATRZYMAJ, gdy wystarczy.",
+    "savedAfter": "Zapisano po chwili. Ostatnie {n} s zostaje zachowane, a nagrywanie trwa. Dotknij ZATRZYMAJ, gdy wystarczy.",
+    "stopped": "Zatrzymano. Odtwarzanie Twojego klipu od początku.",
+    "finishHas": "Zapisano: jeden film {len}, od {from} do {to}. Zaczyna się {n} s przed dotknięciem ZAPISZ, więc nurkowanie, na które udało się zareagować, jest w środku.",
+    "finishNot": "Zapisano: jeden film {len}, od {from} do {to}. Zaczyna się {n} s przed dotknięciem ZAPISZ. Tym razem nurkowania nie ma w nagraniu.",
+    "passed": "Zimorodek przyleciał i odleciał, a nic nie zostało zapisane: przechowywane sekundy po prostu się nadpisały. Obejrzyj ponownie i dotknij ZAPISZ po nurkowaniu.",
+    "reduced": "Zimorodek właśnie złapał rybę, a 30 sekund sprzed tej chwili nadal jest w buforze. Dotknij ZAPISZ."
+  },
+  "how": {
+    "h2": "Kamera już to przechowywała.",
+    "again": "Obejrzyj scenę ponownie",
+    "held": "w buforze",
+    "recording": "nagrywanie",
+    "earlier": "← wcześniej",
+    "later": "później →",
+    "legendHeld": "W buforze: ostatnie 30 sekund, na telefonie",
+    "legendRec": "Po ZAPISZ: nagrywanie aż do ZATRZYMAJ",
+    "legendOne": "Razem: jeden plik MP4",
+    "note": "Przyspieszona scena ilustrowana na tej stronie. W aplikacji wybierasz 15 lub 30 sekund (60 lub 120 w Pro), a nic nie zapisuje się, dopóki nie dotkniesz ZAPISZ.",
+    "stripAlts": [
+      "Na gałęzi nad rzeką.",
+      "Nurkowanie.",
+      "Pod wodą.",
+      "Wynurzenie z rybą.",
+      "Powrót na gałąź.",
+      "Znowu na gałęzi z rybą."
+    ]
+  },
+  "flow": {
+    "h2": "Trzy ekrany. Jeden film.",
+    "intro": "Prawdziwa aplikacja, w kolejności, w jakiej z niej korzystasz. Bez edytora, bez przycinania osi czasu, bez konta.",
+    "steps": [
+      {
+        "title": "Przechowuj",
+        "body": "GOTOWE · 30 s: ostatnie 30 sekund jest przechowywane w telefonie. Nic nie trafia do Twojej Galerii.",
+        "alt": "Ekran kamery MomentBack ze statusem GOTOWE · 30 s, opcjami długości replayu 15 s 30 s 60 s 120 s oraz pomarańczowym przyciskiem ZAPISZ, w wizjerze zimorodek na gałęzi."
+      },
+      {
+        "title": "Zapisz",
+        "body": "„Ostatnie 30 sekund zachowane · Nagrywanie trwa”. Okrągły przycisk to ZATRZYMAJ.",
+        "alt": "Po ZAPISZ: KLIP 0:32, baner Ostatnie 30 sekund zachowane · Nagrywanie trwa i okrągły przycisk ZATRZYMAJ, w wizjerze zimorodek łapiący rybę."
+      },
+      {
+        "title": "Zachowaj",
+        "body": "Jeden plik MP4 w Movies/MomentBack, widoczny w sekcji Klipy. Obejrzyj, udostępnij lub usuń.",
+        "alt": "Panel Klipy: najnowszy klip pokazuje zimorodka wraz z datą, rozmiarem, długością oraz opcjami udostępniania i usuwania."
+      }
+    ],
+    "prov": "Interfejs przechwycony z MomentBack na Galaxy M21. Ilustrowaną scenę z zimorodkiem wstawiono w wizjer oraz miniaturę najnowszego klipu; na ekranie Przechowuj długości replayu pokazano w wariancie Pro.",
+    "realEyebrow": "Nieedytowane nagranie ekranu",
+    "realH3": "Prawdziwa aplikacja, od początku do końca.",
+    "realBody": "Bufor się wypełnia, ZAPISZ zachowuje ostatnie 15 sekund, nagrywanie trwa dalej, ZATRZYMAJ zapisuje klip 0:19, który otwiera się z sekcji Klipy. Nagrane 17 listopada 2026 roku na wcześniejszej wersji aplikacji; wyłącznie przycięte na końcach i skadrowane do ekranu.",
+    "realPlay": "Odtwórz nagranie",
+    "realPause": "Wstrzymaj nagranie",
+    "realAria": "Nieedytowane nagranie ekranu MomentBack: bufor replayu się wypełnia, dotknięcie ZAPISZ, nagrywanie trwa, ZATRZYMAJ, zapisany klip 0:19 pojawia się w sekcji Klipy i uruchamia odtwarzanie."
+  },
+  "moments": {
+    "eyebrow": "Chwile",
+    "h2": "Mija, zanim ktoś zdąży powiedzieć „patrz”.",
+    "items": [
+      {
+        "title": "Pierwsze kroki",
+        "body": "Nikt ich nie zapowiada. Miej kamerę gotową i zdecyduj później.",
+        "alt": "Bose stopy malucha w połowie kroku między otwartymi dłońmi dorosłego na drewnianej podłodze."
+      },
+      {
+        "title": "Ten skok",
+        "body": "Doniczka spada raz. Śmieszy dokładnie raz.",
+        "alt": "Rudy kot w locie z parapetu, gdy doniczka zaczyna się przechylać."
+      },
+      {
+        "title": "Gol",
+        "body": "Strzał, który wreszcie wpada.",
+        "alt": "Trampki dziecka tuż po kopnięciu piłki w ogrodzie."
+      },
+      {
+        "title": "Branie",
+        "body": "Spławik zniknął pod wodą podczas nalewania kawy.",
+        "alt": "Kręgi rozchodzące się na jeziorze obok pomostu, gdzie właśnie wyskoczyła ryba, wędka wygięta w uchwycie."
+      }
+    ],
+    "fig": "Wygenerowane ilustracje, nie nagrania z aplikacji."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "Historia o rybie",
+    "body": "Daniel ma na haku okonia życia, ryba wyskakuje, a Ben filmuje własne buty. W następną sobotę na statywie stoi już telefon.",
+    "meta": "Odcinek 1 · komedia animowana · w produkcji · postacie fikcyjne",
+    "watch": "Zwiastun wkrótce"
+  },
+  "privacy": {
+    "eyebrow": "Prywatność",
+    "h2": "Mały druk, dużym drukiem.",
+    "zeros": [
+      "kont",
+      "reklam",
+      "wysyłania"
+    ],
+    "items": [
+      {
+        "title": "Nic nie zapisuje się, dopóki nie dotkniesz ZAPISZ.",
+        "body": "Przechowywane sekundy pozostają w prywatnej pamięci aplikacji, są stale nadpisywane i usuwane po zatrzymaniu nagrywania."
+      },
+      {
+        "title": "Bez konta, bez reklam, bez analityki.",
+        "body": "Bez logowania, bez profilu i bez serwera MomentBack. Opcjonalny zakup Pro obsługuje Google Play."
+      },
+      {
+        "title": "Twoje filmy zostają na Twoim telefonie.",
+        "body": "ZAPISZ zapisuje jeden plik MP4 w Movies/MomentBack. Nic nie jest nigdzie wysyłane; klip opuszcza telefon tylko wtedy, gdy go udostępnisz."
+      },
+      {
+        "title": "Mikrofon jest opcjonalny.",
+        "body": "Wyłącz nagrywanie dźwięku, a mikrofon w ogóle nie zostanie uruchomiony."
+      }
+    ],
+    "policyLink": "Przeczytaj pełną politykę prywatności"
+  },
+  "price": {
+    "eyebrow": "Cena",
+    "h3": "Darmowy start. Pro tylko raz.",
+    "freeTitle": "Za darmo",
+    "freeBody": "Replay 15 s i 30 s w 720p lub 1080p.",
+    "proTitle": "Pro, jednorazowy zakup",
+    "proBody": "Replay 60 s i 120 s; 1080p60 i 4K30 na obsługiwanych aparatach. Bez subskrypcji.",
+    "note": "Google Play pokazuje cenę Pro dla Twojego kraju."
+  },
+  "spec": [
+    {
+      "label": "Długość replayu",
+      "value": "15 s i 30 s za darmo · 60 s i 120 s z Pro"
+    },
+    {
+      "label": "Wideo",
+      "value": "720p30 Wydajne · 1080p30 Standard"
+    },
+    {
+      "label": "Jakość Pro",
+      "value": "1080p60 i 4K30, tylko na obsługiwanych aparatach"
+    },
+    {
+      "label": "Dźwięk",
+      "value": "Włączony lub wyłączony · wyłączony oznacza brak dostępu do mikrofonu"
+    },
+    {
+      "label": "Aparat",
+      "value": "Przedni i tylny · dotknij, aby ustawić ostrość · gest szczypania do zoomu"
+    },
+    {
+      "label": "Szybki zapis",
+      "value": "Prosto z powiadomienia, bez otwierania aplikacji"
+    },
+    {
+      "label": "Wymagania",
+      "value": "Android 10 lub nowszy · telefon · pionowo"
+    },
+    {
+      "label": "Języki",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Pytania",
+    "h2": "Proste odpowiedzi.",
+    "items": [
+      {
+        "q": "Czy kamera musi być już otwarta?",
+        "a": "Tak. MomentBack może zachować tylko to, co aparat widział od momentu jego otwarcia, maksymalnie do wybranej długości replayu. Nie zapisze niczego sprzed tego czasu."
+      },
+      {
+        "q": "Czy aplikacja cały czas zapisuje filmy w mojej Galerii?",
+        "a": "Nie. Ostatnie sekundy są przechowywane w prywatnej pamięci aplikacji i nadpisywane. Film pojawia się w Twojej Galerii dopiero wtedy, gdy dotkniesz ZAPISZ."
+      },
+      {
+        "q": "Co dzieje się po dotknięciu ZAPISZ?",
+        "a": "Przechowywane sekundy zostają zachowane, a nagrywanie trwa dalej, dopóki nie dotkniesz ZATRZYMAJ. Otrzymujesz jeden plik MP4 w Movies/MomentBack."
+      },
+      {
+        "q": "Czy potrzebuję internetu lub konta?",
+        "a": "Nigdy nie potrzeba konta. Wszystko działa offline. Tylko zakup lub przywracanie Pro korzysta z Google Play."
+      },
+      {
+        "q": "Czy to zużywa baterię?",
+        "a": "Tak. Aparat i koder wideo pracują, gdy kamera jest gotowa do zapisu, a telefon może się nagrzewać. Zatrzymaj nagrywanie, gdy skończysz."
+      },
+      {
+        "q": "Co odblokowuje Pro?",
+        "a": "Replay 60 s i 120 s oraz 1080p60 i 4K30 na obsługiwanych aparatach. To jednorazowy zakup bez subskrypcji."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Miej kamerę otwartą.",
+    "h2Em": "Zdecyduj później.",
+    "meta": "Za darmo · Android 10 lub nowszy",
+    "imgAlt": "Telefon na małym statywie stojącym na omszałym kamieniu nad rzeką, wycelowany w gałąź, na której czeka zimorodek."
+  },
+  "footer": {
+    "byline": "od Sarper Studios",
+    "privacy": "Prywatność",
+    "terms": "Warunki",
+    "trademark": "Google Play i logo Google Play są znakami towarowymi firmy Google LLC."
+  }
+}

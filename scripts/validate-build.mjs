@@ -1,4 +1,4 @@
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import { constants } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -55,7 +55,11 @@ const files = await walk(dist);
 const isTracker = (file) => file.startsWith(path.join(dist, "takip") + path.sep);
 // HMM Garaj customer quote approval: unlisted, noindex, one scoped script (checked below).
 const isQuote = (file) => file.startsWith(path.join(dist, "hmm", "onay") + path.sep);
-const scriptFiles = files.filter((file) => file.endsWith(".js") && !isTracker(file) && !isQuote(file));
+// MomentBack home: one scoped demo script (the interactive replay), checked below.
+const momentBackReplayScript = path.join(dist, "momentback", "replay.js");
+const scriptFiles = files.filter(
+  (file) => file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript,
+);
 if (scriptFiles.length) {
   throw new Error(`W1 client JavaScript budget exceeded: ${scriptFiles.join(", ")}`);
 }
@@ -68,10 +72,10 @@ const jsonLdBlocks = [
   ...inspectableText.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
 ];
 for (const [, json] of jsonLdBlocks) JSON.parse(json);
-const clientText = inspectableText.replace(
-  /<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,
-  "",
-);
+const momentBackReplayTag = '<script src="/momentback/replay.js" defer></script>';
+const clientText = inspectableText
+  .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
+  .replaceAll(momentBackReplayTag, "");
 const bannedOutput = [
   /<script\b/i,
   /google-analytics/i,
@@ -85,6 +89,24 @@ for (const pattern of bannedOutput) {
   if (pattern.test(clientText)) {
     throw new Error(`Forbidden client output matched ${pattern}.`);
   }
+}
+
+// The one allowed MomentBack script is held to the page's own promise: no network, no storage, no camera,
+// no trackers, no dynamic code, and a small size budget.
+if (await exists(momentBackReplayScript)) {
+  // The one storage use allowed: the visitor's language choice under the single key "mb-lang".
+  const replaySource = (await readFile(momentBackReplayScript, "utf8"))
+    .replaceAll('localStorage.getItem("mb-lang")', "").replace(/localStorage\.setItem\("mb-lang", \w+\)/g, "");
+  const replayBanned = [
+    ...bannedOutput.slice(1),
+    /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /\bimport\s*\(/, /importScripts/,
+    /https?:\/\//, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /getUserMedia/, /mediaDevices/,
+    /\beval\s*\(/, /new\s+Function/, /navigator\.geolocation/, /serviceWorker/,
+  ];
+  for (const pattern of replayBanned) {
+    if (pattern.test(replaySource)) throw new Error(`momentback/replay.js matched forbidden ${pattern}.`);
+  }
+  if ((await stat(momentBackReplayScript)).size > 14 * 1024) throw new Error("momentback/replay.js is over its 14 KB budget.");
 }
 
 /**
@@ -495,6 +517,105 @@ for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !
   }
 }
 if (canonicalSet.size !== sitemapPaths.size || sitemapPaths.size !== sitemapLocs.length) throw new Error("Sitemap must list each public canonical exactly once.");
+/**
+ * MomentBack Web 2.0: the home page in 11 locales, each lang-correct, self-canonical, indexable, one h1,
+ * a complete reciprocal hreflang set (11 + x-default), listed in the sitemap, a share image, valid JSON-LD,
+ * and the only page family allowed to load /momentback/replay.js.
+ */
+const momentBackGlossary = JSON.parse(await readFile(path.join(root, "docs/momentback-web2/app-glossary.json"), "utf8"));
+const momentBackCopy = Object.fromEntries(
+  await Promise.all(["en", "es", "fr", "pt-BR", "id", "de", "ja", "tr", "ko", "it", "pl"].map(async (lang) => [
+    lang, JSON.parse(await readFile(path.join(root, `src/content/momentback-web2/${lang}.json`), "utf8")),
+  ])),
+);
+const momentBackHomes = [
+  ["/momentback/", "en"], ["/momentback/es/", "es"], ["/momentback/fr/", "fr"], ["/momentback/pt-br/", "pt-BR"],
+  ["/momentback/id/", "id"], ["/momentback/de/", "de"], ["/momentback/ja/", "ja"], ["/momentback/tr/", "tr"],
+  ["/momentback/ko/", "ko"], ["/momentback/it/", "it"], ["/momentback/pl/", "pl"],
+];
+const momentBackHomeExpected = new Map([
+  ...momentBackHomes.map(([homePath, lang]) => [lang, absolute(homePath)]),
+  ["x-default", absolute("/momentback/")],
+]);
+for (const [homePath, lang] of momentBackHomes) {
+  const html = await singlePage(homePath, lang);
+  const alternates = new Map(linkTags(html, "alternate").map((tag) => [getAttribute(tag, "hreflang"), getAttribute(tag, "href")]));
+  if (alternates.size !== momentBackHomeExpected.size) throw new Error(`Incomplete hreflang set for ${homePath}.`);
+  for (const [hreflang, href] of momentBackHomeExpected) {
+    if (alternates.get(hreflang) !== href) throw new Error(`Invalid ${hreflang} alternate on ${homePath}.`);
+  }
+  if (!sitemapPaths.has(homePath)) throw new Error(`MomentBack home missing from sitemap: ${homePath}`);
+  if (!/<meta\b[^>]*property="og:image"[^>]*content="https:\/\/sarperstudios\.com\/momentback\/web2\/og-image\.jpg"/i.test(html)) {
+    throw new Error(`${homePath} must carry the MomentBack share image.`);
+  }
+  if (!html.includes(momentBackReplayTag)) throw new Error(`${homePath} must load the replay demo script.`);
+  if (!/"@type":"SoftwareApplication"/.test(html)) throw new Error(`${homePath} must carry SoftwareApplication JSON-LD.`);
+  checkMomentBackHomeContent(homePath, lang, html);
+}
+
+/**
+ * Content regression checks for the Web 2.0 home pages (replacing the old byte-for-byte page hashes as the
+ * semantic layer; EN and TR are additionally hash-pinned in studio-baseline-hashes.json).
+ * The page must say what the copy file says, use the app's own button words, keep the demo controls,
+ * the no-JS fallback, the real brand mark, the policy links and the one store listing.
+ */
+function checkMomentBackHomeContent(homePath, lang, html) {
+  const fail = (msg) => { throw new Error(`MomentBack ${homePath}: ${msg}`); };
+  const copy = momentBackCopy[lang];
+  const app = momentBackGlossary[lang === "pt-BR" ? "pt_BR" : lang];
+  if (!copy || !app) fail("missing copy or glossary entry");
+  const text = (fragment) => fragment.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/­/g, "").replace(/\s+/g, " ").trim();
+  const byId = (id) => { const m = html.match(new RegExp(`<([a-z0-9]+)\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)</\\1>`, "i")); return m ? { tag: m[0], inner: m[2] } : null; };
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  if (!h1 || !text(h1[1]).includes(copy.hero.h1) || !text(h1[1]).includes(copy.hero.h1Em)) fail("h1 differs from the copy file");
+  for (const id of ["scene", "bsave", "bstop", "again", "restart", "status", "strip", "hud", "ruler", "win", "recw", "recvid", "playrec"]) {
+    if (!new RegExp(`\\bid="${id}"`).test(html)) fail(`demo element #${id} is missing`);
+  }
+  if (text(byId("bsave")?.inner ?? "") !== app.actionSave) fail(`SAVE button must read the app word "${app.actionSave}"`);
+  if (text(byId("bstop")?.inner ?? "") !== app.actionStop) fail(`STOP button must read the app word "${app.actionStop}"`);
+  if (!/\bid="status"[^>]*aria-live="polite"|aria-live="polite"[^>]*\bid="status"/.test(html)) fail("demo status must be an aria-live region");
+  const msgs = html.match(/\bdata-msgs="([^"]*)"/);
+  if (!msgs) fail("scene has no data-msgs");
+  const parsedMsgs = JSON.parse(msgs[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"));
+  for (const key of ["holding", "ready", "clip", "playback", "saved", "savedEarly", "savedAfter", "stopped", "finishHas", "finishNot", "passed", "idle", "reduced", "playLabel", "pauseLabel"]) {
+    if (!parsedMsgs[key]) fail(`demo message "${key}" is missing`);
+  }
+  const subShort = html.match(/<p class="sub-short">([\s\S]*?)<\/p>/);
+  if (!subShort || text(subShort[1]) !== copy.hero.subShort) fail("the compact camera-open sentence is missing");
+  if (!/<img\b[^>]*data-f="1"[^>]*\bsrc="\/momentback\/web2\/kf\//.test(html)) fail("first scene frame must have a real src for the no-JS fallback");
+  if (!/<video\b[^>]*\bid="recvid"[^>]*\bcontrols\b/.test(html)) fail("the real recording must keep native controls for visitors without JavaScript");
+  if (/class="watch"[^>]*>\s*<i\b/.test(html)) fail("the Miller trailer note must not look like a play button");
+  if (/href="[^"]*\/(?:guides?|rehber)\b/i.test(html)) fail("unpublished guide links must not be shown");
+  if (!html.includes('<link rel="icon" type="image/svg+xml" href="/momentback/mark.svg">')) fail("favicon must be the MomentBack mark");
+  if (!/<a class="brand"[^>]*>\s*<svg[^>]*>[\s\S]*?M6\.6 5\.566A8\.4 8\.4 0 1 0 17\.4 5\.566/.test(html)) fail("header must use the real app mark geometry");
+  const policy = lang === "tr" ? "/momentback/tr/" : "/momentback/";
+  for (const page of ["privacy", "terms"]) {
+    if (!html.includes(`href="${policy}${page}/"`)) fail(`missing ${page} link to ${policy}${page}/`);
+  }
+  if (!html.includes('href="mailto:support@sarperstudios.com"')) fail("missing support address");
+  // Language suggestion: hidden without JavaScript, kept out of search snippets, offers every locale's real home URL.
+  const lsug = html.match(/<aside class="lsug" id="lsug"([^>]*)>/);
+  if (!lsug || !/\shidden(\s|=|$)/.test(lsug[1]) || !/data-nosnippet/.test(lsug[1])) fail("language suggestion must be hidden by default and data-nosnippet");
+  if (!new RegExp(`data-current="${lang}"`).test(lsug[1])) fail("language suggestion has the wrong current locale");
+  const suggest = JSON.parse((lsug[1].match(/data-suggest="([^"]*)"/) || [, "{}"])[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"));
+  for (const [code, home] of momentBackHomes.map(([h, l]) => [l, h])) {
+    const entry = suggest[code];
+    if (!entry || entry.href !== home || !entry.text || !entry.go || !entry.close) fail(`language suggestion entry for ${code} is missing or points elsewhere`);
+  }
+  if (/http-equiv="refresh"/i.test(html)) fail("no redirects on MomentBack home pages");
+  const play = [...html.matchAll(/href="(https:\/\/play\.google\.com\/[^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
+  if (play.length < 2 || play.some((url) => url !== "https://play.google.com/store/apps/details?id=com.sarperstudios.momentback")) fail("Play links must all point at the MomentBack listing");
+}
+if (!(await exists(path.join(dist, "momentback", "web2", "og-image.jpg")))) throw new Error("Missing MomentBack share image.");
+for (const file of files.filter((f) => f.endsWith(".html"))) {
+  const relativePath = "/" + path.relative(dist, file).replaceAll(path.sep, "/").replace(/index\.html$/, "");
+  const isMomentBackHome = momentBackHomes.some(([homePath]) => homePath === relativePath);
+  if (!isMomentBackHome && (await readFile(file, "utf8")).includes("/momentback/replay.js")) {
+    throw new Error(`Only MomentBack home pages may load replay.js: ${relativePath}`);
+  }
+}
+console.log(`MomentBack Web 2.0: ${momentBackHomes.length} localized home pages, reciprocal hreflang, sitemap, share image, JSON-LD and the scoped replay script verified.`);
+
 const baseline = JSON.parse(await readFile(path.join(root, "docs/seo-domain-split/studio-baseline-hashes.json"), "utf8"));
 for (const [relative, hash] of Object.entries(baseline.hashes)) {
   const actual = createHash("sha256").update(await readFile(path.join(dist, relative))).digest("hex");

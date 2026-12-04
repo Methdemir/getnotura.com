@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Android için Geri Kayıt Kamerası | Son 30 Saniye",
+    "description": "Android için anlık geri kayıt kamerası. Kamera açıkken son 30 saniyeyi tutar; bir şey olduktan sonra KAYDET’e basarsınız. Ücretsiz; Pro tek seferlik satın alma.",
+    "ogAlt": "MomentBack – Android için anlık geri kayıt kamerası"
+  },
+  "nav": {
+    "label": "Bölümler",
+    "how": "Nasıl çalışır",
+    "moments": "Anlar",
+    "miller": "The Miller Moments",
+    "privacy": "Gizlilik",
+    "faq": "SSS",
+    "getApp": "Uygulamayı indir",
+    "language": "Dil",
+    "skip": "Ana içeriğe geç",
+    "home": "MomentBack ana sayfa",
+    "suggest": {
+      "text": "Bu sayfanın Türkçesi de var.",
+      "go": "Türkçe görüntüle",
+      "close": "Kapat"
+    }
+  },
+  "hero": {
+    "eyebrow": "Android için anlık geri kayıt kamerası",
+    "h1": "Bazı anlar yalnızca",
+    "h1Em": "bir kez olur.",
+    "lede": "Son 30 saniyeyi kaydedin. Olduktan sonra.",
+    "subShort": "Kamerayı açık tutun: son 30 saniye her zaman elinizde.",
+    "subA": "Kamera açıkken MomentBack son 30 saniyeyi telefonunuzda tutar.",
+    "subB": "Bir şey olduğunda KAYDET’e basın",
+    "subC": "; klip o andan önce başlamış olur.",
+    "hint": "Nehri izleyin. Yalıçapkını daldıktan sonra KAYDET’e basın.",
+    "meta": "Ücretsiz · Pro tek seferlik satın alma · Android 10 ve üzeri",
+    "badgeAlt": "Google Play’den alın",
+    "sceneLabel": "Bir yalıçapkınının balık için daldığı çizim nehir sahnesi. Web sitesi demosu.",
+    "frameAlt": "Şafakta sakin bir nehrin üzerinde, yosunlu bir dalda duran yalıçapkını.",
+    "sceneNote": "Çizim sahnesi · site demosu, 5× hızlı",
+    "restart": "↺ Baştan başlat",
+    "save": "KAYDET",
+    "stop": "DURDUR"
+  },
+  "demo": {
+    "holding": "TUTULUYOR {t} / 0:30",
+    "ready": "HAZIR · 30 sn",
+    "clip": "KLİP {t}",
+    "playback": "OYNATILIYOR {a} / {b}",
+    "saved": "KAYDEDİLDİ · {t}",
+    "idle": "Son 30 saniye telefonda tutulur ve sürekli yenilenir. KAYDET’e basana kadar hiçbir şey kaydedilmez; KAYDET’ten sonra kayıt DURDUR’a kadar sürer.",
+    "savedEarly": "Dalıştan önce kaydedildi. Yalnızca tutulan kısım saklanabilir: son {n} saniye. Kayıt sürüyor. Yeterli olunca DURDUR’a basın.",
+    "savedAfter": "Andan sonra kaydedildi. Son {n} saniye saklandı ve kayıt sürüyor. Yeterli olunca DURDUR’a basın.",
+    "stopped": "Durduruldu. Klibiniz baştan oynatılıyor.",
+    "finishHas": "Kaydedildi: {from} ile {to} arası, {len} uzunluğunda tek video. KAYDET’e basmadan {n} saniye önce başlıyor; tepki verdiğiniz dalış içinde.",
+    "finishNot": "Kaydedildi: {from} ile {to} arası, {len} uzunluğunda tek video. KAYDET’e basmadan {n} saniye önce başlıyor. Bu kez dalış içinde değil.",
+    "passed": "Yalıçapkını gelip gitti ve hiçbir şey kaydedilmedi: tutulan saniyeler yenileriyle değişti. Tekrar izleyin ve daldıktan sonra KAYDET’e basın.",
+    "reduced": "Yalıçapkını az önce bir balık yakaladı; ondan önceki 30 saniye tutuluyor. KAYDET’e basın."
+  },
+  "how": {
+    "h2": "Kamera zaten tutuyordu.",
+    "again": "Sahneyi yeniden izle",
+    "held": "tutulan",
+    "recording": "kayıt",
+    "earlier": "← önce",
+    "later": "sonra →",
+    "legendHeld": "Tutulan: son 30 saniye, telefonda",
+    "legendRec": "KAYDET’ten sonra: DURDUR’a kadar kayıt",
+    "legendOne": "Toplam: tek MP4",
+    "note": "Bu web sitesinde hızlandırılmış bir çizim sahne. Uygulamada 15 ya da 30 saniye seçersiniz (Pro ile 60 ya da 120); KAYDET’e basana kadar hiçbir şey kaydedilmez.",
+    "stripAlts": [
+      "Nehrin üzerinde dalda.",
+      "Dalış.",
+      "Suya giriş.",
+      "Balıkla birlikte çıkış.",
+      "Dala dönüş.",
+      "Balıkla yeniden dalda."
+    ]
+  },
+  "flow": {
+    "h2": "Üç ekran. Tek video.",
+    "intro": "Gerçek uygulama, karşılaştığınız sırayla. Düzenleyici yok, kaydırılacak zaman çizelgesi yok, hesap yok.",
+    "steps": [
+      {
+        "title": "Tut",
+        "body": "HAZIR · 30 sn: son 30 saniye telefonda tutuluyor. Galerinizde henüz hiçbir şey yok.",
+        "alt": "MomentBack kamera ekranı: HAZIR · 30 sn, 15, 30, 60 ve 120 saniyelik geri kayıt süreleri ve turuncu KAYDET düğmesi; vizörde dalda bir yalıçapkını."
+      },
+      {
+        "title": "Kaydet",
+        "body": "“Son 30 saniye korundu · Çekim sürüyor.” Yuvarlak düğme ise DURDUR.",
+        "alt": "KAYDET’ten sonra: KLİP 0:32, Son 30 saniye korundu · Çekim sürüyor bildirimi ve yuvarlak DURDUR düğmesi; vizörde balık yakalayan yalıçapkını."
+      },
+      {
+        "title": "Sakla",
+        "body": "Movies/MomentBack’te tek bir MP4, Klipler’de listelenir. İzleyin, paylaşın ya da silin.",
+        "alt": "Klipler sayfası: en yeni klipte yalıçapkını; tarih, boyut, süre, paylaş ve sil."
+      }
+    ],
+    "prov": "Arayüz, Galaxy M21’deki MomentBack’ten alındı. Çizim yalıçapkını sahnesi vizöre ve en yeni klibin küçük resmine yerleştirildi; Tut ekranında geri kayıt süreleri Pro hâlinde gösteriliyor.",
+    "realEyebrow": "Düzenlenmemiş ekran kaydı",
+    "realH3": "Gerçeği, baştan sona.",
+    "realBody": "Tampon dolar, KAYDET son 15 saniyeyi saklar, kayıt sürer, DURDUR 0:19’luk bir klip kaydeder ve klip Klipler’den açılır. 17 Kasım 2026’da uygulamanın daha eski bir sürümüyle kaydedildi; yalnızca başı ve sonu kısaltıldı, ekrana göre kırpıldı.",
+    "realPlay": "Kaydı oynat",
+    "realPause": "Kaydı duraklat",
+    "realAria": "MomentBack’in düzenlenmemiş ekran kaydı: geri kayıt dolar, KAYDET’e basılır, kayıt sürer, DURDUR, Klip kaydedildi 0:19, klip Klipler’de görünür ve oynatılır."
+  },
+  "moments": {
+    "eyebrow": "Anlar",
+    "h2": "Kimse “bak!” demeden biter.",
+    "items": [
+      {
+        "title": "İlk adımlar",
+        "body": "Kimse önceden haber vermez. Kamerayı hazır tutun, sonra karar verin.",
+        "alt": "Ahşap zeminde, bir yetişkinin açık elleri arasında adım atan bir bebeğin çıplak ayakları."
+      },
+      {
+        "title": "Sıçrayış",
+        "body": "Saksı bir kez düşer. Komik olması da bir kez.",
+        "alt": "Pencere pervazından sıçrayan sarı bir kedi; bir saksı devrilmek üzere."
+      },
+      {
+        "title": "Gol",
+        "body": "Sonunda içeri giren o şut.",
+        "alt": "Arka bahçede topa vurduktan hemen sonra bir çocuğun spor ayakkabısı."
+      },
+      {
+        "title": "Vuruş",
+        "body": "Siz kahve koyarken mantar suya gömüldü.",
+        "alt": "Bir balığın az önce sıçradığı iskelenin yanında yayılan halkalar; olta tutucusunda bükülmüş."
+      }
+    ],
+    "fig": "Üretilmiş çizimler; uygulamayla çekilmiş görüntüler değildir."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "Balık Hikâyesi",
+    "body": "Daniel’in hayatının levreği suyun üstüne fırlar; Ben ise kendi ayakkabılarını çekmektedir. Sonraki cumartesi iskelede tripod üstünde bir telefon vardır.",
+    "meta": "1. bölüm · animasyon komedi · yapım aşamasında · kurgusal karakterler",
+    "watch": "Fragman yakında"
+  },
+  "privacy": {
+    "eyebrow": "Gizlilik",
+    "h2": "Ayrıntılar, büyük puntoyla.",
+    "zeros": [
+      "hesap",
+      "reklam",
+      "yükleme"
+    ],
+    "items": [
+      {
+        "title": "KAYDET’e basana kadar hiçbir şey kaydedilmez.",
+        "body": "Tutulan saniyeler uygulamanın özel depolama alanında kalır, sürekli üzerine yazılır ve çekim durunca silinir."
+      },
+      {
+        "title": "Hesap yok, reklam yok, analiz yok.",
+        "body": "Giriş yok, profil yok, MomentBack sunucusu yok. İsteğe bağlı Pro satın alımını Google Play yürütür."
+      },
+      {
+        "title": "Videolarınız telefonunuzda kalır.",
+        "body": "KAYDET, Movies/MomentBack’e tek bir MP4 yazar. Hiçbir şey yüklenmez; bir klip ancak siz paylaştığınızda telefondan çıkar."
+      },
+      {
+        "title": "Mikrofon isteğe bağlı.",
+        "body": "Sesi kaydet’i kapatın; mikrofon hiç açılmaz."
+      }
+    ],
+    "policyLink": "Gizlilik politikasının tamamını okuyun"
+  },
+  "price": {
+    "eyebrow": "Fiyat",
+    "h3": "Ücretsiz başlayın. Pro bir kez.",
+    "freeTitle": "Ücretsiz",
+    "freeBody": "720p ya da 1080p’de 15 ve 30 saniyelik geri kayıt.",
+    "proTitle": "Pro, tek seferlik satın alma",
+    "proBody": "60 ve 120 saniyelik geri kayıt; destekleyen kameralarda 1080p60 ve 4K30. Abonelik yok.",
+    "note": "Pro fiyatını ülkenize göre Google Play gösterir."
+  },
+  "spec": [
+    {
+      "label": "Geri kayıt süresi",
+      "value": "15 ve 30 sn ücretsiz · 60 ve 120 sn Pro ile"
+    },
+    {
+      "label": "Video",
+      "value": "720p30 Verimli · 1080p30 Standart"
+    },
+    {
+      "label": "Pro kalite",
+      "value": "1080p60 ve 4K30, yalnızca destekleyen kameralarda"
+    },
+    {
+      "label": "Ses",
+      "value": "Açık ya da kapalı · kapalıyken mikrofon hiç kullanılmaz"
+    },
+    {
+      "label": "Kamera",
+      "value": "Ön ve arka · dokunarak odaklama · iki parmakla yakınlaştırma"
+    },
+    {
+      "label": "Hızlı Kaydet",
+      "value": "Bildirimden, uygulamayı açmadan"
+    },
+    {
+      "label": "Gereksinim",
+      "value": "Android 10 ve üzeri · telefon · dikey"
+    },
+    {
+      "label": "Diller",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Sorular",
+    "h2": "Açık cevaplar.",
+    "items": [
+      {
+        "q": "Kameranın açık olması gerekiyor mu?",
+        "a": "Evet. MomentBack yalnızca kamerayı açtığınızdan beri gördüklerini, seçtiğiniz geri kayıt süresi kadar saklayabilir. Ondan önceki hiçbir şeyi kaydedemez."
+      },
+      {
+        "q": "Sürekli galeriye kayıt yapıyor mu?",
+        "a": "Hayır. Son saniyeler uygulamanın özel depolama alanında tutulur ve üzerine yazılır. Galerinizde video yalnızca KAYDET’e bastığınızda belirir."
+      },
+      {
+        "q": "KAYDET’e bastıktan sonra ne olur?",
+        "a": "Tutulan saniyeler saklanır ve DURDUR’a basana kadar kayıt sürer. Movies/MomentBack’te tek bir MP4 elde edersiniz."
+      },
+      {
+        "q": "İnternet ya da hesap gerekiyor mu?",
+        "a": "Hiçbir zaman hesap gerekmez. Her şey çevrimdışı çalışır. Yalnızca Pro satın alma ve geri yükleme için Google Play kullanılır."
+      },
+      {
+        "q": "Pil tüketir mi?",
+        "a": "Evet. Çekim hazırken kamera ve video kodlayıcı çalışır, telefon ısınabilir. İşiniz bitince durdurun."
+      },
+      {
+        "q": "Pro neleri açar?",
+        "a": "60 ve 120 saniyelik geri kaydı ve destekleyen kameralarda 1080p60 ile 4K30’u. Abonelik olmadan, tek seferlik satın almadır."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Kamerayı hazır tutun.",
+    "h2Em": "Sonra karar verin.",
+    "meta": "Ücretsiz · Android 10 ve üzeri",
+    "imgAlt": "Nehir kenarında yosunlu bir taşın üstünde küçük tripoda takılı, yalıçapkınının beklediği dala doğrultulmuş bir telefon."
+  },
+  "footer": {
+    "byline": "Sarper Studios’tan",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "trademark": "Google Play ve Google Play logosu Google LLC’nin ticari markalarıdır."
+  }
+}

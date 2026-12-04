@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Caméra replay Android | Les 30 dernières secondes",
+    "description": "Caméra replay instantané pour Android. Ouverte, elle garde les 30 dernières secondes pour enregistrer un moment après coup. Gratuit ; Pro en achat unique.",
+    "ogAlt": "MomentBack – Caméra replay instantané pour Android"
+  },
+  "nav": {
+    "label": "Sections",
+    "how": "Fonctionnement",
+    "moments": "Moments",
+    "miller": "The Miller Moments",
+    "privacy": "Confidentialité",
+    "faq": "Questions",
+    "getApp": "Télécharger",
+    "language": "Langue",
+    "skip": "Aller au contenu principal",
+    "home": "Accueil MomentBack",
+    "suggest": {
+      "text": "Cette page existe aussi en français.",
+      "go": "Voir en français",
+      "close": "Fermer"
+    }
+  },
+  "hero": {
+    "eyebrow": "Caméra replay instantané pour Android",
+    "h1": "Certains moments n’arrivent",
+    "h1Em": "qu’une fois.",
+    "lede": "Gardez les 30 dernières secondes. Après coup.",
+    "subShort": "Laissez la caméra ouverte : elle garde toujours les 30 dernières secondes.",
+    "subA": "Tant que la caméra est ouverte, MomentBack conserve les 30 dernières secondes sur votre téléphone.",
+    "subB": "Appuyez sur ENREGISTRER quand quelque chose arrive",
+    "subC": ", et le clip commence déjà avant.",
+    "hint": "Regardez la rivière. Touchez ENREGISTRER après le plongeon du martin-pêcheur.",
+    "meta": "Gratuit · Pro est un achat unique · Android 10 ou ultérieur",
+    "badgeAlt": "Disponible sur Google Play",
+    "sceneLabel": "Scène illustrée de rivière où un martin-pêcheur plonge pour attraper un poisson. Démo du site.",
+    "frameAlt": "Un martin-pêcheur perché sur une branche moussue au-dessus d’une rivière calme à l’aube.",
+    "sceneNote": "Scène illustrée · démo du site, 5× temps réel",
+    "restart": "↺ Recommencer",
+    "save": "ENREGISTRER",
+    "stop": "ARRÊTER"
+  },
+  "demo": {
+    "holding": "EN MÉMOIRE {t} / 0:30",
+    "ready": "PRÊT · 30 s",
+    "clip": "CLIP {t}",
+    "playback": "LECTURE {a} / {b}",
+    "saved": "ENREGISTRÉ · {t}",
+    "idle": "Les 30 dernières secondes restent sur le téléphone et sont remplacées en continu. Rien n’est enregistré tant que vous n’appuyez pas sur ENREGISTRER ; ensuite, la capture continue jusqu’à ARRÊTER.",
+    "savedEarly": "Enregistré avant le plongeon. Seules les secondes en mémoire sont conservées : les {n} dernières secondes. La capture continue. Touchez ARRÊTER quand vous avez ce qu’il vous faut.",
+    "savedAfter": "Enregistré après le moment. Les {n} dernières secondes sont conservées et la capture continue. Touchez ARRÊTER quand vous avez ce qu’il vous faut.",
+    "stopped": "Arrêté. Lecture de votre clip depuis le début.",
+    "finishHas": "Enregistré : une vidéo de {len}, de {from} à {to}. Elle commence {n} secondes avant ENREGISTRER, le plongeon y est donc bien.",
+    "finishNot": "Enregistré : une vidéo de {len}, de {from} à {to}. Elle commence {n} secondes avant ENREGISTRER. Cette fois, le plongeon n’y est pas.",
+    "passed": "Le martin-pêcheur est passé et rien n’a été enregistré : les secondes en mémoire ont simplement été remplacées. Regardez à nouveau et touchez ENREGISTRER après son plongeon.",
+    "reduced": "Le martin-pêcheur vient d’attraper un poisson, et les 30 secondes précédentes sont en mémoire. Touchez ENREGISTRER."
+  },
+  "how": {
+    "h2": "La caméra gardait déjà l’instant.",
+    "again": "Revoir la scène",
+    "held": "en mémoire",
+    "recording": "capture",
+    "earlier": "← avant",
+    "later": "après →",
+    "legendHeld": "En mémoire : les 30 dernières secondes, sur le téléphone",
+    "legendRec": "Après ENREGISTRER : capture jusqu’à ARRÊTER",
+    "legendOne": "Réunis : un seul MP4",
+    "note": "Scène illustrée accélérée sur ce site. Dans l’application, vous choisissez 15 ou 30 secondes (60 ou 120 avec Pro), et rien n’est enregistré tant que vous ne touchez pas ENREGISTRER.",
+    "stripAlts": [
+      "Perché au-dessus de la rivière.",
+      "Le plongeon.",
+      "Dans l’eau.",
+      "Sortie avec un poisson.",
+      "Retour sur la branche.",
+      "De nouveau perché avec le poisson."
+    ]
+  },
+  "flow": {
+    "h2": "Trois écrans. Une vidéo.",
+    "intro": "La vraie application, dans l’ordre où vous l’utilisez. Pas d’éditeur, pas de chronologie à découper, pas de compte.",
+    "steps": [
+      {
+        "title": "Garder",
+        "body": "PRÊT · 30 s : les 30 dernières secondes restent en mémoire sur le téléphone. Rien n’entre dans votre Galerie.",
+        "alt": "Écran caméra de MomentBack avec PRÊT · 30 s, les durées de replay 15 s 30 s 60 s 120 s et le bouton orange ENREGISTRER, un martin-pêcheur perché dans le viseur."
+      },
+      {
+        "title": "Enregistrer",
+        "body": "« Dernières 30 secondes conservées · Capture en cours ». Le bouton rond est ARRÊTER.",
+        "alt": "Après ENREGISTRER : CLIP 0:32, la bannière Dernières 30 secondes conservées · Capture en cours et le bouton rond ARRÊTER, le martin-pêcheur attrapant un poisson dans le viseur."
+      },
+      {
+        "title": "Conserver",
+        "body": "Un MP4 dans Movies/MomentBack, listé dans Clips. Regardez-le, partagez-le ou supprimez-le.",
+        "alt": "L’onglet Clips : le dernier clip montre le martin-pêcheur, avec date, taille, durée, partage et suppression."
+      }
+    ],
+    "prov": "Interface capturée depuis MomentBack sur un Galaxy M21. La scène illustrée du martin-pêcheur est intégrée dans le viseur et la vignette du dernier clip ; sur l’écran Garder, les durées de replay sont affichées en version Pro.",
+    "realEyebrow": "Capture d’écran brute",
+    "realH3": "La vraie app, du début à la fin.",
+    "realBody": "La mémoire se remplit, ENREGISTRER garde les 15 dernières secondes, la capture continue, ARRÊTER enregistre un clip de 0:19 et il s’ouvre depuis Clips. Enregistré le 17 novembre 2026 sur une version antérieure de l’app ; simplement coupé aux extrémités et recadré sur l’écran.",
+    "realPlay": "Lire la capture",
+    "realPause": "Mettre en pause",
+    "realAria": "Capture d’écran brute de MomentBack : le replay se remplit, appui sur ENREGISTRER, la capture continue, ARRÊTER, clip enregistré 0:19, le clip apparaît dans Clips et se lance."
+  },
+  "moments": {
+    "eyebrow": "Moments",
+    "h2": "Déjà fini avant que quelqu’un dise « regarde ».",
+    "items": [
+      {
+        "title": "Premiers pas",
+        "body": "Ils ne préviennent jamais. Laissez la caméra ouverte et décidez ensuite.",
+        "alt": "Les pieds nus d’un tout-petit en plein pas entre les mains ouvertes d’un adulte sur un parquet en bois."
+      },
+      {
+        "title": "Le bond",
+        "body": "Le pot tombe une fois. Drôle une seule fois.",
+        "alt": "Un chat roux en plein saut depuis un rebord de fenêtre alors qu’un pot de fleurs commence à basculer."
+      },
+      {
+        "title": "Le but",
+        "body": "La frappe qui finit par rentrer.",
+        "alt": "La basket d’un enfant juste après avoir frappé un ballon de football dans un jardin."
+      },
+      {
+        "title": "La touche",
+        "body": "Le bouchon a coulé pendant que vous serviez le café.",
+        "alt": "Des ronds dans l’eau sur un lac près d’un ponton où un poisson vient de sauter, la canne pliée dans son support."
+      }
+    ],
+    "fig": "Illustrations générées, pas des images tournées avec l’application."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "L’histoire du poisson",
+    "body": "Le black-bass de la vie de Daniel saute hors de l’eau, et Ben filme ses propres chaussures. Le samedi suivant, un téléphone est posé sur un trépied.",
+    "meta": "Épisode 1 · comédie animée · en production · personnages fictifs",
+    "watch": "Bande-annonce bientôt"
+  },
+  "privacy": {
+    "eyebrow": "Confidentialité",
+    "h2": "Les petites lignes, en grand.",
+    "zeros": [
+      "compte",
+      "publicité",
+      "envoi"
+    ],
+    "items": [
+      {
+        "title": "Rien n’est enregistré avant ENREGISTRER.",
+        "body": "Les secondes en mémoire restent dans le stockage privé de l’application, sont écrasées en continu et effacées dès que la capture s’arrête."
+      },
+      {
+        "title": "Aucun compte, aucune publicité, aucun suivi.",
+        "body": "Pas d’inscription, pas de profil et pas de serveur MomentBack. Google Play gère l’achat unique facultatif de Pro."
+      },
+      {
+        "title": "Vos vidéos restent sur votre téléphone.",
+        "body": "ENREGISTRER écrit un MP4 dans Movies/MomentBack. Rien n’est envoyé ; un clip ne quitte le téléphone que lorsque vous le partagez."
+      },
+      {
+        "title": "Le micro est facultatif.",
+        "body": "Désactivez l’enregistrement du son et le microphone n’est jamais ouvert."
+      }
+    ],
+    "policyLink": "Lire la politique de confidentialité complète"
+  },
+  "price": {
+    "eyebrow": "Tarif",
+    "h3": "Gratuit au départ. Pro une seule fois.",
+    "freeTitle": "Gratuit",
+    "freeBody": "Replays de 15 s et 30 s en 720p ou 1080p.",
+    "proTitle": "Pro, achat unique",
+    "proBody": "Replays de 60 s et 120 s ; 1080p60 et 4K30 sur les caméras compatibles. Sans abonnement.",
+    "note": "Google Play affiche le prix de Pro dans votre pays."
+  },
+  "spec": [
+    {
+      "label": "Durée du replay",
+      "value": "15 s et 30 s gratuites · 60 s et 120 s avec Pro"
+    },
+    {
+      "label": "Vidéo",
+      "value": "720p30 Économe · 1080p30 Standard"
+    },
+    {
+      "label": "Qualité Pro",
+      "value": "1080p60 et 4K30, uniquement sur les caméras compatibles"
+    },
+    {
+      "label": "Son",
+      "value": "Activé ou désactivé · désactivé signifie aucun accès au micro"
+    },
+    {
+      "label": "Caméra",
+      "value": "Avant et arrière · toucher pour la mise au point · pincer pour zoomer"
+    },
+    {
+      "label": "Sauvegarde rapide",
+      "value": "Depuis la notification, sans ouvrir l’application"
+    },
+    {
+      "label": "Configuration",
+      "value": "Android 10 ou ultérieur · téléphone · portrait"
+    },
+    {
+      "label": "Langues",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Questions",
+    "h2": "Réponses claires.",
+    "items": [
+      {
+        "q": "La caméra doit-elle déjà être ouverte ?",
+        "a": "Oui. MomentBack ne peut conserver que ce que la caméra a vu depuis son ouverture, dans la limite de votre durée de replay. Elle ne peut rien récupérer d’antérieur."
+      },
+      {
+        "q": "L’application enregistre-t-elle en continu dans ma Galerie ?",
+        "a": "Non. Les dernières secondes restent dans le stockage privé de l’application et sont écrasées au fil du temps. Une vidéo n’apparaît dans votre Galerie que lorsque vous touchez ENREGISTRER."
+      },
+      {
+        "q": "Que se passe-t-il après avoir touché ENREGISTRER ?",
+        "a": "Les secondes en mémoire sont conservées et la capture continue jusqu’à ce que vous touchiez ARRÊTER. Vous obtenez un seul MP4 dans Movies/MomentBack."
+      },
+      {
+        "q": "Faut-il Internet ou un compte ?",
+        "a": "Jamais de compte. Tout fonctionne hors ligne. Seuls l’achat ou la restauration de Pro passent par Google Play."
+      },
+      {
+        "q": "Est-ce que cela consomme de la batterie ?",
+        "a": "Oui. La caméra et l’encodeur vidéo tournent tant que la capture est active, et le téléphone peut chauffer. Arrêtez-la quand vous avez terminé."
+      },
+      {
+        "q": "Que débloque Pro ?",
+        "a": "Les replays de 60 s et 120 s, ainsi que le 1080p60 et la 4K30 sur les caméras compatibles. C’est un achat unique, sans abonnement."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Gardez la caméra ouverte.",
+    "h2Em": "Décidez après coup.",
+    "meta": "Gratuit · Android 10 ou ultérieur",
+    "imgAlt": "Un téléphone sur un petit trépied posé sur une pierre moussue au bord de la rivière, pointé vers la branche où attend un martin-pêcheur."
+  },
+  "footer": {
+    "byline": "par Sarper Studios",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "trademark": "Google Play et le logo Google Play sont des marques de Google LLC."
+  }
+}

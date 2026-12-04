@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Fotocamera replay Android | Salva gli ultimi 30 s",
+    "description": "Fotocamera replay istantaneo per Android. Mentre è aperta conserva gli ultimi 30 secondi per premere SALVA dopo il momento. Gratuita; Pro è un acquisto unico.",
+    "ogAlt": "MomentBack – Fotocamera replay istantaneo per Android"
+  },
+  "nav": {
+    "label": "Sezioni",
+    "how": "Come funziona",
+    "moments": "Momenti",
+    "miller": "The Miller Moments",
+    "privacy": "Privacy",
+    "faq": "Domande",
+    "getApp": "Scarica l’app",
+    "language": "Lingua",
+    "skip": "Vai al contenuto principale",
+    "home": "Home di MomentBack",
+    "suggest": {
+      "text": "Questa pagina è disponibile anche in italiano.",
+      "go": "Vedi in italiano",
+      "close": "Chiudi"
+    }
+  },
+  "hero": {
+    "eyebrow": "Fotocamera replay per Android",
+    "h1": "Certi momenti accadono",
+    "h1Em": "una volta sola.",
+    "lede": "Salva gli ultimi 30 secondi. Dopo che sono accaduti.",
+    "subShort": "Tieni aperta la fotocamera: conserva sempre gli ultimi 30 secondi.",
+    "subA": "Mentre la fotocamera è aperta, MomentBack conserva gli ultimi 30 secondi sul tuo telefono.",
+    "subB": "Premi SALVA quando succede qualcosa",
+    "subC": ", e la clip parte già da prima.",
+    "hint": "Guarda il martin pescatore. Premi SALVA dopo il tuffo.",
+    "meta": "Gratis · Pro è un acquisto unico · Android 10 o successivi",
+    "badgeAlt": "Disponibile su Google Play",
+    "sceneLabel": "Scena illustrata di un fiume in cui un martin pescatore si tuffa per prendere un pesce. Demo del sito.",
+    "frameAlt": "Un martin pescatore posato su un ramo coperto di muschio sopra un fiume calmo all’alba.",
+    "sceneNote": "Scena illustrata · demo del sito, 5× tempo reale",
+    "restart": "↺ Ricomincia",
+    "save": "SALVA",
+    "stop": "STOP"
+  },
+  "demo": {
+    "holding": "CONSERVA {t} / 0:30",
+    "ready": "PRONTO · 30 s",
+    "clip": "CLIP {t}",
+    "playback": "RIPRODUZIONE {a} / {b}",
+    "saved": "SALVATO · {t}",
+    "idle": "Gli ultimi 30 secondi vengono conservati sul telefono e sostituiti di continuo. Nulla viene salvato finché non premi SALVA; dopo SALVA la ripresa continua fino a STOP.",
+    "savedEarly": "Salvato prima del tuffo. Si può tenere solo ciò che è già conservato: gli ultimi {n} secondi. La ripresa continua. Premi STOP quando basta.",
+    "savedAfter": "Salvato dopo il momento. Gli ultimi {n} secondi sono conservati e la ripresa continua. Premi STOP quando basta.",
+    "stopped": "Fermato. Riproduzione della tua clip dall’inizio.",
+    "finishHas": "Salvato: un video di {len}, da {from} a {to}. Inizia {n} secondi prima che tu premessi SALVA, quindi il tuffo a cui hai reagito c’è.",
+    "finishNot": "Salvato: un video di {len}, da {from} a {to}. Inizia {n} secondi prima che tu premessi SALVA. Stavolta il tuffo non è dentro.",
+    "passed": "Il martin pescatore è arrivato e ripartito senza salvare nulla: i secondi conservati sono stati semplicemente sovrascritti. Guarda ancora e premi SALVA dopo il tuffo.",
+    "reduced": "Il martin pescatore ha appena preso un pesce e i 30 secondi precedenti sono conservati. Premi SALVA."
+  },
+  "how": {
+    "h2": "La fotocamera lo stava già conservando.",
+    "again": "Rivedi la scena",
+    "held": "conservati",
+    "recording": "ripresa",
+    "earlier": "← prima",
+    "later": "dopo →",
+    "legendHeld": "Conservati: gli ultimi 30 secondi, sul telefono",
+    "legendRec": "Dopo SALVA: ripresa fino a STOP",
+    "legendOne": "Insieme: un solo MP4",
+    "note": "Scena illustrata accelerata su questo sito. Nell’app scegli 15 o 30 secondi (60 o 120 con Pro), e nulla viene salvato finché non premi SALVA.",
+    "stripAlts": [
+      "Posato sopra il fiume.",
+      "Il tuffo.",
+      "Sott’acqua.",
+      "Fuori con un pesce.",
+      "Di ritorno sul ramo.",
+      "Di nuovo posato con il pesce."
+    ]
+  },
+  "flow": {
+    "h2": "Tre schermate. Un video.",
+    "intro": "L’app reale, nell’ordine in cui la incontri. Nessun editor, nessuna linea temporale da tagliare, nessun account.",
+    "steps": [
+      {
+        "title": "Conserva",
+        "body": "PRONTO · 30 s: gli ultimi 30 secondi sono conservati sul telefono. Nulla entra nella tua Galleria.",
+        "alt": "Schermata fotocamera di MomentBack con PRONTO · 30 s, le durate replay 15 s 30 s 60 s 120 s e il pulsante arancione SALVA, un martin pescatore posato nel mirino."
+      },
+      {
+        "title": "Salva",
+        "body": "«Ultimi 30 secondi conservati · La ripresa continua». Il pulsante rotondo è STOP.",
+        "alt": "Dopo SALVA: CLIP 0:32, il banner Ultimi 30 secondi conservati · La ripresa continua e il pulsante rotondo STOP, con il martin pescatore che cattura un pesce nel mirino."
+      },
+      {
+        "title": "Tieni",
+        "body": "Un MP4 in Movies/MomentBack, elencato in Clip. Guardalo, condividilo o eliminalo.",
+        "alt": "La scheda Clip: la clip più recente mostra il martin pescatore, con data, dimensione, durata, condividi ed elimina."
+      }
+    ],
+    "prov": "Interfaccia acquisita da MomentBack su un Galaxy M21. La scena illustrata del martin pescatore è inserita nel mirino e nella miniatura della clip più recente; nella schermata Conserva le durate replay sono mostrate in modalità Pro.",
+    "realEyebrow": "Registrazione schermo senza modifiche",
+    "realH3": "L’app vera, dall’inizio alla fine.",
+    "realBody": "Il buffer si riempie, SALVA conserva gli ultimi 15 secondi, la ripresa prosegue, STOP salva una clip di 0:19 che si apre da Clip. Registrato il 17 novembre 2026 su una versione precedente dell’app; solo accorciato agli estremi e ritagliato sullo schermo.",
+    "realPlay": "Riproduci la registrazione",
+    "realPause": "Metti in pausa la registrazione",
+    "realAria": "Registrazione schermo senza modifiche di MomentBack: il replay si riempie, viene premuto SALVA, la ripresa continua, STOP, clip salvata 0:19, la clip appare in Clip e viene riprodotto."
+  },
+  "moments": {
+    "eyebrow": "Momenti",
+    "h2": "Già passato prima che qualcuno dica «guarda».",
+    "items": [
+      {
+        "title": "Primi passi",
+        "body": "Nessuno li annuncia. Tieni pronta la fotocamera e decidi dopo.",
+        "alt": "I piedi nudi di un bambino piccolo a metà di un passo tra le mani aperte di un adulto su un pavimento in legno."
+      },
+      {
+        "title": "Il balzo",
+        "body": "Il vaso cade una volta sola. Divertente una volta sola.",
+        "alt": "Un gatto rosso a mezz’aria mentre salta dal davanzale di una finestra e un vaso inizia a ribaltarsi."
+      },
+      {
+        "title": "Il gol",
+        "body": "Il tiro che finalmente entra.",
+        "alt": "La scarpa da ginnastica di un bambino subito dopo aver calciato un pallone in giardino."
+      },
+      {
+        "title": "L’abboccata",
+        "body": "Il galleggiante è andato giù mentre versavi il caffè.",
+        "alt": "Cerchi che si allargano su un lago vicino a un pontile dove un pesce ha appena saltato, la canna piegata nel portacanna."
+      }
+    ],
+    "fig": "Illustrazioni generate, non riprese dall’app."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "La storia del pesce",
+    "body": "Il persico della vita di Daniel salta fuori dall’acqua, e Ben riprende le proprie scarpe. Il sabato dopo, c’è un telefono su un treppiede.",
+    "meta": "Episodio 1 · commedia animata · in produzione · personaggi fittizi",
+    "watch": "Trailer in arrivo"
+  },
+  "privacy": {
+    "eyebrow": "Privacy",
+    "h2": "Le note in piccolo, scritte in grande.",
+    "zeros": [
+      "account",
+      "pubblicità",
+      "caricamenti"
+    ],
+    "items": [
+      {
+        "title": "Nulla viene salvato finché non premi SALVA.",
+        "body": "I secondi conservati restano nella memoria privata dell’app, vengono sovrascritti di continuo ed eliminati quando la ripresa si ferma."
+      },
+      {
+        "title": "Nessun account, nessuna pubblicità, nessuna analisi.",
+        "body": "Nessun accesso, nessun profilo e nessun server MomentBack. Google Play gestisce l’acquisto unico facoltativo di Pro."
+      },
+      {
+        "title": "I tuoi video restano sul tuo telefono.",
+        "body": "SALVA scrive un solo MP4 in Movies/MomentBack. Nulla viene caricato; una clip lascia il telefono solo quando la condividi."
+      },
+      {
+        "title": "Il microfono è facoltativo.",
+        "body": "Disattiva la registrazione audio e il microfono non viene mai aperto."
+      }
+    ],
+    "policyLink": "Leggi l’informativa sulla privacy completa"
+  },
+  "price": {
+    "eyebrow": "Prezzo",
+    "h3": "Gratuita per iniziare. Pro una volta sola.",
+    "freeTitle": "Gratuita",
+    "freeBody": "Replay da 15 s e 30 s a 720p o 1080p.",
+    "proTitle": "Pro, acquisto unico",
+    "proBody": "Replay da 60 s e 120 s; 1080p60 e 4K30 sulle fotocamere supportate. Nessun abbonamento.",
+    "note": "Google Play mostra il prezzo di Pro per il tuo paese."
+  },
+  "spec": [
+    {
+      "label": "Durata replay",
+      "value": "15 s e 30 s gratuiti · 60 s e 120 s con Pro"
+    },
+    {
+      "label": "Video",
+      "value": "720p30 Efficiente · 1080p30 Standard"
+    },
+    {
+      "label": "Qualità Pro",
+      "value": "1080p60 e 4K30, solo sulle fotocamere supportate"
+    },
+    {
+      "label": "Audio",
+      "value": "Attivo o spento · spento significa nessun uso del microfono"
+    },
+    {
+      "label": "Fotocamera",
+      "value": "Anteriore e posteriore · tocco per mettere a fuoco · pizzico per lo zoom"
+    },
+    {
+      "label": "Salvataggio rapido",
+      "value": "Dalla notifica, senza aprire l’app"
+    },
+    {
+      "label": "Requisiti",
+      "value": "Android 10 o versioni successive · telefono · verticale"
+    },
+    {
+      "label": "Lingue",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Domande",
+    "h2": "Risposte dirette.",
+    "items": [
+      {
+        "q": "La fotocamera deve essere già aperta?",
+        "a": "Sì. MomentBack può conservare solo ciò che la fotocamera ha visto da quando l’hai aperta, fino alla durata replay scelta. Non può salvare nulla di precedente."
+      },
+      {
+        "q": "Salva continuamente nella mia Galleria?",
+        "a": "No. Gli ultimi secondi restano nella memoria privata dell’app e vengono sovrascritti. Un video appare nella tua Galleria solo quando premi SALVA."
+      },
+      {
+        "q": "Cosa succede dopo aver premuto SALVA?",
+        "a": "I secondi conservati vengono mantenuti e la ripresa continua finché non premi STOP. Ottieni un solo MP4 in Movies/MomentBack."
+      },
+      {
+        "q": "Servono Internet o un account?",
+        "a": "Mai nessun account. Tutto funziona offline. Solo acquistare o ripristinare Pro usa Google Play."
+      },
+      {
+        "q": "Consuma batteria?",
+        "a": "Sì. Fotocamera e codificatore video lavorano mentre la ripresa è attiva, e il telefono può scaldarsi. Fermala quando hai finito."
+      },
+      {
+        "q": "Cosa sblocca Pro?",
+        "a": "Replay da 60 s e 120 s, oltre a 1080p60 e 4K30 sulle fotocamere supportate. È un acquisto unico, senza abbonamento."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Tieni aperta la fotocamera.",
+    "h2Em": "Decidi dopo.",
+    "meta": "Gratuita · Android 10 o versioni successive",
+    "imgAlt": "Un telefono su un piccolo treppiede poggiato su una pietra coperta di muschio lungo il fiume, puntato verso il ramo su cui attende un martin pescatore."
+  },
+  "footer": {
+    "byline": "di Sarper Studios",
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "trademark": "Google Play e il logo di Google Play sono marchi di Google LLC."
+  }
+}

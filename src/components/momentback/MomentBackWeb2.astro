@@ -1,0 +1,280 @@
+---
+/**
+ * MomentBack Web 2.0 "Before the Moment" home page (approved Concept D v4.1).
+ * One component renders the whole page for any of the 11 locales.
+ * Client script: /momentback/replay.js only (strings via data-msgs, no inline script).
+ */
+import { playListings } from "../../config/store-availability";
+import { momentBackRobotsPolicy } from "../../config/site-release";
+import {
+  getWeb2Copy,
+  web2Alternates,
+  web2DemoStrings,
+  web2HomePath,
+  web2LocaleMeta,
+  web2Locales,
+  web2PolicyPath,
+  type Web2Locale,
+} from "../../content/momentback-web2";
+import "../../styles/momentback-web2.css";
+
+interface Props {
+  locale: Web2Locale;
+}
+
+const { locale } = Astro.props;
+const c = getWeb2Copy(locale);
+const meta = web2LocaleMeta[locale];
+const siteOrigin = Astro.site ?? new URL("https://sarperstudios.com");
+const absolute = (path: string) => new URL(path, siteOrigin).href;
+const home = web2HomePath(locale);
+// Language suggestion (shown by replay.js only when the browser or a saved manual choice prefers another locale).
+// Strings are in the suggested language, so the visitor can read the offer. Never redirects.
+const suggestData = JSON.stringify(Object.fromEntries(web2Locales.map((l) => [l, {
+  href: web2HomePath(l), lang: web2LocaleMeta[l].htmlLang, name: web2LocaleMeta[l].nativeName.replace(" (Brasil)", "").replace("Bahasa ", ""), ...getWeb2Copy(l).nav.suggest,
+}])));
+const play = playListings.momentback;
+const W = "/momentback/web2";
+const socialImage = absolute("/momentback/web2/og-image.jpg");
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "MomentBack – Replay Camera",
+  operatingSystem: "Android 10 or later",
+  applicationCategory: "MultimediaApplication",
+  description: c.meta.description,
+  url: absolute(home),
+  image: socialImage,
+  inLanguage: meta.htmlLang,
+  sameAs: play,
+  publisher: { "@type": "Organization", name: "Sarper Studios", url: absolute("/") },
+  offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: play },
+};
+const frames = [2, 3, 4, 5, 6];
+const strip = [1, 2, 3, 4, 5, 6];
+const screens = ["hold", "save", "keep"] as const;
+const moments = [
+  { cls: "a", src: `${W}/moments/sc1-1100.webp`, w: 1100, h: 733 },
+  { cls: "b", src: `${W}/moments/sc2-800.webp`, w: 800, h: 533 },
+  { cls: "c", src: `${W}/moments/sc3-800.webp`, w: 800, h: 533 },
+  { cls: "d", src: `${W}/moments/sc5-1100.webp`, w: 1100, h: 733 },
+];
+const demoJson = JSON.stringify(web2DemoStrings(c));
+---
+
+<!doctype html>
+<html lang={meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4efe6" />
+    <title>{c.meta.title}</title>
+    <meta name="description" content={c.meta.description} />
+    <meta name="robots" content={momentBackRobotsPolicy} />
+    <link rel="icon" type="image/svg+xml" href="/momentback/mark.svg" />
+    <link rel="canonical" href={absolute(home)} />
+    {web2Alternates().map((a) => <link rel="alternate" hreflang={a.hreflang} href={absolute(a.href)} />)}
+    <link rel="preload" as="font" type="font/woff2" href={`${W}/fonts/Newsreader-400-latin.woff2`} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={`${W}/fonts/InstrumentSans-400-latin.woff2`} crossorigin />
+    <link rel="preload" as="image" href={`${W}/kf/k1-800.webp`} media="(max-width:760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={`${W}/kf/k1-1536.webp`} media="(min-width:761px)" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MomentBack" />
+    <meta property="og:title" content={c.meta.title} />
+    <meta property="og:description" content={c.meta.description} />
+    <meta property="og:url" content={absolute(home)} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.meta.ogAlt} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {web2Locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={web2LocaleMeta[l].ogLocale} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={c.meta.title} />
+    <meta name="twitter:description" content={c.meta.description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={c.meta.ogAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline src="/momentback/replay.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{c.nav.skip}</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={home} aria-label={c.nav.home}>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#101214" /><g transform="translate(4 4)" fill="none"><path d="M6.6 5.566A8.4 8.4 0 1 0 17.4 5.566" stroke="#FDF4EA" stroke-width="2.8" stroke-linecap="round" /><path d="M13.88 2.6 19.96 3.14 15.46 8.5Z" fill="#FDF4EA" /><path d="M12 7.85a4.15 4.15 0 1 0 0 8.3 4.15 4.15 0 1 0 0-8.3Zm0 2.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 1 0 0-3.1Z" fill="#FF8A3D" fill-rule="evenodd" /></g></svg>
+          MomentBack
+        </a>
+        <nav aria-label={c.nav.label}>
+          <a href="#how">{c.nav.how}</a><a href="#moments">{c.nav.moments}</a><a href="#miller">{c.nav.miller}</a><a href="#privacy">{c.nav.privacy}</a><a href="#faq">{c.nav.faq}</a>
+        </nav>
+        <div class="end">
+          <details class="lang">
+            <summary aria-label={`${c.nav.language}: ${meta.nativeName}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
+              {meta.segment ? meta.segment.toUpperCase().replace("PT-BR", "PT") : "EN"}
+            </summary>
+            <ul>
+              {web2Locales.map((l) => (
+                <li><a href={web2HomePath(l)} lang={web2LocaleMeta[l].htmlLang} hreflang={web2LocaleMeta[l].hreflang} aria-current={l === locale ? "true" : undefined}>{web2LocaleMeta[l].nativeName}</a></li>
+              ))}
+            </ul>
+          </details>
+          <a class="hbuy" href={play}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="currentColor" /></svg>{c.nav.getApp}</a>
+        </div>
+      </div>
+      <aside class="lsug" id="lsug" hidden data-nosnippet data-current={locale} data-suggest={suggestData}>
+        <p id="lsug-t"></p>
+        <a id="lsug-go" href={home}></a>
+        <button id="lsug-x" type="button" aria-label=""><span aria-hidden="true">×</span></button>
+      </aside>
+    </header>
+
+    <main id="main">
+      <div class="hero" id="top">
+        <figure class="scene" id="scene" aria-label={c.hero.sceneLabel} data-msgs={demoJson}>
+          <img class="on" data-f="1" src={`${W}/kf/k1-1536.webp`} srcset={`${W}/kf/k1-800.webp 800w, ${W}/kf/k1-1536.webp 1536w`} sizes="(max-width:760px) 100vw, 74vw" width="1536" height="1024" alt={c.hero.frameAlt} fetchpriority="high" />
+          {frames.map((n) => <img data-f={String(n)} src={`${W}/kf/k${n}-400.webp`} data-src={`${W}/kf/k${n}`} width="1536" height="1024" alt="" />)}
+          <div class="ruler" id="ruler" aria-hidden="true"></div>
+          <span class="hud" id="hud"><i></i><span id="hudt">{c.demo.ready}</span></span>
+          <div class="ctrls">
+            <button class="btn save" id="bsave" type="button">{c.hero.save}</button>
+            <button class="btn stop" id="bstop" type="button" hidden><span aria-hidden="true"></span>{c.hero.stop}</button>
+          </div>
+          <button class="restart" id="restart" type="button" aria-label={c.hero.restart.replace(/^↺\s*/, "")}><span aria-hidden="true">↺</span><span class="rl">{" " + c.hero.restart.replace(/^↺\s*/, "")}</span></button>
+          <figcaption class="scene-note">{c.hero.sceneNote}</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">{locale === "tr" ? c.hero.eyebrow.split("Android").map((part, i) => <>{i > 0 && <span lang="en">Android</span>}{part}</>) : c.hero.eyebrow}</p>
+          <h1>{c.hero.h1}{locale === "ja" ? "" : " "}<em>{c.hero.h1Em}</em></h1>
+          <p class="lede">{c.hero.lede}</p>
+          <p class="sub-short">{c.hero.subShort}</p>
+          <p class="sub">{c.hero.subA} <b>{c.hero.subB}</b>{c.hero.subC}</p>
+          <div class="cta">
+            <a class="badge" href={play}><img src={`${W}/google-play-badge-en.png`} width="560" height="164" alt={c.hero.badgeAlt} /></a>
+            <span class="hint"><i aria-hidden="true"></i>{c.hero.hint}</span>
+          </div>
+          <p class="meta">{c.hero.meta}</p>
+        </div>
+      </div>
+
+      <section class="band-tl" id="how" aria-labelledby="how-h">
+        <div class="wrap tl-grid">
+          <div>
+            <h2 id="how-h">{c.how.h2}</h2>
+            <p class="status" id="status" aria-live="polite">{c.demo.idle}</p>
+            <button class="again" id="again" type="button" hidden>{c.how.again}</button>
+          </div>
+          <div>
+            <div class="strip" id="strip">
+              {strip.map((n, i) => <img class="in" src={`${W}/kf/k${n}-400.webp`} width="400" height="267" alt={c.how.stripAlts[i]} />)}
+              <span class="win" id="win">{c.how.held}</span><span class="recw" id="recw">{c.how.recording}</span><span class="head" id="head"></span>
+            </div>
+            <div class="marks" aria-hidden="true"><span class="ends"><span>{c.how.earlier}</span><span>{c.how.later}</span></span><span class="ms" id="msave" hidden>{c.hero.save}</span><span class="mt" id="mstop" hidden>{c.hero.stop}</span></div>
+            <div class="legend"><span><i style="background:var(--held)"></i>{c.how.legendHeld}</span><span><i style="background:var(--save)"></i>{c.how.legendRec}</span><span>{c.how.legendOne}</span></div>
+            <p class="tl-note">{c.how.note}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="flow wrap" aria-labelledby="flow-h">
+        <div class="flow-head rv"><h2 id="flow-h">{c.flow.h2}</h2><p>{c.flow.intro}</p></div>
+        <ol class="steps">
+          {screens.map((s, i) => { const st = c.flow.steps[i]!; return (
+            <li class="rv">
+              <div class="phone"><img src={`${W}/screens/${s}-en-480.webp`} srcset={`${W}/screens/${s}-en-480.webp 480w, ${W}/screens/${s}-en-900.webp 900w`} sizes="(max-width:760px) 45vw, 280px" width="480" height="948" loading="lazy" alt={st.alt} /></div>
+              <div class="st"><b>{i + 1}</b><h3>{st.title}</h3><p>{st.body}</p></div>
+            </li>
+          ); })}
+        </ol>
+        <div class="real rv">
+          <div class="phone"><video id="recvid" controls src={`${W}/real/real-save-stop.mp4`} poster={`${W}/real/real-save-stop-poster.jpg`} muted loop playsinline preload="none" width="400" height="790" aria-label={c.flow.realAria}></video></div>
+          <div><p class="eyebrow">{c.flow.realEyebrow}</p><h3>{c.flow.realH3}</h3><p>{c.flow.realBody}</p><button class="playrec" id="playrec" type="button">{c.flow.realPlay}</button></div>
+        </div>
+        <p class="prov">{c.flow.prov}</p>
+      </section>
+
+      <section class="moments wrap" id="moments" aria-labelledby="mo-h">
+        <p class="eyebrow">{c.moments.eyebrow}</p>
+        <h2 id="mo-h" class="rv">{c.moments.h2}</h2>
+        <div class="m-grid">
+          {moments.map((m, i) => { const it = c.moments.items[i]!; return (
+            <figure class={`mo ${m.cls} rv`}><img src={m.src} width={m.w} height={m.h} loading="lazy" alt={it.alt} /><figcaption><b>{it.title}</b><span>{it.body}</span></figcaption></figure>
+          ); })}
+        </div>
+        <p class="fig">{c.moments.fig}</p>
+      </section>
+
+      <section class="miller wrap" id="miller" aria-labelledby="mm-h">
+        <div class="mband rv">
+          <div class="reel" aria-hidden="true">
+            <img src={`${W}/miller/key-miss-1536.webp`} srcset={`${W}/miller/key-miss-900.webp 900w, ${W}/miller/key-miss-1536.webp 1536w`} sizes="(max-width:760px) 100vw, 1280px" width="1536" height="1024" alt="" loading="lazy" />
+            <img src={`${W}/miller/key-catch-1536.webp`} srcset={`${W}/miller/key-catch-900.webp 900w, ${W}/miller/key-catch-1536.webp 1536w`} sizes="(max-width:760px) 100vw, 1280px" width="1536" height="1024" alt="" loading="lazy" />
+          </div>
+          <div class="tc">
+            <p class="eyebrow">{c.miller.eyebrow}</p>
+            <h2 id="mm-h">{c.miller.h2}</h2>
+            <p>{c.miller.body}</p>
+            <span class="meta2">{c.miller.meta}</span>
+            <span class="watch">{c.miller.watch}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy" aria-labelledby="pv-h">
+        <div class="wrap pv">
+          <div class="rv">
+            <p class="eyebrow">{c.privacy.eyebrow}</p>
+            <h2 id="pv-h">{c.privacy.h2}</h2>
+            <div class="zeros">{c.privacy.zeros.map((z) => <div><b>0</b><span>{z}</span></div>)}</div>
+            <p class="pv-link"><a href={web2PolicyPath(locale, "privacy")}>{c.privacy.policyLink}</a></p>
+          </div>
+          <ol class="rv">
+            {c.privacy.items.map((it) => <li><div><b>{it.title}</b><p>{it.body}</p></div></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <div class="ps">
+          <div class="price rv">
+            <p class="eyebrow">{c.price.eyebrow}</p>
+            <h3>{c.price.h3}</h3>
+            <div class="tiers"><div><b>{c.price.freeTitle}</b><span>{c.price.freeBody}</span></div><div><b>{c.price.proTitle}</b><span>{c.price.proBody}</span></div></div>
+            <a class="badge" href={play}><img src={`${W}/google-play-badge-en.png`} width="560" height="164" alt={c.hero.badgeAlt} loading="lazy" style="height:50px" /></a>
+            <p>{c.price.note}</p>
+          </div>
+          <dl class="spec rv">{c.spec.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+        </div>
+        <section class="faq" id="faq" aria-labelledby="faq-h">
+          <div><p class="eyebrow">{c.faq.eyebrow}</p><h2 id="faq-h">{c.faq.h2}</h2></div>
+          <div>{c.faq.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+        </section>
+      </div>
+
+      <section class="close" aria-labelledby="close-h">
+        <img src={`${W}/close-1536.webp`} srcset={`${W}/close-900.webp 900w, ${W}/close-1536.webp 1536w`} sizes="100vw" width="1536" height="1024" loading="lazy" alt={c.close.imgAlt} />
+        <div class="in"><div class="wrap">
+          <h2 id="close-h">{c.close.h2}<br /><em>{c.close.h2Em}</em></h2>
+          <div class="cta"><a class="badge" href={play}><img src={`${W}/google-play-badge-en.png`} width="560" height="164" alt={c.hero.badgeAlt} loading="lazy" /></a><p class="meta">{c.close.meta}</p></div>
+        </div></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p style="margin:0"><svg class="fmark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#101214" /><g transform="translate(4 4)" fill="none"><path d="M6.6 5.566A8.4 8.4 0 1 0 17.4 5.566" stroke="#FDF4EA" stroke-width="2.8" stroke-linecap="round" /><path d="M13.88 2.6 19.96 3.14 15.46 8.5Z" fill="#FDF4EA" /><path d="M12 7.85a4.15 4.15 0 1 0 0 8.3 4.15 4.15 0 1 0 0-8.3Zm0 2.6a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 1 0 0-3.1Z" fill="#FF8A3D" fill-rule="evenodd" /></g></svg><b>MomentBack</b> {c.footer.byline} · <a href={web2PolicyPath(locale, "privacy")}>{c.footer.privacy}</a> · <a href={web2PolicyPath(locale, "terms")}>{c.footer.terms}</a> · <a href="mailto:support@sarperstudios.com">support@sarperstudios.com</a></p>
+        <details class="lang">
+          <summary aria-label={`${c.nav.language}: ${meta.nativeName}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>{meta.nativeName}</summary>
+          <ul>
+            {web2Locales.map((l) => (
+              <li><a href={web2HomePath(l)} lang={web2LocaleMeta[l].htmlLang} hreflang={web2LocaleMeta[l].hreflang} aria-current={l === locale ? "true" : undefined}>{web2LocaleMeta[l].nativeName}</a></li>
+            ))}
+          </ul>
+        </details>
+        <p style="margin:0;width:100%">{c.footer.trademark}</p>
+      </div>
+    </footer>
+  </body>
+</html>

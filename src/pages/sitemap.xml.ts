@@ -4,6 +4,7 @@ import { mergekin } from "../content/mergekin";
 import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
 import { zihinbaz } from "../content/zihinbaz";
+import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
 
 /** Every public Sarper Studios page, one canonical URL each. */
 const ORIGIN = "https://sarperstudios.com";
@@ -49,7 +50,16 @@ const mergekinEntries = [
   ),
 ];
 
-const momentBackEntries = (["home", "privacy", "terms"] as const).flatMap((page: MomentBackPage) => {
+/** MomentBack home: all 11 locales with a reciprocal hreflang set (Web 2.0). */
+const momentBackHomeAlternates = web2Alternates()
+  .map((alternate) => `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${absolute(alternate.href)}" />`)
+  .join("\n");
+const momentBackHomeEntries = web2Locales.map(
+  (locale) => `  <url>\n    <loc>${absolute(web2HomePath(locale))}</loc>\n${momentBackHomeAlternates}\n  </url>`,
+);
+
+/** MomentBack privacy and terms: English and Turkish. */
+const momentBackEntries = (["privacy", "terms"] as const).flatMap((page: MomentBackPage) => {
   const alternates = momentBackAlternates(page).map((alternate) =>
     `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${absolute(alternate.href)}" />`,
   ).join("\n");
@@ -65,6 +75,7 @@ ${[
   plainEntry("/"),
   ...mergekinEntries,
   ...Object.values(zihinbaz.paths).map(plainEntry),
+  ...momentBackHomeEntries,
   ...momentBackEntries,
   ...Object.values(vergiHesabim.paths).map(plainEntry),
   ...appEntries,

@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Câmera replay Android | Salve os últimos 30 s",
+    "description": "Câmera replay instantâneo para Android. Com a câmera aberta, guarda os últimos 30 segundos para você salvar depois que acontece. Grátis; Pro é compra única.",
+    "ogAlt": "MomentBack – Câmera replay instantâneo para Android"
+  },
+  "nav": {
+    "label": "Seções",
+    "how": "Como funciona",
+    "moments": "Momentos",
+    "miller": "The Miller Moments",
+    "privacy": "Privacidade",
+    "faq": "Perguntas",
+    "getApp": "Baixar o app",
+    "language": "Idioma",
+    "skip": "Ir para o conteúdo principal",
+    "home": "Início do MomentBack",
+    "suggest": {
+      "text": "Esta página também está disponível em português.",
+      "go": "Ver em português",
+      "close": "Fechar"
+    }
+  },
+  "hero": {
+    "eyebrow": "Câmera replay instantâneo para Android",
+    "h1": "Alguns momentos só acontecem",
+    "h1Em": "uma vez.",
+    "lede": "Salve os últimos 30 segundos. Depois que acontecem.",
+    "subShort": "Mantenha a câmera aberta: ela guarda sempre os últimos 30 segundos.",
+    "subA": "Enquanto a câmera está aberta, o MomentBack guarda os últimos 30 segundos no seu celular.",
+    "subB": "Toque em SALVAR quando algo acontecer",
+    "subC": ", e o clipe já começa antes do momento.",
+    "hint": "Observe o rio. Toque em SALVAR depois que o martim-pescador mergulhar.",
+    "meta": "Grátis · Pro é compra única · Android 10 ou mais recente",
+    "badgeAlt": "Disponível no Google Play",
+    "sceneLabel": "Cena ilustrada de rio em que um martim-pescador mergulha para pegar um peixe. Demo do site.",
+    "frameAlt": "Um martim-pescador pousado em um galho com musgo sobre um rio calmo ao amanhecer.",
+    "sceneNote": "Cena ilustrada · demo do site, 5× mais rápido",
+    "restart": "↺ Recomeçar",
+    "save": "SALVAR",
+    "stop": "PARAR"
+  },
+  "demo": {
+    "holding": "GUARDANDO {t} / 0:30",
+    "ready": "PRONTO · 30 s",
+    "clip": "CLIPE {t}",
+    "playback": "REPRODUÇÃO {a} / {b}",
+    "saved": "SALVO · {t}",
+    "idle": "Os últimos 30 segundos ficam guardados no celular e são substituídos o tempo todo. Nada é salvo até você tocar em SALVAR; depois, a gravação continua até PARAR.",
+    "savedEarly": "Salvo antes do mergulho. Só entra o que estava guardado: os últimos {n} segundos. A gravação continua. Toque em PARAR quando já tiver o suficiente.",
+    "savedAfter": "Salvo depois do momento. Os últimos {n} segundos são mantidos e a gravação continua. Toque em PARAR quando já tiver o suficiente.",
+    "stopped": "Parado. Reproduzindo seu clipe desde o início.",
+    "finishHas": "Salvo: um vídeo de {len}, de {from} a {to}. Ele começa {n} segundos antes de você tocar em SALVAR, então o mergulho está nele.",
+    "finishNot": "Salvo: um vídeo de {len}, de {from} a {to}. Ele começa {n} segundos antes de você tocar em SALVAR. Desta vez o mergulho ficou de fora.",
+    "passed": "O martim-pescador veio e foi embora, e nada foi salvo: os segundos guardados foram apenas substituídos. Assista de novo e toque em SALVAR depois do mergulho.",
+    "reduced": "O martim-pescador acabou de pegar um peixe, e os 30 segundos anteriores estão guardados. Toque em SALVAR."
+  },
+  "how": {
+    "h2": "A câmera já estava guardando.",
+    "again": "Ver a cena de novo",
+    "held": "guardado",
+    "recording": "gravando",
+    "earlier": "← antes",
+    "later": "depois →",
+    "legendHeld": "Guardado: os últimos 30 segundos, no celular",
+    "legendRec": "Depois de SALVAR: gravando até PARAR",
+    "legendOne": "Tudo junto: um único MP4",
+    "note": "Cena ilustrada acelerada neste site. No app, você escolhe 15 ou 30 segundos (60 ou 120 com Pro), e nada é salvo até você tocar em SALVAR.",
+    "stripAlts": [
+      "Pousado sobre o rio.",
+      "O mergulho.",
+      "Dentro da água.",
+      "Saindo com um peixe.",
+      "De volta ao galho.",
+      "Pousado de novo com o peixe."
+    ]
+  },
+  "flow": {
+    "h2": "Três telas. Um vídeo.",
+    "intro": "O app real, na ordem em que você usa. Sem editor, sem linha do tempo para cortar, sem conta.",
+    "steps": [
+      {
+        "title": "Guardar",
+        "body": "PRONTO · 30 s: os últimos 30 segundos ficam guardados no celular. Nada vai para a sua Galeria.",
+        "alt": "Tela da câmera do MomentBack com PRONTO · 30 s, as durações de replay 15 s 30 s 60 s 120 s e o botão laranja SALVAR, com um martim-pescador pousado no visor."
+      },
+      {
+        "title": "Salvar",
+        "body": "“Últimos 30 segundos retidos · A gravação continua”. O botão redondo é PARAR.",
+        "alt": "Depois de SALVAR: CLIPE 0:32, o aviso Últimos 30 segundos retidos · A gravação continua e o botão redondo PARAR, com o martim-pescador pegando um peixe no visor."
+      },
+      {
+        "title": "Manter",
+        "body": "Um MP4 em Movies/MomentBack, listado em Clipes. Assista, compartilhe ou exclua.",
+        "alt": "A lista de Clipes: o clipe mais recente mostra o martim-pescador, com data, tamanho, duração, compartilhar e excluir."
+      }
+    ],
+    "prov": "Interface capturada do MomentBack em um Galaxy M21. A cena ilustrada do martim-pescador foi inserida no visor e na miniatura do clipe mais recente; na tela Guardar, as durações de replay aparecem no estado Pro.",
+    "realEyebrow": "Gravação de tela sem edição",
+    "realH3": "O app real, do início ao fim.",
+    "realBody": "O buffer enche, SALVAR guarda os últimos 15 segundos, a gravação continua, PARAR salva um clipe de 0:19 e ele abre direto em Clipes. Gravado em 17 de novembro de 2026 em uma versão anterior do app; apenas aparado e recortado para a tela.",
+    "realPlay": "Reproduzir a gravação",
+    "realPause": "Pausar a gravação",
+    "realAria": "Gravação de tela sem edição do MomentBack: o replay enche, SALVAR é tocado, a gravação continua, PARAR, clipe salvo 0:19, o clipe aparece em Clipes e é reproduzido."
+  },
+  "moments": {
+    "eyebrow": "Momentos",
+    "h2": "Acaba antes de alguém dizer “olha”.",
+    "items": [
+      {
+        "title": "Primeiros passos",
+        "body": "Ninguém avisa antes. Deixe a câmera aberta e decida depois.",
+        "alt": "Os pés descalços de uma criança pequena no meio de um passo entre as mãos abertas de um adulto sobre um piso de madeira."
+      },
+      {
+        "title": "O salto",
+        "body": "O vaso cai uma vez. Tem graça exatamente uma vez.",
+        "alt": "Um gato ruivo no meio de um salto do parapeito de uma janela enquanto um vaso de planta começa a tombar."
+      },
+      {
+        "title": "O gol",
+        "body": "O chute que finalmente entra.",
+        "alt": "O tênis de uma criança logo após chutar uma bola de futebol no quintal."
+      },
+      {
+        "title": "A fisgada",
+        "body": "A boia afundou enquanto você servia o café.",
+        "alt": "Ondas se espalhando em um lago ao lado de um píer onde um peixe acabou de saltar, com a vara envergada no suporte."
+      }
+    ],
+    "fig": "Ilustrações geradas, não gravações feitas no app."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "A história do peixe",
+    "body": "O robalo da vida de Daniel salta, e Ben filma os próprios sapatos. No sábado seguinte, há um celular no tripé.",
+    "meta": "Episódio 1 · comédia animada · em produção · personagens fictícios",
+    "watch": "Trailer em breve"
+  },
+  "privacy": {
+    "eyebrow": "Privacidade",
+    "h2": "As letras miúdas, em letras grandes.",
+    "zeros": [
+      "contas",
+      "anúncios",
+      "envios"
+    ],
+    "items": [
+      {
+        "title": "Nada é salvo até você tocar em SALVAR.",
+        "body": "Os segundos guardados ficam no armazenamento privado do app, são sobrescritos continuamente e descartados quando a captura para."
+      },
+      {
+        "title": "Sem conta, sem anúncios, sem rastreamento.",
+        "body": "Sem login, sem perfil e sem servidor do MomentBack. O Google Play cuida da compra única opcional do Pro."
+      },
+      {
+        "title": "Seus vídeos ficam no seu celular.",
+        "body": "SALVAR grava um MP4 em Movies/MomentBack. Nada é enviado; um clipe só sai do celular quando você compartilha."
+      },
+      {
+        "title": "O microfone é opcional.",
+        "body": "Desative a gravação de som e o microfone nunca é aberto."
+      }
+    ],
+    "policyLink": "Ler a política de privacidade completa"
+  },
+  "price": {
+    "eyebrow": "Preço",
+    "h3": "Grátis para começar. Pro uma só vez.",
+    "freeTitle": "Grátis",
+    "freeBody": "Replays de 15 s e 30 s em 720p ou 1080p.",
+    "proTitle": "Pro, compra única",
+    "proBody": "Replays de 60 s e 120 s; 1080p60 e 4K30 em câmeras compatíveis. Sem assinatura.",
+    "note": "O Google Play mostra o preço do Pro para o seu país."
+  },
+  "spec": [
+    {
+      "label": "Duração do replay",
+      "value": "15 s e 30 s grátis · 60 s e 120 s com Pro"
+    },
+    {
+      "label": "Vídeo",
+      "value": "720p30 Eficiente · 1080p30 Padrão"
+    },
+    {
+      "label": "Qualidade Pro",
+      "value": "1080p60 e 4K30, apenas em câmeras compatíveis"
+    },
+    {
+      "label": "Som",
+      "value": "Ligado ou desligado · desligado significa zero uso do microfone"
+    },
+    {
+      "label": "Câmera",
+      "value": "Frontal e traseira · toque para focar · pinça para zoom"
+    },
+    {
+      "label": "Salvar rápido",
+      "value": "Direto na notificação, sem abrir o app"
+    },
+    {
+      "label": "Requisitos",
+      "value": "Android 10 ou mais recente · celular · retrato"
+    },
+    {
+      "label": "Idiomas",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Perguntas",
+    "h2": "Respostas diretas.",
+    "items": [
+      {
+        "q": "A câmera precisa já estar aberta?",
+        "a": "Sim. O MomentBack só consegue guardar o que a câmera viu desde que você a abriu, até a duração do replay. Ele não pode salvar nada de antes disso."
+      },
+      {
+        "q": "Ele salva na minha Galeria o tempo todo?",
+        "a": "Não. Os últimos segundos ficam no armazenamento privado do app e são sobrescritos. Um vídeo só aparece na sua Galeria quando você toca em SALVAR."
+      },
+      {
+        "q": "O que acontece depois que eu toco em SALVAR?",
+        "a": "Os segundos guardados são mantidos e a gravação continua até você tocar em PARAR. Você recebe um único MP4 em Movies/MomentBack."
+      },
+      {
+        "q": "Preciso de internet ou de uma conta?",
+        "a": "Nunca precisa de conta. Tudo funciona offline. Só comprar ou restaurar o Pro usa o Google Play."
+      },
+      {
+        "q": "Consome bateria?",
+        "a": "Sim. A câmera e o codificador de vídeo rodam enquanto a captura está ativa, e o celular pode aquecer. Pare a captura quando terminar."
+      },
+      {
+        "q": "O que o Pro libera?",
+        "a": "Replays de 60 s e 120 s, além de 1080p60 e 4K30 em câmeras compatíveis. É uma compra única, sem assinatura."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Deixe a câmera aberta.",
+    "h2Em": "Decida depois.",
+    "meta": "Grátis · Android 10 ou mais recente",
+    "imgAlt": "Um celular em um pequeno tripé sobre uma pedra com musgo à beira do rio, apontado para o galho onde um martim-pescador espera."
+  },
+  "footer": {
+    "byline": "por Sarper Studios",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "trademark": "Google Play e o logotipo do Google Play são marcas registradas da Google LLC."
+  }
+}

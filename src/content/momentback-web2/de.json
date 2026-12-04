@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "title": "MomentBack – Replay-Kamera für Android | Letzte 30 s sichern",
+    "description": "Instant-Replay-Kamera für Android. Bei geöffneter Kamera hält sie die letzten 30 Sekunden bereit – danach SPEICHERN tippen. Kostenlos; Pro als Einmalkauf.",
+    "ogAlt": "MomentBack – Replay-Kamera für Android"
+  },
+  "nav": {
+    "label": "Bereiche",
+    "how": "So funktioniert’s",
+    "moments": "Momente",
+    "miller": "The Miller Moments",
+    "privacy": "Datenschutz",
+    "faq": "FAQ",
+    "getApp": "App laden",
+    "language": "Sprache",
+    "skip": "Zum Hauptinhalt springen",
+    "home": "MomentBack Startseite",
+    "suggest": {
+      "text": "Diese Seite gibt es auch auf Deutsch.",
+      "go": "Auf Deutsch ansehen",
+      "close": "Schließen"
+    }
+  },
+  "hero": {
+    "eyebrow": "Replay-Kamera für Android",
+    "h1": "Manche Momente passieren nur",
+    "h1Em": "einmal.",
+    "lede": "Speichere die letzten 30 Sekunden. Nachdem sie passiert sind.",
+    "subShort": "Lass die Kamera offen: Sie hält immer die letzten 30 Sekunden bereit.",
+    "subA": "Solange die Kamera geöffnet ist, hält MomentBack die letzten 30 Sekunden auf deinem Telefon.",
+    "subB": "Tippe auf SPEICHERN, wenn etwas passiert",
+    "subC": ", und dein Clip beginnt schon davor.",
+    "hint": "Beobachte den Fluss. Tippe auf SPEICHERN, nachdem der Eisvogel abgetaucht ist.",
+    "meta": "Kostenlos · Pro als Einmalkauf · Android 10 oder höher",
+    "badgeAlt": "Jetzt bei Google Play",
+    "sceneLabel": "Illustrierte Flussszene, in der ein Eisvogel nach einem Fisch taucht. Website-Demo.",
+    "frameAlt": "Ein Eisvogel auf einem moosigen Ast über einem ruhigen Fluss im Morgengrauen.",
+    "sceneNote": "Illustrierte Szene · Website-Demo, 5× Echtzeit",
+    "restart": "↺ Neu starten",
+    "save": "SPEICHERN",
+    "stop": "STOPP"
+  },
+  "demo": {
+    "holding": "HÄLT {t} / 0:30",
+    "ready": "BEREIT · 30 s",
+    "clip": "CLIP {t}",
+    "playback": "WIEDERGABE {a} / {b}",
+    "saved": "GESPEICHERT · {t}",
+    "idle": "Die letzten 30 Sekunden werden auf dem Telefon gehalten und laufend ersetzt. Nichts wird gespeichert, bis du auf SPEICHERN tippst; danach läuft die Aufnahme weiter bis STOPP.",
+    "savedEarly": "Vor dem Tauchgang gespeichert. Nur was gehalten wird, bleibt: die letzten {n} Sekunden. Die Aufnahme läuft weiter. Tippe auf STOPP, wenn es reicht.",
+    "savedAfter": "Nach dem Moment gespeichert. Die letzten {n} Sekunden bleiben erhalten und die Aufnahme läuft weiter. Tippe auf STOPP, wenn es reicht.",
+    "stopped": "Gestoppt. Dein Clip wird von Anfang an abgespielt.",
+    "finishHas": "Gespeichert: ein {len}-Video, von {from} bis {to}. Es beginnt {n} Sekunden vor deinem Tipp auf SPEICHERN – der Tauchgang ist also drauf.",
+    "finishNot": "Gespeichert: ein {len}-Video, von {from} bis {to}. Es beginnt {n} Sekunden vor deinem Tipp auf SPEICHERN. Diesmal ist der Tauchgang nicht drauf.",
+    "passed": "Der Eisvogel kam und flog davon, ohne dass etwas gespeichert wurde: Die gehaltenen Sekunden wurden einfach überschrieben. Schau noch einmal zu und tippe nach dem Tauchgang auf SPEICHERN.",
+    "reduced": "Der Eisvogel hat gerade einen Fisch gefangen, und die 30 Sekunden davor sind im Puffer. Tippe auf SPEICHERN."
+  },
+  "how": {
+    "h2": "Die Kamera war längst bereit.",
+    "again": "Szene noch einmal ansehen",
+    "held": "gehalten",
+    "recording": "Aufnahme",
+    "earlier": "← früher",
+    "later": "später →",
+    "legendHeld": "Gehalten: die letzten 30 Sekunden, auf dem Telefon",
+    "legendRec": "Nach SPEICHERN: Aufnahme bis STOPP",
+    "legendOne": "Zusammen: eine MP4-Datei",
+    "note": "Beschleunigte illustrierte Szene auf dieser Website. In der App wählst du 15 oder 30 Sekunden (60 oder 120 mit Pro), und nichts wird gespeichert, bis du auf SPEICHERN tippst.",
+    "stripAlts": [
+      "Auf dem Ast über dem Fluss.",
+      "Der Tauchgang.",
+      "Ins Wasser.",
+      "Zurück mit einem Fisch.",
+      "Wieder Richtung Ast.",
+      "Wieder auf dem Ast mit dem Fisch."
+    ]
+  },
+  "flow": {
+    "h2": "Drei Ansichten. Ein Video.",
+    "intro": "Die echte App, in der Reihenfolge, in der du sie nutzt. Kein Editor, keine Zeitleiste zum Schneiden, kein Konto.",
+    "steps": [
+      {
+        "title": "Halten",
+        "body": "BEREIT · 30 s: Die letzten 30 Sekunden werden auf dem Telefon gehalten. Nichts landet in deiner Galerie.",
+        "alt": "MomentBack-Kameraansicht mit BEREIT · 30 s, den Replay-Längen 15 s 30 s 60 s 120 s und der orangefarbenen Schaltfläche SPEICHERN, im Sucher ein Eisvogel auf einem Ast."
+      },
+      {
+        "title": "Speichern",
+        "body": "„Letzte 30 Sekunden behalten · Aufnahme läuft weiter.“ Die runde Taste ist STOPP.",
+        "alt": "Nach SPEICHERN: CLIP 0:32, das Banner Letzte 30 Sekunden behalten · Aufnahme läuft weiter und die runde Taste STOPP, im Sucher der Eisvogel beim Fang eines Fisches."
+      },
+      {
+        "title": "Behalten",
+        "body": "Eine MP4-Datei in Movies/MomentBack, aufgelistet unter Clips. Ansehen, teilen oder löschen.",
+        "alt": "Die Clips-Ansicht: Der neueste Clip zeigt den Eisvogel samt Datum, Größe, Länge, Teilen und Löschen."
+      }
+    ],
+    "prov": "Oberfläche aufgenommen aus MomentBack auf einem Galaxy M21. Die illustrierte Eisvogel-Szene wurde in den Sucher und das Vorschaubild des neuesten Clips eingesetzt; in der Ansicht Halten werden die Replay-Längen im Pro-Zustand gezeigt.",
+    "realEyebrow": "Unbearbeitete Bildschirm­aufnahme",
+    "realH3": "Die echte App, von Anfang bis Ende.",
+    "realBody": "Der Puffer füllt sich, SPEICHERN behält die letzten 15 Sekunden, die Aufnahme läuft weiter, STOPP sichert einen 0:19-Clip und er öffnet sich aus Clips. Aufgenommen am 17. November 2026 mit einer früheren Version der App; nur gekürzt und auf den Bildschirm zugeschnitten.",
+    "realPlay": "Aufnahme abspielen",
+    "realPause": "Aufnahme pausieren",
+    "realAria": "Unbearbeitete Bildschirmaufnahme von MomentBack: Der Replay-Puffer füllt sich, SPEICHERN wird getippt, Aufnahme läuft weiter, STOPP, Clip gespeichert 0:19, der Clip erscheint unter Clips und wird abgespielt."
+  },
+  "moments": {
+    "eyebrow": "Momente",
+    "h2": "Vorbei, bevor jemand „schau mal“ sagt.",
+    "items": [
+      {
+        "title": "Erste Schritte",
+        "body": "Niemand kündigt sie an. Lass die Kamera offen und entscheide danach.",
+        "alt": "Die nackten Füße eines Kleinkindes mitten im Schritt zwischen den offenen Händen eines Erwachsenen auf einem Holzboden."
+      },
+      {
+        "title": "Der Sprung",
+        "body": "Der Topf fällt einmal. Genau einmal lustig.",
+        "alt": "Eine rote Katze mitten im Sprung von einer Fensterbank, während ein Blumentopf zu kippen beginnt."
+      },
+      {
+        "title": "Das Tor",
+        "body": "Der Schuss, der endlich sitzt.",
+        "alt": "Der Turnschuh eines Kindes unmittelbar nach dem Schuss auf einen Fußball im Garten."
+      },
+      {
+        "title": "Der Biss",
+        "body": "Die Pose ging unter, während du den Kaffee eingegossen hast.",
+        "alt": "Wellenkreise auf einem See neben einem Steg, an dem gerade ein Fisch gesprungen ist, die Angelrute im Halter gebogen."
+      }
+    ],
+    "fig": "Generierte Illustrationen, keine Aufnahmen aus der App."
+  },
+  "miller": {
+    "eyebrow": "The Miller Moments",
+    "h2": "Die Fischgeschichte",
+    "body": "Der Barsch seines Lebens springt für Daniel, und Ben filmt seine eigenen Schuhe. Am nächsten Samstag steht ein Telefon auf einem Stativ.",
+    "meta": "Folge 1 · animierte Komödie · in Produktion · fiktive Figuren",
+    "watch": "Trailer folgt bald"
+  },
+  "privacy": {
+    "eyebrow": "Datenschutz",
+    "h2": "Das Kleingedruckte, groß gedruckt.",
+    "zeros": [
+      "Konten",
+      "Werbung",
+      "Uploads"
+    ],
+    "items": [
+      {
+        "title": "Nichts wird gespeichert, bis du auf SPEICHERN tippst.",
+        "body": "Gehaltene Sekunden bleiben im privaten Speicher der App, werden laufend überschrieben und beim Beenden der Aufnahme verworfen."
+      },
+      {
+        "title": "Kein Konto, keine Werbung, kein Tracking.",
+        "body": "Keine Anmeldung, kein Profil und kein MomentBack-Server. Google Play wickelt den optionalen Pro-Kauf ab."
+      },
+      {
+        "title": "Deine Videos bleiben auf deinem Telefon.",
+        "body": "SPEICHERN schreibt eine MP4-Datei in Movies/MomentBack. Nichts wird hochgeladen; ein Clip verlässt das Telefon nur, wenn du ihn teilst."
+      },
+      {
+        "title": "Das Mikrofon ist optional.",
+        "body": "Schalte die Tonaufnahme aus, und das Mikrofon wird nie geöffnet."
+      }
+    ],
+    "policyLink": "Vollständige Datenschutzerklärung lesen"
+  },
+  "price": {
+    "eyebrow": "Preis",
+    "h3": "Kostenlos starten. Einmal Pro.",
+    "freeTitle": "Kostenlos",
+    "freeBody": "15-s- und 30-s-Replays in 720p oder 1080p.",
+    "proTitle": "Pro, Einmalkauf",
+    "proBody": "60-s- und 120-s-Replays; 1080p60 und 4K30 auf unterstützten Kameras. Kein Abo.",
+    "note": "Google Play zeigt den Pro-Preis für dein Land an."
+  },
+  "spec": [
+    {
+      "label": "Replay-Länge",
+      "value": "15 s und 30 s kostenlos · 60 s und 120 s mit Pro"
+    },
+    {
+      "label": "Video",
+      "value": "720p30 Effizient · 1080p30 Standard"
+    },
+    {
+      "label": "Pro-Qualität",
+      "value": "1080p60 und 4K30, nur auf unterstützten Kameras"
+    },
+    {
+      "label": "Ton",
+      "value": "An oder aus · aus bedeutet keinerlei Mikrofonzugriff"
+    },
+    {
+      "label": "Kamera",
+      "value": "Front- und Rückkamera · Tippen zum Fokussieren · Zoom per Fingergeste"
+    },
+    {
+      "label": "Schnell speichern",
+      "value": "Direkt aus der Benachrichtigung, ohne die App zu öffnen"
+    },
+    {
+      "label": "Voraussetzung",
+      "value": "Android 10 oder höher · Telefon · Hochformat"
+    },
+    {
+      "label": "Sprachen",
+      "value": "English, Español, Français, Português, Bahasa Indonesia, Deutsch, 日本語, Türkçe, 한국어, Italiano, Polski"
+    }
+  ],
+  "faq": {
+    "eyebrow": "Fragen",
+    "h2": "Klare Antworten.",
+    "items": [
+      {
+        "q": "Muss die Kamera bereits geöffnet sein?",
+        "a": "Ja. MomentBack kann nur behalten, was die Kamera seit dem Öffnen gesehen hat, bis zur gewählten Replay-Länge. Davor liegende Momente lassen sich nicht speichern."
+      },
+      {
+        "q": "Speichert die App die ganze Zeit in meine Galerie?",
+        "a": "Nein. Die letzten Sekunden liegen im privaten Speicher der App und werden laufend überschrieben. Ein Video erscheint erst in deiner Galerie, wenn du auf SPEICHERN tippst."
+      },
+      {
+        "q": "Was passiert, nachdem ich auf SPEICHERN tippe?",
+        "a": "Die gehaltenen Sekunden bleiben erhalten und die Aufnahme läuft weiter, bis du auf STOPP tippst. Du bekommst eine MP4-Datei in Movies/MomentBack."
+      },
+      {
+        "q": "Brauche ich Internet oder ein Konto?",
+        "a": "Niemals ein Konto. Alles funktioniert offline. Nur Kauf oder Wiederherstellung von Pro nutzen Google Play."
+      },
+      {
+        "q": "Verbraucht die App Akku?",
+        "a": "Ja. Kamera und Video-Encoder laufen, solange die Kamera aufnahmebereit ist, und das Telefon kann warm werden. Stoppe sie, wenn du fertig bist."
+      },
+      {
+        "q": "Was schaltet Pro frei?",
+        "a": "60-s- und 120-s-Replays sowie 1080p60 und 4K30 auf unterstützten Kameras. Ein Einmalkauf ohne Abo."
+      }
+    ]
+  },
+  "close": {
+    "h2": "Lass die Kamera offen.",
+    "h2Em": "Entscheide danach.",
+    "meta": "Kostenlos · Android 10 oder höher",
+    "imgAlt": "Ein Telefon auf einem kleinen Stativ auf einem moosigen Stein am Flussufer, ausgerichtet auf den Ast, auf dem ein Eisvogel wartet."
+  },
+  "footer": {
+    "byline": "von Sarper Studios",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "trademark": "Google Play und das Google Play-Logo sind Marken von Google LLC."
+  }
+}
