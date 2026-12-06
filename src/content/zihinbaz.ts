@@ -15,8 +15,8 @@ export const zihinbaz = {
   androidPackage: "com.sarperstudios.zihinbaz",
   characterCount: "2.541",
   questionCount: "247",
-  effectiveDate: "2 Aralık 2026",
-  effectiveDateIso: "2026-12-02",
+  effectiveDate: "6 Aralık 2026",
+  effectiveDateIso: "2026-12-06",
   paths: {
     home: "/zihinbaz/",
     privacy: "/zihinbaz/privacy/",
@@ -93,20 +93,25 @@ export const privacyGlance = [
     local: false,
   },
   {
-    what: "Karakter portre görselleri",
-    where: "Açık ansiklopedi arşivleri (Wikimedia) / CDN",
+    what: "Karakter portre görselleri ve lisans atıfları",
+    where: "Wikimedia Commons / Wikipedia / Wikidata (doğrulanmış özgür lisans)",
     local: false,
   },
   {
-    what: "Reklamlar",
-    where: "Google AdMob altyapısı · ilk sürümde kapalı",
-    local: false,
+    what: "Görsel paylaşım kartları (4:5 ve 9:16 PNG)",
+    where: "Yalnızca telefonunuzda üretilir · sunucuya yüklenmez",
+    local: true,
+  },
+  {
+    what: "Reklamlar ve reklam kimliği (AAID/IDFA)",
+    where: "Mevcut sürümde (v2.0.0) kullanılmaz",
+    local: true,
   },
   { what: "Hesap veya oturum açma", where: "Kullanılmaz", local: true },
 ] as const;
 
 export const privacyIntro =
-  "Bu politika, Sarper Studios tarafından yayımlanan Zihinbaz Android uygulamasının bilgilerinizi nasıl ele aldığını açıklar. Uygulama hesap açmanızı veya giriş yapmanızı istemez ve kişisel kimlik bilginizi toplamaz.";
+  "Bu politika, Sarper Studios tarafından yayımlanan Zihinbaz Android uygulamasının (v2.0.0) bilgilerinizi nasıl ele aldığını açıklar. Uygulama hesap açmanızı veya giriş yapmanızı istemez, kişisel kimlik bilginizi toplamaz ve mevcut sürümde reklam göstermez.";
 
 export const privacySections: PolicySection[] = [
   {
@@ -142,10 +147,17 @@ export const privacySections: PolicySection[] = [
   },
   {
     id: "gorseller",
-    heading: "Karakter portreleri ve ağ istekleri",
+    heading: "Karakter portreleri, paylaşım kartları ve ağ istekleri",
     paragraphs: [
-      "Tahmin ekranında ve Kültür Albümü'nde gösterilen karakter portreleri, açık ansiklopedi arşivlerinden (Wikimedia Commons / Wikipedia) veya görsel dağıtım sunucumuzdan (CDN) standart HTTPS istekleriyle indirilir ve cihazda önbelleğe alınır.",
-      "Bu istekler yalnızca ilgili karakterin görselini getirmek içindir; tarafımızdan kullanıcı profili oluşturulmaz.",
+      "Tahmin ekranında, Kültür Albümü'nde ve paylaşım kartlarında yalnızca kullanım hakkı, eser sahibi ve kesin lisansı doğrulanmış özgür Wikimedia Commons (CC BY, CC BY-SA, CC0, Kamu Malı) portreleri gösterilir. Bu görselleri ve lisans/atıf meta verilerini indirmek için yalnızca Wikimedia sunucularına (upload.wikimedia.org, thumb.wikimedia.org, commons.wikimedia.org, wikipedia.org, wikidata.org) standart HTTPS istekleri yapılır ve sonuçlar cihazda önbelleğe alınır.",
+      "Lisansı doğrulanamayan görseller ve üçüncü parti TV/müzik API'leri çağrılmaz; bu karakterlerde tamamen cihazınızda çizilen yerel monogram gösterilir. Uygulama yazı tipleri (Baloo 2 ve Nunito) paket içine gömülüdür; harici yazı tipi sunucularına istek yapılmaz.",
+      "4:5 ve 9:16 görsel paylaşım kartları tamamen cihazınızda PNG olarak üretilir ve yalnızca siz Android paylaşım ekranını kullandığınızda seçtiğiniz uygulamaya iletilir; sunucularımıza yüklenmez.",
+    ],
+    links: [
+      {
+        href: "https://foundation.wikimedia.org/wiki/Policy:Privacy_policy",
+        label: "Wikimedia gizlilik politikası",
+      },
     ],
   },
   {
@@ -153,13 +165,7 @@ export const privacySections: PolicySection[] = [
     heading: "Hesap durumu ve reklamlar",
     paragraphs: [
       "Zihinbaz'ı kullanmak için hesap açmanız veya oturum açmanız gerekmez.",
-      "Uygulama Google AdMob reklam altyapısıyla ücretsiz sunulmak üzere tasarlanmıştır; ilk sürümde reklam gösterimi kapalı tutulur. Reklam gösterimi etkinleştirildiğinde Google AdMob reklam sunumu ve ölçümü için cihaz ve reklam tanımlayıcılarını kendi gizlilik politikasına göre işleyebilir; gereken bölgelerde reklam izni Google'ın onay ekranıyla alınır.",
-    ],
-    links: [
-      {
-        href: "https://policies.google.com/privacy",
-        label: "Google gizlilik politikası",
-      },
+      "Uygulamanın mevcut sürümünde (v2.0.0) reklam gösterilmez, reklam kimliği (AAID/IDFA) toplanmaz ve herhangi bir reklam SDK'sı başlatılmaz. Gelecek sürümlerde reklam eklenirse bu politika önceden güncellenir ve gerekli onay ekranları sunulur.",
     ],
   },
   {
