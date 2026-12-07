@@ -62,8 +62,6 @@ const jutsus = labData.jutsus.map((j, i) => ({
     .filter((k) => !k.startsWith("chipHold"))
     .map((k) => (ui as Record<string, string>)[k]),
 }));
-// Row order of the app's hand-sign guide sprite (pose_demo_17_jutsu.png, 4 frames x 160 px per row).
-const signRows = ["katon_goukakyuu", "katon_karyu_endan", "fuuton_daitoppa", "doton_doryuheki", "kage_bunshin", "suiton_suiryudan", "chidori", "rasengan", "kuchiyose", "edo_tensei", "sharingan", "byakugan", "sennin_modu", "amaterasu", "shinra_tensei", "rasenshuriken", "susanoo"];
 const first = jutsus.find((j) => j.id === "rasengan") ?? jutsus[0]!;
 
 // Hero clones in three depth planes (d: 1 near … 3 far): x/y in % of the stage, scale, opacity,
@@ -320,9 +318,6 @@ const statusOf = (n: string) =>
                 <div class="lab__how-top">
                   <p class="lab__howto-h">{ui.howToHeading}</p>
                   {j.chipLabels.map((chip) => <span class="chip">{chip}</span>)}
-                </div>
-                <div class="lab__sign" role="img" aria-label={c.lab.signLabel} style={`--row:${signRows.indexOf(j.id)}`}>
-                  <i></i><i></i><i></i><i></i>
                 </div>
                 <ol class="lab__steps">
                   {j.steps.map((s, i) => (

@@ -222,12 +222,6 @@ button { font: inherit; color: inherit; }
 .pill--pro { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .pill--week { background: var(--gold); color: var(--on-gold); }
 .chip { border: 1px solid var(--line); color: rgba(243, 241, 238, 0.8); text-transform: none; letter-spacing: 0.02em; font-weight: 600; }
-.lab__sign { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 300px; }
-.lab__sign i { aspect-ratio: 1; background: url("/jutsu/w2/brand/signs.webp") no-repeat; background-size: 400% 1700%; background-position-y: calc(var(--row) * 100% / 16); border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line); }
-.lab__sign i:nth-child(1) { background-position-x: 0; }
-.lab__sign i:nth-child(2) { background-position-x: 33.333%; }
-.lab__sign i:nth-child(3) { background-position-x: 66.667%; }
-.lab__sign i:nth-child(4) { background-position-x: 100%; }
 .lab__steps { display: grid; gap: 8px; }
 .lab__steps li { display: grid; gap: 3px; padding-inline-start: 12px; border-inline-start: 2px solid var(--el); font-size: 16px; line-height: 1.4; }
 .lab__step-n { font: 700 11px/1 var(--body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--el); }
@@ -430,7 +424,6 @@ button { font: inherit; color: inherit; }
 .nj:lang(ar) :where(h1, h2, h3, .lab__el, .lab__badge) { line-height: 1.24; }
 [dir="rtl"] .nj-direction { display: inline-block; transform: scaleX(-1); }
 [dir="rtl"] .lab__all { box-shadow: 18px 0 18px -4px var(--page); }
-[dir="rtl"] .lab__sign { direction: rtl; }
 .lab:not(.is-in-view) .lab__tex { animation-play-state: paused; }
 @media (max-width: 440px) {
   .hero__ctas:is(:lang(de), :lang(pt)) { flex-direction: column; align-items: flex-start; }
