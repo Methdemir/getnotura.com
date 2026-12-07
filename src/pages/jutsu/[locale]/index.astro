@@ -1,0 +1,14 @@
+---
+import JutsuWeb2 from "../../../components/jutsu/JutsuWeb2.astro";
+import { jutsuLocaleMeta, jutsuLocales, type JutsuLocale } from "../../../content/jutsu-web2";
+
+export function getStaticPaths() {
+  return jutsuLocales.filter((locale) => locale !== "en" && locale !== "tr").map((locale) => ({
+    params: { locale: jutsuLocaleMeta[locale].segment },
+    props: { locale },
+  }));
+}
+const { locale } = Astro.props as { locale: JutsuLocale };
+---
+
+<JutsuWeb2 locale={locale} />

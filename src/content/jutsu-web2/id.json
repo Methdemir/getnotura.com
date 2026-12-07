@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "Ninja Jutsu: Efek Anime AR dengan Gerakan Tangan",
+    "description": "Bentuk segel tangan di depan kamera dan lihat 17 efek anime langsung di ponsel Android. Rekam klip HD tanpa membuat akun. Gratis di Google Play.",
+    "ogAlt": "Demo Ninja Jutsu memperlihatkan orang membuat segel silang dengan klon bayangan di belakangnya"
+  },
+  "skip": "Langsung ke isi",
+  "nav": {
+    "label": "Navigasi utama",
+    "lab": "Lab Jutsu",
+    "clip": "Klip",
+    "access": "Gratis & PRO",
+    "miller": "Keluarga Ninja Miller",
+    "languageLabel": "Bahasa",
+    "playShort": "Google Play",
+    "suggest": "Tampilkan dalam bahasa {language}?",
+    "dismissSuggestion": "Tutup saran bahasa"
+  },
+  "hero": {
+    "eyebrow": "Kamera efek anime untuk Android",
+    "titleA": "Segel tanganmu.",
+    "titleB": "Jurusmu.",
+    "lead": "Bentuk segel di depan kamera depan. Efek Ninja Jutsu langsung mengikuti telapak tangan, mata, atau tubuhmu.",
+    "playAlt": "Dapatkan di Google Play",
+    "toLab": "Buka Lab Jutsu",
+    "hudSign": "SEGEL",
+    "castLabel": "Kage Bunshin",
+    "castNote": "Di aplikasi, hingga 15 klon bayangan muncul di belakangmu.",
+    "composition": "Demo web memakai gambar dan efek aplikasi. Kamera ponselmu tidak digunakan di halaman ini.",
+    "beats": [
+      {
+        "n": "01",
+        "title": "Angkat tanganmu",
+        "body": "Kamera depan mengenali tanganmu. Pelacakan diproses di ponselmu."
+      },
+      {
+        "n": "02",
+        "title": "Tahan segelnya",
+        "body": "Lingkaran jingga akan terisi. Saat mencapai 100%, jurus aktif."
+      },
+      {
+        "n": "03",
+        "title": "Jadikan klip",
+        "body": "Aktifkan KLIP agar jurus berikutnya terekam otomatis dalam HD."
+      }
+    ],
+    "hold": "Tahan untuk beraksi",
+    "holdHint": "Tahan lingkaran sampai penuh. Ketuk untuk langsung mengaktifkan jurus.",
+    "hudDemo": "DEMO WEB"
+  },
+  "lab": {
+    "kicker": "Lab Jutsu",
+    "title": "17 jurus. Pilih satu.",
+    "intro": "Pilih jurus untuk melihat segel, cara mengaktifkan, dan hasil efeknya.",
+    "listLabel": "Daftar jurus",
+    "prev": "Jurus sebelumnya",
+    "next": "Jurus berikutnya",
+    "play": "Putar pratinjau",
+    "pause": "Jeda pratinjau",
+    "previewNote": "Pratinjau menerapkan efek asli aplikasi pada foto contoh, bukan rekaman ponsel.",
+    "countOf": "dari",
+    "weeklyNote": "Setiap Senin, satu jurus PRO yang berbeda bisa dipakai gratis selama seminggu.",
+    "weeklyTag": "Gratis minggu ini",
+    "subtitles": {
+      "katon_goukakyuu": "Bola Api",
+      "fuuton_daitoppa": "Hembusan Angin",
+      "doton_doryuheki": "Dinding Tanah",
+      "kage_bunshin": "Klon Bayangan",
+      "rasengan": "Bola Chakra",
+      "katon_karyu_endan": "Naga Api",
+      "suiton_suiryudan": "Naga Air",
+      "chidori": "Pedang Petir",
+      "kuchiyose": "Jurus Pemanggil",
+      "edo_tensei": "Ritual Terlarang",
+      "sharingan": "Mata Peniru",
+      "byakugan": "Mata Putih",
+      "sennin_modu": "Mode Sage",
+      "amaterasu": "Api Hitam",
+      "shinra_tensei": "Dorongan Gravitasi",
+      "rasenshuriken": "Shuriken Angin",
+      "susanoo": "Pelindung Chakra"
+    },
+    "steps": [
+      "Bersiap",
+      "Selesaikan"
+    ],
+    "signLabel": "Segel tangan langkah demi langkah",
+    "badge": "Adegan contoh",
+    "all": "Semua 17 jurus",
+    "allClose": "Tutup"
+  },
+  "clip": {
+    "kicker": "Mode KLIP",
+    "title": "Keluarkan jurus. Rekam. Bagikan.",
+    "lines": [
+      {
+        "tag": "● KLIP",
+        "text": "Ketuk KLIP. Jurus berikutnya akan terekam otomatis."
+      },
+      {
+        "tag": "Klip penuh · Loop",
+        "text": "Dapatkan klip penuh dan versi loop sekitar 2,7 detik."
+      },
+      {
+        "tag": "Simpan · Bagikan",
+        "text": "Simpan ke galeri atau bagikan lewat TikTok, Reels, Shorts, dan WhatsApp."
+      }
+    ],
+    "note": "Klip yang dibuat di aplikasi memakai musik dan efek suara bawaan. Izin perekaman layar atau mikrofon tidak diperlukan.",
+    "sceneCaption": "Jurus Bola Api · efek aplikasi dalam adegan peragaan",
+    "play": "Putar klip",
+    "pause": "Jeda klip"
+  },
+  "access": {
+    "kicker": "Gratis & PRO",
+    "title": "Mulai gratis. Buka semua jurus selamanya.",
+    "freeTitle": "Gratis",
+    "freeItems": [
+      "5 jurus gratis selamanya",
+      "1 jurus PRO gratis tiap minggu",
+      "10 aktivasi per hari. Jika ada iklan, tonton untuk mendapat jatah tambahan."
+    ],
+    "proTitle": "PRO Seumur Hidup",
+    "proItems": [
+      "Semua 17 jurus",
+      "Aktivasi tanpa batas",
+      "Sekali beli · tanpa langganan"
+    ],
+    "thisWeek": "Gratis minggu ini:",
+    "weeklyFallback": "Jurus PRO gratis berganti setiap Senin.",
+    "legend": "5 gratis · 12 PRO"
+  },
+  "miller": {
+    "kicker": "Serial animasi pendek",
+    "title": "Keluarga Ninja Miller",
+    "lead": "Satu keluarga, satu ponsel, dan segel tangan yang tak ada habisnya. Komedi vertikal empat episode.",
+    "fiction": "Ini cerita animasi. Di aplikasi, efek muncul pada gambar dari kameramu sendiri.",
+    "screenLabel": "Poster episode 1",
+    "soon": "Segera hadir",
+    "statusSoon": "Segera hadir",
+    "statusMaking": "Sedang diproduksi",
+    "statusPlanned": "Dalam rencana",
+    "episodes": [
+      {
+        "n": "E01",
+        "title": "Ninja Rahasia",
+        "line": "Noah berlatih diam-diam. Ayah masuk di saat yang paling tidak tepat."
+      },
+      {
+        "n": "E02",
+        "title": "Ayah Lawan Anak",
+        "line": "Duel di halaman belakang dengan kelima jurus gratis."
+      },
+      {
+        "n": "E03",
+        "title": "Pengasuh yang Salah",
+        "line": "Tiga Daniel, satu balita, dan pagi yang terasa panjang sekali."
+      },
+      {
+        "n": "E04",
+        "title": "Ninja Terakhir",
+        "line": "Pertarungan malam yang sengit, semuanya berlangsung di kamar Noah."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Rekaman kamera tetap di ponselmu.",
+    "body": "Pelacakan tangan, wajah, dan tubuh diproses di perangkat. Tak perlu akun dan rekaman kamera tidak diunggah.",
+    "link": "Kebijakan privasi"
+  },
+  "faq": {
+    "title": "Pertanyaan umum",
+    "items": [
+      {
+        "q": "Apakah Ninja Jutsu bisa dipakai di iPhone?",
+        "a": "Saat ini Ninja Jutsu tersedia di Google Play untuk perangkat dengan Android 7.0 atau lebih baru dan kamera depan."
+      },
+      {
+        "q": "Apakah aplikasinya gratis?",
+        "a": "Ya. Lima jurus gratis selamanya, satu jurus PRO gratis setiap minggu, dan kamu bisa mengaktifkan jurus 10 kali per hari. Jika ada iklan, tonton untuk menambah jatah. PRO Seumur Hidup membuka semua 17 jurus dengan sekali beli dan tanpa batas penggunaan."
+      },
+      {
+        "q": "Apakah rekaman kamera saya diunggah?",
+        "a": "Tidak. Deteksi berjalan di ponsel. Klip hanya disimpan ketika kamu memilih untuk menyimpan atau membagikannya."
+      },
+      {
+        "q": "Apa saja bahasa yang didukung?",
+        "a": "Indonesia, Inggris, Turki, Jepang, Spanyol, Portugis, Prancis, Jerman, Korea, Arab, Italia, dan Rusia."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Ninja Jutsu: Efek Anime AR dibuat oleh Sarper Studios.",
+    "privacy": "Kebijakan privasi",
+    "support": "Bantuan",
+    "studio": "Sarper Studios",
+    "rights": "© 2026 Sarper Studios. Ninja Jutsu adalah aplikasi independen yang tidak berafiliasi dengan studio atau penerbit anime mana pun.",
+    "guides": "Panduan"
+  }
+}

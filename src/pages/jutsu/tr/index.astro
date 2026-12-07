@@ -1,12 +1,5 @@
 ---
-import AppHome from "../../../components/studio/AppHome.astro";
-import { appPages } from "../../../content/studio";
-import AppLayout from "../../../layouts/AppLayout.astro";
-
-const app = appPages["jutsu"];
-const copy = app.copy.tr.home;
+import JutsuWeb2 from "../../../components/jutsu/JutsuWeb2.astro";
 ---
 
-<AppLayout app={app} locale="tr" page="home" title={copy.title} description={copy.description}>
-  <AppHome app={app} locale="tr" />
-</AppLayout>
+<JutsuWeb2 locale="tr" />

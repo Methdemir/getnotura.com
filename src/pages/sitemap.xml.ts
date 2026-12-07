@@ -5,6 +5,8 @@ import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
 import { zihinbaz } from "../content/zihinbaz";
 import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
+import { jutsuAlternates, jutsuHomePath, jutsuLocales } from "../content/jutsu-web2";
+import { guideLocales, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides, jutsuGuidesPath } from "../content/jutsu-guides";
 import { editorialAlternates, editorialPages } from "../content/momentback-editorial";
 
 /** Every public Sarper Studios page, one canonical URL each. */
@@ -16,7 +18,7 @@ const plainEntry = (path: string) => `  <url>\n    <loc>${absolute(path)}</loc>\
 
 const appLocales: AppLocale[] = ["en", "tr"];
 const appEntries = Object.values(appPages).flatMap((app) =>
-  (["home", "privacy"] as const).flatMap((page) => {
+  (app.id === "jutsu" ? ["privacy"] as const : ["home", "privacy"] as const).flatMap((page) => {
     const alternates = [
       ...appLocales.map((locale) => ({ hreflang: locale, href: appPath(app, locale, page) })),
       { hreflang: "x-default", href: appPath(app, "en", page) },
@@ -32,6 +34,19 @@ const appEntries = Object.values(appPages).flatMap((app) =>
     );
   }),
 );
+
+const translatedEntry = (path: string, alternates: { hreflang: string; href: string }[]) => [
+  "  <url>",
+  "    <loc>" + absolute(path) + "</loc>",
+  ...alternates.map(({ hreflang, href }) => '    <xhtml:link rel="alternate" hreflang="' + hreflang + '" href="' + absolute(href) + '" />'),
+  "  </url>",
+].join("\n");
+
+const jutsuEntries = [
+  ...jutsuLocales.map((locale) => translatedEntry(jutsuHomePath(locale), jutsuAlternates())),
+  ...guideLocales.map((locale) => translatedEntry(jutsuGuidesPath(locale), jutsuGuideAlternates())),
+  ...jutsuGuides.map((guide) => translatedEntry(jutsuGuidePath(guide), jutsuGuideAlternates(guide.id))),
+];
 
 /** MERGEKIN: an English product page and its policy in English and Turkish. */
 const mergekinPolicyAlternates = [
@@ -92,6 +107,7 @@ ${[
   ...momentBackEntries,
   ...Object.values(vergiHesabim.paths).map(plainEntry),
   ...appEntries,
+  ...jutsuEntries,
 ].join("\n")}
 </urlset>
 `;

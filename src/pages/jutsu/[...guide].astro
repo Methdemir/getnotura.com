@@ -1,0 +1,15 @@
+---
+import JutsuGuide from "../../components/jutsu/JutsuGuide.astro";
+import { guideLocales, jutsuGuides, jutsuGuidePath, jutsuGuidesPath, type GuideLocale } from "../../content/jutsu-guides";
+
+export function getStaticPaths() {
+  const route = (path: string) => path.slice("/jutsu/".length, -1);
+  return [
+    ...guideLocales.map((locale) => ({ params: { guide: route(jutsuGuidesPath(locale)) }, props: { locale } })),
+    ...jutsuGuides.map((entry) => ({ params: { guide: route(jutsuGuidePath(entry)) }, props: { locale: entry.locale, slug: entry.slug } })),
+  ];
+}
+const { locale, slug } = Astro.props as { locale: GuideLocale; slug?: string };
+---
+
+<JutsuGuide locale={locale} slug={slug} />

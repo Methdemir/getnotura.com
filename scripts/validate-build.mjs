@@ -1,5 +1,6 @@
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import { constants } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -57,8 +58,11 @@ const isTracker = (file) => file.startsWith(path.join(dist, "takip") + path.sep)
 const isQuote = (file) => file.startsWith(path.join(dist, "hmm", "onay") + path.sep);
 // MomentBack home: one scoped demo script (the interactive replay), checked below.
 const momentBackReplayScript = path.join(dist, "momentback", "replay.js");
+// Ninja Jutsu home (/jutsu/ and /jutsu/tr/): one scoped script for the hold-to-cast hero and the Jutsu Lab.
+const jutsuScript = path.join(dist, "jutsu", "w2", "jutsu.js");
 const scriptFiles = files.filter(
-  (file) => file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript,
+  (file) =>
+    file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript && file !== jutsuScript,
 );
 if (scriptFiles.length) {
   throw new Error(`W1 client JavaScript budget exceeded: ${scriptFiles.join(", ")}`);
@@ -75,7 +79,8 @@ for (const [, json] of jsonLdBlocks) JSON.parse(json);
 const momentBackReplayTag = '<script src="/momentback/replay.js" defer></script>';
 const clientText = inspectableText
   .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
-  .replaceAll(momentBackReplayTag, "");
+  .replaceAll(momentBackReplayTag, "")
+  .replace(/<script src="\/jutsu\/w2\/jutsu\.js\?v=[a-z0-9]+" defer><\/script>/g, "");
 const bannedOutput = [
   /<script\b/i,
   /google-analytics/i,
@@ -109,6 +114,30 @@ if (await exists(momentBackReplayScript)) {
   if ((await stat(momentBackReplayScript)).size > 14 * 1024) throw new Error("momentback/replay.js is over its 14 KB budget.");
 }
 
+// The Ninja Jutsu script is held to the same promise (it never touches the camera: the page shows recordings).
+if (await exists(jutsuScript)) {
+  const jutsuClient = await readFile(jutsuScript, "utf8");
+  const jutsuSource = jutsuClient
+    .replace('localStorage.getItem("nj-language")', "")
+    .replace('localStorage.setItem("nj-language", lang)', "");
+  const jutsuBanned = [
+    ...bannedOutput.slice(1),
+    /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /\bimport\s*\(/, /importScripts/,
+    /https?:\/\//, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /getUserMedia/, /mediaDevices/,
+    /\beval\s*\(/, /new\s+Function/, /navigator\.geolocation/, /serviceWorker/,
+  ];
+  for (const pattern of jutsuBanned) {
+    if (pattern.test(jutsuSource)) throw new Error(`jutsu/w2/jutsu.js matched forbidden ${pattern}.`);
+  }
+  if ((await stat(jutsuScript)).size > 18 * 1024 || gzipSync(jutsuClient).length > 5376) throw new Error("jutsu/w2/jutsu.js is over its raw or gzip budget.");
+  for (const file of files.filter((candidate) => candidate.endsWith(".html"))) {
+    const isJutsuHome = /^jutsu\/(?:tr\/|ja\/|es\/|pt-br\/|fr\/|de\/|id\/|ko\/|ar\/|it\/|ru\/)?index\.html$/.test(path.relative(dist, file).split(path.sep).join("/"));
+    if (!isJutsuHome && (await readFile(file, "utf8")).includes("/jutsu/w2/jutsu.js")) {
+      throw new Error(`Only the Ninja Jutsu home pages may load /jutsu/w2/jutsu.js: ${file}`);
+    }
+  }
+}
+
 /**
  * Store URLs may only point at listings that genuinely exist.
  *
@@ -124,7 +153,7 @@ const allowedPlayUrls = new Set(
 if (allowedPlayUrls.size === 0) {
   throw new Error("store-availability.ts declares no Play listings.");
 }
-const allowedPlayHl = new Set(["en", "es", "fr", "pt-BR", "id", "de", "ja", "tr", "ko", "it", "pl"]);
+const allowedPlayHl = new Set(["en", "es", "fr", "pt-BR", "pt_BR", "id", "de", "ja", "tr", "ko", "it", "pl", "ar", "ru"]);
 const playUrlsInOutput = new Set(
   [...inspectableText.matchAll(/https?:\/\/play\.google\.com[^"'\s<>)]*/gi)].map((m) => m[0].replaceAll("&amp;", "&")),
 );
@@ -132,7 +161,12 @@ for (const url of playUrlsInOutput) {
   if (allowedPlayUrls.has(url)) continue;
   const parsed = new URL(url);
   const basePlayUrl = `${parsed.origin}${parsed.pathname}?id=${parsed.searchParams.get("id") ?? ""}`;
-  if (basePlayUrl !== "https://play.google.com/store/apps/details?id=com.sarperstudios.momentback") {
+  // MomentBack and Ninja Jutsu home pages carry store language and Play Console attribution.
+  const attributedListings = [
+    "https://play.google.com/store/apps/details?id=com.sarperstudios.momentback",
+    "https://play.google.com/store/apps/details?id=com.sarperstudios.ninjajutsu",
+  ];
+  if (!attributedListings.includes(basePlayUrl)) {
     throw new Error(`Output links to ${url}, which is not a listing in store-availability.ts.`);
   }
   const extraKeys = [...parsed.searchParams.keys()].filter((k) => !["id", "hl", "referrer"].includes(k));
@@ -156,15 +190,20 @@ if (/href="(?:https:\/\/sarperstudios\.com)?\/pt\/"/i.test(inspectableText)) {
   throw new Error("European Portuguese was substituted for Brazilian Portuguese.");
 }
 
+const jutsuInternalLinks = new Map();
 for (const file of files.filter((candidate) => candidate.endsWith(".html"))) {
   const html = await readFile(file, "utf8");
+  const relative = path.relative(dist, file).split(path.sep).join("/");
+  const fromJutsu = /^jutsu\/.*index\.html$/.test(relative);
+  const sourcePath = fromJutsu ? "/" + relative.slice(0, -"index.html".length) : "/";
+  if (fromJutsu) jutsuInternalLinks.set(sourcePath, new Set());
   for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
     const href = match[1];
-    if (href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) {
+    if ((!fromJutsu && href.startsWith("#")) || href.startsWith("mailto:") || href.startsWith("tel:")) {
       continue;
     }
 
-    const url = new URL(href, siteOrigin);
+    const url = new URL(href, absolute(sourcePath));
     if (url.origin !== siteOrigin) {
       continue;
     }
@@ -176,7 +215,28 @@ for (const file of files.filter((candidate) => candidate.endsWith(".html"))) {
     if (!(await exists(targetFile))) {
       throw new Error(`Broken internal link ${href} in ${path.relative(dist, file)}.`);
     }
+    if (fromJutsu && targetPath.startsWith("/jutsu/") && targetPath.endsWith("/")) {
+      jutsuInternalLinks.get(sourcePath).add(targetPath);
+      if (url.hash) {
+        const destination = targetPath === sourcePath ? html : await readFile(targetFile, "utf8");
+        const id = decodeURIComponent(url.hash.slice(1));
+        if (![...destination.matchAll(/\bid="([^"]+)"/g)].some((match) => match[1] === id)) {
+          throw new Error(`Missing Jutsu fragment ${href} in ${sourcePath}.`);
+        }
+      }
+    }
   }
+}
+const reachableJutsuPages = new Set();
+const jutsuQueue = ["/jutsu/"];
+while (jutsuQueue.length) {
+  const url = jutsuQueue.pop();
+  if (reachableJutsuPages.has(url)) continue;
+  reachableJutsuPages.add(url);
+  jutsuQueue.push(...jutsuInternalLinks.get(url));
+}
+if (reachableJutsuPages.size !== jutsuInternalLinks.size) {
+  throw new Error("Unlinked Jutsu pages: " + [...jutsuInternalLinks.keys()].filter((url) => !reachableJutsuPages.has(url)).join(", "));
 }
 
 /**
@@ -313,7 +373,7 @@ if (linkTags(studioHtml, "alternate").length) {
 
 const appBases = ["/999kb/", "/jutsu/"];
 for (const base of appBases) {
-  for (const suffix of ["", "privacy/"]) {
+  for (const suffix of (base === "/jutsu/" ? ["privacy/"] : ["", "privacy/"])) {
     const en = `${base}${suffix}`;
     const tr = `${base}tr/${suffix}`;
     const expected = new Map([
@@ -343,6 +403,45 @@ for (const base of appBases) {
     }
   }
 }
+const jutsuHomes = [
+  ["", "en"], ["tr", "tr"], ["ja", "ja"], ["es", "es"], ["pt-br", "pt-BR"],
+  ["fr", "fr"], ["de", "de"], ["id", "id"], ["ko", "ko"], ["ar", "ar"], ["it", "it"], ["ru", "ru"],
+].map(([segment, language]) => [language, segment ? "/jutsu/" + segment + "/" : "/jutsu/"]);
+const jutsuGuidePairs = [
+  ["/jutsu/guides/", "/jutsu/tr/rehberler/"],
+  ["/jutsu/guides/anime-camera-effects-android/", "/jutsu/tr/rehberler/android-anime-kamera-efekti/"],
+  ["/jutsu/guides/record-share-anime-effect-clips/", "/jutsu/tr/rehberler/anime-efektli-klip-kaydetme-paylasma/"],
+  ["/jutsu/guides/shadow-clone-camera-effect/", "/jutsu/tr/rehberler/golge-klon-kamera-efekti/"],
+];
+for (const group of [jutsuHomes, ...jutsuGuidePairs.map(([en, tr]) => [["en", en], ["tr", tr]])]) {
+  const expected = [...group, ["x-default", group[0][1]]];
+  for (const [language, pagePath] of group) {
+    const html = await singlePage(pagePath, language);
+    const alternateTags = linkTags(html, "alternate");
+    const sitemapEntry = sitemapXml.split("<url>").find((entry) => entry.includes("<loc>" + absolute(pagePath) + "</loc>"));
+    if (alternateTags.length !== expected.length || !sitemapEntry) throw new Error("Incomplete Jutsu alternates: " + pagePath);
+    for (const [tagLang, target] of expected) {
+      if (!alternateTags.some((tag) => getAttribute(tag, "hreflang") === tagLang && getAttribute(tag, "href") === absolute(target))
+        || !sitemapEntry.includes('hreflang="' + tagLang + '" href="' + absolute(target) + '"')) {
+        throw new Error("Invalid Jutsu alternate " + tagLang + ": " + pagePath);
+      }
+    }
+    if (group === jutsuHomes) {
+      if (!/<html[^>]*dir="(?:ltr|rtl)"/.test(html) || (language === "ar") !== /<html[^>]*dir="rtl"/.test(html)) throw new Error("Invalid Jutsu direction: " + pagePath);
+      if ((html.match(/<article[^>]*data-card=/g) ?? []).length !== 17) throw new Error("Missing Jutsu Lab cards: " + pagePath);
+      if (!html.includes('"MobileApplication"') || !html.includes("hl=" + language.replace("-", "_"))) throw new Error("Missing Jutsu app metadata: " + pagePath);
+    } else if (html.includes("/jutsu/w2/jutsu.js") || !html.includes('"BreadcrumbList"') ||
+      (!jutsuGuidePairs[0].includes(pagePath) && !html.includes('"Article"'))) {
+      throw new Error("Invalid Jutsu guide markup: " + pagePath);
+    }
+  }
+}
+const jutsuMediaDir = path.join(dist, "jutsu", "w2");
+for (const relative of await walk(jutsuMediaDir)) {
+  if (relative.endsWith(".mp4") && (await stat(relative)).size > 1100 * 1024) throw new Error("Jutsu video over 1100 KiB: " + relative);
+  if (/noto-.*\.woff2$/.test(relative) && (await stat(relative)).size > 170 * 1024) throw new Error("Jutsu locale font over 170 KiB: " + relative);
+}
+console.log("Jutsu: 12 product homes and 8 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
 if (!sitemapPaths.has("/")) {
   throw new Error("The studio root is missing from the sitemap.");
 }

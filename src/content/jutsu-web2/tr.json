@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "Ninja Jutsu – Android için anime kamera efektleri",
+    "description": "El işaretiyle kameranda 17 anime efektini canlandır. Gölge klonları ve Ateş Topu tekniklerini keşfet, HD klip kaydet. Android için Google Play’de.",
+    "ogAlt": "Ninja Jutsu: çapraz el işareti yapan bir kişinin arkasında gölge klonlar beliriyor"
+  },
+  "skip": "İçeriğe geç",
+  "nav": {
+    "label": "Ana menü",
+    "lab": "Jutsu Lab",
+    "clip": "Klip",
+    "access": "Ücretsiz ve PRO",
+    "miller": "The Miller Ninjas",
+    "languageLabel": "Dil",
+    "playShort": "Google Play",
+    "suggest": "Bu sayfayı {language} okumak ister misin?",
+    "dismissSuggestion": "Dil önerisini kapat"
+  },
+  "hero": {
+    "eyebrow": "Android için anime efektli kamera",
+    "titleA": "Mühür sende.",
+    "titleB": "Jutsu senin.",
+    "lead": "Ön kameraya bir el işareti yap. Ninja Jutsu efekti anında avucunda, gözlerinde veya bedeninde canlandırır.",
+    "playAlt": "Google Play’den indir",
+    "toLab": "Jutsu Lab'i aç",
+    "hudSign": "POZ",
+    "castLabel": "Kage Bunshin",
+    "castNote": "Uygulamada arkanda 15'e kadar gölge klon belirir.",
+    "composition": "Bu web demosu, uygulamanın görselleri ve efektleriyle hazırlandı. Demoda kameran açılmaz.",
+    "beats": [
+      {
+        "n": "01",
+        "title": "Elini kaldır",
+        "body": "Ön kamera elini algılar. Takip cihazında yapılır."
+      },
+      {
+        "n": "02",
+        "title": "İşareti tut",
+        "body": "Turuncu halka dolduğunda jutsu devreye girer."
+      },
+      {
+        "n": "03",
+        "title": "Klibe al",
+        "body": "KLİP’i aç. Sıradaki jutsu otomatik olarak HD kaydedilir."
+      }
+    ],
+    "hold": "Basılı tut",
+    "holdHint": "Halka dolana kadar basılı tut. Dokunursan hemen oynar.",
+    "hudDemo": "WEB DEMOSU"
+  },
+  "lab": {
+    "kicker": "Jutsu Lab",
+    "title": "17 teknik. Birini seç.",
+    "intro": "Bir teknik seç ve efektini, el işaretini, nasıl yapıldığını keşfet.",
+    "listLabel": "Teknikler",
+    "prev": "Önceki teknik",
+    "next": "Sonraki teknik",
+    "play": "Önizlemeyi oynat",
+    "pause": "Önizlemeyi durdur",
+    "previewNote": "Bu temsili sahnelerde örnek görsellere uygulamanın kendi efektleri uygulanır.",
+    "countOf": "/",
+    "weeklyNote": "Her pazartesi yeni bir PRO teknik bir haftalığına ücretsiz olur.",
+    "weeklyTag": "Bu hafta ücretsiz",
+    "subtitles": {
+      "katon_goukakyuu": "Ateş Topu",
+      "fuuton_daitoppa": "Rüzgâr Patlaması",
+      "doton_doryuheki": "Toprak Duvar",
+      "kage_bunshin": "Gölge Klonlar",
+      "rasengan": "Chakra Küresi",
+      "katon_karyu_endan": "Ateş Ejderhası",
+      "suiton_suiryudan": "Su Ejderhası",
+      "chidori": "Yıldırım Bıçağı",
+      "kuchiyose": "Çağırma",
+      "edo_tensei": "Yasak Ayin",
+      "sharingan": "Kopya Göz",
+      "byakugan": "Beyaz Göz",
+      "sennin_modu": "Bilge Modu",
+      "amaterasu": "Kara Alevler",
+      "shinra_tensei": "Yerçekimi İtişi",
+      "rasenshuriken": "Rüzgâr Shurikeni",
+      "susanoo": "Chakra Muhafızı"
+    },
+    "steps": [
+      "Hazırla",
+      "Tamamla"
+    ],
+    "signLabel": "İşaret, adım adım",
+    "badge": "Örnek sahne",
+    "all": "Tümü · 17",
+    "allClose": "Kapat"
+  },
+  "clip": {
+    "kicker": "KLİP modu",
+    "title": "Jutsunu yap. Kaydet. Paylaş.",
+    "lines": [
+      {
+        "tag": "● KLİP",
+        "text": "KLİP'e dokun. Sıradaki jutsun kendiliğinden kaydedilir."
+      },
+      {
+        "tag": "Tam klip · Döngü",
+        "text": "Tam klip ve yaklaşık 2,7 saniyelik döngü hazır olur. İstediğin sürümü seç."
+      },
+      {
+        "tag": "Kaydet · Paylaş",
+        "text": "Galeriye kaydet ya da TikTok, Reels, Shorts veya WhatsApp'ta paylaş."
+      }
+    ],
+    "note": "Uygulamada klipler yerleşik efekt seslerini ve müziği kullanır. Ekran kaydı veya mikrofon izni gerekmez.",
+    "sceneCaption": "Ateş Topu Jutsusu · temsili sahnede uygulamanın efekti",
+    "play": "Klibi oynat",
+    "pause": "Klibi durdur"
+  },
+  "access": {
+    "kicker": "Ücretsiz ve PRO",
+    "title": "Ücretsiz başla. Tüm jutsulara ömür boyu eriş.",
+    "freeTitle": "Ücretsiz",
+    "freeItems": [
+      "Süresiz ücretsiz 5 teknik",
+      "Her hafta ücretsiz 1 PRO teknik",
+      "Günde 10 kullanım. Ödüllü reklam varsa izleyerek ek hak kazan."
+    ],
+    "proTitle": "Ömür Boyu PRO",
+    "proItems": [
+      "17 tekniğin tamamı",
+      "Sınırsız kullanım",
+      "Tek seferlik ödeme · abonelik yok"
+    ],
+    "thisWeek": "Bu hafta ücretsiz:",
+    "weeklyFallback": "Her pazartesi farklı bir PRO teknik.",
+    "legend": "5 ücretsiz · 12 PRO"
+  },
+  "miller": {
+    "kicker": "Animasyon mini dizi",
+    "title": "The Miller Ninjas",
+    "lead": "Bir aile, bir telefon ve fazlasıyla el işareti. Dört bölümlük dikey bir komedi.",
+    "fiction": "Bu bir animasyon hikâyesidir. Uygulamada efektler kendi kameranda belirir.",
+    "screenLabel": "1. bölüm afişi",
+    "soon": "Yakında",
+    "statusSoon": "Yakında",
+    "statusMaking": "Yapımda",
+    "statusPlanned": "Planlandı",
+    "episodes": [
+      {
+        "n": "E01",
+        "title": "Gizli Ninja",
+        "line": "Noah gizlice çalışır. Babası tam yanlış anda içeri girer."
+      },
+      {
+        "n": "E02",
+        "title": "Baba ile Oğul",
+        "line": "Beş ücretsiz teknikle bahçede baba-oğul düellosu."
+      },
+      {
+        "n": "E03",
+        "title": "Yanlış Bakıcı",
+        "line": "Üç Daniel, bir bebek ve çok uzun bir sabah."
+      },
+      {
+        "n": "E04",
+        "title": "Son Ninja",
+        "line": "Tamamen Noah'nın odasında geçen destansı bir gece savaşı."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Kameran telefonunda kalır.",
+    "body": "El, yüz ve beden takibi cihazında çalışır. Hesap gerekmez, kamera görüntüsü hiçbir yere yüklenmez.",
+    "link": "Gizlilik politikası"
+  },
+  "faq": {
+    "title": "Sık sorulan sorular",
+    "items": [
+      {
+        "q": "Ninja Jutsu iPhone'da çalışır mı?",
+        "a": "Ninja Jutsu, Google Play’de bir Android uygulaması olarak sunuluyor. Ön kameralı, Android 7.0 veya üstü bir telefon gerekiyor."
+      },
+      {
+        "q": "Ücretsiz mi?",
+        "a": "Evet. Beş teknik süresiz ücretsiz. Her hafta bir PRO tekniği ücretsiz deneyebilirsin. Günde 10 kullanım hakkın var. Ödüllü reklam varsa izleyerek ek hak kazanabilirsin. Ömür Boyu PRO, tek ödemeyle 17 tekniğin tamamını sınırsız kullanıma açar."
+      },
+      {
+        "q": "Kamera görüntüm yükleniyor mu?",
+        "a": "Hayır. Algılama telefonunda çalışır. Klipler yalnızca sen kaydetmeyi veya paylaşmayı seçtiğinde kaydedilir."
+      },
+      {
+        "q": "Uygulama hangi dilleri destekliyor?",
+        "a": "İngilizce, Türkçe, Japonca, İspanyolca, Portekizce, Fransızca, Almanca, Endonezce, Korece, Arapça, İtalyanca ve Rusça."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Ninja Jutsu: Anime Efektleri, Sarper Studios tarafından geliştirildi.",
+    "privacy": "Gizlilik politikası",
+    "support": "Destek",
+    "studio": "Sarper Studios",
+    "rights": "© 2026 Sarper Studios. Ninja Jutsu bağımsız bir uygulamadır; hiçbir anime stüdyosu veya yayıncısıyla bağlantılı değildir.",
+    "guides": "Rehberler"
+  }
+}

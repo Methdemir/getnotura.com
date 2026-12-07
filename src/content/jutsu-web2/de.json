@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "Ninja Jutsu: Anime-Effekte für deine Android-Kamera",
+    "description": "Löse mit Ninja-Handzeichen 17 Anime-Effekte live auf deiner Kamera aus und nimm deine Jutsu in HD auf. Ninja Jutsu gibt’s gratis bei Google Play.",
+    "ogAlt": "Eine Person formt ein Ninja-Handzeichen. Dahinter erscheinen Schattenklone."
+  },
+  "skip": "Zum Inhalt",
+  "nav": {
+    "label": "Hauptnavigation",
+    "lab": "Jutsu-Labor",
+    "clip": "Clips",
+    "access": "Gratis und PRO",
+    "miller": "The Miller Ninjas",
+    "languageLabel": "Sprache",
+    "playShort": "Google Play",
+    "suggest": "Diese Seite auf {language} ansehen?",
+    "dismissSuggestion": "Sprachvorschlag ausblenden"
+  },
+  "hero": {
+    "eyebrow": "Kamera mit Anime-Effekten für Android",
+    "titleA": "Deine Hände.",
+    "titleB": "Dein Jutsu.",
+    "lead": "Forme vor der Frontkamera ein Handzeichen. Ninja Jutsu blendet den Effekt live auf deiner Hand, deinen Augen oder deinem Körper ein.",
+    "playAlt": "Bei Google Play herunterladen",
+    "toLab": "Zum Jutsu-Labor",
+    "hudSign": "ZEICHEN",
+    "castLabel": "Kage Bunshin",
+    "castNote": "In der App erscheinen bis zu 15 Schattenklone hinter dir.",
+    "composition": "Die Web-Demo nutzt Bilder und Effekte aus der App. Deine Kamera bleibt dabei aus.",
+    "hold": "Gedrückt halten",
+    "holdHint": "Halte den Ring gedrückt, bis er sich füllt. Tippe kurz, um das Jutsu sofort auszulösen.",
+    "hudDemo": "WEB-DEMO",
+    "beats": [
+      {
+        "n": "01",
+        "title": "Heb deine Hand",
+        "body": "Die Frontkamera erkennt deine Hand direkt auf deinem Smartphone."
+      },
+      {
+        "n": "02",
+        "title": "Halte das Zeichen",
+        "body": "Sobald der orangefarbene Ring zu 100 % gefüllt ist, startet dein Jutsu."
+      },
+      {
+        "n": "03",
+        "title": "Nimm einen Clip auf",
+        "body": "Schalte den CLIP-Modus ein, um dein nächstes Jutsu automatisch in HD aufzunehmen."
+      }
+    ]
+  },
+  "lab": {
+    "kicker": "Jutsu-Labor",
+    "title": "17 Techniken. Wähle eine aus.",
+    "intro": "Wähle eine Technik und sieh dir das Handzeichen und den Effekt an. Du erfährst auch, wie du ihn auslöst.",
+    "listLabel": "Techniken",
+    "prev": "Vorherige Technik",
+    "next": "Nächste Technik",
+    "play": "Vorschau abspielen",
+    "pause": "Vorschau pausieren",
+    "previewNote": "Die Vorschauen zeigen die Effekte der App auf Beispielfotos.",
+    "countOf": "von",
+    "weeklyNote": "Jeden Montag wird eine andere PRO-Technik für die ganze Woche gratis freigeschaltet.",
+    "weeklyTag": "Diese Woche gratis",
+    "subtitles": {
+      "katon_goukakyuu": "Feuerball",
+      "fuuton_daitoppa": "Windstoß",
+      "doton_doryuheki": "Erdwall",
+      "kage_bunshin": "Schattenklone",
+      "rasengan": "Chakra-Kugel",
+      "katon_karyu_endan": "Feuerdrache",
+      "suiton_suiryudan": "Wasserdrache",
+      "chidori": "Blitzklinge",
+      "kuchiyose": "Beschwörung",
+      "edo_tensei": "Verbotenes Ritual",
+      "sharingan": "Kopierauge",
+      "byakugan": "Weißes Auge",
+      "sennin_modu": "Eremitenmodus",
+      "amaterasu": "Schwarze Flammen",
+      "shinra_tensei": "Druckwelle",
+      "rasenshuriken": "Wind-Shuriken",
+      "susanoo": "Chakra-Wächter"
+    },
+    "steps": [
+      "Vorbereiten",
+      "Abschließen"
+    ],
+    "signLabel": "Handzeichen Schritt für Schritt",
+    "badge": "Beispielszene",
+    "all": "Alle 17",
+    "allClose": "Schließen"
+  },
+  "clip": {
+    "kicker": "CLIP-Modus",
+    "title": "Löse dein Jutsu aus. Nimm es auf. Teile es.",
+    "lines": [
+      {
+        "tag": "● CLIP",
+        "text": "Tippe auf CLIP. Dein nächstes Jutsu wird automatisch aufgenommen."
+      },
+      {
+        "tag": "Vollclip · Loop",
+        "text": "Du erhältst den Vollclip und einen 2,7 Sekunden langen Loop."
+      },
+      {
+        "tag": "Speichern · Teilen",
+        "text": "Speichere den Clip in deiner Galerie oder teile ihn auf TikTok, Reels, Shorts oder WhatsApp."
+      }
+    ],
+    "note": "In der App erstellte Clips enthalten Musik und Soundeffekte aus der App. Eine Berechtigung für Bildschirmaufnahme oder Mikrofon ist nicht nötig.",
+    "sceneCaption": "Feuerball · App-Effekt in einer inszenierten Szene",
+    "play": "Clip abspielen",
+    "pause": "Clip pausieren"
+  },
+  "access": {
+    "kicker": "Gratis und PRO",
+    "title": "Starte gratis. Schalte alle 17 Techniken dauerhaft frei.",
+    "freeTitle": "Gratis",
+    "freeItems": [
+      "5 Techniken dauerhaft gratis",
+      "Jede Woche 1 PRO-Technik gratis",
+      "10 Anwendungen pro Tag. Ist ein Werbeclip verfügbar, kannst du dir damit weitere holen."
+    ],
+    "proTitle": "Dauerhaft PRO",
+    "proItems": [
+      "Alle 17 Techniken",
+      "Unbegrenzte Anwendungen",
+      "Einmalkauf · kein Abo"
+    ],
+    "thisWeek": "Diese Woche gratis:",
+    "weeklyFallback": "Die kostenlose PRO-Technik wechselt jeden Montag.",
+    "legend": "5 gratis · 12 PRO"
+  },
+  "miller": {
+    "kicker": "Animierte Miniserie",
+    "title": "The Miller Ninjas",
+    "lead": "Eine Familie, ein Handy und viel zu viele Handzeichen. Eine Comedy in vier Folgen im Hochformat.",
+    "fiction": "Die Serie erzählt eine fiktive Geschichte. In der App siehst du die Effekte in deinem eigenen Kamerabild.",
+    "screenLabel": "Poster zur ersten Folge",
+    "soon": "Demnächst",
+    "statusSoon": "Demnächst",
+    "statusMaking": "In Produktion",
+    "statusPlanned": "Geplant",
+    "episodes": [
+      {
+        "n": "E01",
+        "title": "Der geheime Ninja",
+        "line": "Noah übt heimlich. Sein Vater platzt genau im falschen Moment herein."
+      },
+      {
+        "n": "E02",
+        "title": "Vater gegen Sohn",
+        "line": "Ein Duell im Garten mit allen fünf kostenlosen Techniken."
+      },
+      {
+        "n": "E03",
+        "title": "Der falsche Babysitter",
+        "line": "Drei Daniels, ein Kleinkind und ein Morgen, der einfach nicht enden will."
+      },
+      {
+        "n": "E04",
+        "title": "Der letzte Ninja",
+        "line": "Eine epische Schlacht bei Nacht. Schauplatz ist allein Noahs Zimmer."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Dein Kamerabild bleibt auf deinem Handy.",
+    "body": "Die Erkennung von Händen, Gesicht und Körper läuft auf deinem Gerät. Du brauchst kein Konto und es werden keine Kamerabilder hochgeladen.",
+    "link": "Datenschutzerklärung"
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "items": [
+      {
+        "q": "Läuft Ninja Jutsu auf dem iPhone?",
+        "a": "Ninja Jutsu ist derzeit auf Google Play für Smartphones mit Frontkamera und Android 7.0 oder neuer verfügbar."
+      },
+      {
+        "q": "Ist die App kostenlos?",
+        "a": "Ja. Fünf Techniken sind dauerhaft gratis, jede Woche kommt eine PRO-Technik dazu. Du hast zehn Anwendungen pro Tag. Ist ein Werbeclip verfügbar, kannst du damit weitere freischalten. Mit einem Einmalkauf bekommst du alle 17 Techniken und kannst sie unbegrenzt verwenden."
+      },
+      {
+        "q": "Werden meine Kamerabilder hochgeladen?",
+        "a": "Die Erkennung läuft auf deinem Handy. Clips werden erst gespeichert, wenn du sie speichern oder teilen möchtest."
+      },
+      {
+        "q": "Welche Sprachen unterstützt die App?",
+        "a": "Englisch, Türkisch, Japanisch, Spanisch, Portugiesisch, Französisch, Deutsch, Indonesisch, Koreanisch, Arabisch, Italienisch und Russisch."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Ninja Jutsu: Anime-Effekte ist eine App von Sarper Studios.",
+    "privacy": "Datenschutzerklärung",
+    "support": "Hilfe",
+    "studio": "Sarper Studios",
+    "rights": "© 2026 Sarper Studios. Ninja Jutsu ist eine eigenständige App ohne Verbindung zu Anime-Studios oder Verlagen.",
+    "guides": "Anleitungen"
+  }
+}

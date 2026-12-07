@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "title": "Ninja Jutsu: Anime Effects – Anime camera for Android",
+    "description": "Trigger 17 live anime camera effects with hand signs. Try Shadow Clones and Fireball, then record and share HD jutsu clips. For Android on Google Play.",
+    "ogAlt": "Ninja Jutsu: a person makes a cross hand sign while shadow clones appear behind him"
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "lab": "Jutsu Lab",
+    "clip": "Clips",
+    "access": "Free & PRO",
+    "miller": "The Miller Ninjas",
+    "languageLabel": "Language",
+    "playShort": "Google Play",
+    "suggest": "Read this page in {language}?",
+    "dismissSuggestion": "Dismiss language suggestion"
+  },
+  "hero": {
+    "eyebrow": "Anime hand-sign camera for Android",
+    "titleA": "Your hands.",
+    "titleB": "Your jutsu.",
+    "lead": "Make a hand sign at the front camera. Ninja Jutsu fires the effect on your palm, eyes or body, live.",
+    "playAlt": "Get it on Google Play",
+    "toLab": "Open the Jutsu Lab",
+    "hudSign": "SIGN",
+    "castLabel": "Kage Bunshin",
+    "castNote": "In the app, up to 15 shadow clones appear behind you.",
+    "composition": "Web demo built from the app's images and effects. Your camera is not used here.",
+    "beats": [
+      {
+        "n": "01",
+        "title": "Raise your hand",
+        "body": "The front camera finds it. Tracking stays on your phone."
+      },
+      {
+        "n": "02",
+        "title": "Hold the sign",
+        "body": "The orange ring fills. At 100% the jutsu fires."
+      },
+      {
+        "n": "03",
+        "title": "Clip it",
+        "body": "Turn on CLIP and your next jutsu records itself in HD."
+      }
+    ],
+    "hold": "Hold to cast",
+    "holdHint": "Hold the ring until it fills. Tap to cast instantly.",
+    "hudDemo": "WEB DEMO"
+  },
+  "lab": {
+    "kicker": "The Jutsu Lab",
+    "title": "17 techniques. Pick one.",
+    "intro": "Choose a technique to see its sign, its effect and how to cast it.",
+    "listLabel": "Techniques",
+    "prev": "Previous technique",
+    "next": "Next technique",
+    "play": "Play preview",
+    "pause": "Pause preview",
+    "previewNote": "Previews show the app's own effect code on sample photos. They are not phone recordings.",
+    "countOf": "of",
+    "weeklyNote": "Every Monday a different PRO technique is free all week.",
+    "weeklyTag": "Free this week",
+    "subtitles": {
+      "katon_goukakyuu": "Fireball",
+      "fuuton_daitoppa": "Wind Blast",
+      "doton_doryuheki": "Earth Wall",
+      "kage_bunshin": "Shadow Clones",
+      "rasengan": "Chakra Sphere",
+      "katon_karyu_endan": "Fire Dragon",
+      "suiton_suiryudan": "Water Dragon",
+      "chidori": "Lightning Blade",
+      "kuchiyose": "Summoning",
+      "edo_tensei": "Forbidden Ritual",
+      "sharingan": "Copy Eye",
+      "byakugan": "White Eye",
+      "sennin_modu": "Sage Mode",
+      "amaterasu": "Black Flames",
+      "shinra_tensei": "Gravity Push",
+      "rasenshuriken": "Wind Shuriken",
+      "susanoo": "Chakra Guardian"
+    },
+    "steps": [
+      "Prepare",
+      "Finish"
+    ],
+    "signLabel": "The sign, step by step",
+    "badge": "Sample scene",
+    "all": "All 17",
+    "allClose": "Close"
+  },
+  "clip": {
+    "kicker": "CLIP mode",
+    "title": "Cast it. Keep it. Share it.",
+    "lines": [
+      {
+        "tag": "● CLIP",
+        "text": "Tap CLIP. Your next jutsu records itself."
+      },
+      {
+        "tag": "Full clip · Loop",
+        "text": "You get the full clip and a 2.7-second loop."
+      },
+      {
+        "tag": "Save · Share",
+        "text": "Save it to your gallery or share it to TikTok, Reels, Shorts or WhatsApp."
+      }
+    ],
+    "note": "In the app, clips use built-in sound effects and music. No screen-recording or microphone permission is needed.",
+    "sceneCaption": "Fireball Jutsu · the app’s effect in a staged scene",
+    "play": "Play clip",
+    "pause": "Pause clip"
+  },
+  "access": {
+    "kicker": "Free & PRO",
+    "title": "Start free. Unlock all 17 once.",
+    "freeTitle": "Free",
+    "freeItems": [
+      "5 techniques, free forever",
+      "1 PRO technique free each week",
+      "10 casts a day. Earn extra casts with a short ad when available."
+    ],
+    "proTitle": "Lifetime PRO",
+    "proItems": [
+      "All 17 techniques",
+      "Unlimited casts",
+      "One-time purchase · no subscription"
+    ],
+    "thisWeek": "Free this week:",
+    "weeklyFallback": "A different PRO technique every Monday.",
+    "legend": "5 free · 12 PRO"
+  },
+  "miller": {
+    "kicker": "Animated mini-series",
+    "title": "The Miller Ninjas",
+    "lead": "A family, one phone and far too many hand signs. A four-episode vertical comedy.",
+    "fiction": "An animated story. In the app, effects appear on your own camera.",
+    "screenLabel": "Episode 1 poster",
+    "soon": "Coming soon",
+    "statusSoon": "Coming soon",
+    "statusMaking": "In production",
+    "statusPlanned": "Planned",
+    "episodes": [
+      {
+        "n": "E01",
+        "title": "The Secret Ninja",
+        "line": "Noah practises in secret. Dad walks in at exactly the wrong moment."
+      },
+      {
+        "n": "E02",
+        "title": "Dad vs. Son",
+        "line": "A backyard duel with all five free techniques."
+      },
+      {
+        "n": "E03",
+        "title": "The Wrong Babysitter",
+        "line": "Three Daniels, one toddler, one very long morning."
+      },
+      {
+        "n": "E04",
+        "title": "The Last Ninja",
+        "line": "An epic night battle that happens entirely in Noah's room."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Your camera stays on your phone.",
+    "body": "Hand, face and body tracking run on your device. No account, and no camera footage is uploaded.",
+    "link": "Privacy policy"
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Does Ninja Jutsu work on iPhone?",
+        "a": "Ninja Jutsu is available on Google Play for phones with Android 7.0 or later and a front camera."
+      },
+      {
+        "q": "Is it free?",
+        "a": "Yes. Five techniques are free forever, one PRO technique is free each week and you get 10 casts a day. Earn extra casts with a short ad when available. Lifetime PRO is a one-time purchase that unlocks all 17 with unlimited casts."
+      },
+      {
+        "q": "Is my camera footage uploaded?",
+        "a": "No. Detection runs on your phone. Clips are saved only when you choose to save or share them."
+      },
+      {
+        "q": "Which languages does the app support?",
+        "a": "English, Turkish, Japanese, Spanish, Portuguese, French, German, Indonesian, Korean, Arabic, Italian and Russian."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Ninja Jutsu: Anime Effects is made by Sarper Studios.",
+    "privacy": "Privacy policy",
+    "support": "Support",
+    "studio": "Sarper Studios",
+    "rights": "© 2026 Sarper Studios. Ninja Jutsu is an independent app and is not affiliated with any anime studio or publisher.",
+    "guides": "Guides"
+  }
+}

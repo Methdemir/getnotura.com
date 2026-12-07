@@ -1,0 +1,1579 @@
+{
+ "jutsus": [
+  {
+   "id": "katon_goukakyuu",
+   "name": "Katon: Goukakyū no Jutsu",
+   "kanji": "火",
+   "premium": false,
+   "element": "Katon",
+   "group": "filterFire",
+   "color": "#FF5A36",
+   "chips": [
+    "chipOneHand",
+    "chipHoldMed"
+   ],
+   "texture": "fx/goukakyuu_ball.webp",
+   "blend": "screen",
+   "anchor": [
+    50,
+    74
+   ],
+   "howto": {
+    "en": [
+     "Form an OK ring with one hand in front of your mouth.",
+     "Touch your thumb and index fingertips while keeping the other fingers open, and hold still briefly."
+    ],
+    "tr": [
+     "Tek elinle ağzının önünde halka yap.",
+     "Başparmak ve işaret parmağının ucunu birleştir, diğer parmakların açık kalsın; kıpırdatmadan yarım saniye tut."
+    ],
+    "ja": [
+     "片手で口の前にOKサインの輪を作る。",
+     "親指と人差し指の先を合わせ、他の指は開いたまま半秒キープ。"
+    ],
+    "es": [
+     "Forma un anillo (OK) con una mano frente a tu boca.",
+     "Une las puntas del pulgar y el índice dejando los demás dedos abiertos, y mantén firme medio segundo."
+    ],
+    "pt": [
+     "Faça um anel (OK) com uma mão diante da boca.",
+     "Encoste a ponta do polegar e do indicador mantendo os outros dedos abertos e segure firme."
+    ],
+    "fr": [
+     "Forme un anneau (OK) d'une main devant ta bouche.",
+     "Touche le bout du pouce et de l'index en gardant les autres doigts ouverts, puis tiens immobile."
+    ],
+    "de": [
+     "Forme mit einer Hand einen OK-Ring vor deinem Mund.",
+     "Daumen- und Zeigefingerspitze berühren sich, die anderen Finger bleiben offen; kurz stillhalten."
+    ],
+    "id": [
+     "Buat lingkaran OK dengan satu tangan di depan mulut.",
+     "Tempelkan ujung ibu jari dan telunjuk, biarkan jari lain terbuka, lalu tahan diam setengah detik."
+    ],
+    "ko": [
+     "한 손으로 입 앞에 OK 고리를 만드세요.",
+     "엄지와 검지 끝을 맞대고 나머지 손가락은 편 채 반초간 가만히 유지하세요."
+    ],
+    "ar": [
+     "اصنع حلقة (OK) بيد واحدة أمام فمك.",
+     "المس طرف الإبهام والسبابة مع إبقاء الأصابع الأخرى مفتوحة وثبّت لنصف ثانية."
+    ],
+    "it": [
+     "Forma un anello (OK) con una mano davanti alla bocca.",
+     "Unisci punta di pollice e indice lasciando aperte le altre dita e tieni fermo mezzo secondo."
+    ],
+    "ru": [
+     "Сложите кольцо (ОК) одной рукой перед ртом.",
+     "Соедините кончики большого и указательного пальцев, остальные оставьте открытыми и держите полсекунды."
+    ]
+   }
+  },
+  {
+   "id": "fuuton_daitoppa",
+   "name": "Fūton: Daitoppa",
+   "kanji": "風",
+   "premium": false,
+   "element": "Fūton",
+   "group": "filterWind",
+   "color": "#45D6A8",
+   "chips": [
+    "chipOneHand",
+    "chipHoldShort"
+   ],
+   "texture": "fx/daitoppa_cone.webp",
+   "blend": "screen",
+   "anchor": [
+    50,
+    70
+   ],
+   "howto": {
+    "en": [
+     "Hold one open hand horizontally under your chin.",
+     "Keep all fingers fully extended sideways with your palm facing the camera, and hold still briefly."
+    ],
+    "tr": [
+     "Tek elini açık ve yatay şekilde çenenin altında tut.",
+     "Tüm parmakların yana uzansın, avucun kameraya dönük olsun; yarım saniye sabit tut."
+    ],
+    "ja": [
+     "片手のひらをカメラに向けてアゴの下で横にする。",
+     "指をすべて横へまっすぐ伸ばし、半秒キープ。"
+    ],
+    "es": [
+     "Mantén una mano abierta en horizontal bajo tu barbilla.",
+     "Todos los dedos estirados hacia un lado y la palma mirando a la cámara; mantén medio segundo."
+    ],
+    "pt": [
+     "Segure uma mão aberta na horizontal sob o queixo.",
+     "Deixe todos os dedos esticados para o lado e a palma para a câmera; segure meio segundo."
+    ],
+    "fr": [
+     "Tiens une main ouverte à l'horizontale sous ton menton.",
+     "Doigts tendus sur le côté et paume vers la caméra ; reste immobile une demi-seconde."
+    ],
+    "de": [
+     "Halte eine offene Hand waagerecht unter dein Kinn.",
+     "Alle Finger gestreckt zur Seite, Handfläche zur Kamera; eine halbe Sekunde stillhalten."
+    ],
+    "id": [
+     "Tahan satu telapak tangan terbuka mendatar di bawah dagu.",
+     "Luruskan semua jari ke samping dengan telapak menghadap kamera, tahan setengah detik."
+    ],
+    "ko": [
+     "편 손바닥을 턱 아래에 가로로 대세요.",
+     "손가락을 옆으로 모두 펴고 손바닥이 카메라를 향하게 반초간 유지하세요."
+    ],
+    "ar": [
+     "ضع كفاً مفتوحاً بشكل أفقي تحت ذقنك.",
+     "اجعل كل الأصابع ممدودة جانبياً والكف موجّهاً للكاميرا وثبّت لنصف ثانية."
+    ],
+    "it": [
+     "Tieni una mano aperta in orizzontale sotto il mento.",
+     "Tutte le dita tese di lato e palmo verso la fotocamera; tieni fermo mezzo secondo."
+    ],
+    "ru": [
+     "Держите раскрытую ладонь горизонтально под подбородком.",
+     "Все пальцы вытянуты в сторону, ладонь к камере; удерживайте полсекунды."
+    ]
+   }
+  },
+  {
+   "id": "doton_doryuheki",
+   "name": "Doton: Doryūheki",
+   "kanji": "土",
+   "premium": false,
+   "element": "Doton",
+   "group": "filterEarth",
+   "color": "#C08A57",
+   "chips": [
+    "chipTwoHands",
+    "chipTwoSteps"
+   ],
+   "texture": "fx/doton_wall.webp",
+   "blend": "normal",
+   "anchor": [
+    50,
+    92
+   ],
+   "howto": {
+    "en": [
+     "Make two tight fists and pause at mid-chest.",
+     "Without opening your fists, lift both straight up together — the earth wall rises."
+    ],
+    "tr": [
+     "İki elini sıkı yumruk yapıp göğsünün önünde kısa bir an durdur.",
+     "Yumruklarını açmadan ikisini birlikte yukarı kaldır; toprak duvar yükselir."
+    ],
+    "ja": [
+     "両手をしっかり握り、胸の前で一瞬止める。",
+     "グーのまま両手をまっすぐ上へ持ち上げると土流壁が隆起する。"
+    ],
+    "es": [
+     "Cierra ambos puños firmemente y haz una breve pausa frente al pecho.",
+     "Sin abrir los puños, súbelos juntos hacia arriba y el muro se elevará."
+    ],
+    "pt": [
+     "Feche bem os dois punhos e faça uma pausa na frente do peito.",
+     "Sem abrir os punhos, erga ambos juntos para cima — a parede de terra sobe."
+    ],
+    "fr": [
+     "Serre les deux poings et marque une pause devant ta poitrine.",
+     "Sans ouvrir les poings, lève-les ensemble vers le haut — le mur de terre surgit."
+    ],
+    "de": [
+     "Balle beide Fäuste fest und halte kurz vor der Brust inne.",
+     "Ohne die Fäuste zu öffnen, hebe beide zusammen nach oben — die Erdwand steigt auf."
+    ],
+    "id": [
+     "Kepalkan kedua tangan erat dan tahan sejenak di depan dada.",
+     "Tanpa membuka kepalan, angkat keduanya lurus ke atas bersamaan — dinding tanah akan naik."
+    ],
+    "ko": [
+     "양손을 꽉 주먹 쥐고 가슴 앞에서 잠깐 멈추세요.",
+     "주먹을 펴지 말고 두 손을 함께 위로 들어 올리면 토류벽이 솟아오릅니다."
+    ],
+    "ar": [
+     "أغلق قبضتيك بإحكام وتوقف لحظة أمام صدرك.",
+     "دون فتح القبضتين، ارفعهما معاً للأعلى — سيرتفع الجدار الترابي."
+    ],
+    "it": [
+     "Stringi entrambi i pugni e fai una breve pausa davanti al petto.",
+     "Senza aprire i pugni, sollevali insieme verso l'alto — il muro di terra si alza."
+    ],
+    "ru": [
+     "Сожмите оба кулака и сделайте короткую паузу перед грудью.",
+     "Не разжимая кулаков, поднимите их вместе вверх — вырастет земляная стена."
+    ]
+   }
+  },
+  {
+   "id": "kage_bunshin",
+   "name": "Kage Bunshin no Jutsu",
+   "kanji": "影",
+   "premium": false,
+   "element": "Bunshin",
+   "group": "filterSpecial",
+   "color": "#B57BFF",
+   "chips": [
+    "chipTwoOrOneHand",
+    "chipHoldShort"
+   ],
+   "texture": "fx/clone_smoke.webp",
+   "blend": "screen",
+   "anchor": [
+    50,
+    50
+   ],
+   "howto": {
+    "en": [
+     "Cross two V signs in front of your chest (one vertical, one horizontal).",
+     "Using one hand: hold a horizontal V sign at chest height."
+    ],
+    "tr": [
+     "İki elinde V yapıp göğsünün önünde çaprazla (biri dik, biri yatay).",
+     "Tek elle: göğsünün önünde yatay V tut."
+    ],
+    "ja": [
+     "胸の前で両手の2本指を十字に交差させる（縦と横）。",
+     "片手の場合：胸の前でピースを横にキープ。"
+    ],
+    "es": [
+     "Cruza dos signos V frente al pecho (uno vertical y otro horizontal).",
+     "Con una mano: mantén una V horizontal frente al pecho."
+    ],
+    "pt": [
+     "Cruze dois sinais em V diante do peito (um na vertical, outro na horizontal).",
+     "Com uma mão: segure um V horizontal na frente do peito."
+    ],
+    "fr": [
+     "Croise deux signes V devant ta poitrine (un vertical, un horizontal).",
+     "À une main : tiens un V horizontal devant ta poitrine."
+    ],
+    "de": [
+     "Kreuze zwei V-Zeichen vor der Brust (eins senkrecht, eins waagerecht).",
+     "Einhändig: ein waagerechtes V vor der Brust halten."
+    ],
+    "id": [
+     "Silangkan dua tanda V di depan dada (satu tegak, satu mendatar).",
+     "Satu tangan: tahan tanda V mendatar di depan dada."
+    ],
+    "ko": [
+     "가슴 앞에서 두 손의 V자를 십자로 교차하세요(하나 세로, 하나 가로).",
+     "한 손: 가슴 앞에서 V자를 가로로 유지하세요."
+    ],
+    "ar": [
+     "قاطع علامتي V أمام صدرك (واحدة عمودية والأخرى أفقية).",
+     "بيد واحدة: ثبّت علامة V أفقياً أمام صدرك."
+    ],
+    "it": [
+     "Incrocia due segni V davanti al petto (uno verticale, uno orizzontale).",
+     "Con una mano: tieni una V orizzontale davanti al petto."
+    ],
+    "ru": [
+     "Скрестите два знака V перед грудью (один вертикально, другой горизонтально).",
+     "Одной рукой: держите горизонтальный V перед грудью."
+    ]
+   }
+  },
+  {
+   "id": "rasengan",
+   "name": "Rasengan",
+   "kanji": "螺",
+   "premium": false,
+   "element": "Ninjutsu",
+   "group": "filterSpecial",
+   "color": "#3AA0FF",
+   "chips": [
+    "chipOneHand",
+    "chipHoldLong",
+    "chipPushFx"
+   ],
+   "texture": "fx/rasengan_orb.webp",
+   "blend": "screen",
+   "anchor": [
+    30,
+    80
+   ],
+   "howto": {
+    "en": [
+     "Hold an open or cupped palm at chest height or beside your chin.",
+     "Keep it still for about a second. When the chakra sphere charges, push toward the camera."
+    ],
+    "tr": [
+     "Açık ya da kavisli avucunu göğüs hizanda veya çenenin yanında tut.",
+     "Yaklaşık bir saniye sabit kal. Küre şarj olunca elini kameraya doğru it."
+    ],
+    "ja": [
+     "手のひらを開くか軽く丸めて、胸の前かあごの横に構えよう。",
+     "約1秒動かさずにキープ。チャクラ球に力がたまったらカメラへ突き出そう。"
+    ],
+    "es": [
+     "Coloca la palma abierta o curvada a la altura del pecho o junto a la barbilla.",
+     "Mantén la mano quieta un segundo. Cuando la esfera se cargue, empújala hacia la cámara."
+    ],
+    "pt": [
+     "Mantenha a palma aberta ou curvada na altura do peito ou ao lado do queixo.",
+     "Segure por cerca de um segundo. Quando a esfera carregar, empurre a mão para a câmera."
+    ],
+    "fr": [
+     "Place ta paume ouverte ou légèrement courbée devant la poitrine ou près du menton.",
+     "Reste immobile une seconde. Quand la sphère est chargée, pousse la main vers la caméra."
+    ],
+    "de": [
+     "Halte die offene oder gewölbte Handfläche vor die Brust oder neben das Kinn.",
+     "Halte etwa eine Sekunde still. Schiebe die Hand zur Kamera, sobald die Kugel aufgeladen ist."
+    ],
+    "id": [
+     "Hadapkan telapak terbuka atau agak melengkung di depan dada atau di samping dagu.",
+     "Tahan sekitar satu detik. Saat bola chakra terisi, dorong tangan ke arah kamera."
+    ],
+    "ko": [
+     "손바닥을 펴거나 살짝 오므린 채 가슴 앞이나 턱 옆에 두세요.",
+     "약 1초간 유지하세요. 차크라 구체가 충전되면 카메라 쪽으로 손을 밀어 보세요."
+    ],
+    "ar": [
+     "ضع كفك المفتوحة أو المقوّسة أمام صدرك أو بجانب ذقنك.",
+     "ثبّت يدك نحو ثانية. عندما تشحن كرة التشاكرا، ادفعها نحو الكاميرا."
+    ],
+    "it": [
+     "Tieni il palmo aperto o leggermente curvo davanti al petto o accanto al mento.",
+     "Tienilo fermo per circa un secondo. Quando la sfera è carica, spingi la mano verso la fotocamera."
+    ],
+    "ru": [
+     "Держите открытую или слегка согнутую ладонь перед грудью или рядом с подбородком.",
+     "Замрите примерно на секунду. Когда сфера зарядится, толкните руку к камере."
+    ]
+   }
+  },
+  {
+   "id": "katon_karyu_endan",
+   "name": "Katon: Karyū Endan",
+   "kanji": "竜",
+   "premium": true,
+   "element": "Katon",
+   "group": "filterFire",
+   "color": "#FF5A36",
+   "chips": [
+    "chipOneHand",
+    "chipHoldShort"
+   ],
+   "texture": "fx/dragon_fire_head.webp",
+   "blend": "screen",
+   "anchor": [
+    45,
+    20
+   ],
+   "howto": {
+    "en": [
+     "Hold a vertical V sign right in front of your lips.",
+     "Extend only your index and middle fingers straight up and keep the tips steady at your mouth."
+    ],
+    "tr": [
+     "Tek elinde dik V yapıp dudaklarına getir.",
+     "İşaret ve orta parmağını dik yukarı uzat, uçlarını dudaklarının önünde sabit tut."
+    ],
+    "ja": [
+     "片手で縦のピースを唇の前へ。",
+     "人差し指と中指をまっすぐ上に伸ばし、指先を口元でキープ。"
+    ],
+    "es": [
+     "Lleva una V vertical frente a tus labios.",
+     "Estira solo índice y corazón hacia arriba y mantén las puntas firmes ante la boca."
+    ],
+    "pt": [
+     "Leve um V vertical diante dos lábios.",
+     "Estique apenas o indicador e o médio para cima e mantenha as pontas firmes na boca."
+    ],
+    "fr": [
+     "Place un V vertical devant tes lèvres.",
+     "Tends uniquement l'index et le majeur vers le haut, pointes immobiles devant la bouche."
+    ],
+    "de": [
+     "Halte ein senkrechtes V direkt vor deine Lippen.",
+     "Strecke nur Zeige- und Mittelfinger gerade nach oben und halte die Spitzen ruhig vor dem Mund."
+    ],
+    "id": [
+     "Bawa tanda V tegak di depan bibir.",
+     "Luruskan hanya jari telunjuk dan tengah ke atas, tahan ujungnya di depan mulut."
+    ],
+    "ko": [
+     "한 손으로 세로 V자를 입술 앞에 대세요.",
+     "검지와 중지만 위로 곧게 펴고 손끝을 입 앞에 가만히 유지하세요."
+    ],
+    "ar": [
+     "ارفع علامة V عمودية أمام شفتيك.",
+     "مدّ السبابة والوسطى فقط للأعلى وثبّت طرفيهما أمام فمك."
+    ],
+    "it": [
+     "Porta una V verticale davanti alle labbra.",
+     "Estendi solo indice e medio verso l'alto e tieni le punte ferme davanti alla bocca."
+    ],
+    "ru": [
+     "Поднесите вертикальный знак V к губам.",
+     "Вытяните только указательный и средний пальцы вверх и держите кончики у рта."
+    ]
+   }
+  },
+  {
+   "id": "suiton_suiryudan",
+   "name": "Suiton: Suiryūdan no Jutsu",
+   "kanji": "水",
+   "premium": true,
+   "element": "Suiton",
+   "group": "filterWater",
+   "color": "#3AA0FF",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldShort"
+   ],
+   "texture": "fx/dragon_water_head.webp",
+   "blend": "screen",
+   "anchor": [
+    60,
+    20
+   ],
+   "howto": {
+    "en": [
+     "Make the butterfly sign with both hands.",
+     "Face both wide-open palms toward the camera with fingers pointing straight up and thumb tips touching in the middle."
+    ],
+    "tr": [
+     "İki elinle kelebek işareti yap.",
+     "İki avucunu parmakların dik yukarı ve tamamen açık şekilde kameraya döndür; başparmak uçların ortada birbirine değsin."
+    ],
+    "ja": [
+     "両手で蝶の形を作る。",
+     "両手のひらを大きく開いてカメラへ向け、指を上にして親指の先同士を中央で合わせてキープ。"
+    ],
+    "es": [
+     "Haz la mariposa con ambas manos.",
+     "Abre por completo las palmas hacia la cámara con dedos arriba y junta las puntas de los pulgares en el centro."
+    ],
+    "pt": [
+     "Faça a borboleta com as duas mãos.",
+     "Deixe as palmas bem abertas para a câmera, dedos para cima e as pontas dos polegares tocando no centro."
+    ],
+    "fr": [
+     "Fais le papillon avec les deux mains.",
+     "Ouvre grand les paumes face à la caméra, doigts vers le haut et bouts des pouces qui se touchent au centre."
+    ],
+    "de": [
+     "Forme mit beiden Händen den Schmetterling.",
+     "Beide offenen Handflächen zur Kamera, Finger nach oben, Daumenspitzen berühren sich in der Mitte."
+    ],
+    "id": [
+     "Buat bentuk kupu-kupu dengan kedua tangan.",
+     "Hadapkan kedua telapak terbuka lebar ke kamera dengan jari ke atas dan ujung kedua ibu jari bertemu di tengah."
+    ],
+    "ko": [
+     "양손으로 나비 모양을 만드세요.",
+     "두 손바닥을 활짝 펴서 카메라를 향하고 손가락은 위로, 양 엄지 끝을 가운데서 맞대세요."
+    ],
+    "ar": [
+     "اصنع شكل الفراشة بكلتا يديك.",
+     "وجّه الكفين مفتوحين تماماً نحو الكاميرا مع رفع الأصابع وتلامس طرفي الإبهامين بالمنتصف."
+    ],
+    "it": [
+     "Fai la farfalla con entrambe le mani.",
+     "Rivolgi entrambi i palmi ben aperti verso la fotocamera con dita in su e punte dei pollici unite al centro."
+    ],
+    "ru": [
+     "Сложите «бабочку» двумя руками.",
+     "Поверните обе широко раскрытые ладони к камере пальцами вверх, чтобы кончики больших пальцев касались в центре."
+    ]
+   }
+  },
+  {
+   "id": "chidori",
+   "name": "Chidori",
+   "kanji": "雷",
+   "premium": true,
+   "element": "Raiton",
+   "group": "filterLightning",
+   "color": "#6FD3FF",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldShort"
+   ],
+   "texture": "fx/chidori_core.webp",
+   "blend": "screen",
+   "anchor": [
+    45,
+    86
+   ],
+   "howto": {
+    "en": [
+     "Grip the wrist of your open hand.",
+     "Hold one hand open, grab its wrist firmly with your other hand, and hold steady."
+    ],
+    "tr": [
+     "Bir elini açık tut, öbür elinle bileğini kavra.",
+     "Açık elinin bileğini diğer elinle tutup kısa bir an sabit kal."
+    ],
+    "ja": [
+     "開いた手の手首をもう片方の手で掴む。",
+     "片手を開き、その手首を反対の手でしっかり握ってキープ。"
+    ],
+    "es": [
+     "Sujeta la muñeca de tu mano abierta.",
+     "Mantén una mano abierta, agarra su muñeca con la otra mano y quédate quieto."
+    ],
+    "pt": [
+     "Segure o pulso da mão aberta.",
+     "Mantenha uma mão aberta, segure o pulso dela com a outra mão e fique firme."
+    ],
+    "fr": [
+     "Saisis le poignet de ta main ouverte.",
+     "Garde une main ouverte, attrape son poignet avec l'autre main et reste immobile."
+    ],
+    "de": [
+     "Umgreife das Handgelenk deiner offenen Hand.",
+     "Halte eine Hand offen, greife mit der anderen fest ans Handgelenk und halte still."
+    ],
+    "id": [
+     "Pegang pergelangan tanganmu yang terbuka.",
+     "Buka satu tangan, genggam pergelangannya dengan tangan satunya, lalu tahan diam."
+    ],
+    "ko": [
+     "편 손의 손목을 반대 손으로 잡으세요.",
+     "한 손을 펴고 다른 손으로 그 손목을 감싸 쥔 채 가만히 유지하세요."
+    ],
+    "ar": [
+     "أمسك معصم يدك المفتوحة.",
+     "افتح إحدى يديك وأمسك معصمها باليد الأخرى بثبات."
+    ],
+    "it": [
+     "Afferra il polso della tua mano aperta.",
+     "Tieni una mano aperta, stringi il suo polso con l'altra mano e resta fermo."
+    ],
+    "ru": [
+     "Обхватите запястье открытой руки.",
+     "Держите одну руку открытой, крепко возьмитесь за её запястье другой рукой и замрите."
+    ]
+   }
+  },
+  {
+   "id": "kuchiyose",
+   "name": "Kuchiyose no Jutsu",
+   "kanji": "召",
+   "premium": true,
+   "element": "Kuchiyose",
+   "group": "filterSpecial",
+   "color": "#B57BFF",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldShort"
+   ],
+   "texture": "fx/toad_b.webp",
+   "blend": "normal",
+   "anchor": [
+    50,
+    82
+   ],
+   "howto": {
+    "en": [
+     "Press your index finger into an upright open palm.",
+     "Fully open one hand with fingers pointing up, extend only the index finger of your other hand onto the palm center, and hold still."
+    ],
+    "tr": [
+     "Bir elini parmakların yukarı gelecek şekilde tamamen aç.",
+     "Diğer elinin yalnız işaret parmağını uzatıp açık avucunun ortasına koy ve sabit tut."
+    ],
+    "ja": [
+     "片手のひらを指先を上にして大きく開く。",
+     "反対の手の人差し指だけを伸ばし、手のひらの中央に当ててキープ。"
+    ],
+    "es": [
+     "Apoya el índice sobre una palma abierta vertical.",
+     "Abre por completo una mano con dedos arriba, estira solo el índice de la otra sobre el centro de la palma y mantén."
+    ],
+    "pt": [
+     "Encoste o indicador na palma aberta vertical.",
+     "Abra totalmente uma mão com dedos para cima, estique só o indicador da outra no centro da palma e segure."
+    ],
+    "fr": [
+     "Pose ton index sur une paume ouverte verticale.",
+     "Ouvre totalement une main doigts vers le haut, tends seulement l'index de l'autre au centre de la paume et maintiens."
+    ],
+    "de": [
+     "Drücke deinen Zeigefinger auf eine aufrechte offene Handfläche.",
+     "Öffne eine Hand komplett nach oben, strecke nur den Zeigefinger der anderen in die Mitte und halte still."
+    ],
+    "id": [
+     "Tempelkan jari telunjuk ke telapak terbuka tegak.",
+     "Buka penuh satu tangan dengan jari ke atas, luruskan hanya telunjuk tangan lain di tengah telapak, lalu tahan."
+    ],
+    "ko": [
+     "세워 편 손바닥에 반대 손 검지를 대세요.",
+     "한 손가락을 모두 위로 펴고, 다른 손은 검지만 펴서 손바닥 중앙에 대고 유지하세요."
+    ],
+    "ar": [
+     "اضغط بسبابتك على كف مفتوح عمودياً.",
+     "افتح يداً كاملة للأعلى، ومدّ سبابة اليد الأخرى فقط على منتصف الكف وثبّت."
+    ],
+    "it": [
+     "Premi l'indice su un palmo aperto verticale.",
+     "Apri del tutto una mano con dita verso l'alto, estendi solo l'indice dell'altra al centro del palmo e tieni fermo."
+    ],
+    "ru": [
+     "Прижмите указательный палец к вертикальной открытой ладони.",
+     "Полностью раскройте одну руку пальцами вверх, вытяните только указательный палец другой в центр ладони и держите."
+    ]
+   }
+  },
+  {
+   "id": "edo_tensei",
+   "name": "Edo Tensei",
+   "kanji": "禁",
+   "premium": true,
+   "element": "Kinjutsu",
+   "group": "filterSpecial",
+   "color": "#D8362B",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldShort"
+   ],
+   "texture": "fx/edo_coffin.webp",
+   "blend": "normal",
+   "anchor": [
+    50,
+    60
+   ],
+   "howto": {
+    "en": [
+     "Press both upright palms together in front of your chest.",
+     "Point your fingers straight up and hold both hands steady together for half a second."
+    ],
+    "tr": [
+     "İki avucunu dik şekilde göğsünün önünde birleştir.",
+     "Parmakların yukarı baksın; yarım saniye kıpırdatmadan tut."
+    ],
+    "ja": [
+     "胸の前で両手のひらを縦に合わせる。",
+     "指先を上に向けてぴったり合わせ、半秒動かさずキープ。"
+    ],
+    "es": [
+     "Junta ambas palmas en vertical frente al pecho.",
+     "Con los dedos apuntando arriba, mantenlas unidas y quietas medio segundo."
+    ],
+    "pt": [
+     "Junte as duas palmas na vertical diante do peito.",
+     "Com os dedos apontando para cima, mantenha-as unidas e paradas por meio segundo."
+    ],
+    "fr": [
+     "Joins tes deux paumes verticalement devant ta poitrine.",
+     "Doigts vers le haut, reste immobile pendant une demi-seconde."
+    ],
+    "de": [
+     "Drücke beide aufrechten Handflächen vor der Brust zusammen.",
+     "Finger zeigen gerade nach oben; eine halbe Sekunde ruhig halten."
+    ],
+    "id": [
+     "Satukan kedua telapak tangan tegak di depan dada.",
+     "Arahkan jari lurus ke atas dan tahan diam setengah detik."
+    ],
+    "ko": [
+     "가슴 앞에서 두 손바닥을 세로로 맞대세요.",
+     "손가락이 위를 향하게 붙인 채 반초간 가만히 유지하세요."
+    ],
+    "ar": [
+     "ضمّ كفيك معاً بشكل عمودي أمام صدرك.",
+     "وجّه الأصابع للأعلى وثبّت يديك لنصف ثانية."
+    ],
+    "it": [
+     "Unisci entrambi i palmi in verticale davanti al petto.",
+     "Dita puntate in alto; mantieni fermo per mezzo secondo."
+    ],
+    "ru": [
+     "Сложите обе вертикальные ладони вместе перед грудью.",
+     "Пальцы направлены вверх; удерживайте неподвижно полсекунды."
+    ]
+   }
+  },
+  {
+   "id": "sharingan",
+   "name": "Sharingan",
+   "kanji": "写",
+   "premium": true,
+   "element": "Dōjutsu",
+   "group": "filterEye",
+   "color": "#D8362B",
+   "chips": [
+    "chipOneHand",
+    "chipTwoSteps"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    50,
+    34
+   ],
+   "howto": {
+    "en": [
+     "Cover one eye with your open palm and pause briefly.",
+     "While staying in frame, pull your hand sideways or upward (don't drop it straight down)."
+    ],
+    "tr": [
+     "Açık avucunla bir gözünü kapat ve kısa bir an bekle.",
+     "Elini aşağı indirmeden, kamerada görünürken yana ya da yukarı çek."
+    ],
+    "ja": [
+     "片手のひらで片目を覆って一瞬止める。",
+     "手は画面内に残したまま、横または上へ素早く引く（下に下げない）。"
+    ],
+    "es": [
+     "Cubre un ojo con la palma abierta y espera un instante.",
+     "Sin salir del encuadre, retira la mano hacia un lado o hacia arriba (no hacia abajo)."
+    ],
+    "pt": [
+     "Cubra um olho com a palma aberta e espere um instante.",
+     "Sem sair do quadro, puxe a mão para o lado ou para cima (não abaixe)."
+    ],
+    "fr": [
+     "Couvre un œil avec ta paume ouverte et attends un instant.",
+     "En restant dans le cadre, tire la main sur le côté ou vers le haut (pas vers le bas)."
+    ],
+    "de": [
+     "Bedecke ein Auge mit der offenen Handfläche und warte kurz.",
+     "Bleib im Bild und ziehe die Hand zur Seite oder nach oben weg (nicht nach unten)."
+    ],
+    "id": [
+     "Tutup satu mata dengan telapak terbuka dan tunggu sejenak.",
+     "Sambil tetap di dalam bingkai kamera, tarik tangan ke samping atau ke atas (jangan ke bawah)."
+    ],
+    "ko": [
+     "편 손바닥으로 한쪽 눈을 가리고 잠시 멈추세요.",
+     "손이 화면에 보이는 상태로 옆이나 위로 빼세요(아래로 내리지 마세요)."
+    ],
+    "ar": [
+     "غطِّ إحدى عينيك بكف مفتوح وانتظر لحظة.",
+     "مع بقاء اليد داخل إطار الكاميرا، اسحبها جانبياً أو للأعلى (لا تنزلها للأسفل)."
+    ],
+    "it": [
+     "Copri un occhio con il palmo aperto e attendi un istante.",
+     "Restando nell'inquadratura, sposta la mano di lato o verso l'alto (non in basso)."
+    ],
+    "ru": [
+     "Прикройте один глаз открытой ладонью и замрите на миг.",
+     "Оставаясь в кадре, отведите руку в сторону или вверх (не опускайте вниз)."
+    ]
+   }
+  },
+  {
+   "id": "byakugan",
+   "name": "Byakugan",
+   "kanji": "白",
+   "premium": true,
+   "element": "Dōjutsu",
+   "group": "filterEye",
+   "color": "#B0A6D8",
+   "chips": [
+    "chipOneHand",
+    "chipHoldShort"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    50,
+    36
+   ],
+   "howto": {
+    "en": [
+     "Bring two fingers beside your eye.",
+     "Extend only your index and middle fingers on one hand, place the tips near your temple, and hold still."
+    ],
+    "tr": [
+     "Tek elinde yalnız işaret ve orta parmağını uzat.",
+     "Uçlarını gözünün yanına (şakağına) yaklaştır ve yarım saniye sabit tut."
+    ],
+    "ja": [
+     "片手の人差し指と中指だけを伸ばす。",
+     "指先をこめかみ（目の横）に近づけて半秒キープ。"
+    ],
+    "es": [
+     "Lleva dos dedos junto a tu ojo.",
+     "Extiende solo el índice y el corazón de una mano cerca de tu sien y mantén medio segundo."
+    ],
+    "pt": [
+     "Leve dois dedos ao lado do olho.",
+     "Estique só o indicador e o médio de uma mão perto da têmpora e segure meio segundo."
+    ],
+    "fr": [
+     "Approche deux doigts à côté de ton œil.",
+     "Tends seulement l'index et le majeur d'une main près de ta tempe et tiens une demi-seconde."
+    ],
+    "de": [
+     "Halte zwei Finger neben dein Auge.",
+     "Strecke an einer Hand nur Zeige- und Mittelfinger, halte die Spitzen an die Schläfe und bleib ruhig."
+    ],
+    "id": [
+     "Dekatkan dua jari ke samping mata.",
+     "Luruskan hanya jari telunjuk dan tengah pada satu tangan di dekat pelipis, tahan setengah detik."
+    ],
+    "ko": [
+     "두 손가락을 눈 옆에 가져가세요.",
+     "한 손의 검지와 중지만 펴서 관자놀이 옆에 대고 반초간 유지하세요."
+    ],
+    "ar": [
+     "قرّب إصبعين بجانب عينك.",
+     "مدّ السبابة والوسطى فقط في يد واحدة قرب الصدغ وثبّت لنصف ثانية."
+    ],
+    "it": [
+     "Avvicina due dita accanto all'occhio.",
+     "Estendi solo indice e medio di una mano vicino alla tempia e tieni fermo mezzo secondo."
+    ],
+    "ru": [
+     "Поднесите два пальца к виску рядом с глазом.",
+     "Вытяните только указательный и средний пальцы одной руки и держите полсекунды."
+    ]
+   }
+  },
+  {
+   "id": "sennin_modu",
+   "name": "Sennin Modu",
+   "kanji": "仙",
+   "premium": true,
+   "element": "Senjutsu",
+   "group": "filterSpecial",
+   "color": "#FF9E40",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldShort"
+   ],
+   "texture": "fx/sage_ring.webp",
+   "blend": "screen",
+   "anchor": [
+    50,
+    34
+   ],
+   "howto": {
+    "en": [
+     "Hold a fist right beside an upright open palm.",
+     "Point one open hand straight up and place your other fist next to or against the palm (not the wrist), then hold still."
+    ],
+    "tr": [
+     "Bir elini parmakları yukarı gelecek şekilde dik aç.",
+     "Diğer elini yumruk yapıp bileğine değil avucunun yanına/ortasına getir ve sabit tut."
+    ],
+    "ja": [
+     "片手のひらを縦に開く。",
+     "反対の手をグーにして、手首ではなく手のひらの横・中央に添えてキープ。"
+    ],
+    "es": [
+     "Coloca un puño junto a tu palma vertical.",
+     "Abre una mano hacia arriba y apoya el puño de la otra al lado o en el centro de la palma (no en la muñeca)."
+    ],
+    "pt": [
+     "Coloque um punho ao lado da palma vertical.",
+     "Abra uma mão para cima e encoste o punho da outra ao lado ou no centro da palma (não no pulso)."
+    ],
+    "fr": [
+     "Place un poing à côté d'une paume verticale.",
+     "Ouvre une main vers le haut et pose ton autre poing à côté ou contre la paume (pas le poignet)."
+    ],
+    "de": [
+     "Halte eine Faust neben eine aufrechte offene Handfläche.",
+     "Öffne eine Hand gerade nach oben und lege die andere Faust seitlich an die Handfläche (nicht ans Handgelenk)."
+    ],
+    "id": [
+     "Letakkan kepalan di samping telapak terbuka tegak.",
+     "Buka satu tangan lurus ke atas, lalu tempelkan kepalan tangan satunya di samping atau tengah telapak (bukan pergelangan)."
+    ],
+    "ko": [
+     "세워 편 손바닥 옆에 주먹을 대세요.",
+     "한 손을 위로 세워 펴고 다른 손은 주먹을 쥐어 손목이 아닌 손바닥 옆·중앙에 대고 유지하세요."
+    ],
+    "ar": [
+     "ضع قبضة بجانب كف مفتوح عمودياً.",
+     "افتح يداً للأعلى وضع قبضة اليد الأخرى بجانب الكف أو وسطه (ليس عند المعصم)."
+    ],
+    "it": [
+     "Metti un pugno accanto a un palmo verticale.",
+     "Apri una mano verso l'alto e appoggia l'altro pugno accanto o al centro del palmo (non sul polso)."
+    ],
+    "ru": [
+     "Приставьте кулак рядом с вертикальной открытой ладонью.",
+     "Раскройте одну ладонь вверх, а кулак другой руки держите сбоку или у центра ладони (не на запястье)."
+    ]
+   }
+  },
+  {
+   "id": "amaterasu",
+   "name": "Amaterasu",
+   "kanji": "天",
+   "premium": true,
+   "element": "Dōjutsu",
+   "group": "filterEye",
+   "color": "#9C4DCC",
+   "chips": [
+    "chipOneHand",
+    "chipHoldShort"
+   ],
+   "texture": "fx/amaterasu_flames.webp",
+   "blend": "normal",
+   "anchor": [
+    40,
+    90
+   ],
+   "howto": {
+    "en": [
+     "Point one finger just below your eye.",
+     "Extend only your index finger on one hand, hold the tip under your eye, and stay steady for half a second."
+    ],
+    "tr": [
+     "Tek elinde yalnız işaret parmağını uzat.",
+     "Parmak ucunu gözünün altına yaklaştır ve yarım saniye sabit tut."
+    ],
+    "ja": [
+     "片手の人差し指だけを伸ばす。",
+     "指先を目のすぐ下に近づけて半秒キープ。"
+    ],
+    "es": [
+     "Señala justo debajo de tu ojo.",
+     "Extiende solo el dedo índice de una mano, acércalo debajo del ojo y mantén medio segundo."
+    ],
+    "pt": [
+     "Aponte um dedo logo abaixo do olho.",
+     "Estique apenas o indicador de uma mão, aproxime-o sob o olho e segure meio segundo."
+    ],
+    "fr": [
+     "Pointe un doigt juste sous ton œil.",
+     "Tends uniquement l'index d'une main, place la pointe sous ton œil et reste immobile une demi-seconde."
+    ],
+    "de": [
+     "Zeige mit einem Finger direkt unter dein Auge.",
+     "Strecke nur den Zeigefinger einer Hand, halte die Spitze unter dein Auge und bleib eine halbe Sekunde ruhig."
+    ],
+    "id": [
+     "Arahkan satu jari tepat di bawah mata.",
+     "Luruskan hanya jari telunjuk satu tangan di bawah mata dan tahan diam setengah detik."
+    ],
+    "ko": [
+     "한 손가락을 눈 바로 아래에 대세요.",
+     "한 손의 검지만 펴서 눈 아래에 가져가고 반초간 가만히 유지하세요."
+    ],
+    "ar": [
+     "أشر بإصبع واحد أسفل عينك مباشرة.",
+     "مدّ السبابة فقط في يد واحدة أسفل عينك وثبّت لنصف ثانية."
+    ],
+    "it": [
+     "Punta un dito subito sotto l'occhio.",
+     "Estendi solo l'indice di una mano sotto l'occhio e tieni fermo mezzo secondo."
+    ],
+    "ru": [
+     "Направьте один палец прямо под глаз.",
+     "Вытяните только указательный палец одной руки под глазом и держите полсекунды."
+    ]
+   }
+  },
+  {
+   "id": "shinra_tensei",
+   "name": "Shinra Tensei",
+   "kanji": "神",
+   "premium": true,
+   "element": "Rinnegan",
+   "group": "filterEye",
+   "color": "#B39DDB",
+   "chips": [
+    "chipOneHand",
+    "chipTwoSteps"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    50,
+    40
+   ],
+   "howto": {
+    "en": [
+     "Hold a tight fist still beside your face.",
+     "Snap your palm wide open, push it closer toward the camera, and hold open briefly."
+    ],
+    "tr": [
+     "Yüzünün yanında tek elinle sıkı yumruk yapıp kısa bir an sabit tut.",
+     "Avucunu tamamen açarak kameraya doğru yaklaştır ve bir an açık tut."
+    ],
+    "ja": [
+     "顔の横で片手をしっかり握り、一瞬キープ。",
+     "手のひらを大きく開いてカメラへ突き出し、少しの間そのまま開く。"
+    ],
+    "es": [
+     "Mantén un puño cerrado junto a tu rostro un instante.",
+     "Abre la palma por completo, acércala hacia la cámara y mantenla abierta brevemente."
+    ],
+    "pt": [
+     "Segure um punho firme ao lado do rosto por um instante.",
+     "Abra bem a palma, empurre-a em direção à câmera e mantenha aberta brevemente."
+    ],
+    "fr": [
+     "Tiens un poing serré à côté de ton visage un instant.",
+     "Ouvre grand la paume, pousse-la vers la caméra et garde-la ouverte un bref moment."
+    ],
+    "de": [
+     "Halte eine feste Faust kurz neben deinem Gesicht.",
+     "Öffne die Handfläche ganz, schiebe sie näher zur Kamera und halte kurz offen."
+    ],
+    "id": [
+     "Tahan satu kepalan erat di samping wajah sejenak.",
+     "Buka telapak lebar-lebar, dorong mendekat ke kamera, dan tahan terbuka sebentar."
+    ],
+    "ko": [
+     "얼굴 옆에서 한 손 주먹을 쥐고 잠시 멈추세요.",
+     "손바닥을 활짝 펴며 카메라 쪽으로 밀어 가까이 대고 잠깐 유지하세요."
+    ],
+    "ar": [
+     "ثبّت قبضة مغلقة بجانب وجهك للحظة.",
+     "افتح كفك بالكامل وادفعه قريباً نحو الكاميرا وأبقه مفتوحاً لثوانٍ قصيرة."
+    ],
+    "it": [
+     "Tieni un pugno chiuso accanto al viso per un istante.",
+     "Spalanca il palmo, spingilo vicino alla fotocamera e tienilo aperto un attimo."
+    ],
+    "ru": [
+     "Держите сжатый кулак сбоку от лица на мгновение.",
+     "Резко раскройте ладонь, приблизьте к камере и ненадолго удерживайте открытой."
+    ]
+   }
+  },
+  {
+   "id": "rasenshuriken",
+   "name": "Rasenshuriken",
+   "kanji": "螺",
+   "premium": true,
+   "element": "Fūton",
+   "group": "filterWind",
+   "color": "#80DEEA",
+   "chips": [
+    "chipOneHand",
+    "chipHoldMed",
+    "chipPushFx"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    80,
+    18
+   ],
+   "howto": {
+    "en": [
+     "Raise one hand straight above your head.",
+     "Keep your fingers pointing straight up with your palm facing the camera (open or slightly cupped). Push forward once the blades spin!"
+    ],
+    "tr": [
+     "Tek elini başının üstüne, parmakların dik yukarı ve avucun kameraya dönük şekilde kaldır.",
+     "Hafif kapalı olabilir; kanatlar dönünce elini kameraya doğru it!"
+    ],
+    "ja": [
+     "片手を頭の上へ高く上げる。",
+     "指を真上に、手のひらをカメラに向けてキープ（軽く曲げてもOK）。羽が回ったら前へ突き出そう！"
+    ],
+    "es": [
+     "Levanta una mano por encima de tu cabeza.",
+     "Dedos rectos hacia arriba y palma mirando a la cámara (abierta o ligeramente curvada). ¡Empuja cuando giren las aspas!"
+    ],
+    "pt": [
+     "Erga uma mão acima da cabeça.",
+     "Dedos retos para cima e palma voltada para a câmera (aberta ou levemente curvada). Empurre quando girar!"
+    ],
+    "fr": [
+     "Lève une main bien haut au-dessus de ta tête.",
+     "Doigts tendus vers le haut et paume face à la caméra (ouverte ou légèrement courbée). Pousse quand les lames tournent !"
+    ],
+    "de": [
+     "Hebe eine Hand hoch über deinen Kopf.",
+     "Finger gerade nach oben, Handfläche zur Kamera (offen oder leicht gewölbt). Stoße vor, sobald die Klingen drehen!"
+    ],
+    "id": [
+     "Angkat satu tangan tinggi di atas kepala.",
+     "Arahkan jari lurus ke atas dengan telapak menghadap kamera (terbuka atau agak melengkung). Dorong saat bilahnya berputar!"
+    ],
+    "ko": [
+     "한 손을 머리 위로 높이 들어 올리세요.",
+     "손가락은 곧게 위를 향하고 손바닥은 카메라를 향하게 유지하세요(살짝 오므려도 OK). 날개가 돌면 앞으로 미세요!"
+    ],
+    "ar": [
+     "ارفع يداً واحدة فوق رأسك.",
+     "اجعل الأصابع للأعلى والكف باتجاه الكاميرا (مفتوح أو مقوّس قليلاً). ادفع للأمام عند دوران الشفرات!"
+    ],
+    "it": [
+     "Solleva una mano sopra la testa.",
+     "Dita dritte verso l'alto e palmo rivolto alla fotocamera (aperto o leggermente curvo). Spingi quando ruota!"
+    ],
+    "ru": [
+     "Поднимите одну руку высоко над головой.",
+     "Пальцы строго вверх, ладонь смотрит в камеру (открыта или чуть согнута). Толкните вперёд, когда закрутятся лопасти!"
+    ]
+   }
+  },
+  {
+   "id": "susanoo",
+   "name": "Susanoo",
+   "kanji": "須",
+   "premium": true,
+   "element": "Dōjutsu",
+   "group": "filterEye",
+   "color": "#7C4DFF",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldMed"
+   ],
+   "texture": "fx/susanoo_skeleton.webp",
+   "blend": "screen",
+   "anchor": [
+    50,
+    40
+   ],
+   "howto": {
+    "en": [
+     "Hold two fists apart at shoulder height.",
+     "Raise both fists to cheek-to-shoulder level on each side (not above your head) and hold steady for about 1 second."
+    ],
+    "tr": [
+     "İki elini yumruk yapıp yüz–omuz hizasında iki yana aç.",
+     "Başının üstüne kaldırmadan yaklaşık 1 saniye sabit tut."
+    ],
+    "ja": [
+     "両手をグーにして肩の高さで左右に開く。",
+     "頭より上には上げず、約1秒そのままキープ。"
+    ],
+    "es": [
+     "Separa ambos puños a la altura de los hombros.",
+     "Mantén los dos puños a los lados del rostro u hombros (sin pasar la cabeza) durante 1 segundo."
+    ],
+    "pt": [
+     "Abra os dois punhos na altura dos ombros.",
+     "Segure ambos os punhos nas laterais (sem subir acima da cabeça) por cerca de 1 segundo."
+    ],
+    "fr": [
+     "Écarte tes deux poings à hauteur des épaules.",
+     "Garde les deux poings sur les côtés (sans dépasser la tête) pendant environ 1 seconde."
+    ],
+    "de": [
+     "Halte beide Fäuste auf Schulterhöhe auseinander.",
+     "Beide Fäuste seitlich auf Wangen- bis Schulterhöhe (nicht über dem Kopf) etwa 1 Sekunde ruhig halten."
+    ],
+    "id": [
+     "Rentangkan kedua kepalan sejajar bahu.",
+     "Tahan kedua kepalan di kiri dan kanan (jangan di atas kepala) selama sekitar 1 detik."
+    ],
+    "ko": [
+     "양 주먹을 어깨 높이로 양옆에 벌리세요.",
+     "머리 위로 올리지 말고 약 1초간 가만히 유지하세요."
+    ],
+    "ar": [
+     "افتح قبضتيك على جانبيك بمستوى الكتف.",
+     "ثبّت القبضتين على الجانبين (دون رفعهما فوق الرأس) لمدة ثانية تقريباً."
+    ],
+    "it": [
+     "Apri entrambi i pugni all'altezza delle spalle.",
+     "Tieni i due pugni ai lati (senza superare la testa) fermi per circa 1 secondo."
+    ],
+    "ru": [
+     "Разведите оба кулака на уровне плеч.",
+     "Держите кулаки по бокам (не выше головы) неподвижно около 1 секунды."
+    ]
+   }
+  }
+ ],
+ "weekly": [
+  "sharingan",
+  "chidori",
+  "suiton_suiryudan",
+  "susanoo",
+  "katon_karyu_endan",
+  "rasenshuriken",
+  "amaterasu",
+  "kuchiyose",
+  "shinra_tensei",
+  "byakugan",
+  "edo_tensei",
+  "sennin_modu"
+ ],
+ "ui": {
+  "en": {
+   "freeBadge": "FREE",
+   "proBadge": "PRO",
+   "thisWeekBadge": "THIS WEEK",
+   "weeklyFreeChip": "FREE THIS WEEK",
+   "howToHeading": "HOW TO DO IT",
+   "tryOnCamera": "Try on camera",
+   "chipOneHand": "1 hand",
+   "chipTwoHands": "2 hands",
+   "chipTwoOrOneHand": "2 or 1 hand",
+   "chipTwoSteps": "2 steps",
+   "chipHoldShort": "Hold ~0.5s",
+   "chipHoldMed": "Hold ~1s",
+   "chipHoldLong": "Hold 1.5s",
+   "chipPushFx": "Push at peak",
+   "filterAll": "All",
+   "filterFree": "Free",
+   "filterFire": "Fire",
+   "filterWater": "Water",
+   "filterWind": "Wind",
+   "filterEarth": "Earth",
+   "filterLightning": "Lightning",
+   "filterEye": "Eye",
+   "filterSpecial": "Special",
+   "paywallLifetimeTitle": "Lifetime PRO",
+   "paywallLifetimeNote": "One-time purchase · no subscription",
+   "modeClip": "CLIP",
+   "clipTabFull": "Full clip",
+   "clipTabLoop": "Loop",
+   "onboardingPrivacy": "Camera footage is processed only on your device and never sent anywhere.",
+   "stepLabel": "STEP {n}"
+  },
+  "tr": {
+   "freeBadge": "ÜCRETSİZ",
+   "proBadge": "PRO",
+   "thisWeekBadge": "BU HAFTA",
+   "weeklyFreeChip": "BU HAFTA ÜCRETSİZ",
+   "howToHeading": "NASIL YAPILIR",
+   "tryOnCamera": "Kamerada dene",
+   "chipOneHand": "Tek el",
+   "chipTwoHands": "İki el",
+   "chipTwoOrOneHand": "İki veya tek el",
+   "chipTwoSteps": "2 adım",
+   "chipHoldShort": "~0,5 sn tut",
+   "chipHoldMed": "~1 sn tut",
+   "chipHoldLong": "1,5 sn tut",
+   "chipPushFx": "Efektte it",
+   "filterAll": "Tümü",
+   "filterFree": "Ücretsiz",
+   "filterFire": "Ateş",
+   "filterWater": "Su",
+   "filterWind": "Rüzgâr",
+   "filterEarth": "Toprak",
+   "filterLightning": "Yıldırım",
+   "filterEye": "Göz",
+   "filterSpecial": "Özel",
+   "paywallLifetimeTitle": "Ömür boyu PRO",
+   "paywallLifetimeNote": "Tek seferlik ödeme · abonelik yok",
+   "modeClip": "KLİP",
+   "clipTabFull": "Tam klip",
+   "clipTabLoop": "Döngü",
+   "onboardingPrivacy": "Kamera görüntüsü yalnız telefonda işlenir, hiçbir yere gönderilmez.",
+   "stepLabel": "ADIM {n}"
+  },
+  "ja": {
+   "freeBadge": "無料",
+   "proBadge": "PRO",
+   "thisWeekBadge": "今週無料",
+   "weeklyFreeChip": "今週無料",
+   "howToHeading": "やり方",
+   "tryOnCamera": "カメラで試す",
+   "chipOneHand": "片手",
+   "chipTwoHands": "両手",
+   "chipTwoOrOneHand": "両手・片手",
+   "chipTwoSteps": "2ステップ",
+   "chipHoldShort": "約0.5秒キープ",
+   "chipHoldMed": "約1秒キープ",
+   "chipHoldLong": "1.5秒キープ",
+   "chipPushFx": "発動後に押し出す",
+   "filterAll": "すべて",
+   "filterFree": "無料",
+   "filterFire": "火遁",
+   "filterWater": "水遁",
+   "filterWind": "風遁",
+   "filterEarth": "土遁",
+   "filterLightning": "雷遁",
+   "filterEye": "瞳術",
+   "filterSpecial": "特殊",
+   "paywallLifetimeTitle": "買い切りPRO",
+   "paywallLifetimeNote": "1回限りの購入 · サブスクなし",
+   "modeClip": "クリップ",
+   "clipTabFull": "フル",
+   "clipTabLoop": "ループ",
+   "onboardingPrivacy": "カメラ映像は端末内でのみ処理され、外部へ送信されることはありません。",
+   "stepLabel": "ステップ {n}"
+  },
+  "es": {
+   "freeBadge": "GRATIS",
+   "proBadge": "PRO",
+   "thisWeekBadge": "ESTA SEMANA",
+   "weeklyFreeChip": "GRATIS ESTA SEMANA",
+   "howToHeading": "CÓMO HACERLO",
+   "tryOnCamera": "Probar en cámara",
+   "chipOneHand": "1 mano",
+   "chipTwoHands": "2 manos",
+   "chipTwoOrOneHand": "2 o 1 mano",
+   "chipTwoSteps": "2 pasos",
+   "chipHoldShort": "Mantén ~0,5 s",
+   "chipHoldMed": "Mantén ~1 s",
+   "chipHoldLong": "Mantén 1,5 s",
+   "chipPushFx": "Empuja al final",
+   "filterAll": "Todos",
+   "filterFree": "Gratis",
+   "filterFire": "Fuego",
+   "filterWater": "Agua",
+   "filterWind": "Viento",
+   "filterEarth": "Tierra",
+   "filterLightning": "Rayo",
+   "filterEye": "Ojo",
+   "filterSpecial": "Especial",
+   "paywallLifetimeTitle": "PRO de por vida",
+   "paywallLifetimeNote": "Pago único · sin suscripción",
+   "modeClip": "CLIP",
+   "clipTabFull": "Completo",
+   "clipTabLoop": "Bucle",
+   "onboardingPrivacy": "El vídeo se procesa solo en tu dispositivo y nunca se envía a ningún sitio.",
+   "stepLabel": "PASO {n}"
+  },
+  "pt": {
+   "freeBadge": "GRÁTIS",
+   "proBadge": "PRO",
+   "thisWeekBadge": "ESTA SEMANA",
+   "weeklyFreeChip": "GRÁTIS ESTA SEMANA",
+   "howToHeading": "COMO FAZER",
+   "tryOnCamera": "Testar na câmera",
+   "chipOneHand": "1 mão",
+   "chipTwoHands": "2 mãos",
+   "chipTwoOrOneHand": "2 ou 1 mão",
+   "chipTwoSteps": "2 passos",
+   "chipHoldShort": "Segure ~0,5 s",
+   "chipHoldMed": "Segure ~1 s",
+   "chipHoldLong": "Segure 1,5 s",
+   "chipPushFx": "Empurre no auge",
+   "filterAll": "Todos",
+   "filterFree": "Grátis",
+   "filterFire": "Fogo",
+   "filterWater": "Água",
+   "filterWind": "Vento",
+   "filterEarth": "Terra",
+   "filterLightning": "Raio",
+   "filterEye": "Olho",
+   "filterSpecial": "Especial",
+   "paywallLifetimeTitle": "PRO vitalício",
+   "paywallLifetimeNote": "Pagamento único · sem assinatura",
+   "modeClip": "CLIPE",
+   "clipTabFull": "Completo",
+   "clipTabLoop": "Loop",
+   "onboardingPrivacy": "As imagens da câmera são processadas apenas no seu celular e nunca são enviadas.",
+   "stepLabel": "PASSO {n}"
+  },
+  "fr": {
+   "freeBadge": "GRATUIT",
+   "proBadge": "PRO",
+   "thisWeekBadge": "CETTE SEMAINE",
+   "weeklyFreeChip": "GRATUIT CETTE SEMAINE",
+   "howToHeading": "COMMENT FAIRE",
+   "tryOnCamera": "Essayer en caméra",
+   "chipOneHand": "1 main",
+   "chipTwoHands": "2 mains",
+   "chipTwoOrOneHand": "2 ou 1 main",
+   "chipTwoSteps": "2 étapes",
+   "chipHoldShort": "Tenir ~0,5 s",
+   "chipHoldMed": "Tenir ~1 s",
+   "chipHoldLong": "Tenir 1,5 s",
+   "chipPushFx": "Pousser au pic",
+   "filterAll": "Tous",
+   "filterFree": "Gratuit",
+   "filterFire": "Feu",
+   "filterWater": "Eau",
+   "filterWind": "Vent",
+   "filterEarth": "Terre",
+   "filterLightning": "Foudre",
+   "filterEye": "Œil",
+   "filterSpecial": "Spécial",
+   "paywallLifetimeTitle": "PRO à vie",
+   "paywallLifetimeNote": "Paiement unique · sans abonnement",
+   "modeClip": "CLIP",
+   "clipTabFull": "Complet",
+   "clipTabLoop": "Boucle",
+   "onboardingPrivacy": "La vidéo est traitée uniquement sur ton téléphone et n'est jamais envoyée.",
+   "stepLabel": "ÉTAPE {n}"
+  },
+  "de": {
+   "freeBadge": "GRATIS",
+   "proBadge": "PRO",
+   "thisWeekBadge": "DIESE WOCHE",
+   "weeklyFreeChip": "DIESE WOCHE GRATIS",
+   "howToHeading": "SO GEHT'S",
+   "tryOnCamera": "In Kamera testen",
+   "chipOneHand": "1 Hand",
+   "chipTwoHands": "2 Hände",
+   "chipTwoOrOneHand": "2 oder 1 Hand",
+   "chipTwoSteps": "2 Schritte",
+   "chipHoldShort": "~0,5 s halten",
+   "chipHoldMed": "~1 s halten",
+   "chipHoldLong": "1,5 s halten",
+   "chipPushFx": "Danach drücken",
+   "filterAll": "Alle",
+   "filterFree": "Gratis",
+   "filterFire": "Feuer",
+   "filterWater": "Wasser",
+   "filterWind": "Wind",
+   "filterEarth": "Erde",
+   "filterLightning": "Blitz",
+   "filterEye": "Auge",
+   "filterSpecial": "Spezial",
+   "paywallLifetimeTitle": "Lifetime PRO",
+   "paywallLifetimeNote": "Einmalzahlung · kein Abo",
+   "modeClip": "CLIP",
+   "clipTabFull": "Vollclip",
+   "clipTabLoop": "Loop",
+   "onboardingPrivacy": "Das Kamerabild wird nur lokal auf deinem Gerät verarbeitet und nirgendwohin gesendet.",
+   "stepLabel": "SCHRITT {n}"
+  },
+  "id": {
+   "freeBadge": "GRATIS",
+   "proBadge": "PRO",
+   "thisWeekBadge": "MINGGU INI",
+   "weeklyFreeChip": "GRATIS MINGGU INI",
+   "howToHeading": "CARA MELAKUKAN",
+   "tryOnCamera": "Coba di kamera",
+   "chipOneHand": "1 tangan",
+   "chipTwoHands": "2 tangan",
+   "chipTwoOrOneHand": "2 atau 1 tangan",
+   "chipTwoSteps": "2 langkah",
+   "chipHoldShort": "Tahan ~0,5 dtk",
+   "chipHoldMed": "Tahan ~1 dtk",
+   "chipHoldLong": "Tahan 1,5 dtk",
+   "chipPushFx": "Dorong saat aktif",
+   "filterAll": "Semua",
+   "filterFree": "Gratis",
+   "filterFire": "Api",
+   "filterWater": "Air",
+   "filterWind": "Angin",
+   "filterEarth": "Tanah",
+   "filterLightning": "Petir",
+   "filterEye": "Mata",
+   "filterSpecial": "Khusus",
+   "paywallLifetimeTitle": "PRO Seumur Hidup",
+   "paywallLifetimeNote": "Bayar sekali · tanpa langganan",
+   "modeClip": "KLIP",
+   "clipTabFull": "Klip penuh",
+   "clipTabLoop": "Loop",
+   "onboardingPrivacy": "Video kamera diproses hanya di ponselmu dan tidak pernah dikirim ke mana pun.",
+   "stepLabel": "LANGKAH {n}"
+  },
+  "ko": {
+   "freeBadge": "무료",
+   "proBadge": "PRO",
+   "thisWeekBadge": "이번 주 무료",
+   "weeklyFreeChip": "이번 주 무료",
+   "howToHeading": "사용 방법",
+   "tryOnCamera": "카메라에서 해보기",
+   "chipOneHand": "한 손",
+   "chipTwoHands": "양손",
+   "chipTwoOrOneHand": "양손 / 한 손",
+   "chipTwoSteps": "2단계",
+   "chipHoldShort": "약 0.5초 유지",
+   "chipHoldMed": "약 1초 유지",
+   "chipHoldLong": "1.5초 유지",
+   "chipPushFx": "발동 후 밀기",
+   "filterAll": "전체",
+   "filterFree": "무료",
+   "filterFire": "화둔",
+   "filterWater": "수둔",
+   "filterWind": "풍둔",
+   "filterEarth": "토둔",
+   "filterLightning": "뇌둔",
+   "filterEye": "동술",
+   "filterSpecial": "특수",
+   "paywallLifetimeTitle": "평생 PRO",
+   "paywallLifetimeNote": "1회 결제 · 정기 구독 없음",
+   "modeClip": "클립",
+   "clipTabFull": "전체 클립",
+   "clipTabLoop": "반복",
+   "onboardingPrivacy": "카메라 영상은 기기 내에서만 처리되며 외부로 전송되지 않습니다.",
+   "stepLabel": "단계 {n}"
+  },
+  "ar": {
+   "freeBadge": "مجاني",
+   "proBadge": "PRO",
+   "thisWeekBadge": "هذا الأسبوع",
+   "weeklyFreeChip": "مجاني هذا الأسبوع",
+   "howToHeading": "طريقة التنفيذ",
+   "tryOnCamera": "جرّب على الكاميرا",
+   "chipOneHand": "يد واحدة",
+   "chipTwoHands": "يدان",
+   "chipTwoOrOneHand": "يدان أو يد واحدة",
+   "chipTwoSteps": "خطوتان",
+   "chipHoldShort": "ثبّت ~0.5 ث",
+   "chipHoldMed": "ثبّت ~1 ث",
+   "chipHoldLong": "ثبّت 1.5 ث",
+   "chipPushFx": "ادفع عند الذروة",
+   "filterAll": "الكل",
+   "filterFree": "مجاني",
+   "filterFire": "نار",
+   "filterWater": "ماء",
+   "filterWind": "رياح",
+   "filterEarth": "أرض",
+   "filterLightning": "برق",
+   "filterEye": "عين",
+   "filterSpecial": "خاص",
+   "paywallLifetimeTitle": "PRO مدى الحياة",
+   "paywallLifetimeNote": "دفعة واحدة · بدون اشتراك",
+   "modeClip": "مقطع",
+   "clipTabFull": "مقطع كامل",
+   "clipTabLoop": "متكرر",
+   "onboardingPrivacy": "تُعالج صورة الكاميرا على جهازك فقط ولا تُرسل إلى أي مكان.",
+   "stepLabel": "الخطوة {n}"
+  },
+  "it": {
+   "freeBadge": "GRATIS",
+   "proBadge": "PRO",
+   "thisWeekBadge": "QUESTA SETTIMANA",
+   "weeklyFreeChip": "GRATIS QUESTA SETTIMANA",
+   "howToHeading": "COME SI FA",
+   "tryOnCamera": "Prova in fotocamera",
+   "chipOneHand": "1 mano",
+   "chipTwoHands": "2 mani",
+   "chipTwoOrOneHand": "2 o 1 mano",
+   "chipTwoSteps": "2 passi",
+   "chipHoldShort": "Tieni ~0,5 s",
+   "chipHoldMed": "Tieni ~1 s",
+   "chipHoldLong": "Tieni 1,5 s",
+   "chipPushFx": "Spingi al picco",
+   "filterAll": "Tutti",
+   "filterFree": "Gratis",
+   "filterFire": "Fuoco",
+   "filterWater": "Acqua",
+   "filterWind": "Vento",
+   "filterEarth": "Terra",
+   "filterLightning": "Fulmine",
+   "filterEye": "Occhio",
+   "filterSpecial": "Speciali",
+   "paywallLifetimeTitle": "PRO a vita",
+   "paywallLifetimeNote": "Pagamento unico · nessun abbonamento",
+   "modeClip": "CLIP",
+   "clipTabFull": "Completa",
+   "clipTabLoop": "Loop",
+   "onboardingPrivacy": "Il video viene elaborato solo sul tuo dispositivo e non viene mai inviato.",
+   "stepLabel": "PASSO {n}"
+  },
+  "ru": {
+   "freeBadge": "БЕСПЛАТНО",
+   "proBadge": "PRO",
+   "thisWeekBadge": "НА ЭТОЙ НЕДЕЛЕ",
+   "weeklyFreeChip": "БЕСПЛАТНО НА НЕДЕЛЕ",
+   "howToHeading": "КАК ВЫПОЛНИТЬ",
+   "tryOnCamera": "Попробовать на камере",
+   "chipOneHand": "1 рука",
+   "chipTwoHands": "2 руки",
+   "chipTwoOrOneHand": "2 или 1 рука",
+   "chipTwoSteps": "2 шага",
+   "chipHoldShort": "Держать ~0,5 с",
+   "chipHoldMed": "Держать ~1 с",
+   "chipHoldLong": "Держать 1,5 с",
+   "chipPushFx": "Толкнуть на пике",
+   "filterAll": "Все",
+   "filterFree": "Бесплатно",
+   "filterFire": "Огонь",
+   "filterWater": "Вода",
+   "filterWind": "Ветер",
+   "filterEarth": "Земля",
+   "filterLightning": "Молния",
+   "filterEye": "Глаза",
+   "filterSpecial": "Особые",
+   "paywallLifetimeTitle": "PRO навсегда",
+   "paywallLifetimeNote": "Разовый платёж · без подписки",
+   "modeClip": "КЛИП",
+   "clipTabFull": "Полный клип",
+   "clipTabLoop": "Петля",
+   "onboardingPrivacy": "Видео обрабатывается только на вашем телефоне и никуда не отправляется.",
+   "stepLabel": "ШАГ {n}"
+  }
+ }
+}
