@@ -15,7 +15,7 @@ Kaynak: uygulamanın 2.0 kodu ve birleşik release manifesti, Google'ın SDK bey
 
 ## Veri türleri
 
-Form tek, bütün etkin sürümleri kapsar. "Paylaşılan" sütunu AdMob içindir: 1.0.0 reklamlıydı, 2.0'da `NJ_ADS_ENABLED=true` ile yeniden açılır. Reklamlı hiçbir sürüm etkin değilse ve 2.0 reklamsız çıkarsa aşağıdaki "reklamsız" notunu uygula.
+Form tek, bütün etkin sürümleri kapsar. **Karar (Metin, 15 Aralık 2026): 2.0 eskisi gibi reklamlı çıkar**, yeni gelen yalnız Firebase Analytics. "Paylaşılan" sütunu AdMob içindir.
 
 | Veri türü | Toplanan | Paylaşılan | Geçici işleme | Zorunlu / isteğe bağlı | Toplama amacı | Paylaşma amacı | Kaynak |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -26,8 +26,6 @@ Form tek, bütün etkin sürümleri kapsar. "Paylaşılan" sütunu AdMob içindi
 | Uygulama bilgileri ve performansı → Tanılama | Evet | Evet | Hayır | Zorunlu | Analiz; Reklam veya pazarlama | Reklam veya pazarlama; Analiz; Sahtekârlığı önleme | ML Kit, AdMob |
 | Cihaz kimliği veya diğer kimlikler | Evet | Evet | Hayır | Zorunlu | Analiz; Reklam veya pazarlama; Sahtekârlığı önleme | Reklam veya pazarlama; Analiz; Sahtekârlığı önleme | Firebase ve ML Kit kurulum kimliği, AdMob reklam kimliği |
 
-**Reklamsız:** "Paylaşılan" hepsinde Hayır, Kilitlenme günlükleri satırı kalkar, amaç yalnız Analiz olur.
-
 İşaretlenmeyecekler: fotoğraf ve video, ses, ad, e-posta, telefon, kesin konum, kişiler, sağlık, mesajlar, kullanıcı ödeme bilgileri. Kamera kareleri ve el, yüz, beden noktaları yalnız cihazda işlenir; kullanıcının kendi başlattığı klip paylaşımı toplama sayılmaz.
 
 ## Reklam kimliği beyanı (Uygulama içeriği → Reklam kimliği)
@@ -36,6 +34,6 @@ Release manifestinde `com.google.android.gms.permission.AD_ID` var → **Evet**.
 
 ## Yayından önce açık kalanlar
 
-- 2.0'ın reklamlı mı reklamsız mı çıkacağı; "Uygulamada reklam var" beyanı da buna uymalı.
+- 2.0 yayın derlemesi `--dart-define=NJ_ADS_ENABLED=true` ile alınmalı, yoksa reklamlar kapalı kalır. "Uygulamada reklam var" beyanı Evet olmalı.
 - AEA, Birleşik Krallık ve İsviçre için onay ekranı (UMP) bağlı değil. Release'te Analytics varsayılan açık başlıyor. Politika bu yüzden onay ekranından söz etmiyor.
 - Google Analytics veri saklama süresi 14 ayı geçmemeli (politika "en fazla 14 ay" diyor). Google Signals veya Google Ads bağlantısı açılırsa politika ve bu form yeniden gözden geçirilmeli.
