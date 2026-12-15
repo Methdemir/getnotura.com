@@ -557,22 +557,23 @@ const jutsu: AppPage = {
         },
       },
       privacy: {
-        title: "Privacy Policy — Jutsu | Sarper Studios",
-        description:
-          "Privacy policy for the Jutsu Android app: on-device camera recognition, clips saved on your phone, and Google AdMob ads.",
+        title: "Privacy Policy — Ninja Jutsu | Sarper Studios",
+        description: "Privacy policy for the Ninja Jutsu Android app: on-device camera recognition, clips on your phone, usage analytics, ads, purchases and the Google Play Data safety summary.",
         heading: "Privacy Policy",
         effectiveLabel: "Effective",
-        effectiveDate: "7 October 2026",
-        effectiveDateIso: "2026-10-07",
-        intro:
-          "This policy explains how Jutsu, an Android app published by Sarper Studios, handles information. The app uses your camera to recognise hand signs; that recognition happens on your phone. The app has no account and does not ask you to sign in.",
+        effectiveDate: "15 December 2026",
+        effectiveDateIso: "2026-12-15",
+        intro: "This policy explains how Ninja Jutsu: Anime Effects (“Jutsu”), an Android app published by Sarper Studios, handles information. The app uses your camera to recognise hand signs, and that recognition happens on your phone. There is no account and no sign-in. Some technical and usage data is processed by Google services built into the app, as described below.",
         glanceHeading: "At a glance: where is your information?",
         glance: [
           { what: "Camera image and hand, face, body recognition", where: "On your phone, not stored", local: true },
-          { what: "Recorded clips", where: "Your phone's gallery, until you share them", local: true },
-          { what: "Settings and daily allowance", where: "On your phone", local: true },
-          { what: "Ads", where: "Google AdMob · advertising ID", local: false },
-          { what: "Camera images sent to us", where: "None", local: true },
+          { what: "Recorded clips", where: "On your phone, until you share them", local: true },
+          { what: "Settings, daily allowance and usage counters", where: "On your phone", local: true },
+          { what: "Usage analytics (version 2.0 and later)", where: "Google Analytics for Firebase · random installation ID", local: false },
+          { what: "Recognition diagnostics", where: "Google ML Kit · technical data, no images", local: false },
+          { what: "Ads, when they are shown", where: "Google AdMob · advertising ID, IP address", local: false },
+          { what: "PRO purchase", where: "Google Play", local: false },
+          { what: "Camera images or clips sent to us", where: "None", local: true },
         ],
         tocHeading: "Contents",
         sections: [
@@ -580,48 +581,112 @@ const jutsu: AppPage = {
             id: "camera",
             heading: "Camera",
             paragraphs: [
-              "Jutsu needs the camera to see your hands. Each camera frame is analysed on your phone to find hand landmarks, and, for some effects, your face and the outline of your body. This uses on-device models (MediaPipe hand landmark detection, and Google ML Kit face detection and selfie segmentation running on the device).",
-              "Camera frames are not uploaded, not stored and not sent to Sarper Studios or to anyone else. Once a frame has been analysed and drawn to the screen, it is discarded.",
+              "Jutsu needs the camera to see your hands. Each camera frame is analysed on your phone to find hand landmarks and, for some effects, the position of your face, your body and its outline. This uses models that run on the device: MediaPipe for hands, and Google ML Kit for face detection, pose detection and selfie segmentation.",
+              "Camera frames and the hand, face and body points found in them are not uploaded and are not sent to Sarper Studios, Google or anyone else. They are discarded once the effect has been drawn, unless you are recording a clip. The app does not identify who you are from your face.",
             ],
           },
           {
             id: "clips",
             heading: "Recording clips",
             paragraphs: [
-              "When you tap record, Android asks for your permission to capture the app's screen. The clip is recorded on your phone and saved to your device's video gallery. It leaves your phone only if you choose to share it, through the app you pick in the share sheet.",
-              "The audio permission is used only to capture the app's own sound effects and music into the clip (Android's playback capture). The app does not record the microphone.",
+              "When you record a clip, the app saves its own camera picture and effects as a video on your phone, with the app's own sound effects and music. It does not record the microphone and has no microphone permission.",
+              "A new clip is kept in the app's temporary storage, where older clips are cleared automatically. It is added to your gallery only when you tap save, and it leaves your phone only if you choose to share it, through the app you pick in the share sheet.",
             ],
           },
           {
             id: "device",
             heading: "What stays on your device",
-            paragraphs: ["The app keeps the following on your phone so it works the way you left it:"],
+            paragraphs: [
+              "The app keeps the following on your phone so it works the way you left it. If Android backup is turned on, your phone may include these settings in the backup of your own Google account.",
+            ],
             list: [
-              "your settings and whether you have completed the introduction",
+              "your settings, language and whether you have completed the introduction",
               "your sound, music, vibration and effect preferences",
-              "your daily technique allowance",
+              "your daily technique allowance and whether PRO is unlocked",
+              "counters such as how many techniques you have completed, used to decide when to ask for a review",
+            ],
+          },
+          {
+            id: "analytics",
+            heading: "Usage analytics",
+            paragraphs: [
+              "From version 2.0, the app uses Google Analytics for Firebase to understand which features are used and where things go wrong. It collects:",
+            ],
+            list: [
+              "app activity: opening the app, sessions, the techniques you select and play, guides opened, whether the camera permission was granted, recording, saving or starting to share a clip, use of the daily allowance, rewarded ads and the review card",
+              "purchases: opening the PRO screen, starting, completing, cancelling or restoring a purchase, with product and price information, and whether you use the free or PRO version",
+              "technical data: device model, Android version, app version, language, and an approximate location such as country or city, derived from the IP address",
+              "a random ID created for this installation; it is not your name, email or phone number",
+            ],
+          },
+          {
+            id: "analytics-limits",
+            heading: "Limits on analytics",
+            paragraphs: [
+              "Analytics never receives camera images, clips, or hand, face or body points. Advertising storage and ad personalisation are switched off in Analytics.",
+              "Event data linked to an installation ID is kept for no more than 14 months. Reports that only contain totals may be kept longer. The app does not currently have a switch for turning analytics off; uninstalling the app stops it.",
+            ],
+          },
+          {
+            id: "diagnostics",
+            heading: "Recognition diagnostics",
+            paragraphs: [
+              "Google ML Kit recognises faces and bodies on your phone, but it sends Google technical data about how it is running: device and app information, an installation ID, speed measurements, image format and size, and error codes. Google uses this for diagnostics and usage analytics. The images themselves and the recognition results are not sent.",
             ],
           },
           {
             id: "ads",
             heading: "Advertising",
             paragraphs: [
-              "Jutsu is free and shows ads provided by Google AdMob, including rewarded ads you can choose to watch. To show and measure ads, the Google Mobile Ads SDK may collect your device's advertising ID, IP address, device and app information, and ad interaction data. Google uses this under its own privacy policy, and may use it to personalise ads.",
+              "The free version can offer rewarded ads from Google AdMob, which you choose to watch for extra uses. Ads are not active in every version of the app; when they are switched off, the ad service is not started and no ad is requested.",
+              "When ads are active, the Google Mobile Ads SDK collects and shares with Google your IP address (which can be used to estimate your general location), advertising ID and other device identifiers, interactions with the app and ads, and diagnostic data such as crash and performance information. This is used for advertising, analytics and fraud prevention, and may be used to personalise ads.",
               "No camera image, recognition result or recorded clip is ever part of an ad request. You can reset or delete your advertising ID, or opt out of ad personalisation, in your phone's Google or Privacy settings.",
+            ],
+          },
+          {
+            id: "purchases",
+            heading: "PRO purchase and reviews",
+            paragraphs: [
+              "PRO is a one-time purchase handled by Google Play. Google processes your payment; Sarper Studios never sees your card or bank details. The app only receives the purchase result so that it can unlock or restore PRO.",
+              "If you rate or review the app, you do it on Google Play under Google's terms. The app does not know whether you left a review or what you wrote.",
+            ],
+          },
+          {
+            id: "data-safety",
+            heading: "Google Play Data safety summary",
+            paragraphs: [
+              "This is how the sections above map to the data types on Google Play. “Shared” applies to ads; Google processes analytics and recognition diagnostics on our behalf. All of this data is encrypted in transit.",
+            ],
+            list: [
+              "Approximate location (from the IP address): collected for analytics and ads; shared when ads are active",
+              "App interactions: collected for analytics and ads; shared when ads are active",
+              "Purchase history: collected for analytics; not shared",
+              "Crash logs: collected and shared only when ads are active",
+              "Diagnostics: collected for analytics and ads; shared when ads are active",
+              "Device or other IDs (installation ID, advertising ID): collected for analytics, ads and fraud prevention; shared when ads are active",
+              "Photos and videos, audio, name, email, contacts, precise location: not collected",
+            ],
+          },
+          {
+            id: "google",
+            heading: "How Google handles this data",
+            paragraphs: [
+              "Google processes the data above on its own servers, which may be outside your country, under the Google Privacy Policy at policies.google.com/privacy. How Google uses data from apps is explained at policies.google.com/technologies/partner-sites.",
             ],
           },
           {
             id: "share",
             heading: "What we do not do",
             paragraphs: [
-              "Sarper Studios does not run its own servers for this app, does not collect your camera images or clips, does not create an account for you and does not sell information.",
+              "Sarper Studios does not run its own servers for this app, does not collect your camera images or clips, does not create an account for you and does not sell your information.",
             ],
           },
           {
             id: "delete",
             heading: "Deleting your data",
             paragraphs: [
-              "Uninstalling the app, or clearing its storage in Android settings, deletes its settings and allowance. Clips you saved to your gallery stay there until you delete them, like any other video.",
+              "Uninstalling the app, or clearing its storage in Android settings, deletes its settings, allowance, counters, installation ID and any clips still in its temporary storage. Clips you saved to your gallery stay there until you delete them, like any other video.",
+              "Analytics data already collected is not linked to your name or email and is deleted when the period above ends. You can write to us with any question or request about your data, including your rights under the laws of your country.",
             ],
           },
           {
@@ -641,10 +706,12 @@ const jutsu: AppPage = {
           {
             id: "contact",
             heading: "Contact",
-            paragraphs: ["Questions about this policy can be sent to Sarper Studios:"],
+            paragraphs: [
+              "Questions about this policy can be sent to Sarper Studios:",
+            ],
           },
         ],
-        footnote: "This policy applies to the Jutsu app for Android published by Sarper Studios.",
+        footnote: "This policy applies to the Ninja Jutsu: Anime Effects app for Android published by Sarper Studios.",
       },
       footer: {
         line: "Hand signs at the camera, effects on the screen.",
@@ -712,22 +779,23 @@ const jutsu: AppPage = {
         },
       },
       privacy: {
-        title: "Gizlilik Politikası — Jutsu | Sarper Studios",
-        description:
-          "Jutsu Android uygulamasının gizlilik politikası: cihazda kamera tanıma, telefonda saklanan klipler ve Google AdMob reklamları.",
+        title: "Gizlilik Politikası — Ninja Jutsu | Sarper Studios",
+        description: "Ninja Jutsu Android uygulamasının gizlilik politikası: cihazda kamera tanıma, telefondaki klipler, kullanım analitiği, reklamlar, satın alma ve Google Play Veri güvenliği özeti.",
         heading: "Gizlilik Politikası",
         effectiveLabel: "Yürürlük tarihi",
-        effectiveDate: "7 Ekim 2026",
-        effectiveDateIso: "2026-10-07",
-        intro:
-          "Bu politika, Sarper Studios tarafından yayımlanan Jutsu Android uygulamasının bilgileri nasıl ele aldığını açıklar. Uygulama el işaretlerini tanımak için kameranızı kullanır; bu tanıma telefonunuzda yapılır. Uygulama hesap açmanızı veya giriş yapmanızı istemez.",
+        effectiveDate: "15 Aralık 2026",
+        effectiveDateIso: "2026-12-15",
+        intro: "Bu politika, Sarper Studios tarafından yayımlanan Ninja Jutsu: Anime Effects (“Jutsu”) Android uygulamasının bilgileri nasıl ele aldığını açıklar. Uygulama el işaretlerini tanımak için kameranızı kullanır ve bu tanıma telefonunuzda yapılır. Hesap veya giriş yoktur. Bazı teknik veriler ve kullanım verileri, aşağıda anlatıldığı gibi uygulamadaki Google hizmetleri tarafından işlenir.",
         glanceHeading: "Bir bakışta: bilgileriniz nerede?",
         glance: [
           { what: "Kamera görüntüsü ve el, yüz, beden tanıma", where: "Telefonunuzda, saklanmaz", local: true },
-          { what: "Kaydedilen klipler", where: "Paylaşana kadar telefon galeriniz", local: true },
-          { what: "Ayarlar ve günlük hak", where: "Telefonunuzda", local: true },
-          { what: "Reklamlar", where: "Google AdMob · reklam kimliği", local: false },
-          { what: "Bize gönderilen kamera görüntüsü", where: "Yok", local: true },
+          { what: "Kaydedilen klipler", where: "Siz paylaşana kadar telefonunuzda", local: true },
+          { what: "Ayarlar, günlük hak ve kullanım sayaçları", where: "Telefonunuzda", local: true },
+          { what: "Kullanım analitiği (2.0 ve sonrası)", where: "Google Analytics for Firebase · rastgele kurulum kimliği", local: false },
+          { what: "Tanıma tanılama verileri", where: "Google ML Kit · teknik veri, görüntü yok", local: false },
+          { what: "Gösterildiğinde reklamlar", where: "Google AdMob · reklam kimliği, IP adresi", local: false },
+          { what: "PRO satın alma", where: "Google Play", local: false },
+          { what: "Bize gönderilen kamera görüntüsü veya klip", where: "Yok", local: true },
         ],
         tocHeading: "İçindekiler",
         sections: [
@@ -735,48 +803,112 @@ const jutsu: AppPage = {
             id: "kamera",
             heading: "Kamera",
             paragraphs: [
-              "Jutsu'nun ellerinizi görmesi için kamera gerekir. Her kamera karesi telefonunuzda analiz edilir: el noktaları ve bazı efektler için yüzünüz ile beden hattınız bulunur. Bunun için cihazda çalışan modeller kullanılır (MediaPipe el noktası algılama; cihazda çalışan Google ML Kit yüz algılama ve selfie segmentasyonu).",
-              "Kamera kareleri yüklenmez, saklanmaz; Sarper Studios'a veya başka birine gönderilmez. Bir kare analiz edilip ekrana çizildikten sonra silinir.",
+              "Jutsu'nun ellerinizi görmesi için kamera gerekir. Her kamera karesi telefonunuzda analiz edilir: el noktaları ve bazı efektler için yüzünüzün, bedeninizin ve beden hattınızın konumu bulunur. Bunun için cihazda çalışan modeller kullanılır: eller için MediaPipe; yüz algılama, poz algılama ve selfie segmentasyonu için Google ML Kit.",
+              "Kamera kareleri ve bunlarda bulunan el, yüz ve beden noktaları yüklenmez; Sarper Studios'a, Google'a veya başka birine gönderilmez. Klip kaydetmiyorsanız efekt çizildikten sonra silinir. Uygulama yüzünüzden kim olduğunuzu belirlemez.",
             ],
           },
           {
             id: "klipler",
             heading: "Klip kaydı",
             paragraphs: [
-              "Kayda bastığınızda Android, uygulamanın ekranını kaydetmek için izninizi ister. Klip telefonunuzda kaydedilir ve cihazınızın video galerisine yazılır. Telefonunuzdan yalnızca siz paylaşmayı seçerseniz, paylaşım menüsünde seçtiğiniz uygulama üzerinden çıkar.",
-              "Ses izni yalnızca uygulamanın kendi ses efektlerini ve müziğini klibe eklemek için kullanılır (Android oynatma yakalama). Uygulama mikrofonu kaydetmez.",
+              "Klip kaydettiğinizde uygulama kendi kamera görüntüsünü ve efektlerini, kendi ses efektleri ve müziğiyle birlikte telefonunuzda videoya dönüştürür. Mikrofonu kaydetmez ve mikrofon izni yoktur.",
+              "Yeni klip, eski kliplerin otomatik temizlendiği geçici uygulama alanında tutulur. Galerinize yalnızca kaydet düğmesine bastığınızda eklenir. Telefonunuzdan yalnızca siz paylaşmayı seçerseniz, paylaşım menüsünde seçtiğiniz uygulama üzerinden çıkar.",
             ],
           },
           {
             id: "cihazda",
             heading: "Cihazınızda kalanlar",
-            paragraphs: ["Uygulama, bıraktığınız gibi çalışması için şunları telefonunuzda tutar:"],
+            paragraphs: [
+              "Uygulama, bıraktığınız gibi çalışması için şunları telefonunuzda tutar. Android yedekleme açıksa telefonunuz bu ayarları kendi Google hesabınızın yedeğine ekleyebilir.",
+            ],
             list: [
-              "ayarlarınız ve tanıtımı tamamlayıp tamamlamadığınız",
+              "ayarlarınız, diliniz ve tanıtımı tamamlayıp tamamlamadığınız",
               "ses, müzik, titreşim ve efekt tercihleriniz",
-              "günlük teknik hakkınız",
+              "günlük teknik hakkınız ve PRO'nun açık olup olmadığı",
+              "ne zaman değerlendirme isteneceğine karar vermek için tamamladığınız teknik sayısı gibi sayaçlar",
+            ],
+          },
+          {
+            id: "analitik",
+            heading: "Kullanım analitiği",
+            paragraphs: [
+              "Uygulama 2.0 sürümünden itibaren hangi özelliklerin kullanıldığını ve nerede sorun çıktığını anlamak için Google Analytics for Firebase kullanır. Toplanan veriler:",
+            ],
+            list: [
+              "uygulama etkinliği: uygulamanın açılması, oturumlar, seçtiğiniz ve oynattığınız teknikler, açılan rehberler, kamera izninin verilip verilmediği, klip kaydetme veya paylaşmayı başlatma, günlük hak kullanımı, ödüllü reklamlar ve değerlendirme kartı",
+              "satın alma: PRO ekranının açılması, satın almanın başlatılması, tamamlanması, iptali veya geri yüklenmesi, ürün ve fiyat bilgisi, ücretsiz ya da PRO sürümü kullandığınız",
+              "teknik veriler: cihaz modeli, Android sürümü, uygulama sürümü, dil ve IP adresinden türetilen ülke veya şehir gibi yaklaşık konum",
+              "bu kurulum için oluşturulan rastgele bir kimlik; adınız, e-postanız veya telefon numaranız değildir",
+            ],
+          },
+          {
+            id: "analitik-sinirlari",
+            heading: "Analitiğin sınırları",
+            paragraphs: [
+              "Kamera görüntüleri, klipler ve el, yüz veya beden noktaları analitiğe hiçbir zaman gönderilmez. Analitikte reklam depolaması ve reklam kişiselleştirme kapalıdır.",
+              "Kurulum kimliğine bağlı olay verileri en fazla 14 ay saklanır. Yalnızca toplam sayıları içeren raporlar daha uzun tutulabilir. Uygulamada şu anda analitiği kapatan bir ayar yoktur; uygulamayı kaldırmak toplamayı durdurur.",
+            ],
+          },
+          {
+            id: "tanilama",
+            heading: "Tanıma tanılama verileri",
+            paragraphs: [
+              "Google ML Kit yüz ve beden tanımayı telefonunuzda yapar, ancak nasıl çalıştığına dair teknik verileri Google'a gönderir: cihaz ve uygulama bilgisi, kurulum kimliği, hız ölçümleri, görüntü biçimi ve boyutu, hata kodları. Google bunları tanılama ve kullanım analizi için kullanır. Görüntülerin kendisi ve tanıma sonuçları gönderilmez.",
             ],
           },
           {
             id: "reklam",
             heading: "Reklam",
             paragraphs: [
-              "Jutsu ücretsizdir ve izlemeyi seçebileceğiniz ödüllü reklamlar dahil Google AdMob reklamları gösterir. Reklamları göstermek ve ölçmek için Google Mobile Ads SDK'sı cihazınızın reklam kimliğini, IP adresini, cihaz ve uygulama bilgilerini ve reklam etkileşim verilerini toplayabilir. Google bunları kendi gizlilik politikasına göre kullanır ve reklamları kişiselleştirmek için kullanabilir.",
+              "Ücretsiz sürüm, ek kullanım hakkı için izlemeyi sizin seçtiğiniz Google AdMob ödüllü reklamları sunabilir. Reklamlar uygulamanın her sürümünde etkin değildir; kapalıyken reklam hizmeti başlatılmaz ve reklam istenmez.",
+              "Reklamlar etkinken Google Mobile Ads SDK'sı IP adresinizi (genel konumunuzu tahmin etmek için kullanılabilir), reklam kimliğinizi ve diğer cihaz kimliklerini, uygulama ve reklam etkileşimlerinizi, çökme ve performans gibi tanılama verilerini toplar ve Google ile paylaşır. Bunlar reklam, analiz ve sahtekârlığı önleme amacıyla kullanılır; reklamları kişiselleştirmek için de kullanılabilir.",
               "Hiçbir kamera görüntüsü, tanıma sonucu veya kaydedilen klip reklam isteğine eklenmez. Reklam kimliğinizi telefonunuzun Google veya Gizlilik ayarlarından sıfırlayabilir, silebilir ya da reklam kişiselleştirmesini kapatabilirsiniz.",
+            ],
+          },
+          {
+            id: "satin-alma",
+            heading: "PRO satın alma ve değerlendirme",
+            paragraphs: [
+              "PRO, Google Play üzerinden yapılan tek seferlik bir satın almadır. Ödemenizi Google işler; Sarper Studios kart veya banka bilgilerinizi görmez. Uygulama yalnızca PRO'yu açmak veya geri yüklemek için satın alma sonucunu alır.",
+              "Uygulamaya puan veya yorum verirseniz bunu Google Play'de, Google'ın koşullarıyla yaparsınız. Uygulama yorum yapıp yapmadığınızı veya ne yazdığınızı bilmez.",
+            ],
+          },
+          {
+            id: "veri-guvenligi",
+            heading: "Google Play Veri güvenliği özeti",
+            paragraphs: [
+              "Yukarıdaki bölümlerin Google Play'deki veri türlerine karşılığı budur. “Paylaşılır” ifadesi reklamlar için geçerlidir; analitik ve tanıma tanılama verilerini Google bizim adımıza işler. Bu verilerin tamamı aktarım sırasında şifrelenir.",
+            ],
+            list: [
+              "Yaklaşık konum (IP adresinden): analiz ve reklam için toplanır; reklamlar etkinken paylaşılır",
+              "Uygulama etkileşimleri: analiz ve reklam için toplanır; reklamlar etkinken paylaşılır",
+              "Satın alma geçmişi: analiz için toplanır; paylaşılmaz",
+              "Kilitlenme günlükleri: yalnızca reklamlar etkinken toplanır ve paylaşılır",
+              "Tanılama: analiz ve reklam için toplanır; reklamlar etkinken paylaşılır",
+              "Cihaz kimliği veya diğer kimlikler (kurulum kimliği, reklam kimliği): analiz, reklam ve sahtekârlığı önleme için toplanır; reklamlar etkinken paylaşılır",
+              "Fotoğraf ve video, ses, ad, e-posta, kişiler, kesin konum: toplanmaz",
+            ],
+          },
+          {
+            id: "google",
+            heading: "Google bu verileri nasıl işler",
+            paragraphs: [
+              "Google yukarıdaki verileri, ülkenizin dışında da bulunabilen kendi sunucularında, policies.google.com/privacy adresindeki Google Gizlilik Politikası'na göre işler. Google'ın uygulamalardan gelen verileri nasıl kullandığı policies.google.com/technologies/partner-sites adresinde açıklanır.",
             ],
           },
           {
             id: "yapmadiklarimiz",
             heading: "Yapmadıklarımız",
             paragraphs: [
-              "Sarper Studios bu uygulama için kendi sunucusunu çalıştırmaz, kamera görüntülerinizi veya kliplerinizi toplamaz, sizin için hesap açmaz ve bilgi satmaz.",
+              "Sarper Studios bu uygulama için kendi sunucusunu çalıştırmaz, kamera görüntülerinizi veya kliplerinizi toplamaz, sizin için hesap açmaz ve bilgilerinizi satmaz.",
             ],
           },
           {
             id: "silme",
             heading: "Verilerinizi silmek",
             paragraphs: [
-              "Uygulamayı kaldırmak veya Android ayarlarından depolamasını temizlemek ayarlarını ve günlük hakkını siler. Galerinize kaydettiğiniz klipler, diğer videolar gibi siz silene kadar orada kalır.",
+              "Uygulamayı kaldırmak veya Android ayarlarından depolamasını temizlemek ayarları, günlük hakkı, sayaçları, kurulum kimliğini ve geçici alandaki klipleri siler. Galerinize kaydettiğiniz klipler, diğer videolar gibi siz silene kadar orada kalır.",
+              "Daha önce toplanmış analitik verileri adınıza veya e-postanıza bağlı değildir ve yukarıdaki süre dolduğunda silinir. Verilerinizle ilgili her soru ve talep için, ülkenizin yasalarından doğan haklarınız dahil, bize yazabilirsiniz.",
             ],
           },
           {
@@ -796,10 +928,12 @@ const jutsu: AppPage = {
           {
             id: "iletisim",
             heading: "İletişim",
-            paragraphs: ["Bu politikayla ilgili sorularınızı Sarper Studios'a gönderebilirsiniz:"],
+            paragraphs: [
+              "Bu politikayla ilgili sorularınızı Sarper Studios'a gönderebilirsiniz:",
+            ],
           },
         ],
-        footnote: "Bu politika, Sarper Studios tarafından yayımlanan Android için Jutsu uygulamasına uygulanır.",
+        footnote: "Bu politika, Sarper Studios tarafından yayımlanan Android için Ninja Jutsu: Anime Effects uygulamasına uygulanır.",
       },
       footer: {
         line: "Kameraya el işareti, ekrana efekt.",
