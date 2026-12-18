@@ -1,4 +1,29 @@
 {
-  "revision": "5e971d3b7082d40cbc74e9943572b8dce02e05df",
-  "rules": 23
+  "revision": "72888cfc725af752c8c19435781090a8b70d75ac",
+  "rules": 23,
+  "stems": [
+    "rules_damga_2026",
+    "rules_gecikme_zammi",
+    "rules_gelir_vergisi_2025",
+    "rules_gelir_vergisi_2026",
+    "rules_gmsi_2025",
+    "rules_gmsi_2026",
+    "rules_kdv1_2026",
+    "rules_kdv_2026",
+    "rules_kira_stopaj_2026",
+    "rules_mtv_2026",
+    "rules_smm_2026",
+    "rules_tapu_2026",
+    "rules_tapu_doner_2026",
+    "rules_tecil_faizi",
+    "rules_ucret_2025",
+    "rules_ucret_2026",
+    "rules_vuk_ceza_had_2020",
+    "rules_vuk_ceza_had_2021",
+    "rules_vuk_ceza_had_2022",
+    "rules_vuk_ceza_had_2023",
+    "rules_vuk_ceza_had_2024",
+    "rules_vuk_ceza_had_2025",
+    "rules_vuk_ceza_had_2026"
+  ]
 }

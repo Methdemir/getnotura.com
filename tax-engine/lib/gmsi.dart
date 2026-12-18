@@ -5,6 +5,8 @@ import 'package:decimal/decimal.dart';
 import 'snapshot/core/core.dart';
 import 'snapshot/modules/gmsi/gmsi_calculator.dart';
 
+import 'dispatch.dart';
+
 const _calculator = GmsiCalculator();
 
 /// Transport uses decimal strings end to end; the browser never calculates tax.
@@ -20,6 +22,11 @@ String handleRequest(String json) {
     }
     final rules = RuleSet.fromJson(request['rules'] as Map<String, dynamic>);
     final input = request['input'] as Map<String, dynamic>;
+    final tool = request['tool'] ?? 'gmsi';
+    if (tool != 'gmsi') {
+      return jsonEncode(dispatch(tool, input, rules, request['extras']));
+    }
+    verifyRule(rules, _calculator.ruleType, input['yil']);
     final properties = input['rental_details'] as List<dynamic>;
     if (properties.isEmpty || properties.length > 20) {
       throw const FormatException('1 ile 20 arasında taşınmaz girin.');
@@ -96,36 +103,32 @@ String handleRequest(String json) {
     }
     return jsonEncode({
       'annual': annual.toString(),
-      'result': _serialize(result),
+      'result': serializeResult(result),
       if (other != null)
         'comparison': {
-          'alternative': _serialize(other),
+          'alternative': serializeResult(other),
           'advantageous': advantageous,
           'saving': saving.toString(),
         },
     });
-  } on FormatException {
+  } on TaxInputException catch (error) {
     return jsonEncode({
       'errors': [
-        {'message': 'Hesaplama girdilerini kontrol edin.'},
+        for (final e in error.result.errors)
+          {'field': e.field, 'message': e.message},
+      ],
+    });
+  } on TaxException catch (error) {
+    return jsonEncode({
+      'errors': [
+        {'message': error.message},
+      ],
+    });
+  } catch (_) {
+    return jsonEncode({
+      'errors': [
+        {'message': 'Girdileri, dönemi ve kural dosyalarını kontrol edin.'},
       ],
     });
   }
 }
-
-Map<String, dynamic> _serialize(TaxResult result) => {
-  'year': result.year,
-  'taxBase': result.taxBase.toString(),
-  'total': result.total.toString(),
-  'ruleVersion': result.ruleVersion,
-  'lines': [
-    for (final line in result.lineItems)
-      {
-        'label': line.label,
-        'amount': line.amount.toString(),
-        'kind': line.kind.name,
-        'note': line.note,
-      },
-  ],
-  'meta': result.meta,
-};
