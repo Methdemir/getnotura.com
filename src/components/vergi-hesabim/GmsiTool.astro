@@ -1,0 +1,19 @@
+---
+import CalculatorPage from "./CalculatorPage.astro";
+import GmsiForm from "./GmsiForm.astro";
+import { gmsi } from "../../content/vergi-tools";
+import { vhAdsEnabled } from "../../config/vergi-web";
+const year = Math.max(...gmsi.years);
+---
+<CalculatorPage tool={gmsi} heading="Kira gelir vergisi hesaplama (GMSİ)" period={`${year} gelir yılı · ${year + 1} beyan dönemi`}>
+  <GmsiForm />
+  <div slot="explanation">
+    <h2>Kira gelir vergisi (GMSİ) nedir?</h2>
+    <p>Gayrimenkul sermaye iradı, konut veya iş yeri gibi taşınmazlardan elde edilen kira geliridir. Beyan gerekliliği gelir yılına, taşınmazın türüne ve stopaj durumuna göre değişir.</p>
+  </div>
+  <details slot="examples" class="vx-accordion">
+    <summary>Örnek hesap</summary>
+    <div><p>2026’da tamamı size ait bir konuttan 12 ay boyunca ayda 20.000 TL topladığınızı ve konut istisnasına uygun olduğunuzu varsayalım. 240.000 TL hasılattan 58.000 TL istisna ve 27.300 TL götürü gider düşüldüğünde 154.700 TL matrah kalır. Hesaplanan gelir vergisi 23.205 TL’dir.</p></div>
+  </details>
+  {vhAdsEnabled && <aside slot="ad" data-ad-placement="vergi-after-content" hidden></aside>}
+</CalculatorPage>

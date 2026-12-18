@@ -1,0 +1,10 @@
+{
+  "version": "kdv_2026",
+  "type": "kdv",
+  "year": 2026,
+  "data": {
+    "kaynak": "3065 sayılı KDV Kanunu; geçerli oranlar (genel %20, indirimli %10 ve %1)",
+    "gecerli_oranlar": [1, 10, 20],
+    "varsayilan_oran": 20
+  }
+}

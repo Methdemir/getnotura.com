@@ -1,0 +1,36 @@
+{
+  "version": "gecikme_zammi_2026_11",
+  "type": "gecikme_zammi",
+  "year": 2026,
+  "data": {
+    "kaynak": "6183 sayılı Kanun md.51",
+    "donemler": [
+      {
+        "baslangic": "2022-07-21",
+        "bitis": "2023-11-13",
+        "aylik_oran": "2.5"
+      },
+      {
+        "baslangic": "2023-11-14",
+        "bitis": "2024-05-20",
+        "aylik_oran": "3.5"
+      },
+      {
+        "baslangic": "2024-05-21",
+        "bitis": "2025-11-12",
+        "aylik_oran": "4.5"
+      },
+      {
+        "baslangic": "2025-11-13",
+        "bitis": "2026-11-26",
+        "aylik_oran": "3.7"
+      },
+      {
+        "baslangic": "2026-11-27",
+        "bitis": null,
+        "aylik_oran": "3.2",
+        "kaynak": "https://gib.gov.tr/mevzuat/kanun/442/cbk/469"
+      }
+    ]
+  }
+}

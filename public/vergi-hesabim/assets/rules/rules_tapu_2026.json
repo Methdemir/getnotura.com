@@ -1,0 +1,9 @@
+{
+  "version": "tapu_2026",
+  "type": "tapu",
+  "year": 2026,
+  "data": {
+    "harc_orani_binde": "20",
+    "alici_satici_ayri": true
+  }
+}

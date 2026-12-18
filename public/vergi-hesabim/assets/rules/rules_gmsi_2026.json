@@ -1,0 +1,71 @@
+{
+  "version": "gmsi_2026_20261005",
+  "type": "gmsi",
+  "year": 2026,
+  "data": {
+    "kaynak": "332 Seri No.lu Gelir Vergisi Genel Tebliği; GVK md.21, 74, 86, 89, 94 ve 103. GMSİ ücret dışı gelirdir; tarifenin üçüncü dilim tavanı 1.000.000 TL, konut istisnasındaki toplam gelir sınırı ise ücret gelirleri için üçüncü dilim tutarı olan 1.500.000 TL'dir.",
+    "dogrulama_tarihi": "2026-10-05",
+    "gelir_yili": 2026,
+    "beyan_yili": 2027,
+    "kaynaklar": [
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf",
+      "https://intvrg.gib.gov.tr/hazirbeyan/",
+      "https://www.gib.gov.tr/mevzuat/kanun/651"
+    ],
+    "konut_istisnasi": "58000",
+    "konut_istisnasi_gelir_siniri": "1500000",
+    "goturu_gider_orani": "0.15",
+    "tevkifatli_isyeri_beyan_siniri": "400000",
+    "tevkifatsiz_beyan_siniri": "22000",
+    "tevkifat_orani_konut": "0.00",
+    "tevkifat_orani_isyeri": "0.20",
+    "indirim_egitim_saglik_orani": "0.10",
+    "indirim_bagis_orani": "0.05",
+    "indirim_sahis_sigorta_orani": "0.15",
+    "sigorta_yillik_tavan": "396360",
+    "gv_tarifesi": [
+      {
+        "alt": "0",
+        "ust": "190000",
+        "oran": "0.15",
+        "sabit": "0"
+      },
+      {
+        "alt": "190000",
+        "ust": "400000",
+        "oran": "0.20",
+        "sabit": "28500"
+      },
+      {
+        "alt": "400000",
+        "ust": "1000000",
+        "oran": "0.27",
+        "sabit": "70500"
+      },
+      {
+        "alt": "1000000",
+        "ust": "5300000",
+        "oran": "0.35",
+        "sabit": "232500"
+      },
+      {
+        "alt": "5300000",
+        "ust": null,
+        "oran": "0.40",
+        "sabit": "1737500"
+      }
+    ],
+    "odeme_aylari": [
+      3,
+      7
+    ],
+    "odeme_kaynagi": "https://intvrg.gib.gov.tr/hazirbeyan/",
+    "odeme_dogrulama_tarihi": "2026-10-03",
+    "iktisap_indirim_orani": "0.05",
+    "iktisap_indirim_yil_sayisi": 5,
+    "konut_faiz_yasak_baslangic_yili": 2025,
+    "gider_yontemi_bekleme_yili": 2,
+    "zarar_devir_yil_sayisi": 5,
+    "indirim_bagis_tam_orani": "1.00"
+  }
+}

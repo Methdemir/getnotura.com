@@ -1,0 +1,10 @@
+---
+const { name, label, required = false, help, property = false } = Astro.props as {
+  name: string; label: string; required?: boolean; help?: string; property?: boolean;
+};
+---
+<label class="vx-field">
+  {label}
+  <span class="vx-money"><input type="text" data-field={property ? undefined : name} data-property-field={property ? name : undefined} inputmode="decimal" autocomplete="off" maxlength="26" placeholder="0,00" required={required} /></span>
+  {help && <small>{help}</small>}
+</label>

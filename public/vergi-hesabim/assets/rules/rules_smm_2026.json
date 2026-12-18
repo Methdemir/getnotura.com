@@ -1,0 +1,10 @@
+{
+  "version": "smm_2026_20261128",
+  "type": "smm",
+  "year": 2026,
+  "data": {
+    "gelir_stopaj_oranlari": [0, 17, 20],
+    "kdv_oranlari": [0, 1, 10, 20],
+    "kaynak": "GVK md. 94/2, 2009/14592 sayılı Karar; KDV Kanunu md. 9, 20 ve 28; 2007/13033 ve 7346 sayılı Kararlar"
+  }
+}

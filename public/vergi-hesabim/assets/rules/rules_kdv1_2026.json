@@ -1,0 +1,18 @@
+{
+  "version": "rules_kdv1_2026",
+  "type": "kdv1",
+  "year": 2026,
+  "data": {
+    "kaynak": "GİB e-Beyan KDV1 REST API Geliştirici Kılavuzu v1.16.1; 3065 s. KDVK md. 29, 39, 41, 46; Damga Vergisi Kanunu Genel Tebliği Seri No 71 (RG 31.12.2025/33124 5. Mük.)",
+    "damga_vergisi": "791.00",
+    "sure_ici_duzeltme_damga_muaf": true,
+    "beyan_gunu": 28,
+    "odeme_gunu": 28,
+    "kdv_oranlari": ["0.01", "0.10", "0.20"],
+    "matrah_toplamina_girmeyen_kodlar": [
+      { "kod": 511, "tablo": "diger", "baslangic_donemi": "2026-10", "dogrulandi": false }
+    ],
+    "kumulatif_bedel_son_donem": "2026-09",
+    "diger_islem_uyari_orani": "0.20"
+  }
+}

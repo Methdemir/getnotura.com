@@ -1,0 +1,20 @@
+---
+import { toolPath, tools } from "../../content/vergi-tools";
+import Icon from "./Icon.astro";
+const { items = tools, searchable = false } = Astro.props as { items?: typeof tools; searchable?: boolean };
+---
+<ul class="vx-tools" data-tool-list>
+  {items.map(tool => (
+    <li data-tool={searchable ? tool.category : undefined} data-keywords={searchable ? [tool.title,tool.description,tool.aliases,tool.category].join(" ") : undefined}>
+      <div class:list={["vx-tile", {"vx-tile-active":tool.active}]} style={`--accent:${tool.color}`}>
+        <span class="vx-tile-icon"><Icon name={tool.icon} /></span>
+        <div>
+          {tool.active ? <a class="vx-tile-link" href={toolPath(tool)}>{tool.title}</a> : <strong>{tool.title}</strong>}
+          {searchable && <p>{tool.description}</p>}
+          {!tool.active && <small>Mobil uygulamada</small>}
+        </div>
+        {tool.active && <span class="vx-tile-arrow" aria-hidden="true">↗</span>}
+      </div>
+    </li>
+  ))}
+</ul>

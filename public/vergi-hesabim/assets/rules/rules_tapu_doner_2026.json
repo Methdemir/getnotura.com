@@ -1,0 +1,5862 @@
+{
+  "version": "tkgm_doner_2026_10_04",
+  "type": "tapu_doner",
+  "year": 2026,
+  "data": {
+    "kaynak": "TKGM 2026 (I) sayılı tarife cetveli, genel ilkeler ve 1.1.1.1/1.1.2.1; resmi yöresel katsayı listesi.",
+    "dogrulama_tarihi": "2026-10-04",
+    "kaynaklar": [
+      "https://tkgm.gov.tr/doner-sermaye-isletme-mudurlugu/mevzuat/fiyat-listesi-yoresel-katsayilar",
+      "https://cms-api.tkgm.gov.tr/media-library/7dc470ccb8334d68b73b5133fc1b7307.pdf",
+      "https://cms-api.tkgm.gov.tr/media-library/8303ac35b67e4951a1834f255bb2d17e.pdf"
+    ],
+    "tarife_sha256": "4e9947f8fead584def7c3a9017b39ecb3ad6cc4aee5dac691bf06ce2eafd8bbf",
+    "katsayi_sha256": "795a6d7730012d6d59e64c271d57796aea0c8b9ed30815091489e0a5d97d507f",
+    "gosterge": "2227",
+    "ilave_gosterge": "307",
+    "kdv_dahil": true,
+    "kapsam": "Yalnız tek taşınmazın, aynı yetki alanındaki tek tapu müdürlüğünde, ipoteksiz ve yabancı taraf olmadan standart satışı için temel ücret tahmini.",
+    "hesap_yuvarlama": "tam_tl_yarim_yukari",
+    "hesap_turu": "temel_islem_tahmini",
+    "ilceler": [
+      {
+        "id": 1,
+        "il": "ANKARA",
+        "ilce": "AKYURT",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 2,
+        "il": "ANKARA",
+        "ilce": "ALTINDAĞ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 3,
+        "il": "ANKARA",
+        "ilce": "AYAŞ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 4,
+        "il": "ANKARA",
+        "ilce": "BALA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 5,
+        "il": "ANKARA",
+        "ilce": "BEYPAZARI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 6,
+        "il": "ANKARA",
+        "ilce": "ÇAMLIDERE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 7,
+        "il": "ANKARA",
+        "ilce": "ÇANKAYA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 8,
+        "il": "ANKARA",
+        "ilce": "ÇUBUK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 9,
+        "il": "ANKARA",
+        "ilce": "ELMADAĞ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 10,
+        "il": "ANKARA",
+        "ilce": "ETİMESGUT",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 11,
+        "il": "ANKARA",
+        "ilce": "EVREN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 12,
+        "il": "ANKARA",
+        "ilce": "GÖLBAŞI (ANKARA)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 13,
+        "il": "ANKARA",
+        "ilce": "GÜDÜL",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 14,
+        "il": "ANKARA",
+        "ilce": "HAYMANA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 15,
+        "il": "ANKARA",
+        "ilce": "KAHRAMANKAZAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 16,
+        "il": "ANKARA",
+        "ilce": "KALECİK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 17,
+        "il": "ANKARA",
+        "ilce": "KEÇİÖREN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 18,
+        "il": "ANKARA",
+        "ilce": "KIZILCAHAMAM",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 19,
+        "il": "ANKARA",
+        "ilce": "MAMAK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 20,
+        "il": "ANKARA",
+        "ilce": "NALLIHAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 21,
+        "il": "ANKARA",
+        "ilce": "POLATLI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 22,
+        "il": "ANKARA",
+        "ilce": "PURSAKLAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 23,
+        "il": "ANKARA",
+        "ilce": "SİNCAN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 24,
+        "il": "ANKARA",
+        "ilce": "ŞEREFLİKOÇHİSAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 25,
+        "il": "ANKARA",
+        "ilce": "YENİMAHALLE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 26,
+        "il": "BOLU",
+        "ilce": "BOLU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 27,
+        "il": "BOLU",
+        "ilce": "DÖRTDİVAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 28,
+        "il": "BOLU",
+        "ilce": "GEREDE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 29,
+        "il": "BOLU",
+        "ilce": "GÖYNÜK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 30,
+        "il": "BOLU",
+        "ilce": "KIBRISCIK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 31,
+        "il": "BOLU",
+        "ilce": "MENGEN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 32,
+        "il": "BOLU",
+        "ilce": "MUDURNU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 33,
+        "il": "BOLU",
+        "ilce": "SEBEN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 34,
+        "il": "BOLU",
+        "ilce": "YENİÇAĞA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 35,
+        "il": "ÇANKIRI",
+        "ilce": "ATKARACALAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 36,
+        "il": "ÇANKIRI",
+        "ilce": "BAYRAMÖREN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 37,
+        "il": "ÇANKIRI",
+        "ilce": "ÇANKIRI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 38,
+        "il": "ÇANKIRI",
+        "ilce": "ÇERKEŞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 39,
+        "il": "ÇANKIRI",
+        "ilce": "ELDİVAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 40,
+        "il": "ÇANKIRI",
+        "ilce": "ILGAZ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 41,
+        "il": "ÇANKIRI",
+        "ilce": "KIZILIRMAK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 42,
+        "il": "ÇANKIRI",
+        "ilce": "KORGUN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 43,
+        "il": "ÇANKIRI",
+        "ilce": "KURŞUNLU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 44,
+        "il": "ÇANKIRI",
+        "ilce": "ORTA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 45,
+        "il": "ÇANKIRI",
+        "ilce": "ŞABANÖZÜ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 46,
+        "il": "ÇANKIRI",
+        "ilce": "YAPRAKLI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 47,
+        "il": "DÜZCE",
+        "ilce": "AKÇAKOCA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 48,
+        "il": "DÜZCE",
+        "ilce": "CUMAYERİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 49,
+        "il": "DÜZCE",
+        "ilce": "ÇİLİMLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 50,
+        "il": "DÜZCE",
+        "ilce": "DÜZCE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 51,
+        "il": "DÜZCE",
+        "ilce": "GÖLYAKA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 52,
+        "il": "DÜZCE",
+        "ilce": "GÜMÜŞOVA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 53,
+        "il": "DÜZCE",
+        "ilce": "KAYNAŞLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 54,
+        "il": "DÜZCE",
+        "ilce": "YIĞILCA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 55,
+        "il": "KIRIKKALE",
+        "ilce": "BAHŞİLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 56,
+        "il": "KIRIKKALE",
+        "ilce": "BALIŞEYH",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 57,
+        "il": "KIRIKKALE",
+        "ilce": "ÇELEBİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 58,
+        "il": "KIRIKKALE",
+        "ilce": "DELİCE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 59,
+        "il": "KIRIKKALE",
+        "ilce": "KARAKEÇİLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 60,
+        "il": "KIRIKKALE",
+        "ilce": "KESKİN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 61,
+        "il": "KIRIKKALE",
+        "ilce": "KIRIKKALE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 62,
+        "il": "KIRIKKALE",
+        "ilce": "SULAKYURT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 63,
+        "il": "KIRIKKALE",
+        "ilce": "YAHŞİHAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 64,
+        "il": "ANTALYA",
+        "ilce": "AKSEKİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 65,
+        "il": "ANTALYA",
+        "ilce": "AKSU (ANTALYA)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 66,
+        "il": "ANTALYA",
+        "ilce": "ALANYA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 67,
+        "il": "ANTALYA",
+        "ilce": "DEMRE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 68,
+        "il": "ANTALYA",
+        "ilce": "DÖŞEMEALTI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 69,
+        "il": "ANTALYA",
+        "ilce": "ELMALI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 70,
+        "il": "ANTALYA",
+        "ilce": "FİNİKE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 71,
+        "il": "ANTALYA",
+        "ilce": "GAZİPAŞA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 72,
+        "il": "ANTALYA",
+        "ilce": "GÜNDOĞMUŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 73,
+        "il": "ANTALYA",
+        "ilce": "İBRADI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 74,
+        "il": "ANTALYA",
+        "ilce": "KAŞ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 75,
+        "il": "ANTALYA",
+        "ilce": "KEMER (ANTALYA)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 76,
+        "il": "ANTALYA",
+        "ilce": "KEPEZ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 77,
+        "il": "ANTALYA",
+        "ilce": "KONYAALTI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 78,
+        "il": "ANTALYA",
+        "ilce": "KORKUTELİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 79,
+        "il": "ANTALYA",
+        "ilce": "KUMLUCA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 80,
+        "il": "ANTALYA",
+        "ilce": "MANAVGAT",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 81,
+        "il": "ANTALYA",
+        "ilce": "MURATPAŞA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 82,
+        "il": "ANTALYA",
+        "ilce": "SERİK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 83,
+        "il": "BURDUR",
+        "ilce": "AĞLASUN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 84,
+        "il": "BURDUR",
+        "ilce": "ALTINYAYLA (BURDUR)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 85,
+        "il": "BURDUR",
+        "ilce": "BUCAK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 86,
+        "il": "BURDUR",
+        "ilce": "BURDUR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 87,
+        "il": "BURDUR",
+        "ilce": "ÇAVDIR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 88,
+        "il": "BURDUR",
+        "ilce": "ÇELTİKÇİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 89,
+        "il": "BURDUR",
+        "ilce": "GÖLHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 90,
+        "il": "BURDUR",
+        "ilce": "KARAMANLI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 91,
+        "il": "BURDUR",
+        "ilce": "KEMER (BURDUR)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 92,
+        "il": "BURDUR",
+        "ilce": "TEFENNİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 93,
+        "il": "BURDUR",
+        "ilce": "YEŞİLOVA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 94,
+        "il": "ISPARTA",
+        "ilce": "AKSU (ISPARTA)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 95,
+        "il": "ISPARTA",
+        "ilce": "ATABEY",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 96,
+        "il": "ISPARTA",
+        "ilce": "EĞİRDİR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 97,
+        "il": "ISPARTA",
+        "ilce": "GELENDOST",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 98,
+        "il": "ISPARTA",
+        "ilce": "GÖNEN (ISPARTA)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 99,
+        "il": "ISPARTA",
+        "ilce": "ISPARTA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 100,
+        "il": "ISPARTA",
+        "ilce": "KEÇİBORLU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 101,
+        "il": "ISPARTA",
+        "ilce": "SENİRKENT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 102,
+        "il": "ISPARTA",
+        "ilce": "SÜTÇÜLER",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 103,
+        "il": "ISPARTA",
+        "ilce": "ŞARKİKARAAĞAÇ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 104,
+        "il": "ISPARTA",
+        "ilce": "ULUBORLU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 105,
+        "il": "ISPARTA",
+        "ilce": "YALVAÇ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 106,
+        "il": "ISPARTA",
+        "ilce": "YENİŞARBADEMLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 107,
+        "il": "BALIKESİR",
+        "ilce": "ALTIEYLÜL",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 108,
+        "il": "BALIKESİR",
+        "ilce": "AYVALIK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 109,
+        "il": "BALIKESİR",
+        "ilce": "BALYA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 110,
+        "il": "BALIKESİR",
+        "ilce": "BANDIRMA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 111,
+        "il": "BALIKESİR",
+        "ilce": "BİGADİÇ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 112,
+        "il": "BALIKESİR",
+        "ilce": "BURHANİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 113,
+        "il": "BALIKESİR",
+        "ilce": "DURSUNBEY",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 114,
+        "il": "BALIKESİR",
+        "ilce": "EDREMİT(BALIKESİR)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 115,
+        "il": "BALIKESİR",
+        "ilce": "ERDEK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 116,
+        "il": "BALIKESİR",
+        "ilce": "GÖMEÇ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 117,
+        "il": "BALIKESİR",
+        "ilce": "GÖNEN(BALIKESİR)",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 118,
+        "il": "BALIKESİR",
+        "ilce": "HAVRAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 119,
+        "il": "BALIKESİR",
+        "ilce": "İVRİNDİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 120,
+        "il": "BALIKESİR",
+        "ilce": "KARESİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 121,
+        "il": "BALIKESİR",
+        "ilce": "KEPSUT",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 122,
+        "il": "BALIKESİR",
+        "ilce": "MANYAS",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 123,
+        "il": "BALIKESİR",
+        "ilce": "MARMARA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 124,
+        "il": "BALIKESİR",
+        "ilce": "SAVAŞTEPE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 125,
+        "il": "BALIKESİR",
+        "ilce": "SINDIRGI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 126,
+        "il": "BALIKESİR",
+        "ilce": "SUSURLUK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 127,
+        "il": "BURSA",
+        "ilce": "BÜYÜKORHAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 128,
+        "il": "BURSA",
+        "ilce": "GEMLİK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 129,
+        "il": "BURSA",
+        "ilce": "GÜRSU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 130,
+        "il": "BURSA",
+        "ilce": "HARMANCIK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 131,
+        "il": "BURSA",
+        "ilce": "İNEGÖL",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 132,
+        "il": "BURSA",
+        "ilce": "İZNİK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 133,
+        "il": "BURSA",
+        "ilce": "KARACABEY",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 134,
+        "il": "BURSA",
+        "ilce": "KELES",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 135,
+        "il": "BURSA",
+        "ilce": "KESTEL",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 136,
+        "il": "BURSA",
+        "ilce": "MUDANYA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 137,
+        "il": "BURSA",
+        "ilce": "MUSTAFAKEMALPAŞA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 138,
+        "il": "BURSA",
+        "ilce": "NİLÜFER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 139,
+        "il": "BURSA",
+        "ilce": "ORHANELİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 140,
+        "il": "BURSA",
+        "ilce": "ORHANGAZİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 141,
+        "il": "BURSA",
+        "ilce": "OSMANGAZİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 142,
+        "il": "BURSA",
+        "ilce": "YENİŞEHİR(BURSA)",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 143,
+        "il": "BURSA",
+        "ilce": "YILDIRIM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 144,
+        "il": "ÇANAKKALE",
+        "ilce": "AYVACIK(ÇANAKKALE)",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 145,
+        "il": "ÇANAKKALE",
+        "ilce": "BAYRAMİÇ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 146,
+        "il": "ÇANAKKALE",
+        "ilce": "BİGA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 147,
+        "il": "ÇANAKKALE",
+        "ilce": "BOZCAADA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 148,
+        "il": "ÇANAKKALE",
+        "ilce": "ÇAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 149,
+        "il": "ÇANAKKALE",
+        "ilce": "ÇANAKKALE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 150,
+        "il": "ÇANAKKALE",
+        "ilce": "ECEABAT",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 151,
+        "il": "ÇANAKKALE",
+        "ilce": "EZİNE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 152,
+        "il": "ÇANAKKALE",
+        "ilce": "GELİBOLU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 153,
+        "il": "ÇANAKKALE",
+        "ilce": "GÖKÇEADA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 154,
+        "il": "ÇANAKKALE",
+        "ilce": "LAPSEKİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 155,
+        "il": "ÇANAKKALE",
+        "ilce": "YENİCE (ÇANAKKALE)",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 156,
+        "il": "YALOVA",
+        "ilce": "ALTINOVA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 157,
+        "il": "YALOVA",
+        "ilce": "ARMUTLU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 158,
+        "il": "YALOVA",
+        "ilce": "ÇINARCIK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 159,
+        "il": "YALOVA",
+        "ilce": "ÇİFTLİKKÖY",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 160,
+        "il": "YALOVA",
+        "ilce": "TERMAL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 161,
+        "il": "YALOVA",
+        "ilce": "YALOVA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 162,
+        "il": "DENİZLİ",
+        "ilce": "ACIPAYAM",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 163,
+        "il": "DENİZLİ",
+        "ilce": "BABADAĞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 164,
+        "il": "DENİZLİ",
+        "ilce": "BAKLAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 165,
+        "il": "DENİZLİ",
+        "ilce": "BEKİLLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 166,
+        "il": "DENİZLİ",
+        "ilce": "BEYAĞAÇ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 167,
+        "il": "DENİZLİ",
+        "ilce": "BOZKURT (DENİZLİ)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 168,
+        "il": "DENİZLİ",
+        "ilce": "BULDAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 169,
+        "il": "DENİZLİ",
+        "ilce": "ÇAL",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 170,
+        "il": "DENİZLİ",
+        "ilce": "ÇAMELİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 171,
+        "il": "DENİZLİ",
+        "ilce": "ÇARDAK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 172,
+        "il": "DENİZLİ",
+        "ilce": "ÇİVRİL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 173,
+        "il": "DENİZLİ",
+        "ilce": "GÜNEY",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 174,
+        "il": "DENİZLİ",
+        "ilce": "HONAZ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 175,
+        "il": "DENİZLİ",
+        "ilce": "KALE (DENİZLİ)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 176,
+        "il": "DENİZLİ",
+        "ilce": "MERKEZEFENDİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 177,
+        "il": "DENİZLİ",
+        "ilce": "PAMUKKALE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 178,
+        "il": "DENİZLİ",
+        "ilce": "SARAYKÖY",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 179,
+        "il": "DENİZLİ",
+        "ilce": "SERİNHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 180,
+        "il": "DENİZLİ",
+        "ilce": "TAVAS",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 181,
+        "il": "MUĞLA",
+        "ilce": "BODRUM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 182,
+        "il": "MUĞLA",
+        "ilce": "DALAMAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 183,
+        "il": "MUĞLA",
+        "ilce": "DATÇA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 184,
+        "il": "MUĞLA",
+        "ilce": "FETHİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 185,
+        "il": "MUĞLA",
+        "ilce": "KAVAKLIDERE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 186,
+        "il": "MUĞLA",
+        "ilce": "KÖYCEĞİZ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 187,
+        "il": "MUĞLA",
+        "ilce": "MARMARİS",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 188,
+        "il": "MUĞLA",
+        "ilce": "MENTEŞE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 189,
+        "il": "MUĞLA",
+        "ilce": "MİLAS",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 190,
+        "il": "MUĞLA",
+        "ilce": "ORTACA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 191,
+        "il": "MUĞLA",
+        "ilce": "SEYDİKEMER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 192,
+        "il": "MUĞLA",
+        "ilce": "ULA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 193,
+        "il": "MUĞLA",
+        "ilce": "YATAĞAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 194,
+        "il": "UŞAK",
+        "ilce": "BANAZ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 195,
+        "il": "UŞAK",
+        "ilce": "EŞME",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 196,
+        "il": "UŞAK",
+        "ilce": "KARAHALLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 197,
+        "il": "UŞAK",
+        "ilce": "SİVASLI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 198,
+        "il": "UŞAK",
+        "ilce": "ULUBEY (UŞAK)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 199,
+        "il": "UŞAK",
+        "ilce": "UŞAK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 200,
+        "il": "BATMAN",
+        "ilce": "BATMAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 201,
+        "il": "BATMAN",
+        "ilce": "BEŞİRİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 202,
+        "il": "BATMAN",
+        "ilce": "GERCÜŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 203,
+        "il": "BATMAN",
+        "ilce": "HASANKEYF",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 204,
+        "il": "BATMAN",
+        "ilce": "KOZLUK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 205,
+        "il": "BATMAN",
+        "ilce": "SASON",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 206,
+        "il": "DİYARBAKIR",
+        "ilce": "BAĞLAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 207,
+        "il": "DİYARBAKIR",
+        "ilce": "BİSMİL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 208,
+        "il": "DİYARBAKIR",
+        "ilce": "ÇERMİK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 209,
+        "il": "DİYARBAKIR",
+        "ilce": "ÇINAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 210,
+        "il": "DİYARBAKIR",
+        "ilce": "ÇÜNGÜŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 211,
+        "il": "DİYARBAKIR",
+        "ilce": "DİCLE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 212,
+        "il": "DİYARBAKIR",
+        "ilce": "EĞİL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 213,
+        "il": "DİYARBAKIR",
+        "ilce": "ERGANİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 214,
+        "il": "DİYARBAKIR",
+        "ilce": "HANİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 215,
+        "il": "DİYARBAKIR",
+        "ilce": "HAZRO",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 216,
+        "il": "DİYARBAKIR",
+        "ilce": "KAYAPINAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 217,
+        "il": "DİYARBAKIR",
+        "ilce": "KOCAKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 218,
+        "il": "DİYARBAKIR",
+        "ilce": "KULP",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 219,
+        "il": "DİYARBAKIR",
+        "ilce": "LİCE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 220,
+        "il": "DİYARBAKIR",
+        "ilce": "SİLVAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 221,
+        "il": "DİYARBAKIR",
+        "ilce": "SUR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 222,
+        "il": "DİYARBAKIR",
+        "ilce": "YENİŞEHİR(DİYARBAKIR)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 223,
+        "il": "SİİRT",
+        "ilce": "BAYKAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 224,
+        "il": "SİİRT",
+        "ilce": "ERUH",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 225,
+        "il": "SİİRT",
+        "ilce": "KURTALAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 226,
+        "il": "SİİRT",
+        "ilce": "PERVARİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 227,
+        "il": "SİİRT",
+        "ilce": "SİİRT",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 228,
+        "il": "SİİRT",
+        "ilce": "ŞİRVAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 229,
+        "il": "SİİRT",
+        "ilce": "TİLLO",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 230,
+        "il": "ŞIRNAK",
+        "ilce": "BEYTÜŞŞEBAP",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 231,
+        "il": "ŞIRNAK",
+        "ilce": "CİZRE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 232,
+        "il": "ŞIRNAK",
+        "ilce": "GÜÇLÜKONAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 233,
+        "il": "ŞIRNAK",
+        "ilce": "İDİL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 234,
+        "il": "ŞIRNAK",
+        "ilce": "SİLOPİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 235,
+        "il": "ŞIRNAK",
+        "ilce": "ŞIRNAK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 236,
+        "il": "ŞIRNAK",
+        "ilce": "ULUDERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 237,
+        "il": "EDİRNE",
+        "ilce": "EDİRNE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 238,
+        "il": "EDİRNE",
+        "ilce": "ENEZ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 239,
+        "il": "EDİRNE",
+        "ilce": "HAVSA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 240,
+        "il": "EDİRNE",
+        "ilce": "İPSALA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 241,
+        "il": "EDİRNE",
+        "ilce": "KEŞAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 242,
+        "il": "EDİRNE",
+        "ilce": "LALAPAŞA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 243,
+        "il": "EDİRNE",
+        "ilce": "MERİÇ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 244,
+        "il": "EDİRNE",
+        "ilce": "SÜLOĞLU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 245,
+        "il": "EDİRNE",
+        "ilce": "UZUNKÖPRÜ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 246,
+        "il": "KIRKLARELİ",
+        "ilce": "BABAESKİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 247,
+        "il": "KIRKLARELİ",
+        "ilce": "DEMİRKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 248,
+        "il": "KIRKLARELİ",
+        "ilce": "KIRKLARELİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 249,
+        "il": "KIRKLARELİ",
+        "ilce": "KOFÇAZ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 250,
+        "il": "KIRKLARELİ",
+        "ilce": "LÜLEBURGAZ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 251,
+        "il": "KIRKLARELİ",
+        "ilce": "PEHLİVANKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 252,
+        "il": "KIRKLARELİ",
+        "ilce": "PINARHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 253,
+        "il": "KIRKLARELİ",
+        "ilce": "VİZE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 254,
+        "il": "TEKİRDAĞ",
+        "ilce": "ÇERKEZKÖY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 255,
+        "il": "TEKİRDAĞ",
+        "ilce": "ÇORLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 256,
+        "il": "TEKİRDAĞ",
+        "ilce": "ERGENE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 257,
+        "il": "TEKİRDAĞ",
+        "ilce": "HAYRABOLU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 258,
+        "il": "TEKİRDAĞ",
+        "ilce": "KAPAKLI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 259,
+        "il": "TEKİRDAĞ",
+        "ilce": "MALKARA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 260,
+        "il": "TEKİRDAĞ",
+        "ilce": "MARMARAEREĞLİSİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 261,
+        "il": "TEKİRDAĞ",
+        "ilce": "MURATLI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 262,
+        "il": "TEKİRDAĞ",
+        "ilce": "SARAY (TEKİRDAĞ)",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 263,
+        "il": "TEKİRDAĞ",
+        "ilce": "SÜLEYMANPAŞA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 264,
+        "il": "TEKİRDAĞ",
+        "ilce": "ŞARKÖY",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 265,
+        "il": "BİNGÖL",
+        "ilce": "ADAKLI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 266,
+        "il": "BİNGÖL",
+        "ilce": "BİNGÖL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 267,
+        "il": "BİNGÖL",
+        "ilce": "GENÇ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 268,
+        "il": "BİNGÖL",
+        "ilce": "KARLIOVA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 269,
+        "il": "BİNGÖL",
+        "ilce": "KİĞI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 270,
+        "il": "BİNGÖL",
+        "ilce": "SOLHAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 271,
+        "il": "BİNGÖL",
+        "ilce": "YAYLADERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 272,
+        "il": "BİNGÖL",
+        "ilce": "YEDİSU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 273,
+        "il": "ELAZIĞ",
+        "ilce": "AĞIN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 274,
+        "il": "ELAZIĞ",
+        "ilce": "ALACAKAYA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 275,
+        "il": "ELAZIĞ",
+        "ilce": "ARICAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 276,
+        "il": "ELAZIĞ",
+        "ilce": "BASKİL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 277,
+        "il": "ELAZIĞ",
+        "ilce": "ELAZIĞ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 278,
+        "il": "ELAZIĞ",
+        "ilce": "KARAKOÇAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 279,
+        "il": "ELAZIĞ",
+        "ilce": "KEBAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 280,
+        "il": "ELAZIĞ",
+        "ilce": "KOVANCILAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 281,
+        "il": "ELAZIĞ",
+        "ilce": "MADEN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 282,
+        "il": "ELAZIĞ",
+        "ilce": "PALU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 283,
+        "il": "ELAZIĞ",
+        "ilce": "SİVRİCE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 284,
+        "il": "MALATYA",
+        "ilce": "AKÇADAĞ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 285,
+        "il": "MALATYA",
+        "ilce": "ARAPGİR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 286,
+        "il": "MALATYA",
+        "ilce": "ARGUVAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 287,
+        "il": "MALATYA",
+        "ilce": "BATTALGAZİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 288,
+        "il": "MALATYA",
+        "ilce": "DARENDE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 289,
+        "il": "MALATYA",
+        "ilce": "DOĞANŞEHİR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 290,
+        "il": "MALATYA",
+        "ilce": "DOĞANYOL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 291,
+        "il": "MALATYA",
+        "ilce": "HEKİMHAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 292,
+        "il": "MALATYA",
+        "ilce": "KALE (MALATYA)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 293,
+        "il": "MALATYA",
+        "ilce": "KULUNCAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 294,
+        "il": "MALATYA",
+        "ilce": "PÜTÜRGE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 295,
+        "il": "MALATYA",
+        "ilce": "YAZIHAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 296,
+        "il": "MALATYA",
+        "ilce": "YEŞİLYURT (MALATYA)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 297,
+        "il": "TUNCELİ",
+        "ilce": "ÇEMİŞGEZEK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 298,
+        "il": "TUNCELİ",
+        "ilce": "HOZAT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 299,
+        "il": "TUNCELİ",
+        "ilce": "MAZGİRT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 300,
+        "il": "TUNCELİ",
+        "ilce": "NAZIMİYE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 301,
+        "il": "TUNCELİ",
+        "ilce": "OVACIK (TUNCELİ)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 302,
+        "il": "TUNCELİ",
+        "ilce": "PERTEK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 303,
+        "il": "TUNCELİ",
+        "ilce": "PÜLÜMÜR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 304,
+        "il": "TUNCELİ",
+        "ilce": "TUNCELİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 305,
+        "il": "BAYBURT",
+        "ilce": "AYDINTEPE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 306,
+        "il": "BAYBURT",
+        "ilce": "BAYBURT",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 307,
+        "il": "BAYBURT",
+        "ilce": "DEMİRÖZÜ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 308,
+        "il": "ERZİNCAN",
+        "ilce": "ÇAYIRLI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 309,
+        "il": "ERZİNCAN",
+        "ilce": "ERZİNCAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 310,
+        "il": "ERZİNCAN",
+        "ilce": "İLİÇ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 311,
+        "il": "ERZİNCAN",
+        "ilce": "KEMAH",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 312,
+        "il": "ERZİNCAN",
+        "ilce": "KEMALİYE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 313,
+        "il": "ERZİNCAN",
+        "ilce": "OTLUKBELİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 314,
+        "il": "ERZİNCAN",
+        "ilce": "REFAHİYE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 315,
+        "il": "ERZİNCAN",
+        "ilce": "TERCAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 316,
+        "il": "ERZİNCAN",
+        "ilce": "ÜZÜMLÜ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 317,
+        "il": "GÜMÜŞHANE",
+        "ilce": "GÜMÜŞHANE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 318,
+        "il": "GÜMÜŞHANE",
+        "ilce": "KELKİT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 319,
+        "il": "GÜMÜŞHANE",
+        "ilce": "KÖSE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 320,
+        "il": "GÜMÜŞHANE",
+        "ilce": "KÜRTÜN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 321,
+        "il": "GÜMÜŞHANE",
+        "ilce": "ŞİRAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 322,
+        "il": "GÜMÜŞHANE",
+        "ilce": "TORUL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 323,
+        "il": "AĞRI",
+        "ilce": "AĞRI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 324,
+        "il": "AĞRI",
+        "ilce": "DİYADİN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 325,
+        "il": "AĞRI",
+        "ilce": "DOĞUBEYAZIT",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 326,
+        "il": "AĞRI",
+        "ilce": "ELEŞKİRT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 327,
+        "il": "AĞRI",
+        "ilce": "HAMUR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 328,
+        "il": "AĞRI",
+        "ilce": "PATNOS",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 329,
+        "il": "AĞRI",
+        "ilce": "TAŞLIÇAY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 330,
+        "il": "AĞRI",
+        "ilce": "TUTAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 331,
+        "il": "ARDAHAN",
+        "ilce": "ARDAHAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 332,
+        "il": "ARDAHAN",
+        "ilce": "ÇILDIR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 333,
+        "il": "ARDAHAN",
+        "ilce": "DAMAL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 334,
+        "il": "ARDAHAN",
+        "ilce": "GÖLE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 335,
+        "il": "ARDAHAN",
+        "ilce": "HANAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 336,
+        "il": "ARDAHAN",
+        "ilce": "POSOF",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 337,
+        "il": "ERZURUM",
+        "ilce": "AŞKALE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 338,
+        "il": "ERZURUM",
+        "ilce": "AZİZİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 339,
+        "il": "ERZURUM",
+        "ilce": "ÇAT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 340,
+        "il": "ERZURUM",
+        "ilce": "HINIS",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 341,
+        "il": "ERZURUM",
+        "ilce": "HORASAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 342,
+        "il": "ERZURUM",
+        "ilce": "İSPİR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 343,
+        "il": "ERZURUM",
+        "ilce": "KARAÇOBAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 344,
+        "il": "ERZURUM",
+        "ilce": "KARAYAZI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 345,
+        "il": "ERZURUM",
+        "ilce": "KÖPRÜKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 346,
+        "il": "ERZURUM",
+        "ilce": "NARMAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 347,
+        "il": "ERZURUM",
+        "ilce": "OLTU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 348,
+        "il": "ERZURUM",
+        "ilce": "OLUR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 349,
+        "il": "ERZURUM",
+        "ilce": "PALANDÖKEN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 350,
+        "il": "ERZURUM",
+        "ilce": "PASİNLER",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 351,
+        "il": "ERZURUM",
+        "ilce": "PAZARYOLU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 352,
+        "il": "ERZURUM",
+        "ilce": "ŞENKAYA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 353,
+        "il": "ERZURUM",
+        "ilce": "TEKMAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 354,
+        "il": "ERZURUM",
+        "ilce": "TORTUM",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 355,
+        "il": "ERZURUM",
+        "ilce": "UZUNDERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 356,
+        "il": "ERZURUM",
+        "ilce": "YAKUTİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 357,
+        "il": "IĞDIR",
+        "ilce": "ARALIK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 358,
+        "il": "IĞDIR",
+        "ilce": "IĞDIR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 359,
+        "il": "IĞDIR",
+        "ilce": "KARAKOYUNLU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 360,
+        "il": "IĞDIR",
+        "ilce": "TUZLUCA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 361,
+        "il": "KARS",
+        "ilce": "AKYAKA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 362,
+        "il": "KARS",
+        "ilce": "ARPAÇAY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 363,
+        "il": "KARS",
+        "ilce": "DİGOR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 364,
+        "il": "KARS",
+        "ilce": "KAĞIZMAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 365,
+        "il": "KARS",
+        "ilce": "KARS",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 366,
+        "il": "KARS",
+        "ilce": "SARIKAMIŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 367,
+        "il": "KARS",
+        "ilce": "SELİM",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 368,
+        "il": "KARS",
+        "ilce": "SUSUZ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 369,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "AFYON",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 370,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "BAŞMAKÇI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 371,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "BAYAT (AFYONKARAHİSAR)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 372,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "BOLVADİN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 373,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "ÇAY",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 374,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "ÇOBANLAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 375,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "DAZKIRI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 376,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "DİNAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 377,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "EMİRDAĞ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 378,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "EVCİLER",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 379,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "HOCALAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 380,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "İHSANİYE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 381,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "İSCEHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 382,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "KIZILÖREN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 383,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "SANDIKLI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 384,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "SİNANPAŞA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 385,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "SULTANDAĞI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 386,
+        "il": "AFYONKARAHİSAR",
+        "ilce": "ŞUHUT",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 387,
+        "il": "BİLECİK",
+        "ilce": "BİLECİK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 388,
+        "il": "BİLECİK",
+        "ilce": "BOZÜYÜK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 389,
+        "il": "BİLECİK",
+        "ilce": "GÖLPAZARI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 390,
+        "il": "BİLECİK",
+        "ilce": "İNHİSAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 391,
+        "il": "BİLECİK",
+        "ilce": "OSMANELİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 392,
+        "il": "BİLECİK",
+        "ilce": "PAZARYERİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 393,
+        "il": "BİLECİK",
+        "ilce": "SÖĞÜT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 394,
+        "il": "BİLECİK",
+        "ilce": "YENİPAZAR (BİLECİK)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 395,
+        "il": "ESKİŞEHİR",
+        "ilce": "ALPU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 396,
+        "il": "ESKİŞEHİR",
+        "ilce": "BEYLİKOVA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 397,
+        "il": "ESKİŞEHİR",
+        "ilce": "ÇİFTELER",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 398,
+        "il": "ESKİŞEHİR",
+        "ilce": "GÜNYÜZÜ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 399,
+        "il": "ESKİŞEHİR",
+        "ilce": "HAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 400,
+        "il": "ESKİŞEHİR",
+        "ilce": "İNÖNÜ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 401,
+        "il": "ESKİŞEHİR",
+        "ilce": "MAHMUDİYE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 402,
+        "il": "ESKİŞEHİR",
+        "ilce": "MİHALGAZİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 403,
+        "il": "ESKİŞEHİR",
+        "ilce": "MİHALIÇCIK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 404,
+        "il": "ESKİŞEHİR",
+        "ilce": "ODUNPAZARI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 405,
+        "il": "ESKİŞEHİR",
+        "ilce": "SARICAKAYA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 406,
+        "il": "ESKİŞEHİR",
+        "ilce": "SEYİTGAZİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 407,
+        "il": "ESKİŞEHİR",
+        "ilce": "SİVRİHİSAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 408,
+        "il": "ESKİŞEHİR",
+        "ilce": "TEPEBAŞI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 409,
+        "il": "KÜTAHYA",
+        "ilce": "ALTINTAŞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 410,
+        "il": "KÜTAHYA",
+        "ilce": "ASLANAPA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 411,
+        "il": "KÜTAHYA",
+        "ilce": "ÇAVDARHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 412,
+        "il": "KÜTAHYA",
+        "ilce": "DOMANİÇ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 413,
+        "il": "KÜTAHYA",
+        "ilce": "DUMLUPINAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 414,
+        "il": "KÜTAHYA",
+        "ilce": "EMET",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 415,
+        "il": "KÜTAHYA",
+        "ilce": "GEDİZ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 416,
+        "il": "KÜTAHYA",
+        "ilce": "HİSARCIK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 417,
+        "il": "KÜTAHYA",
+        "ilce": "KÜTAHYA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 418,
+        "il": "KÜTAHYA",
+        "ilce": "PAZARLAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 419,
+        "il": "KÜTAHYA",
+        "ilce": "SİMAV",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 420,
+        "il": "KÜTAHYA",
+        "ilce": "ŞAPHANE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 421,
+        "il": "KÜTAHYA",
+        "ilce": "TAVŞANLI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 422,
+        "il": "GAZİANTEP",
+        "ilce": "ARABAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 423,
+        "il": "GAZİANTEP",
+        "ilce": "İSLAHİYE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 424,
+        "il": "GAZİANTEP",
+        "ilce": "KARKAMIŞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 425,
+        "il": "GAZİANTEP",
+        "ilce": "NİZİP",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 426,
+        "il": "GAZİANTEP",
+        "ilce": "NURDAĞI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 427,
+        "il": "GAZİANTEP",
+        "ilce": "OĞUZELİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 428,
+        "il": "GAZİANTEP",
+        "ilce": "ŞAHİNBEY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 429,
+        "il": "GAZİANTEP",
+        "ilce": "ŞEHİTKAMİL",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 430,
+        "il": "GAZİANTEP",
+        "ilce": "YAVUZELİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 431,
+        "il": "K.MARAŞ",
+        "ilce": "AFŞİN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 432,
+        "il": "K.MARAŞ",
+        "ilce": "ANDIRIN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 433,
+        "il": "K.MARAŞ",
+        "ilce": "ÇAĞLIYANCERİT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 434,
+        "il": "K.MARAŞ",
+        "ilce": "DULKADİROĞLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 435,
+        "il": "K.MARAŞ",
+        "ilce": "EKİNÖZÜ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 436,
+        "il": "K.MARAŞ",
+        "ilce": "ELBİSTAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 437,
+        "il": "K.MARAŞ",
+        "ilce": "GÖKSUN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 438,
+        "il": "K.MARAŞ",
+        "ilce": "NURHAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 439,
+        "il": "K.MARAŞ",
+        "ilce": "ONİKİŞUBAT",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 440,
+        "il": "K.MARAŞ",
+        "ilce": "PAZARCIK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 441,
+        "il": "K.MARAŞ",
+        "ilce": "TÜRKOĞLU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 442,
+        "il": "KİLİS",
+        "ilce": "ELBEYLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 443,
+        "il": "KİLİS",
+        "ilce": "KİLİS",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 444,
+        "il": "KİLİS",
+        "ilce": "MUSABEYLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 445,
+        "il": "KİLİS",
+        "ilce": "POLATELİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 446,
+        "il": "ADANA",
+        "ilce": "ALADAĞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 447,
+        "il": "ADANA",
+        "ilce": "CEYHAN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 448,
+        "il": "ADANA",
+        "ilce": "ÇUKUROVA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 449,
+        "il": "ADANA",
+        "ilce": "FEKE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 450,
+        "il": "ADANA",
+        "ilce": "İMAMOĞLU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 451,
+        "il": "ADANA",
+        "ilce": "KARAİSALI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 452,
+        "il": "ADANA",
+        "ilce": "KARATAŞ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 453,
+        "il": "ADANA",
+        "ilce": "KOZAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 454,
+        "il": "ADANA",
+        "ilce": "POZANTI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 455,
+        "il": "ADANA",
+        "ilce": "SAİMBEYLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 456,
+        "il": "ADANA",
+        "ilce": "SARIÇAM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 457,
+        "il": "ADANA",
+        "ilce": "SEYHAN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 458,
+        "il": "ADANA",
+        "ilce": "TUFANBEYLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 459,
+        "il": "ADANA",
+        "ilce": "YUMURTALIK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 460,
+        "il": "ADANA",
+        "ilce": "YÜREĞİR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 461,
+        "il": "HATAY",
+        "ilce": "ALTINÖZÜ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 462,
+        "il": "HATAY",
+        "ilce": "ANTAKYA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 463,
+        "il": "HATAY",
+        "ilce": "ARSUZ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 464,
+        "il": "HATAY",
+        "ilce": "BELEN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 465,
+        "il": "HATAY",
+        "ilce": "DEFNE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 466,
+        "il": "HATAY",
+        "ilce": "DÖRTYOL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 467,
+        "il": "HATAY",
+        "ilce": "ERZİN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 468,
+        "il": "HATAY",
+        "ilce": "HASSA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 469,
+        "il": "HATAY",
+        "ilce": "İSKENDERUN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 470,
+        "il": "HATAY",
+        "ilce": "KIRIKHAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 471,
+        "il": "HATAY",
+        "ilce": "KUMLU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 472,
+        "il": "HATAY",
+        "ilce": "PAYAS",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 473,
+        "il": "HATAY",
+        "ilce": "REYHANLI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 474,
+        "il": "HATAY",
+        "ilce": "SAMANDAĞI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 475,
+        "il": "HATAY",
+        "ilce": "YAYLADAĞI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 476,
+        "il": "MERSİN",
+        "ilce": "AKDENİZ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 477,
+        "il": "MERSİN",
+        "ilce": "ANAMUR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 478,
+        "il": "MERSİN",
+        "ilce": "AYDINCIK (MERSİN)",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 479,
+        "il": "MERSİN",
+        "ilce": "BOZYAZI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 480,
+        "il": "MERSİN",
+        "ilce": "ÇAMLIYAYLA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 481,
+        "il": "MERSİN",
+        "ilce": "ERDEMLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 482,
+        "il": "MERSİN",
+        "ilce": "GÜLNAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 483,
+        "il": "MERSİN",
+        "ilce": "MEZİTLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 484,
+        "il": "MERSİN",
+        "ilce": "MUT",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 485,
+        "il": "MERSİN",
+        "ilce": "SİLİFKE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 486,
+        "il": "MERSİN",
+        "ilce": "TARSUS",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 487,
+        "il": "MERSİN",
+        "ilce": "TOROSLAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 488,
+        "il": "MERSİN",
+        "ilce": "YENİŞEHİR(MERSİN)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 489,
+        "il": "OSMANİYE",
+        "ilce": "BAHÇE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 490,
+        "il": "OSMANİYE",
+        "ilce": "DÜZİÇİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 491,
+        "il": "OSMANİYE",
+        "ilce": "HASANBEYLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 492,
+        "il": "OSMANİYE",
+        "ilce": "KADİRLİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 493,
+        "il": "OSMANİYE",
+        "ilce": "OSMANİYE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 494,
+        "il": "OSMANİYE",
+        "ilce": "SUMBAS",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 495,
+        "il": "OSMANİYE",
+        "ilce": "TOPRAKKALE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 496,
+        "il": "İSTANBUL",
+        "ilce": "ADALAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 497,
+        "il": "İSTANBUL",
+        "ilce": "ARNAVUTKÖY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 498,
+        "il": "İSTANBUL",
+        "ilce": "ATAŞEHİR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 499,
+        "il": "İSTANBUL",
+        "ilce": "AVCILAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 500,
+        "il": "İSTANBUL",
+        "ilce": "BAĞCILAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 501,
+        "il": "İSTANBUL",
+        "ilce": "BAHÇELİEVLER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 502,
+        "il": "İSTANBUL",
+        "ilce": "BAKIRKÖY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 503,
+        "il": "İSTANBUL",
+        "ilce": "BAŞAKŞEHİR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 504,
+        "il": "İSTANBUL",
+        "ilce": "BAYRAMPAŞA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 505,
+        "il": "İSTANBUL",
+        "ilce": "BEŞİKTAŞ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 506,
+        "il": "İSTANBUL",
+        "ilce": "BEYKOZ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 507,
+        "il": "İSTANBUL",
+        "ilce": "BEYLİKDÜZÜ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 508,
+        "il": "İSTANBUL",
+        "ilce": "BEYOĞLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 509,
+        "il": "İSTANBUL",
+        "ilce": "BÜYÜKÇEKMECE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 510,
+        "il": "İSTANBUL",
+        "ilce": "ÇATALCA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 511,
+        "il": "İSTANBUL",
+        "ilce": "ÇEKMEKÖY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 512,
+        "il": "İSTANBUL",
+        "ilce": "ESENLER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 513,
+        "il": "İSTANBUL",
+        "ilce": "ESENYURT",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 514,
+        "il": "İSTANBUL",
+        "ilce": "EYÜP",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 515,
+        "il": "İSTANBUL",
+        "ilce": "FATİH",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 516,
+        "il": "İSTANBUL",
+        "ilce": "GAZİOSMANPAŞA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 517,
+        "il": "İSTANBUL",
+        "ilce": "GÜNGÖREN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 518,
+        "il": "İSTANBUL",
+        "ilce": "KADIKÖY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 519,
+        "il": "İSTANBUL",
+        "ilce": "KAĞITHANE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 520,
+        "il": "İSTANBUL",
+        "ilce": "KARTAL",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 521,
+        "il": "İSTANBUL",
+        "ilce": "KÜÇÜKÇEKMECE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 522,
+        "il": "İSTANBUL",
+        "ilce": "MALTEPE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 523,
+        "il": "İSTANBUL",
+        "ilce": "PENDİK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 524,
+        "il": "İSTANBUL",
+        "ilce": "SANCAKTEPE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 525,
+        "il": "İSTANBUL",
+        "ilce": "SARIYER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 526,
+        "il": "İSTANBUL",
+        "ilce": "SİLİVRİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 527,
+        "il": "İSTANBUL",
+        "ilce": "SULTANBEYLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 528,
+        "il": "İSTANBUL",
+        "ilce": "SULTANGAZİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 529,
+        "il": "İSTANBUL",
+        "ilce": "ŞİLE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 530,
+        "il": "İSTANBUL",
+        "ilce": "ŞİŞLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 531,
+        "il": "İSTANBUL",
+        "ilce": "TUZLA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 532,
+        "il": "İSTANBUL",
+        "ilce": "ÜMRANİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 533,
+        "il": "İSTANBUL",
+        "ilce": "ÜSKÜDAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 534,
+        "il": "İSTANBUL",
+        "ilce": "ZEYTİNBURNU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 535,
+        "il": "KOCAELİ",
+        "ilce": "BAŞİSKELE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 536,
+        "il": "KOCAELİ",
+        "ilce": "ÇAYIROVA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 537,
+        "il": "KOCAELİ",
+        "ilce": "DARICA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 538,
+        "il": "KOCAELİ",
+        "ilce": "DERİNCE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 539,
+        "il": "KOCAELİ",
+        "ilce": "DİLOVASI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 540,
+        "il": "KOCAELİ",
+        "ilce": "GEBZE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 541,
+        "il": "KOCAELİ",
+        "ilce": "GÖLCÜK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 542,
+        "il": "KOCAELİ",
+        "ilce": "İZMİT",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 543,
+        "il": "KOCAELİ",
+        "ilce": "KANDIRA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 544,
+        "il": "KOCAELİ",
+        "ilce": "KARAMÜRSEL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 545,
+        "il": "KOCAELİ",
+        "ilce": "KARTEPE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 546,
+        "il": "KOCAELİ",
+        "ilce": "KÖRFEZ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 547,
+        "il": "SAKARYA",
+        "ilce": "ADAPAZARI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 548,
+        "il": "SAKARYA",
+        "ilce": "AKYAZI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 549,
+        "il": "SAKARYA",
+        "ilce": "ARİFİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 550,
+        "il": "SAKARYA",
+        "ilce": "ERENLER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 551,
+        "il": "SAKARYA",
+        "ilce": "FERİZLİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 552,
+        "il": "SAKARYA",
+        "ilce": "GEYVE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 553,
+        "il": "SAKARYA",
+        "ilce": "HENDEK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 554,
+        "il": "SAKARYA",
+        "ilce": "KARAPÜRÇEK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 555,
+        "il": "SAKARYA",
+        "ilce": "KARASU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 556,
+        "il": "SAKARYA",
+        "ilce": "KAYNARCA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 557,
+        "il": "SAKARYA",
+        "ilce": "KOCAALİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 558,
+        "il": "SAKARYA",
+        "ilce": "PAMUKOVA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 559,
+        "il": "SAKARYA",
+        "ilce": "SAPANCA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 560,
+        "il": "SAKARYA",
+        "ilce": "SERDİVAN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 561,
+        "il": "SAKARYA",
+        "ilce": "SÖĞÜTLÜ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 562,
+        "il": "SAKARYA",
+        "ilce": "TARAKLI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 563,
+        "il": "AYDIN",
+        "ilce": "BOZDOĞAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 564,
+        "il": "AYDIN",
+        "ilce": "BUHARKENT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 565,
+        "il": "AYDIN",
+        "ilce": "ÇİNE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 566,
+        "il": "AYDIN",
+        "ilce": "DİDİM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 567,
+        "il": "AYDIN",
+        "ilce": "EFELER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 568,
+        "il": "AYDIN",
+        "ilce": "GERMENCİK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 569,
+        "il": "AYDIN",
+        "ilce": "İNCİRLİOVA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 570,
+        "il": "AYDIN",
+        "ilce": "KARACASU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 571,
+        "il": "AYDIN",
+        "ilce": "KARPUZLU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 572,
+        "il": "AYDIN",
+        "ilce": "KOÇARLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 573,
+        "il": "AYDIN",
+        "ilce": "KÖŞK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 574,
+        "il": "AYDIN",
+        "ilce": "KUŞADASI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 575,
+        "il": "AYDIN",
+        "ilce": "KUYUCAK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 576,
+        "il": "AYDIN",
+        "ilce": "NAZİLLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 577,
+        "il": "AYDIN",
+        "ilce": "SÖKE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 578,
+        "il": "AYDIN",
+        "ilce": "SULTANHİSAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 579,
+        "il": "AYDIN",
+        "ilce": "YENİPAZAR (AYDIN)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 580,
+        "il": "İZMİR",
+        "ilce": "ALİAĞA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 581,
+        "il": "İZMİR",
+        "ilce": "BALÇOVA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 582,
+        "il": "İZMİR",
+        "ilce": "BAYINDIR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 583,
+        "il": "İZMİR",
+        "ilce": "BAYRAKLI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 584,
+        "il": "İZMİR",
+        "ilce": "BERGAMA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 585,
+        "il": "İZMİR",
+        "ilce": "BEYDAĞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 586,
+        "il": "İZMİR",
+        "ilce": "BORNOVA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 587,
+        "il": "İZMİR",
+        "ilce": "BUCA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 588,
+        "il": "İZMİR",
+        "ilce": "ÇEŞME",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 589,
+        "il": "İZMİR",
+        "ilce": "ÇİĞLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 590,
+        "il": "İZMİR",
+        "ilce": "DİKİLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 591,
+        "il": "İZMİR",
+        "ilce": "FOÇA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 592,
+        "il": "İZMİR",
+        "ilce": "GAZİEMİR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 593,
+        "il": "İZMİR",
+        "ilce": "GÜZELBAHÇE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 594,
+        "il": "İZMİR",
+        "ilce": "KARABAĞLAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 595,
+        "il": "İZMİR",
+        "ilce": "KARABURUN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 596,
+        "il": "İZMİR",
+        "ilce": "KARŞIYAKA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 597,
+        "il": "İZMİR",
+        "ilce": "KEMALPAŞA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 598,
+        "il": "İZMİR",
+        "ilce": "KINIK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 599,
+        "il": "İZMİR",
+        "ilce": "KİRAZ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 600,
+        "il": "İZMİR",
+        "ilce": "KONAK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 601,
+        "il": "İZMİR",
+        "ilce": "MENDERES",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 602,
+        "il": "İZMİR",
+        "ilce": "MENEMEN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 603,
+        "il": "İZMİR",
+        "ilce": "NARLIDERE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 604,
+        "il": "İZMİR",
+        "ilce": "ÖDEMİŞ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 605,
+        "il": "İZMİR",
+        "ilce": "SEFERİHİSAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 606,
+        "il": "İZMİR",
+        "ilce": "SELÇUK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 607,
+        "il": "İZMİR",
+        "ilce": "TİRE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 608,
+        "il": "İZMİR",
+        "ilce": "TORBALI",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 609,
+        "il": "İZMİR",
+        "ilce": "URLA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 610,
+        "il": "MANİSA",
+        "ilce": "AHMETLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 611,
+        "il": "MANİSA",
+        "ilce": "AKHİSAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 612,
+        "il": "MANİSA",
+        "ilce": "ALAŞEHİR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 613,
+        "il": "MANİSA",
+        "ilce": "DEMİRCİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 614,
+        "il": "MANİSA",
+        "ilce": "GÖLMARMARA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 615,
+        "il": "MANİSA",
+        "ilce": "GÖRDES",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 616,
+        "il": "MANİSA",
+        "ilce": "KIRKAĞAÇ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 617,
+        "il": "MANİSA",
+        "ilce": "KÖPRÜBAŞI(MANİSA)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 618,
+        "il": "MANİSA",
+        "ilce": "KULA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 619,
+        "il": "MANİSA",
+        "ilce": "SALİHLİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 620,
+        "il": "MANİSA",
+        "ilce": "SARIGÖL",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 621,
+        "il": "MANİSA",
+        "ilce": "SARUHANLI",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 622,
+        "il": "MANİSA",
+        "ilce": "SELENDİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 623,
+        "il": "MANİSA",
+        "ilce": "SOMA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 624,
+        "il": "MANİSA",
+        "ilce": "ŞEHZADELER",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 625,
+        "il": "MANİSA",
+        "ilce": "TURGUTLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 626,
+        "il": "MANİSA",
+        "ilce": "YUNUSEMRE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 627,
+        "il": "BARTIN",
+        "ilce": "AMASRA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 628,
+        "il": "BARTIN",
+        "ilce": "BARTIN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 629,
+        "il": "BARTIN",
+        "ilce": "KURUCAŞİLE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 630,
+        "il": "BARTIN",
+        "ilce": "ULUS",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 631,
+        "il": "KARABÜK",
+        "ilce": "EFLANİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 632,
+        "il": "KARABÜK",
+        "ilce": "ESKİPAZAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 633,
+        "il": "KARABÜK",
+        "ilce": "KARABÜK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 634,
+        "il": "KARABÜK",
+        "ilce": "OVACIK (KARABÜK)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 635,
+        "il": "KARABÜK",
+        "ilce": "SAFRANBOLU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 636,
+        "il": "KARABÜK",
+        "ilce": "YENİCE (KARABÜK)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 637,
+        "il": "KASTAMONU",
+        "ilce": "ABANA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 638,
+        "il": "KASTAMONU",
+        "ilce": "AĞLI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 639,
+        "il": "KASTAMONU",
+        "ilce": "ARAÇ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 640,
+        "il": "KASTAMONU",
+        "ilce": "AZDAVAY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 641,
+        "il": "KASTAMONU",
+        "ilce": "BOZKURT(KASTAMONU)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 642,
+        "il": "KASTAMONU",
+        "ilce": "CİDE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 643,
+        "il": "KASTAMONU",
+        "ilce": "ÇATALZEYTİN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 644,
+        "il": "KASTAMONU",
+        "ilce": "DADAY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 645,
+        "il": "KASTAMONU",
+        "ilce": "DEVREKANİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 646,
+        "il": "KASTAMONU",
+        "ilce": "DOĞANYURT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 647,
+        "il": "KASTAMONU",
+        "ilce": "HANÖNÜ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 648,
+        "il": "KASTAMONU",
+        "ilce": "İHSANGAZİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 649,
+        "il": "KASTAMONU",
+        "ilce": "İNEBOLU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 650,
+        "il": "KASTAMONU",
+        "ilce": "KASTAMONU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 651,
+        "il": "KASTAMONU",
+        "ilce": "KÜRE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 652,
+        "il": "KASTAMONU",
+        "ilce": "PINARBAŞI (KASTAMONU)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 653,
+        "il": "KASTAMONU",
+        "ilce": "SEYDİLER",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 654,
+        "il": "KASTAMONU",
+        "ilce": "ŞENPAZAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 655,
+        "il": "KASTAMONU",
+        "ilce": "TAŞKÖPRÜ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 656,
+        "il": "KASTAMONU",
+        "ilce": "TOSYA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 657,
+        "il": "ZONGULDAK",
+        "ilce": "ALAPLI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 658,
+        "il": "ZONGULDAK",
+        "ilce": "ÇAYCUMA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 659,
+        "il": "ZONGULDAK",
+        "ilce": "DEVREK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 660,
+        "il": "ZONGULDAK",
+        "ilce": "EREĞLİ (KDZ.)",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 661,
+        "il": "ZONGULDAK",
+        "ilce": "GÖKÇEBEY",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 662,
+        "il": "ZONGULDAK",
+        "ilce": "KİLİMLİ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 663,
+        "il": "ZONGULDAK",
+        "ilce": "KOZLU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 664,
+        "il": "ZONGULDAK",
+        "ilce": "ZONGULDAK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 665,
+        "il": "KAYSERİ",
+        "ilce": "AKKIŞLA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 666,
+        "il": "KAYSERİ",
+        "ilce": "BÜNYAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 667,
+        "il": "KAYSERİ",
+        "ilce": "DEVELİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 668,
+        "il": "KAYSERİ",
+        "ilce": "FELAHİYE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 669,
+        "il": "KAYSERİ",
+        "ilce": "HACILAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 670,
+        "il": "KAYSERİ",
+        "ilce": "İNCESU",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 671,
+        "il": "KAYSERİ",
+        "ilce": "KOCASİNAN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 672,
+        "il": "KAYSERİ",
+        "ilce": "MELİKGAZİ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 673,
+        "il": "KAYSERİ",
+        "ilce": "ÖZVATAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 674,
+        "il": "KAYSERİ",
+        "ilce": "PINARBAŞI (KAYSERİ)",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 675,
+        "il": "KAYSERİ",
+        "ilce": "SARIOĞLAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 676,
+        "il": "KAYSERİ",
+        "ilce": "SARIZ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 677,
+        "il": "KAYSERİ",
+        "ilce": "TALAS",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 678,
+        "il": "KAYSERİ",
+        "ilce": "TOMARZA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 679,
+        "il": "KAYSERİ",
+        "ilce": "YAHYALI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 680,
+        "il": "KAYSERİ",
+        "ilce": "YEŞİLHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 681,
+        "il": "KIRŞEHİR",
+        "ilce": "AKÇAKENT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 682,
+        "il": "KIRŞEHİR",
+        "ilce": "AKPINAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 683,
+        "il": "KIRŞEHİR",
+        "ilce": "BOZTEPE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 684,
+        "il": "KIRŞEHİR",
+        "ilce": "ÇİÇEKDAĞI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 685,
+        "il": "KIRŞEHİR",
+        "ilce": "KAMAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 686,
+        "il": "KIRŞEHİR",
+        "ilce": "KIRŞEHİR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 687,
+        "il": "KIRŞEHİR",
+        "ilce": "MUCUR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 688,
+        "il": "NEVŞEHİR",
+        "ilce": "ACIGÖL",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 689,
+        "il": "NEVŞEHİR",
+        "ilce": "AVANOS",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 690,
+        "il": "NEVŞEHİR",
+        "ilce": "DERİNKUYU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 691,
+        "il": "NEVŞEHİR",
+        "ilce": "GÜLŞEHİR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 692,
+        "il": "NEVŞEHİR",
+        "ilce": "HACIBEKTAŞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 693,
+        "il": "NEVŞEHİR",
+        "ilce": "KOZAKLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 694,
+        "il": "NEVŞEHİR",
+        "ilce": "NEVŞEHİR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 695,
+        "il": "NEVŞEHİR",
+        "ilce": "ÜRGÜP",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 696,
+        "il": "NİĞDE",
+        "ilce": "ALTUNHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 697,
+        "il": "NİĞDE",
+        "ilce": "BOR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 698,
+        "il": "NİĞDE",
+        "ilce": "ÇAMARDI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 699,
+        "il": "NİĞDE",
+        "ilce": "ÇİFTLİK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 700,
+        "il": "NİĞDE",
+        "ilce": "NİĞDE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 701,
+        "il": "NİĞDE",
+        "ilce": "ULUKIŞLA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 702,
+        "il": "AKSARAY",
+        "ilce": "AĞAÇÖREN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 703,
+        "il": "AKSARAY",
+        "ilce": "AKSARAY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 704,
+        "il": "AKSARAY",
+        "ilce": "ESKİL",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 705,
+        "il": "AKSARAY",
+        "ilce": "GÜLAĞAÇ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 706,
+        "il": "AKSARAY",
+        "ilce": "GÜZELYURT(AKSARAY)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 707,
+        "il": "AKSARAY",
+        "ilce": "ORTAKÖY (AKSARAY)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 708,
+        "il": "AKSARAY",
+        "ilce": "SARIYAHŞİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 709,
+        "il": "AKSARAY",
+        "ilce": "SULTANHANI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 710,
+        "il": "KARAMAN",
+        "ilce": "AYRANCI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 711,
+        "il": "KARAMAN",
+        "ilce": "BAŞYAYLA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 712,
+        "il": "KARAMAN",
+        "ilce": "ERMENEK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 713,
+        "il": "KARAMAN",
+        "ilce": "KARAMAN",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 714,
+        "il": "KARAMAN",
+        "ilce": "KAZIMKARABEKİR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 715,
+        "il": "KARAMAN",
+        "ilce": "SARIVELİLER",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 716,
+        "il": "KONYA",
+        "ilce": "AHIRLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 717,
+        "il": "KONYA",
+        "ilce": "AKÖREN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 718,
+        "il": "KONYA",
+        "ilce": "AKŞEHİR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 719,
+        "il": "KONYA",
+        "ilce": "ALTINEKİN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 720,
+        "il": "KONYA",
+        "ilce": "BEYŞEHİR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 721,
+        "il": "KONYA",
+        "ilce": "BOZKIR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 722,
+        "il": "KONYA",
+        "ilce": "CİHANBEYLİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 723,
+        "il": "KONYA",
+        "ilce": "ÇELTİK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 724,
+        "il": "KONYA",
+        "ilce": "ÇUMRA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 725,
+        "il": "KONYA",
+        "ilce": "DERBENT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 726,
+        "il": "KONYA",
+        "ilce": "DEREBUCAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 727,
+        "il": "KONYA",
+        "ilce": "DOĞANHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 728,
+        "il": "KONYA",
+        "ilce": "EMİRGAZİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 729,
+        "il": "KONYA",
+        "ilce": "EREĞLİ(KONYA)",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 730,
+        "il": "KONYA",
+        "ilce": "GÜNEYSINIR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 731,
+        "il": "KONYA",
+        "ilce": "HADİM",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 732,
+        "il": "KONYA",
+        "ilce": "HALKPINAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 733,
+        "il": "KONYA",
+        "ilce": "HÜYÜK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 734,
+        "il": "KONYA",
+        "ilce": "ILGIN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 735,
+        "il": "KONYA",
+        "ilce": "KADINHANI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 736,
+        "il": "KONYA",
+        "ilce": "KARAPINAR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 737,
+        "il": "KONYA",
+        "ilce": "KARATAY",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 738,
+        "il": "KONYA",
+        "ilce": "KULU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 739,
+        "il": "KONYA",
+        "ilce": "MERAM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 740,
+        "il": "KONYA",
+        "ilce": "SARAYÖNÜ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 741,
+        "il": "KONYA",
+        "ilce": "SELÇUKLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 742,
+        "il": "KONYA",
+        "ilce": "SEYDİŞEHİR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 743,
+        "il": "KONYA",
+        "ilce": "TAŞKENT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 744,
+        "il": "KONYA",
+        "ilce": "TUZLUKÇU",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 745,
+        "il": "KONYA",
+        "ilce": "YALIHÜYÜK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 746,
+        "il": "KONYA",
+        "ilce": "YUNAK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 747,
+        "il": "AMASYA",
+        "ilce": "AMASYA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 748,
+        "il": "AMASYA",
+        "ilce": "GÖYNÜCEK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 749,
+        "il": "AMASYA",
+        "ilce": "GÜMÜŞHACIKÖY",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 750,
+        "il": "AMASYA",
+        "ilce": "HAMAMÖZÜ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 751,
+        "il": "AMASYA",
+        "ilce": "MERZİFON",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 752,
+        "il": "AMASYA",
+        "ilce": "SULUOVA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 753,
+        "il": "AMASYA",
+        "ilce": "TAŞOVA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 754,
+        "il": "ORDU",
+        "ilce": "AKKUŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 755,
+        "il": "ORDU",
+        "ilce": "ALTINORDU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 756,
+        "il": "ORDU",
+        "ilce": "AYBASTI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 757,
+        "il": "ORDU",
+        "ilce": "ÇAMAŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 758,
+        "il": "ORDU",
+        "ilce": "ÇATALPINAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 759,
+        "il": "ORDU",
+        "ilce": "ÇAYBAŞI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 760,
+        "il": "ORDU",
+        "ilce": "FATSA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 761,
+        "il": "ORDU",
+        "ilce": "GÖLKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 762,
+        "il": "ORDU",
+        "ilce": "GÜLYALI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 763,
+        "il": "ORDU",
+        "ilce": "GÜRGENTEPE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 764,
+        "il": "ORDU",
+        "ilce": "İKİZCE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 765,
+        "il": "ORDU",
+        "ilce": "KABADÜZ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 766,
+        "il": "ORDU",
+        "ilce": "KABATAŞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 767,
+        "il": "ORDU",
+        "ilce": "KORGAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 768,
+        "il": "ORDU",
+        "ilce": "KUMRU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 769,
+        "il": "ORDU",
+        "ilce": "MESUDİYE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 770,
+        "il": "ORDU",
+        "ilce": "PERŞEMBE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 771,
+        "il": "ORDU",
+        "ilce": "ULUBEY(ORDU)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 772,
+        "il": "ORDU",
+        "ilce": "ÜNYE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 773,
+        "il": "SAMSUN",
+        "ilce": "ALAÇAM",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 774,
+        "il": "SAMSUN",
+        "ilce": "ASARCIK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 775,
+        "il": "SAMSUN",
+        "ilce": "ATAKUM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 776,
+        "il": "SAMSUN",
+        "ilce": "AYVACIK(SAMSUN)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 777,
+        "il": "SAMSUN",
+        "ilce": "BAFRA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 778,
+        "il": "SAMSUN",
+        "ilce": "CANİK",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 779,
+        "il": "SAMSUN",
+        "ilce": "ÇARŞAMBA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 780,
+        "il": "SAMSUN",
+        "ilce": "HAVZA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 781,
+        "il": "SAMSUN",
+        "ilce": "İLKADIM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 782,
+        "il": "SAMSUN",
+        "ilce": "KAVAK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 783,
+        "il": "SAMSUN",
+        "ilce": "LADİK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 784,
+        "il": "SAMSUN",
+        "ilce": "ONDOKUZ MAYIS",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 785,
+        "il": "SAMSUN",
+        "ilce": "SALIPAZARI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 786,
+        "il": "SAMSUN",
+        "ilce": "TEKKEKÖY",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 787,
+        "il": "SAMSUN",
+        "ilce": "TERME",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 788,
+        "il": "SAMSUN",
+        "ilce": "VEZİRKÖPRÜ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 789,
+        "il": "SAMSUN",
+        "ilce": "YAKAKENT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 790,
+        "il": "SİNOP",
+        "ilce": "AYANCIK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 791,
+        "il": "SİNOP",
+        "ilce": "BOYABAT",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 792,
+        "il": "SİNOP",
+        "ilce": "DİKMEN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 793,
+        "il": "SİNOP",
+        "ilce": "DURAĞAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 794,
+        "il": "SİNOP",
+        "ilce": "ERFELEK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 795,
+        "il": "SİNOP",
+        "ilce": "GERZE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 796,
+        "il": "SİNOP",
+        "ilce": "SARAYDÜZÜ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 797,
+        "il": "SİNOP",
+        "ilce": "SİNOP",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 798,
+        "il": "SİNOP",
+        "ilce": "TÜRKELİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 799,
+        "il": "SİVAS",
+        "ilce": "AKINCILAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 800,
+        "il": "SİVAS",
+        "ilce": "ALTINYAYLA (SİVAS)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 801,
+        "il": "SİVAS",
+        "ilce": "DİVRİĞİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 802,
+        "il": "SİVAS",
+        "ilce": "DOĞANŞAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 803,
+        "il": "SİVAS",
+        "ilce": "GEMEREK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 804,
+        "il": "SİVAS",
+        "ilce": "GÖLOVA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 805,
+        "il": "SİVAS",
+        "ilce": "GÜRÜN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 806,
+        "il": "SİVAS",
+        "ilce": "HAFİK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 807,
+        "il": "SİVAS",
+        "ilce": "İMRANLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 808,
+        "il": "SİVAS",
+        "ilce": "KANGAL",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 809,
+        "il": "SİVAS",
+        "ilce": "KOYULHİSAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 810,
+        "il": "SİVAS",
+        "ilce": "SİVAS",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 811,
+        "il": "SİVAS",
+        "ilce": "SUŞEHRİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 812,
+        "il": "SİVAS",
+        "ilce": "ŞARKIŞLA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 813,
+        "il": "SİVAS",
+        "ilce": "ULAŞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 814,
+        "il": "SİVAS",
+        "ilce": "YILDIZELİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 815,
+        "il": "SİVAS",
+        "ilce": "ZARA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 816,
+        "il": "TOKAT",
+        "ilce": "ALMUS",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 817,
+        "il": "TOKAT",
+        "ilce": "ARTOVA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 818,
+        "il": "TOKAT",
+        "ilce": "BAŞÇİFTLİK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 819,
+        "il": "TOKAT",
+        "ilce": "ERBAA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 820,
+        "il": "TOKAT",
+        "ilce": "NİKSAR",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 821,
+        "il": "TOKAT",
+        "ilce": "PAZAR (TOKAT)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 822,
+        "il": "TOKAT",
+        "ilce": "REŞADİYE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 823,
+        "il": "TOKAT",
+        "ilce": "SULUSARAY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 824,
+        "il": "TOKAT",
+        "ilce": "TOKAT",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 825,
+        "il": "TOKAT",
+        "ilce": "TURHAL",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 826,
+        "il": "TOKAT",
+        "ilce": "YEŞİLYURT (TOKAT)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 827,
+        "il": "TOKAT",
+        "ilce": "ZİLE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 828,
+        "il": "ADIYAMAN",
+        "ilce": "ADIYAMAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 829,
+        "il": "ADIYAMAN",
+        "ilce": "BESNİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 830,
+        "il": "ADIYAMAN",
+        "ilce": "ÇELİKHAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 831,
+        "il": "ADIYAMAN",
+        "ilce": "GERGER",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 832,
+        "il": "ADIYAMAN",
+        "ilce": "GÖLBAŞI (ADIYAMAN)",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 833,
+        "il": "ADIYAMAN",
+        "ilce": "KAHTA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 834,
+        "il": "ADIYAMAN",
+        "ilce": "SAMSAT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 835,
+        "il": "ADIYAMAN",
+        "ilce": "SİNCİK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 836,
+        "il": "ADIYAMAN",
+        "ilce": "TUT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 837,
+        "il": "MARDİN",
+        "ilce": "ARTUKLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 838,
+        "il": "MARDİN",
+        "ilce": "DARGEÇİT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 839,
+        "il": "MARDİN",
+        "ilce": "DERİK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 840,
+        "il": "MARDİN",
+        "ilce": "KIZILTEPE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 841,
+        "il": "MARDİN",
+        "ilce": "MAZIDAĞI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 842,
+        "il": "MARDİN",
+        "ilce": "MİDYAT",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 843,
+        "il": "MARDİN",
+        "ilce": "NUSAYBİN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 844,
+        "il": "MARDİN",
+        "ilce": "ÖMERLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 845,
+        "il": "MARDİN",
+        "ilce": "SAVUR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 846,
+        "il": "MARDİN",
+        "ilce": "YEŞİLLİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 847,
+        "il": "ŞANLIURFA",
+        "ilce": "AKÇAKALE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 848,
+        "il": "ŞANLIURFA",
+        "ilce": "BİRECİK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 849,
+        "il": "ŞANLIURFA",
+        "ilce": "BOZOVA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 850,
+        "il": "ŞANLIURFA",
+        "ilce": "CEYLANPINAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 851,
+        "il": "ŞANLIURFA",
+        "ilce": "EYYUBİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 852,
+        "il": "ŞANLIURFA",
+        "ilce": "HALFETİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 853,
+        "il": "ŞANLIURFA",
+        "ilce": "HALİLİYE",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 854,
+        "il": "ŞANLIURFA",
+        "ilce": "HARRAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 855,
+        "il": "ŞANLIURFA",
+        "ilce": "HİLVAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 856,
+        "il": "ŞANLIURFA",
+        "ilce": "KARAKÖPRÜ",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 857,
+        "il": "ŞANLIURFA",
+        "ilce": "SİVEREK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 858,
+        "il": "ŞANLIURFA",
+        "ilce": "SURUÇ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 859,
+        "il": "ŞANLIURFA",
+        "ilce": "VİRANŞEHİR",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 860,
+        "il": "ARTVİN",
+        "ilce": "ARDANUÇ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 861,
+        "il": "ARTVİN",
+        "ilce": "ARHAVİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 862,
+        "il": "ARTVİN",
+        "ilce": "ARTVİN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 863,
+        "il": "ARTVİN",
+        "ilce": "BORÇKA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 864,
+        "il": "ARTVİN",
+        "ilce": "HOPA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 865,
+        "il": "ARTVİN",
+        "ilce": "KEMALPAŞA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 866,
+        "il": "ARTVİN",
+        "ilce": "MURGUL",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 867,
+        "il": "ARTVİN",
+        "ilce": "ŞAVŞAT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 868,
+        "il": "ARTVİN",
+        "ilce": "YUSUFELİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 869,
+        "il": "GİRESUN",
+        "ilce": "ALUCRA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 870,
+        "il": "GİRESUN",
+        "ilce": "BULANCAK",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 871,
+        "il": "GİRESUN",
+        "ilce": "ÇAMOLUK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 872,
+        "il": "GİRESUN",
+        "ilce": "ÇANAKÇI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 873,
+        "il": "GİRESUN",
+        "ilce": "DERELİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 874,
+        "il": "GİRESUN",
+        "ilce": "DOĞANKENT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 875,
+        "il": "GİRESUN",
+        "ilce": "ESPİYE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 876,
+        "il": "GİRESUN",
+        "ilce": "EYNESİL",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 877,
+        "il": "GİRESUN",
+        "ilce": "GİRESUN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 878,
+        "il": "GİRESUN",
+        "ilce": "GÖRELE",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 879,
+        "il": "GİRESUN",
+        "ilce": "GÜCE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 880,
+        "il": "GİRESUN",
+        "ilce": "KEŞAP",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 881,
+        "il": "GİRESUN",
+        "ilce": "PİRAZİZ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 882,
+        "il": "GİRESUN",
+        "ilce": "ŞEBİNKARAHİSAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 883,
+        "il": "GİRESUN",
+        "ilce": "TİREBOLU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 884,
+        "il": "GİRESUN",
+        "ilce": "YAĞLIDERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 885,
+        "il": "RİZE",
+        "ilce": "ARDEŞEN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 886,
+        "il": "RİZE",
+        "ilce": "ÇAMLIHEMŞİN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 887,
+        "il": "RİZE",
+        "ilce": "ÇAYELİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 888,
+        "il": "RİZE",
+        "ilce": "DEREPAZARI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 889,
+        "il": "RİZE",
+        "ilce": "FINDIKLI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 890,
+        "il": "RİZE",
+        "ilce": "GÜNEYSU",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 891,
+        "il": "RİZE",
+        "ilce": "HEMŞİN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 892,
+        "il": "RİZE",
+        "ilce": "İKİZDERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 893,
+        "il": "RİZE",
+        "ilce": "İYİDERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 894,
+        "il": "RİZE",
+        "ilce": "KALKANDERE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 895,
+        "il": "RİZE",
+        "ilce": "PAZAR (RİZE)",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 896,
+        "il": "RİZE",
+        "ilce": "RİZE",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 897,
+        "il": "TRABZON",
+        "ilce": "AKÇAABAT",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 898,
+        "il": "TRABZON",
+        "ilce": "ARAKLI",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 899,
+        "il": "TRABZON",
+        "ilce": "ARSİN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 900,
+        "il": "TRABZON",
+        "ilce": "BEŞİKDÜZÜ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 901,
+        "il": "TRABZON",
+        "ilce": "ÇARŞIBAŞI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 902,
+        "il": "TRABZON",
+        "ilce": "ÇAYKARA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 903,
+        "il": "TRABZON",
+        "ilce": "DERNEKPAZARI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 904,
+        "il": "TRABZON",
+        "ilce": "DÜZKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 905,
+        "il": "TRABZON",
+        "ilce": "HAYRAT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 906,
+        "il": "TRABZON",
+        "ilce": "KÖPRÜBAŞI(TRABZON)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 907,
+        "il": "TRABZON",
+        "ilce": "MAÇKA",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 908,
+        "il": "TRABZON",
+        "ilce": "OF",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 909,
+        "il": "TRABZON",
+        "ilce": "ORTAHİSAR",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 910,
+        "il": "TRABZON",
+        "ilce": "SÜRMENE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 911,
+        "il": "TRABZON",
+        "ilce": "ŞALPAZARI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 912,
+        "il": "TRABZON",
+        "ilce": "TONYA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 913,
+        "il": "TRABZON",
+        "ilce": "VAKFIKEBİR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 914,
+        "il": "TRABZON",
+        "ilce": "YOMRA",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 915,
+        "il": "BİTLİS",
+        "ilce": "ADİLCEVAZ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 916,
+        "il": "BİTLİS",
+        "ilce": "AHLAT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 917,
+        "il": "BİTLİS",
+        "ilce": "BİTLİS",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 918,
+        "il": "BİTLİS",
+        "ilce": "GÜROYMAK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 919,
+        "il": "BİTLİS",
+        "ilce": "HİZAN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 920,
+        "il": "BİTLİS",
+        "ilce": "MUTKİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 921,
+        "il": "BİTLİS",
+        "ilce": "TATVAN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 922,
+        "il": "HAKKARİ",
+        "ilce": "ÇUKURCA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 923,
+        "il": "HAKKARİ",
+        "ilce": "DERECİK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 924,
+        "il": "HAKKARİ",
+        "ilce": "HAKKARİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 925,
+        "il": "HAKKARİ",
+        "ilce": "ŞEMDİNLİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 926,
+        "il": "HAKKARİ",
+        "ilce": "YÜKSEKOVA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 927,
+        "il": "MUŞ",
+        "ilce": "BULANIK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 928,
+        "il": "MUŞ",
+        "ilce": "HASKÖY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 929,
+        "il": "MUŞ",
+        "ilce": "KORKUT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 930,
+        "il": "MUŞ",
+        "ilce": "MALAZGİRT",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 931,
+        "il": "MUŞ",
+        "ilce": "MUŞ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 932,
+        "il": "MUŞ",
+        "ilce": "VARTO",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 933,
+        "il": "VAN",
+        "ilce": "BAHÇESARAY",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 934,
+        "il": "VAN",
+        "ilce": "BAŞKALE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 935,
+        "il": "VAN",
+        "ilce": "ÇALDIRAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 936,
+        "il": "VAN",
+        "ilce": "ÇATAK",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 937,
+        "il": "VAN",
+        "ilce": "EDREMİT (VAN)",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 938,
+        "il": "VAN",
+        "ilce": "ERCİŞ",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 939,
+        "il": "VAN",
+        "ilce": "GEVAŞ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 940,
+        "il": "VAN",
+        "ilce": "GÜRPINAR",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 941,
+        "il": "VAN",
+        "ilce": "İPEKYOLU",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 942,
+        "il": "VAN",
+        "ilce": "MURADİYE",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 943,
+        "il": "VAN",
+        "ilce": "ÖZALP",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 944,
+        "il": "VAN",
+        "ilce": "SARAY (VAN)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 945,
+        "il": "VAN",
+        "ilce": "TUŞBA",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 946,
+        "il": "ÇORUM",
+        "ilce": "ALACA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 947,
+        "il": "ÇORUM",
+        "ilce": "BAYAT(ÇORUM)",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 948,
+        "il": "ÇORUM",
+        "ilce": "BOĞAZKALE",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 949,
+        "il": "ÇORUM",
+        "ilce": "ÇORUM",
+        "tapu_katsayisi": "3"
+      },
+      {
+        "id": 950,
+        "il": "ÇORUM",
+        "ilce": "DODURGA",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 951,
+        "il": "ÇORUM",
+        "ilce": "İSKİLİP",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 952,
+        "il": "ÇORUM",
+        "ilce": "KARGI",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 953,
+        "il": "ÇORUM",
+        "ilce": "LAÇİN",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 954,
+        "il": "ÇORUM",
+        "ilce": "MECİTÖZÜ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 955,
+        "il": "ÇORUM",
+        "ilce": "OĞUZLAR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 956,
+        "il": "ÇORUM",
+        "ilce": "ORTAKÖY(ÇORUM)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 957,
+        "il": "ÇORUM",
+        "ilce": "OSMANCIK",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 958,
+        "il": "ÇORUM",
+        "ilce": "SUNGURLU",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 959,
+        "il": "ÇORUM",
+        "ilce": "UĞURLUDAĞ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 960,
+        "il": "YOZGAT",
+        "ilce": "AKDAĞMADENİ",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 961,
+        "il": "YOZGAT",
+        "ilce": "AYDINCIK(YOZGAT)",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 962,
+        "il": "YOZGAT",
+        "ilce": "BOĞAZLIYAN",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 963,
+        "il": "YOZGAT",
+        "ilce": "ÇANDIR",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 964,
+        "il": "YOZGAT",
+        "ilce": "ÇAYIRALAN",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 965,
+        "il": "YOZGAT",
+        "ilce": "ÇEKEREK",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 966,
+        "il": "YOZGAT",
+        "ilce": "KADIŞEHRİ",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 967,
+        "il": "YOZGAT",
+        "ilce": "SARAYKENT",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 968,
+        "il": "YOZGAT",
+        "ilce": "SARIKAYA",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 969,
+        "il": "YOZGAT",
+        "ilce": "SORGUN",
+        "tapu_katsayisi": "2.5"
+      },
+      {
+        "id": 970,
+        "il": "YOZGAT",
+        "ilce": "ŞEFAATLİ",
+        "tapu_katsayisi": "1.5"
+      },
+      {
+        "id": 971,
+        "il": "YOZGAT",
+        "ilce": "YENİFAKILI",
+        "tapu_katsayisi": "1"
+      },
+      {
+        "id": 972,
+        "il": "YOZGAT",
+        "ilce": "YERKÖY",
+        "tapu_katsayisi": "2"
+      },
+      {
+        "id": 973,
+        "il": "YOZGAT",
+        "ilce": "YOZGAT",
+        "tapu_katsayisi": "2.5"
+      }
+    ]
+  }
+}

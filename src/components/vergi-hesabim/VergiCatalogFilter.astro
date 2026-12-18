@@ -1,0 +1,27 @@
+---
+import { categories } from "../../content/vergi-tools";
+---
+<div class="vx-filters" id="vx-filters" hidden>
+    <label>Araç ara<input id="catalog-query" type="search" autocomplete="off" placeholder="Örn. kira stopajı" /></label>
+    <label>Kategori<select id="catalog-category"><option value="">Tüm kategoriler</option>{categories.map(category=><option>{category}</option>)}</select></label>
+  </div>
+  <p id="catalog-status" role="status"></p>
+<script>
+  import { matchesSearch } from "../../scripts/vergi-search";
+  const filters = document.querySelector<HTMLElement>("#vx-filters")!;
+  const query = document.querySelector<HTMLInputElement>("#catalog-query")!;
+  const category = document.querySelector<HTMLSelectElement>("#catalog-category")!;
+  const status = document.querySelector<HTMLElement>("#catalog-status")!;
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-tool]")];
+  function filter() {
+    for (const row of rows) {
+      row.hidden = (category.value !== "" && category.value !== row.dataset.tool) ||
+        !matchesSearch(row.dataset.keywords ?? "", query.value);
+    }
+    const count = rows.filter(row => !row.hidden).length;
+    status.textContent = count ? `${count} araç` : "Aramanıza uygun araç bulunamadı.";
+  }
+  filters.hidden = false;
+  query.addEventListener("input", filter);
+  category.addEventListener("change", filter);
+</script>

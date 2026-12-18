@@ -1,0 +1,105 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import Icon from "../components/vergi-hesabim/Icon.astro";
+import { vhHome, vhCatalog, vhGuides, vhSources, vhPolicy, activeTools, toolPath } from "../content/vergi-tools";
+import "../styles/vergi-web.css";
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs?: { name: string; href?: string }[];
+}
+const { title, description, path, crumbs = [] } = Astro.props;
+const nav = [
+  { name:"Hesaplayıcılar", href:vhCatalog },
+  { name:"Rehberler", href:vhGuides },
+  { name:"Resmî kaynaklar", href:vhSources },
+  { name:"Uygulama", href:vhHome + "#uygulama" },
+];
+const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,index)=>({
+  "@type":"ListItem", position:index+1, name:item.name,
+  item:new URL(item.href ?? path, Astro.site!).href,
+}));
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <SeoHead {title} {description} canonicalPath={path} ogLocale="tr_TR" robots={import.meta.env.DEV ? "noindex,follow" : "index,follow"} siteName="Vergi Hesabım" iconHref="/vergi-hesabim/icon-192.png" colorScheme="light dark" themeColor="#08283d" ogImage={{src:"/vergi-hesabim/icon-192.png",width:192,height:192,alt:"Vergi Hesabım"}} />
+  {crumbs.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbsData})} />}
+</head>
+<body>
+  <a class="vx-skip" href="#icerik">İçeriğe geç</a>
+  <header class="vx-header">
+    <div class="vx-shell vx-head">
+      <a href={vhHome} class="vx-brand">
+        <img src="/vergi-hesabim/icon-64.png" alt="" width="38" height="38" />
+        <span><strong>Vergi Hesabım</strong><small>Sarper Studios</small></span>
+      </a>
+      <nav class="vx-nav" aria-label="Ana menü">
+        {nav.map(item=><a href={item.href} aria-current={item.href === path ? "page" : undefined}>{item.name}</a>)}
+      </nav>
+      <div class="vx-actions">
+        <button type="button" class="vx-icon-button" id="vx-search-open" aria-label="Araç ara" aria-haspopup="dialog" hidden><Icon name="search" /></button>
+        <button type="button" class="vx-icon-button" id="vx-theme" aria-label="Koyu tema" aria-pressed="false" hidden><Icon name="moon" /></button>
+        <details class="vx-mobile-menu">
+          <summary class="vx-icon-button" aria-label="Menü"><Icon name="menu" /></summary>
+          <nav aria-label="Mobil menü">{nav.map(item=><a href={item.href}>{item.name}</a>)}</nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="icerik" class="vx-shell vx-main" tabindex="-1">
+    {crumbs.length > 0 && <nav class="vx-crumbs" aria-label="Sayfa konumu"><ol><li><a href={vhHome}>Ana sayfa</a></li>{crumbs.map(item=><li>{item.href ? <a href={item.href}>{item.name}</a> : <span aria-current="page">{item.name}</span>}</li>)}</ol></nav>}
+    <slot />
+  </main>
+  <footer class="vx-footer">
+    <div class="vx-shell vx-foot">
+      <a href={vhHome} class="vx-brand"><img src="/vergi-hesabim/icon-64.png" width="30" height="30" alt="" /><span><strong>Vergi Hesabım</strong><small>Sarper Studios</small></span></a>
+      <p>Bağımsız bir hesaplama aracıdır.</p>
+      <nav aria-label="Alt bağlantılar">
+        <a href={vhSources}>Resmî kaynaklar</a><a href={vhPolicy}>Gizlilik ve çerezler</a><a href="mailto:support@sarperstudios.com">Destek</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog class="vx-search-dialog" id="vx-search-dialog" aria-labelledby="vx-search-title">
+    <div class="vx-row"><h2 id="vx-search-title">Araç ara</h2><form method="dialog"><button class="vx-icon-button" aria-label="Kapat"><Icon name="close" /></button></form></div>
+    <label for="vx-query">Hesaplayıcı adı</label>
+    <input id="vx-query" type="search" placeholder="Örn. kira, KDV, maaş" autocomplete="off" />
+    <ul id="vx-search-results">{activeTools.map(tool=><li data-lookup={[tool.title,tool.aliases].join(" ")}><a href={toolPath(tool)}>{tool.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+    <p id="vx-search-empty" role="status" hidden>Bu adla çalışan bir web aracı bulunamadı.</p>
+    <a href={vhCatalog}>Tüm vergi araçlarını gör →</a>
+  </dialog>
+</body>
+</html>
+<script>
+  import { matchesSearch } from "../scripts/vergi-search";
+  const button = document.querySelector<HTMLButtonElement>("#vx-search-open")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#vx-search-dialog")!;
+  const query = document.querySelector<HTMLInputElement>("#vx-query")!;
+  const list = [...dialog.querySelectorAll<HTMLElement>("[data-lookup]")];
+  const empty = document.querySelector<HTMLElement>("#vx-search-empty")!;
+  button.hidden = false;
+  button.addEventListener("click", () => { dialog.showModal(); query.focus(); });
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") { event.preventDefault(); dialog.close(); }
+  });
+  dialog.addEventListener("close", () => button.focus());
+  query.addEventListener("input", () => {
+    for (const row of list) row.hidden = !matchesSearch(row.dataset.lookup ?? "", query.value);
+    empty.hidden = list.some(row => !row.hidden);
+  });
+  const theme = document.querySelector<HTMLButtonElement>("#vx-theme")!;
+  const darkPreference = matchMedia("(prefers-color-scheme: dark)");
+  const update = (dark: boolean) => {
+    theme.setAttribute("aria-pressed", String(dark));
+    theme.querySelector("span")!.textContent = dark ? "\uf162" : "\uef9f";
+  };
+  theme.hidden = false;
+  update(darkPreference.matches);
+  darkPreference.addEventListener("change", e => { if (!document.documentElement.dataset.theme) update(e.matches); });
+  theme.addEventListener("click", () => {
+    const dark = theme.getAttribute("aria-pressed") !== "true";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    update(dark);
+  });
+</script>

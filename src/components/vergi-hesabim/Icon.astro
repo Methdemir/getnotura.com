@@ -1,0 +1,5 @@
+---
+import { icons, type IconName } from "../../content/vergi-tools";
+const { name } = Astro.props as { name: IconName };
+---
+<span class="vx-icon" aria-hidden="true">{String.fromCodePoint(icons[name])}</span>

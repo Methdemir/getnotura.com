@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/VergiWebLayout.astro";
+import AppBanner from "./AppBanner.astro";
+import { activeTools, guides, sources, toolPath, vhCatalog, vhGuides } from "../../content/vergi-tools";
+const { tool, heading, period } = Astro.props as { tool: (typeof activeTools)[number]; heading: string; period?: string };
+const related = activeTools.filter(item => item.id !== tool.id && item.category === tool.category);
+---
+<Layout title={tool.title + " hesaplama | Vergi Hesabım"} description={tool.description + ". Ücretsiz ve tarayıcıda."} path={toolPath(tool)}
+  crumbs={[{name:"Hesaplayıcılar",href:vhCatalog},{name:tool.title}]}>
+  <header class="vx-tool-head">
+    <h1>{heading}</h1>
+    {period && <p class="vx-period" id="income-period">{period}</p>}
+  </header>
+  <slot />
+  <div class="vx-details">
+    <section class="vx-card">
+      <slot name="explanation" />
+      <slot name="examples" />
+      <details class="vx-accordion"><summary>İlgili rehberler</summary><ul>{guides.filter(g=>tool.guides?.includes(g.id)).map(g=><li><a href={vhGuides + "#" + g.id}>{g.title}</a></li>)}</ul></details>
+      {related.length > 0 && <details class="vx-accordion"><summary>İlgili hesaplayıcılar</summary><ul>{related.map(item=><li><a href={toolPath(item)}>{item.title}</a></li>)}</ul></details>}
+    </section>
+    <aside class="vx-card">
+      <h2>Resmî kaynaklar</h2>
+      <ul>{tool.sources?.map(key=><li><a href={sources[key].href} rel="noreferrer">{sources[key].name}</a></li>)}</ul>
+    </aside>
+  </div>
+  <slot name="ad" />
+  <AppBanner />
+</Layout>

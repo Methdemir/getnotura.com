@@ -1,0 +1,165 @@
+---
+import Icon from "./Icon.astro";
+import MoneyField from "./MoneyField.astro";
+import { gmsi } from "../../content/vergi-tools";
+const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / stopaj", "Giderler", "Kontrol"];
+---
+<div class="vx-calc" id="gmsi-app" data-engine="/vergi-hesabim/tax-engine.js" data-rules="/vergi-hesabim/assets/rules/">
+  <p id="gmsi-loading" role="status">Hesaplayıcı hazırlanıyor…</p>
+  <noscript><p>Hesaplama için tarayıcınızda JavaScript’i açın.</p></noscript>
+  <div id="gmsi-interactive" hidden>
+    <ol class="vx-steps" aria-label="Hesaplama adımları">
+      {steps.map((step, i)=><li><button type="button" class="vx-step-button" data-go={i} disabled><span>{i+1}</span>{" "}<span class="vx-step-label">{step}</span></button></li>)}
+    </ol>
+    <div class="vx-calc-grid">
+      <section class="vx-card vx-form-card">
+        <form id="gmsi-form" autocomplete="off" novalidate>
+          <fieldset data-step="0">
+            <legend tabindex="-1">Gelir yılı</legend>
+            <p class="vx-help">Kirayı tahsil ettiğiniz takvim yılını seçin. Beyan dönemi bir sonraki yıldır.</p>
+            <label class="vx-field">Hangi yılın kira gelirini hesaplıyorsunuz?
+              <select data-field="yil">{[...gmsi.years].reverse().map(year=><option value={year}>{year} gelirleri</option>)}</select>
+            </label>
+          </fieldset>
+          <fieldset data-step="1" hidden>
+            <legend tabindex="-1">Kiraya verdiğiniz taşınmazın türü</legend>
+            <div class="vx-choice-set">
+              <label class="vx-choice"><input type="radio" name="type-ui" data-field="tur" value="konut" /><span>Konut<small>Ev, daire veya yazlık</small></span></label>
+              <label class="vx-choice"><input type="radio" name="type-ui" data-field="tur" value="isyeri" /><span>İş yeri<small>Dükkân, ofis veya benzeri taşınmaz</small></span></label>
+            </div>
+            <p class="vx-help">Konut ve iş yeri gelirlerini birlikte beyan ediyorsanız Hazır Beyan’daki birleşik beyanı esas alın.</p>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend tabindex="-1">Taşınmaz bilgileri</legend>
+            <p class="vx-help" id="property-help"></p>
+            <div id="gmsi-properties"></div>
+            <button type="button" class="vx-button vx-primary" id="gmsi-add"><Icon name="add" /> Taşınmaz ekle</button>
+            <p class="vx-note"><Icon name="info" /> Aynı türde en fazla 20 taşınmaz ekleyebilirsiniz.</p>
+          </fieldset>
+          <fieldset data-step="3" hidden>
+            <legend tabindex="-1">Beyan kapsamı</legend>
+            <p class="vx-help">Bu hesap Türkiye’de yerleşik, aynı türden kira geliri olan ve kira dışında beyan edilecek başka geliri bulunmayan kişiler içindir.</p>
+            <div class="vx-choice-set">
+              <label class="vx-choice"><input type="radio" name="scope-ui" data-field="scope" value="yes" /><span>Bu kapsam bana uyuyor</span></label>
+              <label class="vx-choice"><input type="radio" name="scope-ui" data-field="scope" value="no" /><span>Kapsam dışında kalıyorum veya emin değilim</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-step="4" hidden>
+            <legend tabindex="-1" id="gmsi-rule-title">İstisna ve stopaj</legend>
+            <div id="residential-rule" hidden>
+              <p class="vx-help" id="exemption-help"></p>
+              <div class="vx-choice-set">
+                <label class="vx-choice"><input type="radio" name="istisna-ui" data-field="istisna" value="yes" /><span>İstisna koşullarını sağlıyorum</span></label>
+                <label class="vx-choice"><input type="radio" name="istisna-ui" data-field="istisna" value="no" /><span>İstisna uygulamadan hesapla</span></label>
+              </div>
+              <MoneyField name="toplam_brut_gelir" label="Kira dahil yıllık brüt gelir toplamı" help="İsteğe bağlı. Toplamı biliyorsanız gelir sınırı otomatik kontrol edilir." />
+            </div>
+            <div id="commercial-rule" hidden>
+              <p class="vx-help">Kiracı kira ödemesinden stopaj kesti mi? Kesilen tutarı ödeme belgenizden kontrol edin.</p>
+              <div class="vx-choice-set">
+                <label class="vx-choice"><input type="radio" name="stopaj-ui" data-field="stopaj" value="yes" /><span>Evet, stopaj kesildi</span></label>
+                <label class="vx-choice"><input type="radio" name="stopaj-ui" data-field="stopaj" value="no" /><span>Hayır, stopaj kesilmedi</span></label>
+                <label class="vx-choice" id="mixed-stopaj" hidden><input type="radio" name="stopaj-ui" data-field="stopaj" value="mixed" /><span>Bazı iş yerlerinde stopaj kesildi</span></label>
+              </div>
+              <div id="stopaj-amount" hidden><MoneyField name="kesilen_tevkifat" label="Size ait paydan kesilen yıllık stopaj" help="Ödeme belgesindeki tutarı girin. Brüt kiranın %20’si üzerinden kontrol edilir." /></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="5" hidden>
+            <legend tabindex="-1">Gider yöntemi</legend>
+            <div class="vx-choice-set">
+              <label class="vx-choice"><input type="radio" name="method-ui" data-field="method" value="goturu" /><span>Götürü gider<small id="flat-rate"></small></span></label>
+              <label class="vx-choice"><input type="radio" name="method-ui" data-field="method" value="gercek" /><span>Gerçek gider<small>Kanunen indirilebilen belgeli giderler</small></span></label>
+              <label class="vx-choice" id="compare-choice" hidden><input type="checkbox" data-field="compare" /><span>Gerçek gideri de hesapla ve karşılaştır</span></label>
+            </div>
+            <div id="real-expenses" hidden>
+              <p class="vx-note"><Icon name="compare" /> Götürü gider seçildikten sonra iki gelir yılı dolmadan gerçek gidere geçilemez.</p>
+              <label class="vx-field">Son götürü gider seçiminizin başladığı gelir yılı
+                <select data-field="goturu_baslangic_yili"><option value="">Seçin</option><option value="0">Götürü kullanmadım / geçiş süresi doldu</option></select>
+              </label>
+              <div id="expense-entry" hidden>
+                <label class="vx-field">Belgelendirilmiş giderleri nasıl gireceksiniz?
+                  <select data-field="expense_mode"><option value="total">Tek toplam</option><option value="itemized">Kalem kalem (GVK 74)</option></select>
+                </label>
+                <div id="expense-total"><MoneyField name="gercek_gider" label="Yıllık belgeli gider toplamı" help="Gideriniz yoksa 0 girin. Toplama iktisap indirimini eklemeyin." /></div>
+                <div id="expense-items" class="vx-fields" hidden></div>
+                <details id="acquisition" class="vx-accordion" hidden>
+                  <summary>İlk iktisap indirimi (%5)</summary>
+                  <div>
+                    <p class="vx-help">İktisap yılından başlayan beş yılda bir konut için uygulanır.</p>
+                    <MoneyField name="iktisap_bedeli" label="Size ait payın satın alma bedeli" />
+                    <label class="vx-field">Satın alma yılı<input inputmode="numeric" maxlength="4" data-field="iktisap_yili" /></label>
+                    <div id="acquisition-rent" hidden><MoneyField name="iktisap_kira_geliri" label="Satın aldığınız konuttan payınıza düşen yıllık kira" /></div>
+                  </div>
+                </details>
+              </div>
+              <p id="expense-help" class="vx-help"></p>
+            </div>
+          </fieldset>
+          <fieldset data-step="6" hidden>
+            <legend tabindex="-1">Kontrol ve ek indirimler</legend>
+            <p class="vx-help" id="gmsi-review"></p>
+            <details class="vx-accordion">
+              <summary>Beyanname indirimleri (GVK 89)</summary>
+              <div><p class="vx-help">Uygun indirim tutarlarını yazın. Yasal sınırlar hesap sırasında uygulanır.</p><div id="deduction-items" class="vx-fields"></div></div>
+            </details>
+            <details class="vx-accordion">
+              <summary>Geçmiş yıldan kira zararı</summary>
+              <div>
+                <MoneyField name="gecmis_kira_zarari" label="Kalan uygun kira zararı" help="Önceki beş gelir yılından devreden, indirime uygun zarar." />
+                <label class="vx-field">Zararın gelir yılı<input inputmode="numeric" maxlength="4" data-field="zarar_yili" /></label>
+              </div>
+            </details>
+            <details class="vx-accordion">
+              <summary>Emsal kira bedeli</summary>
+              <div><MoneyField name="emsal_kira_bedeli" label="Payınıza düşen yıllık emsal kira" help="Emsal kira kuralı durumunuza uygulanıyorsa girin." /></div>
+            </details>
+          </fieldset>
+          <p id="gmsi-error" class="vx-error" role="alert" tabindex="-1" hidden></p>
+          <div class="vx-form-actions">
+            <button type="button" id="gmsi-back" class="vx-button" hidden>← Geri</button>
+            <button type="submit" id="gmsi-next" class="vx-button vx-secondary">Devam et →</button>
+          </div>
+        </form>
+        <article id="gmsi-result" class="vx-receipt" hidden aria-labelledby="gmsi-result-title">
+          <h2 id="gmsi-result-title" tabindex="-1">Hesaplama sonucu</h2>
+          <div id="gmsi-receipt"></div>
+          <div class="vx-form-actions">
+            <button type="button" class="vx-button" id="gmsi-edit">← Girdileri düzenle</button>
+            <button type="button" class="vx-button vx-secondary" id="gmsi-reset">Yeni hesap</button>
+          </div>
+        </article>
+      </section>
+      <aside class="vx-card vx-summary" aria-labelledby="gmsi-summary-title">
+        <header class="vx-summary-head"><h2 id="gmsi-summary-title">Hesaplama özeti</h2><p id="summary-period"></p></header>
+        <dl>
+          <div><dt>Payınıza düşen yıllık kira</dt><dd id="summary-annual">—</dd></div>
+          <div><dt>Konut istisnası</dt><dd id="summary-exemption">—</dd></div>
+          <div><dt>İndirilen gider</dt><dd id="summary-expense">—</dd></div>
+          <div><dt>Vergi matrahı</dt><dd id="summary-base">—</dd></div>
+          <div><dt>Ödenecek gelir vergisi</dt><dd id="summary-tax">—</dd></div>
+        </dl>
+        <p class="vx-summary-foot" id="summary-note">Vergi tutarı, hesaplama tamamlandığında görünür.</p>
+      </aside>
+    </div>
+    <p class="vx-note"><Icon name="lock" /> Kira ve gider bilgileri bu tarayıcıda işlenir.</p>
+  </div>
+</div>
+<template id="gmsi-property-template">
+  <div class="vx-property">
+    <div class="vx-row">
+      <h3 data-property-title>Taşınmaz</h3>
+      <button type="button" class="vx-icon-button" data-remove aria-label="Taşınmazı sil"><Icon name="remove" /></button>
+    </div>
+    <div class="vx-fields">
+      <label class="vx-field">Tahsilat biçimi<select data-property-field="period"><option value="monthly">Aylık kira</option><option value="annual">Yıllık toplam</option></select></label>
+      <label class="vx-field" data-months>Tahsil edilen ay<select data-property-field="kira_ayi_sayisi"><option value="">Ayı seçin</option>{Array.from({length:12},(_,i)=><option value={i+1}>{i+1} ay</option>)}</select></label>
+      <MoneyField property name="amount" label="Tahsil edilen kira" required />
+      <label class="vx-field">Tutar kime ait?<select data-property-field="gelir_kapsami"><option value="bana_ait">Sadece benim payım</option><option value="tasinmazin_tamami">Taşınmazın tamamı</option></select></label>
+      <label class="vx-field" data-share hidden>Hisse oranınız (%)<input type="text" data-property-field="hisse_orani" inputmode="decimal" maxlength="6" placeholder="50" autocomplete="off" /></label>
+    </div>
+  </div>
+</template>
+<script>
+  import { startGmsi } from "../../scripts/vergi-gmsi";
+  void startGmsi();
+</script>

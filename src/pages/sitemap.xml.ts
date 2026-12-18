@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { appPages, appPath, type AppLocale } from "../content/studio";
 import { mergekin } from "../content/mergekin";
+import { vhNewPaths } from "../content/vergi-tools";
 import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
 import { zihinbaz } from "../content/zihinbaz";
@@ -106,6 +107,7 @@ ${[
   ...momentBackEditorialEntries,
   ...momentBackEntries,
   ...Object.values(vergiHesabim.paths).map(plainEntry),
+  ...vhNewPaths.map(plainEntry),
   ...appEntries,
   ...jutsuEntries,
 ].join("\n")}

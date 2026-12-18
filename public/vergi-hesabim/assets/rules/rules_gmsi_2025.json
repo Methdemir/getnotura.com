@@ -1,0 +1,74 @@
+{
+  "version": "gmsi_2025_20261005",
+  "type": "gmsi",
+  "year": 2025,
+  "data": {
+    "kaynak": "GİB 2026 Kira Geliri Rehberi (2025 takvim yılı gelirleri); GVK md.21, 74, 86, 89, 94 ve 103; 329 Seri No.lu Gelir Vergisi Genel Tebliği.",
+    "dogrulama_tarihi": "2026-10-05",
+    "gelir_yili": 2025,
+    "beyan_yili": 2026,
+    "kaynaklar": [
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_Kira_Geliri.pdf",
+      "https://intvrg.gib.gov.tr/hazirbeyan/",
+      "https://www.gib.gov.tr/mevzuat/kanun/651"
+    ],
+    "konut_istisnasi": "47000",
+    "konut_istisnasi_gelir_siniri": "1200000",
+    "goturu_gider_orani": "0.15",
+    "tevkifatli_isyeri_beyan_siniri": "330000",
+    "tevkifatsiz_beyan_siniri": "18000",
+    "tevkifat_orani_konut": "0.00",
+    "tevkifat_orani_isyeri": "0.20",
+    "indirim_egitim_saglik_orani": "0.10",
+    "indirim_bagis_orani": "0.05",
+    "indirim_sahis_sigorta_orani": "0.15",
+    "sigorta_yillik_tavan": "312066",
+    "gv_tarifesi": [
+      {
+        "alt": "0",
+        "ust": "158000",
+        "oran": "0.15",
+        "sabit": "0"
+      },
+      {
+        "alt": "158000",
+        "ust": "330000",
+        "oran": "0.20",
+        "sabit": "23700"
+      },
+      {
+        "alt": "330000",
+        "ust": "800000",
+        "oran": "0.27",
+        "sabit": "58100"
+      },
+      {
+        "alt": "800000",
+        "ust": "4300000",
+        "oran": "0.35",
+        "sabit": "185000"
+      },
+      {
+        "alt": "4300000",
+        "ust": null,
+        "oran": "0.40",
+        "sabit": "1410000"
+      }
+    ],
+    "odeme_aylari": [
+      3,
+      7
+    ],
+    "odeme_kaynagi": "https://intvrg.gib.gov.tr/hazirbeyan/",
+    "odeme_dogrulama_tarihi": "2026-10-03",
+    "beyanname_damga_vergisi": "1189.50",
+    "iktisap_indirim_orani": "0.05",
+    "iktisap_indirim_yil_sayisi": 5,
+    "konut_faiz_yasak_baslangic_yili": 2025,
+    "gider_yontemi_bekleme_yili": 2,
+    "zarar_devir_yil_sayisi": 5,
+    "indirim_bagis_tam_orani": "1.00",
+    "beyanname_damga_yili": 2026,
+    "beyanname_damga_kaynagi": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fvergi-beyannamelerinde-uygulanan-damga-vergisi-tutarlari.pdf"
+  }
+}

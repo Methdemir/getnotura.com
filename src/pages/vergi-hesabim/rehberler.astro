@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/VergiWebLayout.astro";
+import { guides, sources, vhGuides, gmsi, toolPath } from "../../content/vergi-tools";
+---
+<Layout title="Kira Geliri Rehberleri | Vergi Hesabım" description="Kira beyannamesi, gider yöntemleri ve hisseli kira geliri için kısa rehberler." path={vhGuides} crumbs={[{name:"Rehberler"}]}>
+  <h1>Vergi rehberleri</h1>
+  <div class="vx-prose">
+    <article id={guides[0]!.id}><h2>{guides[0]!.title}</h2>
+      <p>Kira gelirini tahsil ettiğiniz yıla göre değerlendirin. İstisnadan yararlanabilen konut sahipleri için sınır 2025 gelirlerinde 47.000 TL, 2026 gelirlerinde 58.000 TL’dir. Kesintiye tabi iş yeri kiralarında brüt sınır sırasıyla 330.000 ve 400.000 TL’dir. Kesintisiz iş yeri kiralarında ayrı sınır uygulanır. Başka gelirleriniz varsa sınırları birleşik beyan yönünden kontrol edin.</p>
+      <p><a href={sources.kira.href}>GİB kira geliri rehberi</a></p>
+    </article>
+    <article id={guides[1]!.id}><h2>{guides[1]!.title}</h2>
+      <p>Götürü gider yönteminde varsa konut istisnası düşüldükten sonra kalan hasılatın %15’i indirilir. Gerçek gider yönteminde kanunen kabul edilen belgeli giderler dikkate alınır. Konut istisnasından yararlanıyorsanız giderin istisnaya karşılık gelen kısmı indirilemez. Götürü gideri seçtikten sonra iki yıl geçmeden gerçek gidere dönülemez.</p>
+      <p><a href={sources.gvk.href}>Gelir Vergisi Kanunu · Madde 74</a></p>
+    </article>
+    <article id={guides[2]!.id}><h2>{guides[2]!.title}</h2>
+      <p>Her taşınmaz için ilgili yılda tahsil edilen kirayı yazın. Tam kira tutarını yazarsanız hisse oranınızı seçerek payınızı hesaplatabilirsiniz. Zaten payınıza düşen tutarı yazıyorsanız “Sadece benim payım” seçeneğini kullanın. Birden fazla konutun kira gelirine konut istisnası toplam üzerinden bir kez uygulanır.</p>
+      <p><a href={toolPath(gmsi)}>Kira gelir vergisi hesaplayıcı</a></p>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,24 @@
+{
+  "version": "tecil_faizi_2026_12",
+  "type": "tecil_faizi",
+  "year": 2026,
+  "data": {
+    "kaynak": "6183 sayılı Kanun md.48",
+    "b21_yillik_oran": "18",
+    "oran_kontrol_tarihi": "2026-12-03",
+    "donemler": [
+      {
+        "baslangic": "2025-11-13",
+        "bitis": "2026-11-26",
+        "yillik_oran": "39",
+        "kaynak": "https://gib.gov.tr/mevzuat/kanun/442/teblig/11832"
+      },
+      {
+        "baslangic": "2026-11-27",
+        "bitis": null,
+        "yillik_oran": "29",
+        "kaynak": "https://gib.gov.tr/mevzuat/kanun/442/teblig/11922"
+      }
+    ]
+  }
+}

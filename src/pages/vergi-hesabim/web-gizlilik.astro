@@ -1,0 +1,18 @@
+---
+import Layout from "../../layouts/VergiWebLayout.astro";
+import { vhPolicy, vhHome } from "../../content/vergi-tools";
+---
+<Layout title="Web Gizliliği ve Çerezler | Vergi Hesabım" description="Vergi Hesabım web hesaplayıcılarında form verilerinin işlenmesi, çerezler ve destek iletişimi." path={vhPolicy} crumbs={[{name:"Web gizliliği ve çerezler"}]}>
+  <h1>Web gizliliği ve çerezler</h1>
+  <div class="vx-prose">
+    <h2>Hesaplama verileri</h2>
+    <p>Kira, taşınmaz, stopaj ve gider bilgileriyle sonuçlar sayfa açıkken tarayıcı belleğinde işlenir. Hesaplayıcı bu verileri sunucuya göndermez, adrese eklemez ve yerel bir geçmişe kaydetmez.</p>
+    <h2>Siteyi açarken</h2>
+    <p>Sayfalar, yazı tipleri, hesap motoru ve kural dosyaları aynı sunucudan yüklenir. Barındırma altyapısı isteği karşılamak ve hizmet güvenliğini sağlamak için IP adresi, istek zamanı ve istenen dosya gibi bağlantı bilgilerini işleyebilir. GİB ve Google Play bağlantılarını açarsanız ilgili sitelerin kendi politikaları geçerlidir.</p>
+    <h2>Çerezler ve tercihler</h2>
+    <p>Web hesaplayıcısı çerez, reklam, analiz aracı veya kalıcı tarayıcı depolaması kullanmaz. Tema tercihi açık sayfa süresince geçerlidir.</p>
+    <h2>İletişim ve haklar</h2>
+    <p>Vergi Hesabım web bölümünü Sarper Studios işletir. E-posta ile destek istediğinizde iletişim adresiniz ve iletiniz başvuruyu yanıtlamak için kullanılır. Hesap tutarlarınızı destek iletinize eklemeniz gerekmez. KVKK’nın 11. maddesindeki haklarınız hakkında bilgi ve başvuru kanalı için <a href="mailto:support@sarperstudios.com">support@sarperstudios.com</a> adresine yazabilirsiniz.</p>
+    <p><a href={vhHome+"privacy/"}>Mobil uygulamanın gizlilik politikası</a></p>
+  </div>
+</Layout>

@@ -1,0 +1,32 @@
+{
+  "version": "kira_stopaj_2026_20261128",
+  "type": "kira_stopaj",
+  "year": 2026,
+  "data": {
+    "kaynaklar": [
+      "https://gib.gov.tr/mevzuat/kanun/433/bkk/1232",
+      "https://gib.gov.tr/mevzuat/kanun/433/ozelge/37716"
+    ],
+    "dogrulama_tarihi": "2026-11-28",
+    "donemler": [
+      {
+        "baslangic": "2009-02-03",
+        "bitis": "2020-07-30",
+        "oran": "0.20",
+        "kaynak": "GVK md. 94/5-a, 2009/14592 sayılı BKK"
+      },
+      {
+        "baslangic": "2020-07-31",
+        "bitis": "2021-09-30",
+        "oran": "0.10",
+        "kaynak": "2813, 3319, 4063 ve 4311 sayılı Cumhurbaşkanı kararları"
+      },
+      {
+        "baslangic": "2021-10-01",
+        "bitis": "2026-12-31",
+        "oran": "0.20",
+        "kaynak": "GVK md. 94/5-a, 2009/14592 sayılı BKK"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": "ucret_2025_20261005",
+  "type": "ucret",
+  "year": 2025,
+  "data": {
+    "kaynak": "GİB 2025 Ücret Geliri Vergi Rehberi (329 Seri GV Tebliği); SGK tavanı asgari ücretin 7,5 katı; damga binde 7,59",
+    "asgari_ucret_brut": "26005.50",
+    "sgk_orani_isci": "0.14",
+    "issizlik_orani_isci": "0.01",
+    "sgk_isveren_orani": "0.2075",
+    "issizlik_isveren_orani": "0.02",
+    "isveren_genel_indirim_puani": 4,
+    "isveren_indirim_notu": "2025 Ocak genel 5 puan; Şubat–Aralık genel 4 puan. İmalatta 5 puan; şartlar sağlanmalıdır.",
+    "sgk_tavani": "195041.40",
+    "damga_orani": "0.00759",
+    "asgari_ucret_gv_istisnasi": true,
+    "asgari_ucret_dv_istisnasi": true,
+    "engellilik_indirimi": {
+      "1": "9900",
+      "2": "5700",
+      "3": "2400"
+    },
+    "gv_tarifesi": [
+      {
+        "alt": "0",
+        "ust": "158000",
+        "oran": "0.15",
+        "sabit": "0"
+      },
+      {
+        "alt": "158000",
+        "ust": "330000",
+        "oran": "0.20",
+        "sabit": "23700"
+      },
+      {
+        "alt": "330000",
+        "ust": "1200000",
+        "oran": "0.27",
+        "sabit": "58100"
+      },
+      {
+        "alt": "1200000",
+        "ust": "4300000",
+        "oran": "0.35",
+        "sabit": "293000"
+      },
+      {
+        "alt": "4300000",
+        "ust": null,
+        "oran": "0.40",
+        "sabit": "1378000"
+      }
+    ],
+    "isveren_indirim_donemleri": [
+      {
+        "ay_min": 1,
+        "ay_max": 1,
+        "puan": 5
+      },
+      {
+        "ay_min": 2,
+        "ay_max": 12,
+        "puan": 4
+      }
+    ],
+    "dogrulama_tarihi": "2026-10-05",
+    "kaynaklar": [
+      "https://bolu.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2025-02-10-10-07-31"
+    ]
+  }
+}

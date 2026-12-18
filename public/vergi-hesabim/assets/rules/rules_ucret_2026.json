@@ -1,0 +1,31 @@
+{
+  "version": "ucret_2026",
+  "type": "ucret",
+  "year": 2026,
+  "data": {
+    "kaynak": "GİB 2026 Ücret Geliri Vergi Rehberi (332 Seri GV Tebliği); SGK tavanı 7566 sayılı Kanun (RG 19.12.2025/33112); damga binde 7,59",
+    "asgari_ucret_brut": "33030",
+    "sgk_orani_isci": "0.14",
+    "issizlik_orani_isci": "0.01",
+    "sgk_isveren_orani": "0.2175",
+    "issizlik_isveren_orani": "0.02",
+    "isveren_genel_indirim_puani": 2,
+    "isveren_indirim_notu": "2026'dan itibaren imalat hariç genel 2 puan (imalat 5 puan, 31.12.2026'ya kadar).",
+    "sgk_tavani": "297270",
+    "damga_orani": "0.00759",
+    "asgari_ucret_gv_istisnasi": true,
+    "asgari_ucret_dv_istisnasi": true,
+    "engellilik_indirimi": {
+      "1": "12000",
+      "2": "7000",
+      "3": "3000"
+    },
+    "gv_tarifesi": [
+      { "alt": "0",       "ust": "190000",  "oran": "0.15", "sabit": "0" },
+      { "alt": "190000",  "ust": "400000",  "oran": "0.20", "sabit": "28500" },
+      { "alt": "400000",  "ust": "1500000", "oran": "0.27", "sabit": "70500" },
+      { "alt": "1500000", "ust": "5300000", "oran": "0.35", "sabit": "367500" },
+      { "alt": "5300000", "ust": null,      "oran": "0.40", "sabit": "1697500" }
+    ]
+  }
+}

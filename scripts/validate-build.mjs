@@ -60,15 +60,48 @@ const isQuote = (file) => file.startsWith(path.join(dist, "hmm", "onay") + path.
 const momentBackReplayScript = path.join(dist, "momentback", "replay.js");
 // Ninja Jutsu home (/jutsu/ and /jutsu/tr/): one scoped script for the hold-to-cast hero and the Jutsu Lab.
 const jutsuScript = path.join(dist, "jutsu", "w2", "jutsu.js");
+// Vergi pages use only build-generated modules and the local Dart calculation bundle.
+const vergiEngine = path.join(dist, "vergi-hesabim", "tax-engine.js");
+const vergiModules = [
+  /^VergiWebLayout\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
+  /^GmsiForm\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
+  /^VergiCatalogFilter\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
+  /^vergi-search\.[\w-]+\.js$/,
+];
+const isVergiModule = file => path.dirname(file) === path.join(dist, "_astro") &&
+  vergiModules.some(pattern => pattern.test(path.basename(file)));
 const scriptFiles = files.filter(
   (file) =>
-    file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript && file !== jutsuScript,
+    file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript && file !== jutsuScript && file !== vergiEngine && !isVergiModule(file),
 );
 if (scriptFiles.length) {
   throw new Error(`W1 client JavaScript budget exceeded: ${scriptFiles.join(", ")}`);
 }
 
 const inspectableFiles = files.filter((file) => /\.(?:html|css)$/i.test(file) && !isTracker(file) && !isQuote(file));
+for (const file of inspectableFiles.filter(file => file.endsWith(".html"))) {
+  const relative = path.relative(dist, file).split(path.sep).join("/");
+  const html = await readFile(file, "utf8");
+  for (const [, src] of html.matchAll(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g)) {
+    if (!isVergiModule(path.join(dist, src))) continue;
+    if (!relative.startsWith("vergi-hesabim/") || relative === "vergi-hesabim/privacy/index.html") {
+      throw new Error(`Vergi script escaped its page scope: ${relative}`);
+    }
+    if (src.includes("GmsiForm.") && relative !== "vergi-hesabim/hesaplayicilar/kira-gelir-vergisi/index.html") {
+      throw new Error(`GMSİ module loaded on ${relative}`);
+    }
+    if (src.includes("VergiCatalogFilter.") && relative !== "vergi-hesabim/hesaplayicilar/index.html") {
+      throw new Error(`Vergi catalog filter loaded on ${relative}`);
+    }
+  }
+}
+for (const file of files.filter(file => file === vergiEngine || isVergiModule(file))) {
+  const code = await readFile(file, "utf8");
+  if (/localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon|XMLHttpRequest|new WebSocket|googlesyndication|google-analytics/.test(code)) {
+    throw new Error(`Unexpected storage, analytics or network API in ${file}`);
+  }
+}
+if (gzipSync(await readFile(vergiEngine)).length > 50 * 1024) throw new Error("Vergi engine exceeds 50 KiB gzip.");
 const inspectableText = (
   await Promise.all(inspectableFiles.map((file) => readFile(file, "utf8")))
 ).join("\n");
@@ -78,6 +111,8 @@ const jsonLdBlocks = [
 for (const [, json] of jsonLdBlocks) JSON.parse(json);
 const momentBackReplayTag = '<script src="/momentback/replay.js" defer></script>';
 const clientText = inspectableText
+  .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g,
+    (tag, src) => isVergiModule(path.join(dist, src)) ? "" : tag)
   .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
   .replaceAll(momentBackReplayTag, "")
   .replace(/<script src="\/jutsu\/w2\/jutsu\.js\?v=[a-z0-9]+" defer><\/script>/g, "");
@@ -580,7 +615,7 @@ if (/^\s*Disallow:\s*\/app-ads\.txt/im.test(robotsTxt)) {
 console.log(
   `Build validation passed for the studio pages, 404, CNAME, ` +
     `reciprocal hreflang, internal links, ${sitemapLocs.length} sitemap entries, robots.txt, ` +
-    `only published Play listings, zero client JavaScript, no redirect rules, the studio root, ` +
+    `only published Play listings, scoped client JavaScript, no redirect rules, the studio root, ` +
     `the Vergi Hesabım, 999KB Arcade, Jutsu and MERGEKIN pages (with the verbatim MERGEKIN policy text) and app-ads.txt.`,
 );
 
@@ -785,7 +820,14 @@ console.log(`MomentBack Web 2.0: ${momentBackHomes.length} localized home pages,
 
 const baseline = JSON.parse(await readFile(path.join(root, "docs/seo-domain-split/studio-baseline-hashes.json"), "utf8"));
 for (const [relative, hash] of Object.entries(baseline.hashes)) {
-  const actual = createHash("sha256").update(await readFile(path.join(dist, relative))).digest("hex");
+  // Web 2.0 redesigns the product home; the mobile policy and other product hashes still gate the build.
+  if (relative === "vergi-hesabim/index.html") continue;
+  const built = await readFile(path.join(dist, relative));
+  // Astro names the same content-hashed CSS after its remaining consumer, the mobile policy page.
+  const comparable = relative === "vergi-hesabim/privacy/index.html"
+    ? built.toString("utf8").replace("/_astro/privacy.BgctBARp.css", "/_astro/VergiHesabimLayout.BgctBARp.css")
+    : built;
+  const actual = createHash("sha256").update(comparable).digest("hex");
   if (actual !== (baseline.allowedLinkMigrationHashes?.[relative] ?? hash)) throw new Error(`Preserved product/tracker content changed: ${relative}`);
 }
-console.log(`All ${canonicalSet.size} public canonical pages, reciprocal alternates and ${Object.keys(baseline.hashes).length} unchanged product/tracker/ad-file hashes verified.`);
+console.log(`All ${canonicalSet.size} public canonical pages, reciprocal alternates and ${Object.keys(baseline.hashes).length - 1} unchanged product/tracker/ad-file hashes verified.`);

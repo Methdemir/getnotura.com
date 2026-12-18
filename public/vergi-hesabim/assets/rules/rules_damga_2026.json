@@ -1,0 +1,92 @@
+{
+  "version": "rules_damga_2026",
+  "type": "damga",
+  "year": 2026,
+  "data": {
+    "kaynak": "488 sayılı Damga Vergisi Kanunu, (1) ve (2) sayılı tablolar (mevzuat.gov.tr 1.5.488); Damga Vergisi Kanunu Genel Tebliği Seri No 71 (RG 31.12.2025/33124 5. Mük.), yürürlük 01.01.2026",
+    "dogrulama_durumu": "Oran, bent, üst sınır, nüsha ve beyanname tutarları bağımsız denetimde doğrulandı (docs/v2/reviews/DAMGA_REVIEW_01.md); istisnalar bu denetime göre eklendi",
+    "ust_sinir": "29115961.10",
+    "ortak_istisnalar": {
+      "gercek_kisiler_ticari_olmayan": {
+        "soru": "Taraflar gerçek kişi ve sözleşme ticari, zirai veya mesleki bir işle ilgili değil; noter veya resmî daireye de verilmeyecek",
+        "dayanak": "(2) sayılı tablo IV — ticarî, ziraî veya meslekî faaliyetlere ilişkin olmayan gerçek kişiler arası akitler; resmî daireye ibrazda vergi doğar"
+      }
+    },
+    "nispi": [
+      {
+        "kod": "kira",
+        "ad": "Kira sözleşmesi",
+        "oran_binde": "1.89",
+        "matrah": "Sözleşme süresine göre kira bedeli",
+        "tablo": "(1) sayılı tablo I/A-2",
+        "istisnalar": [
+          {
+            "kod": "konut_gercek_kisi",
+            "soru": "Taşınmaz bir iktisadi işletmeye dahil değil ve gerçek kişi tarafından konut olarak kiralanıyor",
+            "dayanak": "(2) sayılı tablo IV-31 — iktisadi işletmeye dahil olmayan taşınmazın gerçek kişiye konut olarak kiralanması"
+          },
+          {
+            "kod": "basit_usul_isyeri",
+            "soru": "Taşınmaz bir iktisadi işletmeye dahil değil ve iş yeri kiracısı muaf esnaf, muaf serbest meslek erbabı veya basit usul mükellefi",
+            "dayanak": "(2) sayılı tablo IV-32"
+          },
+          { "kod": "gercek_kisiler_ticari_olmayan" }
+        ]
+      },
+      {
+        "kod": "mukavelename",
+        "ad": "Belli parayı içeren sözleşme",
+        "oran_binde": "9.48",
+        "matrah": "Sözleşmede yazılı bedel",
+        "tablo": "(1) sayılı tablo I/A-1",
+        "istisnalar": [{ "kod": "gercek_kisiler_ticari_olmayan" }]
+      },
+      {
+        "kod": "arac_satis",
+        "ad": "İkinci el araç satış sözleşmesi",
+        "oran_binde": "1.89",
+        "matrah": "Sözleşmede yazılı satış bedeli",
+        "tablo": "(1) sayılı tablo I/A-6"
+      },
+      {
+        "kod": "kefalet",
+        "ad": "Kefalet, teminat ve rehin senedi",
+        "oran_binde": "9.48",
+        "matrah": "Teminat altına alınan tutar",
+        "tablo": "(1) sayılı tablo I/A-3",
+        "istisnalar": [{ "kod": "gercek_kisiler_ticari_olmayan" }]
+      },
+      {
+        "kod": "fesihname",
+        "ad": "Fesihname (sözleşme feshi)",
+        "oran_binde": "1.89",
+        "matrah": "Fesihnamede yazılı tutar; yoksa feshedilen sözleşmedeki bedel (md. 4, 10)",
+        "tablo": "(1) sayılı tablo I/A-5",
+        "istisnalar": [{ "kod": "gercek_kisiler_ticari_olmayan" }]
+      },
+      {
+        "kod": "tuketici",
+        "ad": "Tüketici sözleşmesi (ön ödemeli konut satışı hariç)",
+        "oran_binde": "9.48",
+        "matrah": "Sözleşmede yazılı bedel",
+        "tablo": "(1) sayılı tablo I/A-10"
+      },
+      {
+        "kod": "on_odemeli_konut",
+        "ad": "6502 kapsamında ön ödemeli konut satış sözleşmesi",
+        "oran_binde": "0",
+        "matrah": "Sözleşmede yazılı bedel",
+        "tablo": "(1) sayılı tablo I/A-10-b ve 2017/9759 sayılı Karar"
+      }
+    ],
+    "maktu_beyanname": [
+      { "kod": "kdv", "ad": "KDV beyannamesi", "tutar": "791.00" },
+      { "kod": "muhtasar", "ad": "Muhtasar beyanname", "tutar": "791.00" },
+      { "kod": "muhtasar_prim", "ad": "Muhtasar ve prim hizmet beyannamesi", "tutar": "939.70" },
+      { "kod": "yillik_gelir", "ad": "Yıllık gelir vergisi beyannamesi", "tutar": "1189.50" },
+      { "kod": "kurumlar", "ad": "Kurumlar vergisi beyannamesi", "tutar": "1605.80" },
+      { "kod": "diger_beyanname", "ad": "Diğer vergi beyannameleri (damga vergisi beyannameleri hariç)", "tutar": "791.00" }
+    ],
+    "sure_ici_duzeltme_muaf": true
+  }
+}
