@@ -1,5 +1,7 @@
 # Vergi Hesabım Web 2.0 Faz 1 inceleme raporu
 
+> Bu kayıt 9 Aralık’taki çalışmayı anlatır. 13 araç, güncel testler, özgün GMSİ senaryoları ve önizleme paketi için [Faz 2 raporuna](./vergi-web-faz2.md) bakın.
+
 **9 Aralık 2026 · Yerel incelemeye hazır**
 
 [Yerel ana sayfa](http://127.0.0.1:4178/vergi-hesabim/) · [GMSİ hesaplayıcı](http://127.0.0.1:4178/vergi-hesabim/hesaplayicilar/kira-gelir-vergisi/) · [Araç kataloğu](http://127.0.0.1:4178/vergi-hesabim/hesaplayicilar/)

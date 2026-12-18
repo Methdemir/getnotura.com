@@ -55,4 +55,3 @@ with ZipFile(args.output,"x",compression=ZIP_DEFLATED) as archive:
     archive.writestr("_headers",headers)
     archive.writestr("robots.txt","User-agent: *\nDisallow: /\n")
 print(len(payload),"static files plus headers and robots. Restrict access at the host.")
-
