@@ -5,8 +5,8 @@
     "999kb/privacy/index.html": "7c75134381d6f42c05fb20aac10fa50d5c98fe7d119af086ec8e781af36bebe2",
     "999kb/tr/index.html": "f9ed952208932544bbda63b08d61c058ed18a52ac061b511d9c505920afba58a",
     "999kb/tr/privacy/index.html": "802576a0def5b971e6e8f29a188b3dfcec362353506299635c06899ce1db8ac0",
-    "jutsu/privacy/index.html": "a73d299df152241da2bd1df6eb644bb80f2963b9ee35ef785fe4db4dee8071a9",
-    "jutsu/tr/privacy/index.html": "7a848fbcdd8279b19e2ecde5526620a7d45630fe08e9a882c5099cb867c10f87",
+    "jutsu/privacy/index.html": "0abec7d4794b9f82fd041e2393ddf45038203a62e055f321f7931a96d2fdc262",
+    "jutsu/tr/privacy/index.html": "dd7004e1e9fd29cd6cab8204c474ad09a865540fd2965cce6ffae56117812970",
     "mergekin/gizlilik/index.html": "36c31e03bc7f2eb7ab373ee84d48df3fb26f5381a8a4bbadc994b60ef4ad3467",
     "mergekin/index.html": "22a1f367d4a3b7e7b81b68b4a5015dc153960ca138e0ba42acdd58f7ffa221b2",
     "mergekin/privacy/index.html": "026cf6560edb2108315a2bd6d4f20e2cbf275c970291e7997290e89213ba9a88",
@@ -70,6 +70,15 @@
     "files": [
       "vergi-hesabim/index.html",
       "vergi-hesabim/privacy/index.html"
+    ]
+  },
+  "jutsuPrivacyUpdate": {
+    "date": "2026-12-15",
+    "sourceBase": "studio-production@722a662",
+    "note": "Ninja Jutsu privacy policy (EN/TR) updated for analytics, ML Kit diagnostics, conditional ads, PRO purchase, in-app clip recording and the Play Data safety summary. Only these two hashes are refreshed; all other product hashes remain unchanged.",
+    "files": [
+      "jutsu/privacy/index.html",
+      "jutsu/tr/privacy/index.html"
     ]
   }
 }

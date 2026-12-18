@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ninja Jutsu: Anime Effects – Anime camera for Android",
-    "description": "Trigger 17 live anime camera effects with hand signs. Try Shadow Clones and Fireball, then record and share HD jutsu clips. For Android on Google Play.",
+    "description": "Trigger 20 live anime camera effects with hand signs. Try Shadow Clones and Fireball, then record and share HD jutsu clips. For Android on Google Play.",
     "ogAlt": "Ninja Jutsu: a person makes a cross hand sign while shadow clones appear behind him"
   },
   "skip": "Skip to content",
@@ -10,7 +10,7 @@
     "lab": "Jutsu Lab",
     "clip": "Clips",
     "access": "Free & PRO",
-    "miller": "The Miller Ninjas",
+    "signs": "Hand signs",
     "languageLabel": "Language",
     "playShort": "Google Play",
     "suggest": "Read this page in {language}?",
@@ -25,7 +25,7 @@
     "toLab": "Open the Jutsu Lab",
     "hudSign": "SIGN",
     "castLabel": "Kage Bunshin",
-    "castNote": "In the app, up to 15 shadow clones appear behind you.",
+    "castNote": "In the app, up to 16 shadow clones appear behind you.",
     "composition": "Web demo built from the app's images and effects. Your camera is not used here.",
     "beats": [
       {
@@ -50,7 +50,7 @@
   },
   "lab": {
     "kicker": "The Jutsu Lab",
-    "title": "17 techniques. Pick one.",
+    "title": "20 techniques. Pick one.",
     "intro": "Choose a technique to see its sign, its effect and how to cast it.",
     "listLabel": "Techniques",
     "prev": "Previous technique",
@@ -63,7 +63,6 @@
     "weeklyTag": "Free this week",
     "subtitles": {
       "katon_goukakyuu": "Fireball",
-      "fuuton_daitoppa": "Wind Blast",
       "doton_doryuheki": "Earth Wall",
       "kage_bunshin": "Shadow Clones",
       "rasengan": "Chakra Sphere",
@@ -78,15 +77,23 @@
       "amaterasu": "Black Flames",
       "shinra_tensei": "Gravity Push",
       "rasenshuriken": "Wind Shuriken",
-      "susanoo": "Chakra Guardian"
+      "susanoo": "Chakra Guardian",
+      "kawarimi": "Substitution",
+      "karasu_bunshin": "Crow Clone",
+      "kamui": "Eye Technique",
+      "kurama": "Chakra Mode"
     },
     "steps": [
       "Prepare",
       "Finish"
     ],
     "badge": "Sample scene",
-    "all": "All 17",
+    "all": "All 20",
     "allClose": "Close"
+  },
+  "signs": {
+    "title": "All 20 hand signs",
+    "intro": "Each card shows the sign the app looks for. Tap one to watch it in the Jutsu Lab."
   },
   "clip": {
     "kicker": "CLIP mode",
@@ -112,55 +119,22 @@
   },
   "access": {
     "kicker": "Free & PRO",
-    "title": "Start free. Unlock all 17 once.",
+    "title": "Start free. Unlock all 20 once.",
     "freeTitle": "Free",
     "freeItems": [
-      "5 techniques, free forever",
+      "6 techniques, free forever",
       "1 PRO technique free each week",
       "10 casts a day. Earn extra casts with a short ad when available."
     ],
     "proTitle": "Lifetime PRO",
     "proItems": [
-      "All 17 techniques",
+      "All 20 techniques",
       "Unlimited casts",
       "One-time purchase · no subscription"
     ],
     "thisWeek": "Free this week:",
     "weeklyFallback": "A different PRO technique every Monday.",
-    "legend": "5 free · 12 PRO"
-  },
-  "miller": {
-    "kicker": "Animated mini-series",
-    "title": "The Miller Ninjas",
-    "lead": "A family, one phone and far too many hand signs. A four-episode vertical comedy.",
-    "fiction": "An animated story. In the app, effects appear on your own camera.",
-    "screenLabel": "Episode 1 poster",
-    "soon": "Coming soon",
-    "statusSoon": "Coming soon",
-    "statusMaking": "In production",
-    "statusPlanned": "Planned",
-    "episodes": [
-      {
-        "n": "E01",
-        "title": "The Secret Ninja",
-        "line": "Noah practises in secret. Dad walks in at exactly the wrong moment."
-      },
-      {
-        "n": "E02",
-        "title": "Dad vs. Son",
-        "line": "A backyard duel with all five free techniques."
-      },
-      {
-        "n": "E03",
-        "title": "The Wrong Babysitter",
-        "line": "Three Daniels, one toddler, one very long morning."
-      },
-      {
-        "n": "E04",
-        "title": "The Last Ninja",
-        "line": "An epic night battle that happens entirely in Noah's room."
-      }
-    ]
+    "legend": "6 free · 14 PRO"
   },
   "privacy": {
     "title": "Your camera stays on your phone.",
@@ -176,7 +150,7 @@
       },
       {
         "q": "Is it free?",
-        "a": "Yes. Five techniques are free forever, one PRO technique is free each week and you get 10 casts a day. Earn extra casts with a short ad when available. Lifetime PRO is a one-time purchase that unlocks all 17 with unlimited casts."
+        "a": "Yes. Six techniques are free forever, one PRO technique is free each week and you get 10 casts a day. Earn extra casts with a short ad when available. Lifetime PRO is a one-time purchase that unlocks all 20 with unlimited casts."
       },
       {
         "q": "Is my camera footage uploaded?",

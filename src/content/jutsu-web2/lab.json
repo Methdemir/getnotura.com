@@ -21,121 +21,66 @@
    "howto": {
     "en": [
      "Form an OK ring with one hand in front of your mouth.",
-     "Touch your thumb and index fingertips while keeping the other fingers open, and hold still briefly."
+     "Touch your thumb and index fingertips while keeping the other fingers open, and hold still for about a second."
     ],
     "tr": [
      "Tek elinle ağzının önünde halka yap.",
-     "Başparmak ve işaret parmağının ucunu birleştir, diğer parmakların açık kalsın; kıpırdatmadan yarım saniye tut."
+     "Başparmak ve işaret parmağının ucunu birleştir, diğer parmakların açık kalsın; kıpırdatmadan yaklaşık bir saniye tut."
     ],
     "ja": [
      "片手で口の前にOKサインの輪を作る。",
-     "親指と人差し指の先を合わせ、他の指は開いたまま半秒キープ。"
+     "親指と人差し指の先を合わせ、他の指は開いたまま約1秒キープ。"
     ],
     "es": [
      "Forma un anillo (OK) con una mano frente a tu boca.",
-     "Une las puntas del pulgar y el índice dejando los demás dedos abiertos, y mantén firme medio segundo."
+     "Une las puntas del pulgar y el índice dejando los demás dedos abiertos, y mantén firme cerca de un segundo."
     ],
     "pt": [
      "Faça um anel (OK) com uma mão diante da boca.",
-     "Encoste a ponta do polegar e do indicador mantendo os outros dedos abertos e segure firme."
+     "Encoste a ponta do polegar e do indicador mantendo os outros dedos abertos e segure firme por cerca de um segundo."
     ],
     "fr": [
      "Forme un anneau (OK) d'une main devant ta bouche.",
-     "Touche le bout du pouce et de l'index en gardant les autres doigts ouverts, puis tiens immobile."
+     "Touche le bout du pouce et de l'index en gardant les autres doigts ouverts, puis reste immobile environ une seconde."
     ],
     "de": [
      "Forme mit einer Hand einen OK-Ring vor deinem Mund.",
-     "Daumen- und Zeigefingerspitze berühren sich, die anderen Finger bleiben offen; kurz stillhalten."
+     "Daumen- und Zeigefingerspitze berühren sich, die anderen Finger bleiben offen; etwa eine Sekunde stillhalten."
     ],
     "id": [
      "Buat lingkaran OK dengan satu tangan di depan mulut.",
-     "Tempelkan ujung ibu jari dan telunjuk, biarkan jari lain terbuka, lalu tahan diam setengah detik."
+     "Tempelkan ujung ibu jari dan telunjuk, biarkan jari lain terbuka, lalu tahan diam sekitar satu detik."
     ],
     "ko": [
      "한 손으로 입 앞에 OK 고리를 만드세요.",
-     "엄지와 검지 끝을 맞대고 나머지 손가락은 편 채 반초간 가만히 유지하세요."
+     "엄지와 검지 끝을 맞대고 나머지 손가락은 편 채 약 1초간 가만히 유지하세요."
     ],
     "ar": [
      "اصنع حلقة (OK) بيد واحدة أمام فمك.",
-     "المس طرف الإبهام والسبابة مع إبقاء الأصابع الأخرى مفتوحة وثبّت لنصف ثانية."
+     "المس طرف الإبهام والسبابة مع إبقاء الأصابع الأخرى مفتوحة وثبّت نحو ثانية."
     ],
     "it": [
      "Forma un anello (OK) con una mano davanti alla bocca.",
-     "Unisci punta di pollice e indice lasciando aperte le altre dita e tieni fermo mezzo secondo."
+     "Unisci punta di pollice e indice lasciando aperte le altre dita e tieni fermo circa un secondo."
     ],
     "ru": [
      "Сложите кольцо (ОК) одной рукой перед ртом.",
-     "Соедините кончики большого и указательного пальцев, остальные оставьте открытыми и держите полсекунды."
+     "Соедините кончики большого и указательного пальцев, остальные оставьте открытыми и держите около секунды."
     ]
-   }
-  },
-  {
-   "id": "fuuton_daitoppa",
-   "name": "Fūton: Daitoppa",
-   "kanji": "風",
-   "premium": false,
-   "element": "Fūton",
-   "group": "filterWind",
-   "color": "#45D6A8",
-   "chips": [
-    "chipOneHand",
-    "chipHoldShort"
-   ],
-   "texture": "fx/daitoppa_cone.webp",
-   "blend": "screen",
-   "anchor": [
-    50,
-    70
-   ],
-   "howto": {
-    "en": [
-     "Hold one open hand horizontally under your chin.",
-     "Keep all fingers fully extended sideways with your palm facing the camera, and hold still briefly."
-    ],
-    "tr": [
-     "Tek elini açık ve yatay şekilde çenenin altında tut.",
-     "Tüm parmakların yana uzansın, avucun kameraya dönük olsun; yarım saniye sabit tut."
-    ],
-    "ja": [
-     "片手のひらをカメラに向けてアゴの下で横にする。",
-     "指をすべて横へまっすぐ伸ばし、半秒キープ。"
-    ],
-    "es": [
-     "Mantén una mano abierta en horizontal bajo tu barbilla.",
-     "Todos los dedos estirados hacia un lado y la palma mirando a la cámara; mantén medio segundo."
-    ],
-    "pt": [
-     "Segure uma mão aberta na horizontal sob o queixo.",
-     "Deixe todos os dedos esticados para o lado e a palma para a câmera; segure meio segundo."
-    ],
-    "fr": [
-     "Tiens une main ouverte à l'horizontale sous ton menton.",
-     "Doigts tendus sur le côté et paume vers la caméra ; reste immobile une demi-seconde."
-    ],
-    "de": [
-     "Halte eine offene Hand waagerecht unter dein Kinn.",
-     "Alle Finger gestreckt zur Seite, Handfläche zur Kamera; eine halbe Sekunde stillhalten."
-    ],
-    "id": [
-     "Tahan satu telapak tangan terbuka mendatar di bawah dagu.",
-     "Luruskan semua jari ke samping dengan telapak menghadap kamera, tahan setengah detik."
-    ],
-    "ko": [
-     "편 손바닥을 턱 아래에 가로로 대세요.",
-     "손가락을 옆으로 모두 펴고 손바닥이 카메라를 향하게 반초간 유지하세요."
-    ],
-    "ar": [
-     "ضع كفاً مفتوحاً بشكل أفقي تحت ذقنك.",
-     "اجعل كل الأصابع ممدودة جانبياً والكف موجّهاً للكاميرا وثبّت لنصف ثانية."
-    ],
-    "it": [
-     "Tieni una mano aperta in orizzontale sotto il mento.",
-     "Tutte le dita tese di lato e palmo verso la fotocamera; tieni fermo mezzo secondo."
-    ],
-    "ru": [
-     "Держите раскрытую ладонь горизонтально под подбородком.",
-     "Все пальцы вытянуты в сторону, ладонь к камере; удерживайте полсекунды."
-    ]
+   },
+   "coach": {
+    "en": "With one hand, make an OK ring at your mouth",
+    "tr": "Tek elinle ağzının önünde halka yap",
+    "ja": "片手で口の前にOKの輪を作る",
+    "es": "Con una mano, haz un anillo (OK) ante la boca",
+    "pt": "Com uma mão, faça um anel (OK) diante da boca",
+    "fr": "D'une main, fais un anneau (OK) devant ta bouche",
+    "de": "Forme mit einer Hand ein OK vor dem Mund",
+    "id": "Buat lingkaran OK satu tangan di depan mulut",
+    "ko": "한 손으로 입 앞에 OK 고리를 만드세요",
+    "ar": "اصنع حلقة OK بيد واحدة أمام فمك",
+    "it": "Con una mano, fai un anello davanti alla bocca",
+    "ru": "Одной рукой сложите кольцо ОК у рта"
    }
   },
   {
@@ -159,52 +104,66 @@
    "howto": {
     "en": [
      "Make two tight fists and pause at mid-chest.",
-     "Without opening your fists, lift both straight up together — the earth wall rises."
+     "Immediately lift both fists straight up together without opening them."
     ],
     "tr": [
      "İki elini sıkı yumruk yapıp göğsünün önünde kısa bir an durdur.",
-     "Yumruklarını açmadan ikisini birlikte yukarı kaldır; toprak duvar yükselir."
+     "İki yumruğunu açmadan hemen birlikte yukarı kaldır."
     ],
     "ja": [
      "両手をしっかり握り、胸の前で一瞬止める。",
-     "グーのまま両手をまっすぐ上へ持ち上げると土流壁が隆起する。"
+     "すぐに両こぶしを握ったまま一緒に真上へ上げる。"
     ],
     "es": [
      "Cierra ambos puños firmemente y haz una breve pausa frente al pecho.",
-     "Sin abrir los puños, súbelos juntos hacia arriba y el muro se elevará."
+     "Levanta enseguida ambos puños a la vez sin abrirlos."
     ],
     "pt": [
      "Feche bem os dois punhos e faça uma pausa na frente do peito.",
-     "Sem abrir os punhos, erga ambos juntos para cima — a parede de terra sobe."
+     "Levante logo os dois punhos juntos sem abri-los."
     ],
     "fr": [
      "Serre les deux poings et marque une pause devant ta poitrine.",
-     "Sans ouvrir les poings, lève-les ensemble vers le haut — le mur de terre surgit."
+     "Lève aussitôt les deux poings ensemble sans les ouvrir."
     ],
     "de": [
      "Balle beide Fäuste fest und halte kurz vor der Brust inne.",
-     "Ohne die Fäuste zu öffnen, hebe beide zusammen nach oben — die Erdwand steigt auf."
+     "Hebe beide Fäuste sofort zusammen nach oben, ohne sie zu öffnen."
     ],
     "id": [
      "Kepalkan kedua tangan erat dan tahan sejenak di depan dada.",
-     "Tanpa membuka kepalan, angkat keduanya lurus ke atas bersamaan — dinding tanah akan naik."
+     "Segera angkat kedua kepalan bersamaan tanpa membukanya."
     ],
     "ko": [
      "양손을 꽉 주먹 쥐고 가슴 앞에서 잠깐 멈추세요.",
-     "주먹을 펴지 말고 두 손을 함께 위로 들어 올리면 토류벽이 솟아오릅니다."
+     "양 주먹을 펴지 말고 곧바로 함께 위로 올리세요."
     ],
     "ar": [
      "أغلق قبضتيك بإحكام وتوقف لحظة أمام صدرك.",
-     "دون فتح القبضتين، ارفعهما معاً للأعلى — سيرتفع الجدار الترابي."
+     "ارفع القبضتين معًا فورًا من دون فتحهما."
     ],
     "it": [
      "Stringi entrambi i pugni e fai una breve pausa davanti al petto.",
-     "Senza aprire i pugni, sollevali insieme verso l'alto — il muro di terra si alza."
+     "Alza subito entrambi i pugni insieme senza aprirli."
     ],
     "ru": [
      "Сожмите оба кулака и сделайте короткую паузу перед грудью.",
-     "Не разжимая кулаков, поднимите их вместе вверх — вырастет земляная стена."
+     "Сразу поднимите оба кулака вместе, не разжимая их."
     ]
+   },
+   "coach": {
+    "en": "Hold both fists at your chest, then raise them",
+    "tr": "İki yumruğunu göğsünde tut, sonra kaldır",
+    "ja": "両こぶしを胸の前で構え、上へ上げる",
+    "es": "Pon ambos puños ante el pecho y luego súbelos",
+    "pt": "Segure os dois punhos no peito e depois erga-os",
+    "fr": "Mets tes deux poings à la poitrine, puis lève-les",
+    "de": "Halte beide Fäuste vor die Brust, dann heb sie hoch",
+    "id": "Tahan kedua kepalan di dada, lalu angkat",
+    "ko": "두 주먹을 가슴 앞에 두었다가 올리세요",
+    "ar": "ضع قبضتيك أمام صدرك ثم ارفعهما",
+    "it": "Tieni entrambi i pugni al petto, poi alzali",
+    "ru": "Держите оба кулака у груди, затем поднимите"
    }
   },
   {
@@ -216,7 +175,7 @@
    "group": "filterSpecial",
    "color": "#B57BFF",
    "chips": [
-    "chipTwoOrOneHand",
+    "chipTwoHands",
     "chipHoldShort"
    ],
    "texture": "fx/clone_smoke.webp",
@@ -227,53 +186,150 @@
    ],
    "howto": {
     "en": [
-     "Cross two V signs in front of your chest (one vertical, one horizontal).",
-     "Using one hand: hold a horizontal V sign at chest height."
+     "Cross two joined fingers of each hand at your chest",
+     "On both hands, extend your index and middle fingers pressed together and fold the rest. Keep one hand vertical and the other horizontal. Hold still for about half a second."
     ],
     "tr": [
-     "İki elinde V yapıp göğsünün önünde çaprazla (biri dik, biri yatay).",
-     "Tek elle: göğsünün önünde yatay V tut."
+     "İki elinin bitişik iki parmağını göğsünde çaprazla",
+     "İki elinde de işaret ve orta parmağını yan yana bitişik uzat, diğerlerini kapat. Biri dik, diğeri yatay olsun. Yaklaşık yarım saniye sabit tut."
     ],
     "ja": [
-     "胸の前で両手の2本指を十字に交差させる（縦と横）。",
-     "片手の場合：胸の前でピースを横にキープ。"
+     "胸の前で、そろえた2本の指を両手で交差",
+     "両手とも人差し指と中指をぴったりそろえて伸ばし、ほかの指は曲げる。片手は縦、もう片手は横にして、約0.5秒キープ。"
     ],
     "es": [
-     "Cruza dos signos V frente al pecho (uno vertical y otro horizontal).",
-     "Con una mano: mantén una V horizontal frente al pecho."
+     "Cruza frente al pecho dos dedos juntos de cada mano",
+     "En ambas manos, estira el índice y el corazón pegados y dobla los demás. Una mano en vertical y la otra en horizontal. Mantén medio segundo."
     ],
     "pt": [
-     "Cruze dois sinais em V diante do peito (um na vertical, outro na horizontal).",
-     "Com uma mão: segure um V horizontal na frente do peito."
+     "Cruze diante do peito dois dedos unidos de cada mão",
+     "Nas duas mãos, estique o indicador e o médio colados e dobre os outros. Uma mão na vertical e a outra na horizontal. Segure meio segundo."
     ],
     "fr": [
-     "Croise deux signes V devant ta poitrine (un vertical, un horizontal).",
-     "À une main : tiens un V horizontal devant ta poitrine."
+     "Croise devant ta poitrine deux doigts joints de chaque main",
+     "Des deux mains, tends l’index et le majeur collés et replie les autres. Une main à la verticale, l’autre à l’horizontale. Tiens une demi-seconde."
     ],
     "de": [
-     "Kreuze zwei V-Zeichen vor der Brust (eins senkrecht, eins waagerecht).",
-     "Einhändig: ein waagerechtes V vor der Brust halten."
+     "Kreuze vor der Brust je zwei aneinanderliegende Finger",
+     "Strecke an beiden Händen Zeige- und Mittelfinger eng zusammen, die anderen einklappen. Eine Hand senkrecht, die andere waagerecht. Eine halbe Sekunde halten."
     ],
     "id": [
-     "Silangkan dua tanda V di depan dada (satu tegak, satu mendatar).",
-     "Satu tangan: tahan tanda V mendatar di depan dada."
+     "Silangkan dua jari rapat dari tiap tangan di depan dada",
+     "Pada kedua tangan, luruskan telunjuk dan jari tengah dengan rapat, lipat jari lainnya. Satu tangan tegak, satu mendatar. Tahan setengah detik."
     ],
     "ko": [
-     "가슴 앞에서 두 손의 V자를 십자로 교차하세요(하나 세로, 하나 가로).",
-     "한 손: 가슴 앞에서 V자를 가로로 유지하세요."
+     "가슴 앞에서 양손의 붙인 두 손가락을 교차하세요",
+     "양손 모두 검지와 중지를 붙여 펴고 나머지는 접으세요. 한 손은 세로로, 다른 손은 가로로 두고 약 0.5초간 유지하세요."
     ],
     "ar": [
-     "قاطع علامتي V أمام صدرك (واحدة عمودية والأخرى أفقية).",
-     "بيد واحدة: ثبّت علامة V أفقياً أمام صدرك."
+     "قاطع أمام صدرك إصبعين ملتصقين من كل يد",
+     "في كلتا اليدين، مدّ السبابة والوسطى ملتصقتين واثنِ بقية الأصابع. اجعل يدًا عمودية والأخرى أفقية، واثبت نحو نصف ثانية."
     ],
     "it": [
-     "Incrocia due segni V davanti al petto (uno verticale, uno orizzontale).",
-     "Con una mano: tieni una V orizzontale davanti al petto."
+     "Incrocia davanti al petto due dita unite di ogni mano",
+     "Con entrambe le mani, stendi indice e medio uniti e piega le altre dita. Una mano in verticale, l’altra in orizzontale. Tieni fermo mezzo secondo."
     ],
     "ru": [
-     "Скрестите два знака V перед грудью (один вертикально, другой горизонтально).",
-     "Одной рукой: держите горизонтальный V перед грудью."
+     "Скрестите перед грудью по два сомкнутых пальца рук",
+     "На обеих руках вытяните указательный и средний пальцы, плотно прижав их друг к другу, остальные согните. Одну руку держите вертикально, другую горизонтально. Замрите на полсекунды."
     ]
+   },
+   "coach": {
+    "en": "Cross two joined fingers of each hand at your chest",
+    "tr": "Göğsünde her elinin bitişik iki parmağını çaprazla",
+    "ja": "胸の前で両手のそろえた2本指を交差する",
+    "es": "Cruza ante el pecho dos dedos juntos de cada mano",
+    "pt": "Cruze no peito dois dedos unidos de cada mão",
+    "fr": "Croise à la poitrine deux doigts joints par main",
+    "de": "Kreuze vor der Brust zwei Finger jeder Hand",
+    "id": "Silangkan dua jari rapat tiap tangan di dada",
+    "ko": "가슴 앞에서 양손의 붙인 두 손가락을 교차하세요",
+    "ar": "قاطع أمام صدرك إصبعين ملتصقين من كل يد",
+    "it": "Incrocia al petto due dita unite di ogni mano",
+    "ru": "Скрестите у груди два пальца каждой руки"
+   }
+  },
+  {
+   "id": "kawarimi",
+   "name": "Kawarimi no Jutsu",
+   "kanji": "変",
+   "premium": false,
+   "element": "Ninjutsu",
+   "group": "filterSpecial",
+   "color": "#C08A57",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldShort"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    50,
+    60
+   ],
+   "howto": {
+    "en": [
+     "On both hands, point only your index and middle fingers straight up.",
+     "Hold your hands side by side in front of your chest, below your chin. Poof!"
+    ],
+    "tr": [
+     "İki elinde de yalnız işaret ve orta parmağını dik yukarı uzat.",
+     "Ellerini göğsünün önünde, çenenin altında yan yana tut; puf!"
+    ],
+    "ja": [
+     "両手とも、人差し指と中指だけをまっすぐ上に立てる。",
+     "あごより下、胸の前で両手を横に並べてキープ。ドロン！"
+    ],
+    "es": [
+     "Con ambas manos, apunta hacia arriba solo los dedos índice y medio.",
+     "Mantén las manos una al lado de la otra frente al pecho, por debajo del mentón. ¡Puf!"
+    ],
+    "pt": [
+     "Com as duas mãos, aponte só os dedos indicador e médio para cima.",
+     "Mantenha as mãos lado a lado diante do peito, abaixo do queixo. Puf!"
+    ],
+    "fr": [
+     "Des deux mains, pointe seulement l'index et le majeur vers le haut.",
+     "Tiens tes mains côte à côte devant ta poitrine, sous le menton. Pouf !"
+    ],
+    "de": [
+     "Strecke an beiden Händen nur Zeige- und Mittelfinger gerade nach oben.",
+     "Halte die Hände nebeneinander vor der Brust, unter dem Kinn. Puff!"
+    ],
+    "id": [
+     "Pada kedua tangan, acungkan hanya jari telunjuk dan jari tengah lurus ke atas.",
+     "Tahan kedua tangan berdampingan di depan dada, di bawah dagu. Puf!"
+    ],
+    "ko": [
+     "양손 모두 검지와 중지만 위로 곧게 세우세요.",
+     "턱 아래, 가슴 앞에서 두 손을 나란히 유지하세요. 펑!"
+    ],
+    "ar": [
+     "بكلتا يديك، ارفع السبابة والوسطى فقط إلى الأعلى مباشرة.",
+     "ثبّت يديك جنبًا إلى جنب أمام صدرك، تحت الذقن. بوف!"
+    ],
+    "it": [
+     "Con entrambe le mani, punta solo indice e medio dritti verso l'alto.",
+     "Tieni le mani affiancate davanti al petto, sotto il mento. Puf!"
+    ],
+    "ru": [
+     "На обеих руках поднимите указательный и средний пальцы.",
+     "Остальные пальцы согните. Держите руки рядом перед грудью, ниже подбородка. Пуф!"
+    ]
+   },
+   "coach": {
+    "en": "At your chest, point both hands' index and middle up",
+    "tr": "Göğsünde iki elinin işaret ve orta parmağını dik tut",
+    "ja": "胸の前で両手の人差し指と中指を立てる",
+    "es": "Levanta el índice y el medio de ambas manos",
+    "pt": "No peito, erga indicador e médio das duas mãos",
+    "fr": "À la poitrine, lève index et majeur des deux mains",
+    "de": "Beide Hände: Zeige- und Mittelfinger nach oben",
+    "id": "Di dada, acungkan telunjuk dan jari tengah dua tangan",
+    "ko": "가슴 앞에서 양손의 검지와 중지를 세우세요",
+    "ar": "ارفع أمام صدرك السبابة والوسطى في كلتا اليدين",
+    "it": "Al petto, alza indice e medio di entrambe le mani",
+    "ru": "Обе руки: указательный и средний вверх"
    }
   },
   {
@@ -286,7 +342,7 @@
    "color": "#3AA0FF",
    "chips": [
     "chipOneHand",
-    "chipHoldLong",
+    "chipHoldMed",
     "chipPushFx"
    ],
    "texture": "fx/rasengan_orb.webp",
@@ -298,52 +354,244 @@
    "howto": {
     "en": [
      "Hold an open or cupped palm at chest height or beside your chin.",
-     "Keep it still for about a second. When the chakra sphere charges, push toward the camera."
+     "Face your palm toward the camera. Keep it still for about a second, until the ring fills. The sphere forms in your palm.",
+     "When the sphere has grown, after about 3 seconds, push your palm quickly toward the camera."
     ],
     "tr": [
      "Açık ya da kavisli avucunu göğüs hizanda veya çenenin yanında tut.",
-     "Yaklaşık bir saniye sabit kal. Küre şarj olunca elini kameraya doğru it."
+     "Avucun kameraya dönük olsun. Halka dolana kadar, yaklaşık bir saniye sabit kal. Küre avucunda doğar.",
+     "Küre büyüyünce, yaklaşık 3 saniye sonra, avucunu hızla kameraya doğru it."
     ],
     "ja": [
      "手のひらを開くか軽く丸めて、胸の前かあごの横に構えよう。",
-     "約1秒動かさずにキープ。チャクラ球に力がたまったらカメラへ突き出そう。"
+     "手のひらはカメラに向ける。リングがたまるまで、約1秒動かさずにキープ。手のひらに球が生まれる。",
+     "約3秒後、球が大きくなったら、手のひらを素早くカメラへ突き出そう。"
     ],
     "es": [
      "Coloca la palma abierta o curvada a la altura del pecho o junto a la barbilla.",
-     "Mantén la mano quieta un segundo. Cuando la esfera se cargue, empújala hacia la cámara."
+     "Orienta la palma hacia la cámara. Mantén la mano quieta cerca de un segundo, hasta que se llene el anillo. La esfera nace en tu palma.",
+     "Cuando la esfera crezca, tras unos 3 segundos, empuja la palma rápido hacia la cámara."
     ],
     "pt": [
      "Mantenha a palma aberta ou curvada na altura do peito ou ao lado do queixo.",
-     "Segure por cerca de um segundo. Quando a esfera carregar, empurre a mão para a câmera."
+     "Vire a palma para a câmera. Segure por cerca de um segundo, até o anel se completar. A esfera surge na sua palma.",
+     "Quando a esfera crescer, após uns 3 segundos, empurre a palma rápido para a câmera."
     ],
     "fr": [
-     "Place ta paume ouverte ou légèrement courbée devant la poitrine ou près du menton.",
-     "Reste immobile une seconde. Quand la sphère est chargée, pousse la main vers la caméra."
+     "Place ta paume ouverte ou courbée devant la poitrine ou près du menton.",
+     "Tourne la paume vers la caméra. Reste immobile environ une seconde, jusqu’à ce que l’anneau soit plein. La sphère naît dans ta paume.",
+     "Quand la sphère a grandi, après environ 3 secondes, pousse vite la paume vers la caméra."
     ],
     "de": [
-     "Halte die offene oder gewölbte Handfläche vor die Brust oder neben das Kinn.",
-     "Halte etwa eine Sekunde still. Schiebe die Hand zur Kamera, sobald die Kugel aufgeladen ist."
+     "Halte die offene oder gewölbte Hand vor die Brust oder neben das Kinn.",
+     "Die Handfläche zeigt zur Kamera. Halte etwa eine Sekunde still, bis der Ring voll ist. Die Kugel entsteht in deiner Hand.",
+     "Wenn die Kugel gewachsen ist, nach etwa 3 Sekunden, stoße die Handfläche schnell zur Kamera."
     ],
     "id": [
-     "Hadapkan telapak terbuka atau agak melengkung di depan dada atau di samping dagu.",
-     "Tahan sekitar satu detik. Saat bola chakra terisi, dorong tangan ke arah kamera."
+     "Angkat telapak terbuka di depan dada atau di samping dagu.",
+     "Telapak boleh agak melengkung. Hadapkan ke kamera. Tahan sekitar satu detik sampai lingkarannya penuh. Bola muncul di telapakmu.",
+     "Setelah bola membesar, sekitar 3 detik, dorong telapak dengan cepat ke arah kamera."
     ],
     "ko": [
      "손바닥을 펴거나 살짝 오므린 채 가슴 앞이나 턱 옆에 두세요.",
-     "약 1초간 유지하세요. 차크라 구체가 충전되면 카메라 쪽으로 손을 밀어 보세요."
+     "손바닥을 카메라 쪽으로 향하세요. 고리가 다 찰 때까지 약 1초간 유지하세요. 손바닥에 구체가 생깁니다.",
+     "약 3초 뒤 구체가 커지면 손바닥을 카메라 쪽으로 빠르게 미세요."
     ],
     "ar": [
      "ضع كفك المفتوحة أو المقوّسة أمام صدرك أو بجانب ذقنك.",
-     "ثبّت يدك نحو ثانية. عندما تشحن كرة التشاكرا، ادفعها نحو الكاميرا."
+     "وجّه راحة يدك نحو الكاميرا. ثبّت يدك نحو ثانية حتى تمتلئ الحلقة. تتكوّن الكرة في راحة يدك.",
+     "عندما تكبر الكرة، بعد نحو 3 ثوانٍ، ادفع كفك بسرعة نحو الكاميرا."
     ],
     "it": [
      "Tieni il palmo aperto o leggermente curvo davanti al petto o accanto al mento.",
-     "Tienilo fermo per circa un secondo. Quando la sfera è carica, spingi la mano verso la fotocamera."
+     "Rivolgi il palmo verso la fotocamera. Tienilo fermo per circa un secondo, finché l’anello si riempie. La sfera nasce nel palmo.",
+     "Quando la sfera è cresciuta, dopo circa 3 secondi, spingi veloce il palmo verso la fotocamera."
     ],
     "ru": [
-     "Держите открытую или слегка согнутую ладонь перед грудью или рядом с подбородком.",
-     "Замрите примерно на секунду. Когда сфера зарядится, толкните руку к камере."
+     "Держите раскрытую ладонь перед грудью или рядом с подбородком.",
+     "Ладонь может быть слегка согнута. Поверните её к камере. Замрите примерно на секунду, пока кольцо не заполнится. Сфера появится в ладони.",
+     "Когда сфера вырастет, примерно через 3 секунды, быстро толкните ладонь к камере."
     ]
+   },
+   "coach": {
+    "en": "Hold your open palm to the camera at chest height",
+    "tr": "Avucunu göğüs hizanda kameraya tut",
+    "ja": "胸の前で手のひらを見せる",
+    "es": "Muestra la palma abierta a la altura del pecho",
+    "pt": "Mostre a palma aberta na altura do peito",
+    "fr": "Montre ta paume ouverte à hauteur de poitrine",
+    "de": "Zeig die offene Hand auf Brusthöhe, halte still",
+    "id": "Tahan telapak terbuka ke kamera setinggi dada",
+    "ko": "가슴 앞에서 손바닥을 보이세요",
+    "ar": "وجّه كفك المفتوحة نحو الكاميرا أمام صدرك",
+    "it": "Mostra il palmo aperto all'altezza del petto",
+    "ru": "Покажите камере ладонь на уровне груди"
+   }
+  },
+  {
+   "id": "kamui",
+   "name": "Kamui",
+   "kanji": "威",
+   "premium": false,
+   "element": "Dōjutsu",
+   "group": "filterEye",
+   "color": "#D8362B",
+   "chips": [
+    "chipOneHand",
+    "chipHoldShort"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    60,
+    34
+   ],
+   "howto": {
+    "en": [
+     "Make a ring with your thumb and index finger and bring it in front of one eye.",
+     "Keep the other fingers up, look through the ring and hold for about half a second."
+    ],
+    "tr": [
+     "Baş ve işaret parmağınla halka yapıp bir gözünün önüne getir.",
+     "Diğer parmakların açık kalsın, halkanın içinden bakıp yaklaşık yarım saniye tut."
+    ],
+    "ja": [
+     "親指と人差し指で輪を作り、片目の前に当てる。",
+     "ほかの指は立てたまま、輪をのぞき込んで約0.5秒キープ。"
+    ],
+    "es": [
+     "Forma un anillo con el pulgar y el índice y ponlo delante de un ojo.",
+     "Deja los demás dedos estirados, mira por el anillo y mantén medio segundo."
+    ],
+    "pt": [
+     "Forme um anel com o polegar e o indicador e leve-o à frente de um olho.",
+     "Deixe os outros dedos erguidos, olhe pelo anel e segure meio segundo."
+    ],
+    "fr": [
+     "Forme un anneau avec le pouce et l’index et place-le devant un œil.",
+     "Garde les autres doigts levés, regarde à travers et tiens une demi-seconde."
+    ],
+    "de": [
+     "Forme mit Daumen und Zeigefinger einen Ring und halte ihn vor ein Auge.",
+     "Die anderen Finger bleiben oben. Schau hindurch und halte eine halbe Sekunde."
+    ],
+    "id": [
+     "Bentuk cincin dengan ibu jari dan telunjuk, lalu letakkan di depan satu mata.",
+     "Jari lain tetap tegak, lihat melalui cincin dan tahan setengah detik."
+    ],
+    "ko": [
+     "엄지와 검지로 고리를 만들어 한쪽 눈앞에 대세요.",
+     "나머지 손가락은 편 채로 고리를 들여다보며 약 0.5초간 유지하세요."
+    ],
+    "ar": [
+     "اصنع حلقة بالإبهام والسبابة وضعها أمام إحدى عينيك.",
+     "أبقِ بقية الأصابع مرفوعة وانظر من خلال الحلقة لنحو نصف ثانية."
+    ],
+    "it": [
+     "Forma un anello con pollice e indice e portalo davanti a un occhio.",
+     "Tieni alzate le altre dita, guarda attraverso l’anello per mezzo secondo."
+    ],
+    "ru": [
+     "Сложите пальцы кольцом и поднесите к одному глазу.",
+     "Кольцо складывают большой и указательный пальцы, остальные подняты. Смотрите сквозь кольцо полсекунды."
+    ]
+   },
+   "coach": {
+    "en": "Make a thumb and index ring in front of one eye",
+    "tr": "Baş ve işaret parmağınla gözünün önünde halka yap",
+    "ja": "親指と人差し指の輪を片目の前に当てる",
+    "es": "Haz un anillo con pulgar e índice ante un ojo",
+    "pt": "Faça um anel com polegar e indicador diante do olho",
+    "fr": "Forme un anneau pouce et index devant un œil",
+    "de": "Daumen und Zeigefinger als Ring vor ein Auge",
+    "id": "Lingkarkan jempol dan telunjuk di satu mata",
+    "ko": "엄지와 검지 고리를 한쪽 눈앞에 대세요",
+    "ar": "اصنع حلقة بالإبهام والسبابة أمام إحدى عينيك",
+    "it": "Fai un anello con pollice e indice davanti a un occhio",
+    "ru": "Кольцо из большого и указательного — к глазу"
+   }
+  },
+  {
+   "id": "karasu_bunshin",
+   "name": "Karasu Bunshin no Jutsu",
+   "kanji": "烏",
+   "premium": true,
+   "element": "Bunshin",
+   "group": "filterSpecial",
+   "color": "#D8362B",
+   "chips": [
+    "chipOneHand",
+    "chipHoldShort"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    50,
+    40
+   ],
+   "howto": {
+    "en": [
+     "Press your index and middle fingers together and point them straight up.",
+     "Fold your other fingers. Hold still in front of your chest for about half a second, fingertips below your chin."
+    ],
+    "tr": [
+     "Tek elinde işaret ve orta parmağını birbirine yapıştırıp dik yukarı uzat.",
+     "Diğer parmaklarını kapat. Parmak uçların çenenin altında kalacak şekilde göğsünün önünde yaklaşık yarım saniye sabit tut."
+    ],
+    "ja": [
+     "片手の人差し指と中指をぴったり揃えて、まっすぐ上に立てる。",
+     "指先があごより下になるように、胸の前で0.5秒キープ。"
+    ],
+    "es": [
+     "Con una mano, junta los dedos índice y medio y apúntalos hacia arriba.",
+     "Mantenlos frente al pecho, con las puntas por debajo del mentón, durante medio segundo."
+    ],
+    "pt": [
+     "Com uma mão, junte os dedos indicador e médio e aponte-os para cima.",
+     "Segure diante do peito, com as pontas abaixo do queixo, por meio segundo."
+    ],
+    "fr": [
+     "D'une main, colle l'index et le majeur et pointe-les vers le haut.",
+     "Tiens-les devant ta poitrine, le bout des doigts sous le menton, une demi-seconde."
+    ],
+    "de": [
+     "Lege Zeige- und Mittelfinger einer Hand aneinander, gerade nach oben.",
+     "Halte sie eine halbe Sekunde vor der Brust, Fingerspitzen unter dem Kinn."
+    ],
+    "id": [
+     "Rapatkan telunjuk dan jari tengah satu tangan, lurus ke atas.",
+     "Tahan di depan dada, ujung jari di bawah dagu, selama setengah detik."
+    ],
+    "ko": [
+     "한 손의 검지와 중지를 붙여 위로 곧게 세우세요.",
+     "손끝이 턱 아래에 오도록 가슴 앞에서 0.5초간 유지하세요."
+    ],
+    "ar": [
+     "بيد واحدة، ألصق السبابة والوسطى ووجّههما إلى الأعلى مباشرة.",
+     "ثبّتهما أمام صدرك، وأطراف الأصابع تحت ذقنك، لنصف ثانية."
+    ],
+    "it": [
+     "Con una mano, unisci indice e medio e puntali dritti verso l'alto.",
+     "Tienili davanti al petto, con le punte sotto il mento, per mezzo secondo."
+    ],
+    "ru": [
+     "Сомкните указательный и средний пальцы, направьте вверх.",
+     "Только одна рука. Держите перед грудью, кончики пальцев ниже подбородка, полсекунды."
+    ]
+   },
+   "coach": {
+    "en": "With one hand, point joined index and middle up",
+    "tr": "Tek elinde işaret ve orta parmağını bitişik, dik tut",
+    "ja": "胸の前で片手の人差し指と中指をそろえて立てる",
+    "es": "Levanta juntos el índice y el medio de una mano",
+    "pt": "Erga juntos o indicador e o médio de uma mão",
+    "fr": "Lève l'index et le majeur joints d'une main",
+    "de": "Eine Hand: Zeige- und Mittelfinger eng nach oben",
+    "id": "Acungkan telunjuk dan jari tengah rapat, satu tangan",
+    "ko": "가슴 앞에서 한 손의 검지와 중지를 붙여 세우세요",
+    "ar": "ارفع أمام صدرك السبابة والوسطى ملتصقتين بيد واحدة",
+    "it": "Alza indice e medio uniti di una mano",
+    "ru": "Сомкните указательный и средний пальцы вверх"
    }
   },
   {
@@ -366,53 +614,67 @@
    ],
    "howto": {
     "en": [
-     "Hold a vertical V sign right in front of your lips.",
+     "Spread your index and middle fingers into an upright V at your lips.",
      "Extend only your index and middle fingers straight up and keep the tips steady at your mouth."
     ],
     "tr": [
-     "Tek elinde dik V yapıp dudaklarına getir.",
+     "İşaret ve orta parmağını ayırıp dudaklarının önünde dik bir V yap.",
      "İşaret ve orta parmağını dik yukarı uzat, uçlarını dudaklarının önünde sabit tut."
     ],
     "ja": [
-     "片手で縦のピースを唇の前へ。",
+     "唇の前で人差し指と中指を上に向けてV字に開く。",
      "人差し指と中指をまっすぐ上に伸ばし、指先を口元でキープ。"
     ],
     "es": [
-     "Lleva una V vertical frente a tus labios.",
+     "Separa el índice y el corazón en una V vertical frente a los labios.",
      "Estira solo índice y corazón hacia arriba y mantén las puntas firmes ante la boca."
     ],
     "pt": [
-     "Leve um V vertical diante dos lábios.",
+     "Separe o indicador e o médio em um V vertical diante dos lábios.",
      "Estique apenas o indicador e o médio para cima e mantenha as pontas firmes na boca."
     ],
     "fr": [
-     "Place un V vertical devant tes lèvres.",
+     "Écarte l’index et le majeur en V vertical devant les lèvres.",
      "Tends uniquement l'index et le majeur vers le haut, pointes immobiles devant la bouche."
     ],
     "de": [
-     "Halte ein senkrechtes V direkt vor deine Lippen.",
+     "Spreize Zeige- und Mittelfinger zu einem aufrechten V vor den Lippen.",
      "Strecke nur Zeige- und Mittelfinger gerade nach oben und halte die Spitzen ruhig vor dem Mund."
     ],
     "id": [
-     "Bawa tanda V tegak di depan bibir.",
+     "Renggangkan telunjuk dan jari tengah membentuk V tegak di depan bibir.",
      "Luruskan hanya jari telunjuk dan tengah ke atas, tahan ujungnya di depan mulut."
     ],
     "ko": [
-     "한 손으로 세로 V자를 입술 앞에 대세요.",
+     "입술 앞에서 검지와 중지를 위로 세워 V자로 벌리세요.",
      "검지와 중지만 위로 곧게 펴고 손끝을 입 앞에 가만히 유지하세요."
     ],
     "ar": [
-     "ارفع علامة V عمودية أمام شفتيك.",
+     "باعد بين السبابة والوسطى على شكل V عمودي أمام شفتيك.",
      "مدّ السبابة والوسطى فقط للأعلى وثبّت طرفيهما أمام فمك."
     ],
     "it": [
-     "Porta una V verticale davanti alle labbra.",
+     "Divarica indice e medio a V in verticale davanti alle labbra.",
      "Estendi solo indice e medio verso l'alto e tieni le punte ferme davanti alla bocca."
     ],
     "ru": [
-     "Поднесите вертикальный знак V к губам.",
+     "Сложите пальцами вертикальную букву V перед губами.",
      "Вытяните только указательный и средний пальцы вверх и держите кончики у рта."
     ]
+   },
+   "coach": {
+    "en": "Make an upright V with two fingers at your lips",
+    "tr": "Dudaklarının önünde iki parmağınla dik bir V yap",
+    "ja": "唇の前で2本の指をV字に立てる",
+    "es": "Haz una V vertical con dos dedos ante los labios",
+    "pt": "Faça um V vertical com dois dedos nos lábios",
+    "fr": "Fais un V vertical avec deux doigts devant tes lèvres",
+    "de": "Forme mit zwei Fingern ein aufrechtes V an den Lippen",
+    "id": "Buat V tegak dengan dua jari di depan bibir",
+    "ko": "입술 앞에서 두 손가락으로 V를 만드세요",
+    "ar": "اصنع حرف V بإصبعين أمام شفتيك",
+    "it": "Fai una V verticale con due dita davanti alle labbra",
+    "ru": "Сложите двумя пальцами букву V у губ"
    }
   },
   {
@@ -482,6 +744,20 @@
      "Сложите «бабочку» двумя руками.",
      "Поверните обе широко раскрытые ладони к камере пальцами вверх, чтобы кончики больших пальцев касались в центре."
     ]
+   },
+   "coach": {
+    "en": "Show both open palms with thumb tips touching",
+    "tr": "İki açık avucunu göster, başparmakların değsin",
+    "ja": "両手のひらを見せ、親指の先を合わせる",
+    "es": "Muestra ambas palmas con los pulgares tocándose",
+    "pt": "Mostre as duas palmas com os polegares juntos",
+    "fr": "Montre tes deux paumes, les pouces qui se touchent",
+    "de": "Zeig beide Handflächen, die Daumen berühren sich",
+    "id": "Tunjukkan kedua telapak, ujung jempol bersentuhan",
+    "ko": "두 손바닥을 보이고 엄지 끝을 맞대세요",
+    "ar": "أظهر كفيك مع تلامس طرفي الإبهامين",
+    "it": "Mostra entrambi i palmi con i pollici che si toccano",
+    "ru": "Покажите обе ладони, сведя большие пальцы"
    }
   },
   {
@@ -551,6 +827,20 @@
      "Обхватите запястье открытой руки.",
      "Держите одну руку открытой, крепко возьмитесь за её запястье другой рукой и замрите."
     ]
+   },
+   "coach": {
+    "en": "Grip the wrist of your open hand",
+    "tr": "Açık elinin bileğini öbür elinle kavra",
+    "ja": "開いた手の手首をもう片方の手でつかむ",
+    "es": "Sujeta la muñeca de tu mano abierta",
+    "pt": "Segure o pulso da mão aberta",
+    "fr": "Saisis le poignet de ta main ouverte",
+    "de": "Umgreife das Handgelenk deiner offenen Hand",
+    "id": "Pegang pergelangan tanganmu yang terbuka",
+    "ko": "편 손의 손목을 반대 손으로 잡으세요",
+    "ar": "أمسك معصم يدك المفتوحة",
+    "it": "Afferra il polso della tua mano aperta",
+    "ru": "Обхватите запястье открытой руки"
    }
   },
   {
@@ -620,6 +910,20 @@
      "Прижмите указательный палец к вертикальной открытой ладони.",
      "Полностью раскройте одну руку пальцами вверх, вытяните только указательный палец другой в центр ладони и держите."
     ]
+   },
+   "coach": {
+    "en": "Press your index finger to your upright open palm",
+    "tr": "İşaret parmağını öbür elinin dik açık avucuna koy",
+    "ja": "立てて開いた手のひらに人差し指を当てる",
+    "es": "Apoya el índice en tu palma abierta y vertical",
+    "pt": "Encoste o indicador na palma aberta e vertical",
+    "fr": "Pose ton index sur ta paume ouverte et dressée",
+    "de": "Drück den Zeigefinger auf die aufrechte offene Hand",
+    "id": "Tempelkan telunjuk ke telapak terbuka tegak",
+    "ko": "세워 편 손바닥에 반대 손 검지를 대세요",
+    "ar": "ضع سبابتك على كفك المفتوحة عموديًا",
+    "it": "Premi l'indice sul palmo aperto e verticale",
+    "ru": "Указательный палец — к вертикальной ладони"
    }
   },
   {
@@ -689,6 +993,20 @@
      "Сложите обе вертикальные ладони вместе перед грудью.",
      "Пальцы направлены вверх; удерживайте неподвижно полсекунды."
     ]
+   },
+   "coach": {
+    "en": "Press both upright palms together at your chest",
+    "tr": "İki avucunu göğsünün önünde dik birleştir",
+    "ja": "胸の前で両手のひらを縦に合わせる",
+    "es": "Junta ambas palmas en vertical frente al pecho",
+    "pt": "Junte as duas palmas na vertical diante do peito",
+    "fr": "Joins tes deux paumes dressées devant ta poitrine",
+    "de": "Leg beide Hände aufrecht vor der Brust zusammen",
+    "id": "Satukan kedua telapak tegak di depan dada",
+    "ko": "가슴 앞에서 두 손바닥을 세워 맞대세요",
+    "ar": "ضمّ كفيك عموديًا أمام صدرك",
+    "it": "Unisci i palmi in verticale davanti al petto",
+    "ru": "Сложите обе ладони вертикально у груди"
    }
   },
   {
@@ -711,53 +1029,67 @@
    ],
    "howto": {
     "en": [
-     "Cover one eye with your open palm and pause briefly.",
+     "Cover one eye completely with your open palm and pause briefly.",
      "While staying in frame, pull your hand sideways or upward (don't drop it straight down)."
     ],
     "tr": [
-     "Açık avucunla bir gözünü kapat ve kısa bir an bekle.",
+     "Açık avucunla bir gözünü tamamen kapat ve kısa bir an bekle.",
      "Elini aşağı indirmeden, kamerada görünürken yana ya da yukarı çek."
     ],
     "ja": [
-     "片手のひらで片目を覆って一瞬止める。",
+     "開いた手のひらで片目を完全に覆い、一瞬止める。",
      "手は画面内に残したまま、横または上へ素早く引く（下に下げない）。"
     ],
     "es": [
-     "Cubre un ojo con la palma abierta y espera un instante.",
+     "Cubre un ojo por completo con la palma abierta y espera un instante.",
      "Sin salir del encuadre, retira la mano hacia un lado o hacia arriba (no hacia abajo)."
     ],
     "pt": [
-     "Cubra um olho com a palma aberta e espere um instante.",
+     "Cubra totalmente um olho com a palma aberta e espere um instante.",
      "Sem sair do quadro, puxe a mão para o lado ou para cima (não abaixe)."
     ],
     "fr": [
-     "Couvre un œil avec ta paume ouverte et attends un instant.",
+     "Couvre complètement un œil avec ta paume ouverte et marque une pause.",
      "En restant dans le cadre, tire la main sur le côté ou vers le haut (pas vers le bas)."
     ],
     "de": [
-     "Bedecke ein Auge mit der offenen Handfläche und warte kurz.",
+     "Decke ein Auge mit der offenen Hand ganz ab und warte kurz.",
      "Bleib im Bild und ziehe die Hand zur Seite oder nach oben weg (nicht nach unten)."
     ],
     "id": [
-     "Tutup satu mata dengan telapak terbuka dan tunggu sejenak.",
+     "Tutup satu mata dengan telapak terbuka dan tahan sebentar.",
      "Sambil tetap di dalam bingkai kamera, tarik tangan ke samping atau ke atas (jangan ke bawah)."
     ],
     "ko": [
-     "편 손바닥으로 한쪽 눈을 가리고 잠시 멈추세요.",
+     "손바닥을 펴서 한쪽 눈을 완전히 가리고 잠깐 멈추세요.",
      "손이 화면에 보이는 상태로 옆이나 위로 빼세요(아래로 내리지 마세요)."
     ],
     "ar": [
-     "غطِّ إحدى عينيك بكف مفتوح وانتظر لحظة.",
+     "غطِّ عينًا واحدة بالكامل براحة يدك المفتوحة وانتظر لحظة.",
      "مع بقاء اليد داخل إطار الكاميرا، اسحبها جانبياً أو للأعلى (لا تنزلها للأسفل)."
     ],
     "it": [
-     "Copri un occhio con il palmo aperto e attendi un istante.",
+     "Copri completamente un occhio con il palmo aperto e aspetta un attimo.",
      "Restando nell'inquadratura, sposta la mano di lato o verso l'alto (non in basso)."
     ],
     "ru": [
-     "Прикройте один глаз открытой ладонью и замрите на миг.",
+     "Закройте один глаз открытой ладонью и замрите на миг.",
      "Оставаясь в кадре, отведите руку в сторону или вверх (не опускайте вниз)."
     ]
+   },
+   "coach": {
+    "en": "Cover one eye with your palm, then slide it aside",
+    "tr": "Avucunla bir gözünü kapat, sonra yana çek",
+    "ja": "手のひらで片目を覆い、横へずらす",
+    "es": "Tapa un ojo con la palma y apártala a un lado",
+    "pt": "Cubra um olho com a palma e deslize para o lado",
+    "fr": "Couvre un œil de ta paume, puis écarte-la sur le côté",
+    "de": "Deck ein Auge mit der Hand ab, zieh sie zur Seite",
+    "id": "Tutup satu mata dengan telapak, geser ke samping",
+    "ko": "손바닥으로 한쪽 눈을 가렸다가 옆으로 떼세요",
+    "ar": "غطِّ عينًا بكفك ثم أبعدها جانبًا",
+    "it": "Copri un occhio con il palmo, poi spostalo di lato",
+    "ru": "Закройте глаз ладонью, отведите её вбок"
    }
   },
   {
@@ -827,6 +1159,20 @@
      "Поднесите два пальца к виску рядом с глазом.",
      "Вытяните только указательный и средний пальцы одной руки и держите полсекунды."
     ]
+   },
+   "coach": {
+    "en": "Bring index and middle fingertips beside your eye",
+    "tr": "İşaret ve orta parmağını gözünün yanına getir",
+    "ja": "人差し指と中指の先を目の横に当てる",
+    "es": "Lleva el índice y el medio junto a tu ojo",
+    "pt": "Leve o indicador e o médio ao lado do olho",
+    "fr": "Place l'index et le majeur à côté de ton œil",
+    "de": "Zeige- und Mittelfinger neben dein Auge",
+    "id": "Dekatkan telunjuk dan jari tengah ke samping mata",
+    "ko": "검지와 중지 끝을 눈 옆에 가져가세요",
+    "ar": "قرّب السبابة والوسطى بجانب عينك",
+    "it": "Avvicina indice e medio accanto all'occhio",
+    "ru": "Указательный и средний палец — к виску"
    }
   },
   {
@@ -896,6 +1242,20 @@
      "Приставьте кулак рядом с вертикальной открытой ладонью.",
      "Раскройте одну ладонь вверх, а кулак другой руки держите сбоку или у центра ладони (не на запястье)."
     ]
+   },
+   "coach": {
+    "en": "Hold a fist beside your upright open palm",
+    "tr": "Yumruğunu dik duran açık avucunun yanına koy",
+    "ja": "立てて開いた手のひらの横にこぶしを添える",
+    "es": "Pon un puño junto a tu palma abierta y vertical",
+    "pt": "Coloque um punho ao lado da palma aberta e vertical",
+    "fr": "Place un poing à côté de ta paume ouverte et dressée",
+    "de": "Halte eine Faust neben die aufrechte offene Hand",
+    "id": "Letakkan kepalan di sisi telapak terbuka tegak",
+    "ko": "세워 편 손바닥 옆에 주먹을 대세요",
+    "ar": "ضع قبضة بجانب كفك المفتوحة عموديًا",
+    "it": "Metti un pugno accanto al palmo aperto e verticale",
+    "ru": "Держите кулак рядом с вертикальной ладонью"
    }
   },
   {
@@ -965,6 +1325,20 @@
      "Направьте один палец прямо под глаз.",
      "Вытяните только указательный палец одной руки под глазом и держите полсекунды."
     ]
+   },
+   "coach": {
+    "en": "Point your index finger just below your eye",
+    "tr": "İşaret parmağını gözünün hemen altına getir",
+    "ja": "人差し指を目のすぐ下に当てる",
+    "es": "Pon el índice justo debajo de tu ojo",
+    "pt": "Ponha o indicador logo abaixo do olho",
+    "fr": "Place ton index juste sous ton œil",
+    "de": "Halte den Zeigefinger direkt unter dein Auge",
+    "id": "Arahkan telunjuk tepat di bawah mata",
+    "ko": "검지를 눈 바로 아래에 대세요",
+    "ar": "ضع سبابتك أسفل عينك مباشرة",
+    "it": "Metti l'indice subito sotto l'occhio",
+    "ru": "Указательный палец — прямо под глаз"
    }
   },
   {
@@ -1034,12 +1408,26 @@
      "Держите сжатый кулак сбоку от лица на мгновение.",
      "Резко раскройте ладонь, приблизьте к камере и ненадолго удерживайте открытой."
     ]
+   },
+   "coach": {
+    "en": "Make a fist by your face, then push your palm out",
+    "tr": "Yüzünün yanında yumruk yap, sonra avucunu it",
+    "ja": "顔の横で握り、手のひらを前へ押し出す",
+    "es": "Cierra el puño junto al rostro y empuja la palma",
+    "pt": "Feche o punho ao lado do rosto e empurre a palma",
+    "fr": "Poing près du visage, puis pousse la paume",
+    "de": "Faust neben dem Gesicht, dann Handfläche vor",
+    "id": "Kepal di sisi wajah, lalu dorong telapakmu",
+    "ko": "얼굴 옆에서 주먹을 쥐고 손바닥을 내미세요",
+    "ar": "اقبض يدك بجانب وجهك ثم ادفع كفك للأمام",
+    "it": "Stringi il pugno accanto al viso, poi spingi il palmo",
+    "ru": "Сожмите кулак у лица, затем толкните ладонь"
    }
   },
   {
    "id": "rasenshuriken",
    "name": "Rasenshuriken",
-   "kanji": "螺",
+   "kanji": "風",
    "premium": true,
    "element": "Fūton",
    "group": "filterWind",
@@ -1061,8 +1449,8 @@
      "Keep your fingers pointing straight up with your palm facing the camera (open or slightly cupped). Push forward once the blades spin!"
     ],
     "tr": [
-     "Tek elini başının üstüne, parmakların dik yukarı ve avucun kameraya dönük şekilde kaldır.",
-     "Hafif kapalı olabilir; kanatlar dönünce elini kameraya doğru it!"
+     "Tek elini başının üstüne kaldır, avucun kameraya dönük olsun.",
+     "Parmakların dik yukarı baksın, elin hafif kapalı olabilir. Kanatlar dönünce elini kameraya doğru it!"
     ],
     "ja": [
      "片手を頭の上へ高く上げる。",
@@ -1104,6 +1492,20 @@
      "Поднимите одну руку высоко над головой.",
      "Пальцы строго вверх, ладонь смотрит в камеру (открыта или чуть согнута). Толкните вперёд, когда закрутятся лопасти!"
     ]
+   },
+   "coach": {
+    "en": "Hold your open palm to the camera above your head",
+    "tr": "Açık avucunu başının üstünde kameraya tut",
+    "ja": "頭の上で手のひらをカメラに向ける",
+    "es": "Muestra la palma abierta por encima de la cabeza",
+    "pt": "Mostre a palma aberta acima da cabeça",
+    "fr": "Montre ta paume ouverte au-dessus de ta tête",
+    "de": "Zeig die offene Hand über deinem Kopf",
+    "id": "Tunjukkan telapak terbuka di atas kepala",
+    "ko": "머리 위에서 손바닥을 카메라로 향하세요",
+    "ar": "وجّه كفك المفتوحة نحو الكاميرا فوق رأسك",
+    "it": "Mostra il palmo aperto sopra la testa",
+    "ru": "Покажите камере ладонь над головой"
    }
   },
   {
@@ -1116,7 +1518,7 @@
    "color": "#7C4DFF",
    "chips": [
     "chipTwoHands",
-    "chipHoldMed"
+    "chipHoldLong"
    ],
    "texture": "fx/susanoo_skeleton.webp",
    "blend": "screen",
@@ -1126,53 +1528,150 @@
    ],
    "howto": {
     "en": [
-     "Hold two fists apart at shoulder height.",
-     "Raise both fists to cheek-to-shoulder level on each side (not above your head) and hold steady for about 1 second."
+     "Spread your fists wide at shoulder height.",
+     "Hold still for about 1.5 seconds."
     ],
     "tr": [
-     "İki elini yumruk yapıp yüz–omuz hizasında iki yana aç.",
-     "Başının üstüne kaldırmadan yaklaşık 1 saniye sabit tut."
+     "Yumruklarını omuz hizasında iki yana iyice aç.",
+     "Yaklaşık 1,5 saniye sabit tut."
     ],
     "ja": [
-     "両手をグーにして肩の高さで左右に開く。",
-     "頭より上には上げず、約1秒そのままキープ。"
+     "両こぶしを肩の高さで左右に大きく開く。",
+     "そのまま約1.5秒キープ。"
     ],
     "es": [
-     "Separa ambos puños a la altura de los hombros.",
-     "Mantén los dos puños a los lados del rostro u hombros (sin pasar la cabeza) durante 1 segundo."
+     "Separa bien los puños a la altura de los hombros.",
+     "Mantenlos quietos unos 1,5 segundos."
     ],
     "pt": [
-     "Abra os dois punhos na altura dos ombros.",
-     "Segure ambos os punhos nas laterais (sem subir acima da cabeça) por cerca de 1 segundo."
+     "Afaste bem os punhos na altura dos ombros.",
+     "Mantenha-os imóveis por cerca de 1,5 segundo."
     ],
     "fr": [
-     "Écarte tes deux poings à hauteur des épaules.",
-     "Garde les deux poings sur les côtés (sans dépasser la tête) pendant environ 1 seconde."
+     "Écarte bien les poings à hauteur des épaules.",
+     "Reste immobile environ 1,5 seconde."
     ],
     "de": [
-     "Halte beide Fäuste auf Schulterhöhe auseinander.",
-     "Beide Fäuste seitlich auf Wangen- bis Schulterhöhe (nicht über dem Kopf) etwa 1 Sekunde ruhig halten."
+     "Halte die Fäuste auf Schulterhöhe weit auseinander.",
+     "Halte sie etwa 1,5 Sekunden still."
     ],
     "id": [
-     "Rentangkan kedua kepalan sejajar bahu.",
-     "Tahan kedua kepalan di kiri dan kanan (jangan di atas kepala) selama sekitar 1 detik."
+     "Rentangkan kedua kepalan lebar-lebar setinggi bahu.",
+     "Tahan selama sekitar 1,5 detik."
     ],
     "ko": [
-     "양 주먹을 어깨 높이로 양옆에 벌리세요.",
-     "머리 위로 올리지 말고 약 1초간 가만히 유지하세요."
+     "양 주먹을 어깨 높이에서 양옆으로 넓게 벌리세요.",
+     "약 1.5초간 가만히 유지하세요."
     ],
     "ar": [
-     "افتح قبضتيك على جانبيك بمستوى الكتف.",
-     "ثبّت القبضتين على الجانبين (دون رفعهما فوق الرأس) لمدة ثانية تقريباً."
+     "باعد بين قبضتيك جيدًا على مستوى الكتفين.",
+     "ثبّتهما نحو ثانية ونصف."
     ],
     "it": [
-     "Apri entrambi i pugni all'altezza delle spalle.",
-     "Tieni i due pugni ai lati (senza superare la testa) fermi per circa 1 secondo."
+     "Allarga bene i pugni all’altezza delle spalle.",
+     "Tienili fermi per circa 1,5 secondi."
     ],
     "ru": [
-     "Разведите оба кулака на уровне плеч.",
-     "Держите кулаки по бокам (не выше головы) неподвижно около 1 секунды."
+     "Широко разведите кулаки на уровне плеч.",
+     "Замрите примерно на 1,5 секунды."
     ]
+   },
+   "coach": {
+    "en": "Spread your fists wide at shoulder height",
+    "tr": "İki yumruğunu omuz hizasında iki yana aç",
+    "ja": "両こぶしを肩の高さで左右に開く",
+    "es": "Separa ambos puños a la altura de los hombros",
+    "pt": "Afaste os dois punhos na altura dos ombros",
+    "fr": "Écarte tes deux poings à hauteur des épaules",
+    "de": "Beide Fäuste schulterhoch weit auseinander",
+    "id": "Rentangkan kedua kepalan setinggi bahu",
+    "ko": "양 주먹을 어깨 높이에서 넓게 벌리세요",
+    "ar": "باعد بين قبضتيك على مستوى الكتفين",
+    "it": "Allarga entrambi i pugni all'altezza delle spalle",
+    "ru": "Широко разведите оба кулака на уровне плеч"
+   }
+  },
+  {
+   "id": "kurama",
+   "name": "Kurama Chakra Mode",
+   "kanji": "狐",
+   "premium": true,
+   "element": "Chakra",
+   "group": "filterSpecial",
+   "color": "#FFAE32",
+   "chips": [
+    "chipTwoHands",
+    "chipHoldMed"
+   ],
+   "texture": null,
+   "blend": "screen",
+   "anchor": [
+    50,
+    45
+   ],
+   "howto": {
+    "en": [
+     "At both shoulders, point only your index and little fingers up.",
+     "Hold for 1 second."
+    ],
+    "tr": [
+     "İki elini omuzlarına kaldır, işaret ve serçe parmaklarını yukarı uzat.",
+     "Diğer parmakları kapat ve 1 saniye tut."
+    ],
+    "ja": [
+     "両手を肩の横に上げ、人差し指と小指だけを立てる。",
+     "1秒キープ。"
+    ],
+    "es": [
+     "A la altura de ambos hombros, levanta solo los índices y meñiques.",
+     "Mantén 1 segundo."
+    ],
+    "pt": [
+     "Na altura dos ombros, erga só o indicador e o mindinho das duas mãos.",
+     "Segure por 1 segundo."
+    ],
+    "fr": [
+     "Près de chaque épaule, lève seulement l’index et l’auriculaire.",
+     "Tiens 1 seconde."
+    ],
+    "de": [
+     "Strecke an beiden Schultern nur Zeige- und kleinen Finger nach oben.",
+     "Halte 1 Sekunde."
+    ],
+    "id": [
+     "Di kedua bahu, angkat hanya telunjuk dan kelingking kedua tangan.",
+     "Tahan 1 detik."
+    ],
+    "ko": [
+     "양손을 어깨 높이로 올리고 검지와 새끼손가락만 펴세요.",
+     "1초간 유지하세요."
+    ],
+    "ar": [
+     "ارفع السبابة والخنصر فقط بكلتا اليدين عند الكتفين.",
+     "اثبت لثانية واحدة."
+    ],
+    "it": [
+     "All’altezza delle spalle alza solo indice e mignolo di entrambe le mani.",
+     "Mantieni per 1 secondo."
+    ],
+    "ru": [
+     "У обоих плеч поднимите только указательные пальцы и мизинцы.",
+     "Замрите на секунду."
+    ]
+   },
+   "coach": {
+    "en": "At both shoulders, raise index and little fingers",
+    "tr": "İki elinin işaret ve serçe parmağını omzunda kaldır",
+    "ja": "肩の横で両手の人差し指と小指を立てる",
+    "es": "Junto a ambos hombros, levanta índices y meñiques",
+    "pt": "Nos dois ombros, erga indicadores e mindinhos",
+    "fr": "Aux deux épaules, lève index et auriculaires",
+    "de": "Heb an beiden Schultern Zeige- und kleinen Finger",
+    "id": "Di kedua bahu, acungkan telunjuk dan kelingking",
+    "ko": "양 어깨 옆에서 검지와 새끼손가락을 세우세요",
+    "ar": "ارفع السبابة والخنصر بكلتا اليدين عند الكتفين",
+    "it": "Alle due spalle, alza indici e mignoli",
+    "ru": "У плеч: указательный и мизинец обеих рук"
    }
   }
  ],
@@ -1188,7 +1687,9 @@
   "shinra_tensei",
   "byakugan",
   "edo_tensei",
-  "sennin_modu"
+  "sennin_modu",
+  "karasu_bunshin",
+  "kurama"
  ],
  "ui": {
   "en": {
@@ -1200,7 +1701,6 @@
    "tryOnCamera": "Try on camera",
    "chipOneHand": "1 hand",
    "chipTwoHands": "2 hands",
-   "chipTwoOrOneHand": "2 or 1 hand",
    "chipTwoSteps": "2 steps",
    "chipHoldShort": "Hold ~0.5s",
    "chipHoldMed": "Hold ~1s",
@@ -1220,7 +1720,7 @@
    "modeClip": "CLIP",
    "clipTabFull": "Full clip",
    "clipTabLoop": "Loop",
-   "onboardingPrivacy": "Camera footage is processed only on your device and never sent anywhere.",
+   "onboardingPrivacy": "Your camera feed is processed on your device.",
    "stepLabel": "STEP {n}"
   },
   "tr": {
@@ -1232,7 +1732,6 @@
    "tryOnCamera": "Kamerada dene",
    "chipOneHand": "Tek el",
    "chipTwoHands": "İki el",
-   "chipTwoOrOneHand": "İki veya tek el",
    "chipTwoSteps": "2 adım",
    "chipHoldShort": "~0,5 sn tut",
    "chipHoldMed": "~1 sn tut",
@@ -1252,7 +1751,7 @@
    "modeClip": "KLİP",
    "clipTabFull": "Tam klip",
    "clipTabLoop": "Döngü",
-   "onboardingPrivacy": "Kamera görüntüsü yalnız telefonda işlenir, hiçbir yere gönderilmez.",
+   "onboardingPrivacy": "Kamera görüntün cihazında işlenir.",
    "stepLabel": "ADIM {n}"
   },
   "ja": {
@@ -1264,7 +1763,6 @@
    "tryOnCamera": "カメラで試す",
    "chipOneHand": "片手",
    "chipTwoHands": "両手",
-   "chipTwoOrOneHand": "両手・片手",
    "chipTwoSteps": "2ステップ",
    "chipHoldShort": "約0.5秒キープ",
    "chipHoldMed": "約1秒キープ",
@@ -1284,7 +1782,7 @@
    "modeClip": "クリップ",
    "clipTabFull": "フル",
    "clipTabLoop": "ループ",
-   "onboardingPrivacy": "カメラ映像は端末内でのみ処理され、外部へ送信されることはありません。",
+   "onboardingPrivacy": "カメラ映像は端末内で処理されます。",
    "stepLabel": "ステップ {n}"
   },
   "es": {
@@ -1296,7 +1794,6 @@
    "tryOnCamera": "Probar en cámara",
    "chipOneHand": "1 mano",
    "chipTwoHands": "2 manos",
-   "chipTwoOrOneHand": "2 o 1 mano",
    "chipTwoSteps": "2 pasos",
    "chipHoldShort": "Mantén ~0,5 s",
    "chipHoldMed": "Mantén ~1 s",
@@ -1316,7 +1813,7 @@
    "modeClip": "CLIP",
    "clipTabFull": "Completo",
    "clipTabLoop": "Bucle",
-   "onboardingPrivacy": "El vídeo se procesa solo en tu dispositivo y nunca se envía a ningún sitio.",
+   "onboardingPrivacy": "La imagen de tu cámara se procesa en tu dispositivo.",
    "stepLabel": "PASO {n}"
   },
   "pt": {
@@ -1328,7 +1825,6 @@
    "tryOnCamera": "Testar na câmera",
    "chipOneHand": "1 mão",
    "chipTwoHands": "2 mãos",
-   "chipTwoOrOneHand": "2 ou 1 mão",
    "chipTwoSteps": "2 passos",
    "chipHoldShort": "Segure ~0,5 s",
    "chipHoldMed": "Segure ~1 s",
@@ -1348,7 +1844,7 @@
    "modeClip": "CLIPE",
    "clipTabFull": "Completo",
    "clipTabLoop": "Loop",
-   "onboardingPrivacy": "As imagens da câmera são processadas apenas no seu celular e nunca são enviadas.",
+   "onboardingPrivacy": "A imagem da câmera é processada no seu aparelho.",
    "stepLabel": "PASSO {n}"
   },
   "fr": {
@@ -1360,7 +1856,6 @@
    "tryOnCamera": "Essayer en caméra",
    "chipOneHand": "1 main",
    "chipTwoHands": "2 mains",
-   "chipTwoOrOneHand": "2 ou 1 main",
    "chipTwoSteps": "2 étapes",
    "chipHoldShort": "Tenir ~0,5 s",
    "chipHoldMed": "Tenir ~1 s",
@@ -1380,7 +1875,7 @@
    "modeClip": "CLIP",
    "clipTabFull": "Complet",
    "clipTabLoop": "Boucle",
-   "onboardingPrivacy": "La vidéo est traitée uniquement sur ton téléphone et n'est jamais envoyée.",
+   "onboardingPrivacy": "L'image de ta caméra est traitée sur ton appareil.",
    "stepLabel": "ÉTAPE {n}"
   },
   "de": {
@@ -1392,7 +1887,6 @@
    "tryOnCamera": "In Kamera testen",
    "chipOneHand": "1 Hand",
    "chipTwoHands": "2 Hände",
-   "chipTwoOrOneHand": "2 oder 1 Hand",
    "chipTwoSteps": "2 Schritte",
    "chipHoldShort": "~0,5 s halten",
    "chipHoldMed": "~1 s halten",
@@ -1412,7 +1906,7 @@
    "modeClip": "CLIP",
    "clipTabFull": "Vollclip",
    "clipTabLoop": "Loop",
-   "onboardingPrivacy": "Das Kamerabild wird nur lokal auf deinem Gerät verarbeitet und nirgendwohin gesendet.",
+   "onboardingPrivacy": "Dein Kamerabild wird auf deinem Gerät verarbeitet.",
    "stepLabel": "SCHRITT {n}"
   },
   "id": {
@@ -1424,7 +1918,6 @@
    "tryOnCamera": "Coba di kamera",
    "chipOneHand": "1 tangan",
    "chipTwoHands": "2 tangan",
-   "chipTwoOrOneHand": "2 atau 1 tangan",
    "chipTwoSteps": "2 langkah",
    "chipHoldShort": "Tahan ~0,5 dtk",
    "chipHoldMed": "Tahan ~1 dtk",
@@ -1444,7 +1937,7 @@
    "modeClip": "KLIP",
    "clipTabFull": "Klip penuh",
    "clipTabLoop": "Loop",
-   "onboardingPrivacy": "Video kamera diproses hanya di ponselmu dan tidak pernah dikirim ke mana pun.",
+   "onboardingPrivacy": "Gambar kameramu diproses di perangkatmu.",
    "stepLabel": "LANGKAH {n}"
   },
   "ko": {
@@ -1456,7 +1949,6 @@
    "tryOnCamera": "카메라에서 해보기",
    "chipOneHand": "한 손",
    "chipTwoHands": "양손",
-   "chipTwoOrOneHand": "양손 / 한 손",
    "chipTwoSteps": "2단계",
    "chipHoldShort": "약 0.5초 유지",
    "chipHoldMed": "약 1초 유지",
@@ -1476,7 +1968,7 @@
    "modeClip": "클립",
    "clipTabFull": "전체 클립",
    "clipTabLoop": "반복",
-   "onboardingPrivacy": "카메라 영상은 기기 내에서만 처리되며 외부로 전송되지 않습니다.",
+   "onboardingPrivacy": "카메라 영상은 기기에서 처리됩니다.",
    "stepLabel": "단계 {n}"
   },
   "ar": {
@@ -1488,7 +1980,6 @@
    "tryOnCamera": "جرّب على الكاميرا",
    "chipOneHand": "يد واحدة",
    "chipTwoHands": "يدان",
-   "chipTwoOrOneHand": "يدان أو يد واحدة",
    "chipTwoSteps": "خطوتان",
    "chipHoldShort": "ثبّت ~0.5 ث",
    "chipHoldMed": "ثبّت ~1 ث",
@@ -1508,7 +1999,7 @@
    "modeClip": "مقطع",
    "clipTabFull": "مقطع كامل",
    "clipTabLoop": "متكرر",
-   "onboardingPrivacy": "تُعالج صورة الكاميرا على جهازك فقط ولا تُرسل إلى أي مكان.",
+   "onboardingPrivacy": "تُعالَج صورة الكاميرا على جهازك.",
    "stepLabel": "الخطوة {n}"
   },
   "it": {
@@ -1520,7 +2011,6 @@
    "tryOnCamera": "Prova in fotocamera",
    "chipOneHand": "1 mano",
    "chipTwoHands": "2 mani",
-   "chipTwoOrOneHand": "2 o 1 mano",
    "chipTwoSteps": "2 passi",
    "chipHoldShort": "Tieni ~0,5 s",
    "chipHoldMed": "Tieni ~1 s",
@@ -1540,7 +2030,7 @@
    "modeClip": "CLIP",
    "clipTabFull": "Completa",
    "clipTabLoop": "Loop",
-   "onboardingPrivacy": "Il video viene elaborato solo sul tuo dispositivo e non viene mai inviato.",
+   "onboardingPrivacy": "Le immagini della fotocamera sono elaborate sul tuo dispositivo.",
    "stepLabel": "PASSO {n}"
   },
   "ru": {
@@ -1552,7 +2042,6 @@
    "tryOnCamera": "Попробовать на камере",
    "chipOneHand": "1 рука",
    "chipTwoHands": "2 руки",
-   "chipTwoOrOneHand": "2 или 1 рука",
    "chipTwoSteps": "2 шага",
    "chipHoldShort": "Держать ~0,5 с",
    "chipHoldMed": "Держать ~1 с",
@@ -1572,7 +2061,7 @@
    "modeClip": "КЛИП",
    "clipTabFull": "Полный клип",
    "clipTabLoop": "Петля",
-   "onboardingPrivacy": "Видео обрабатывается только на вашем телефоне и никуда не отправляется.",
+   "onboardingPrivacy": "Видео с камеры обрабатывается на вашем устройстве.",
    "stepLabel": "ШАГ {n}"
   }
  }
