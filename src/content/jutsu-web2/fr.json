@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ninja Jutsu : effets anime sur la caméra Android",
-    "description": "Fais des signes ninja pour déclencher 17 effets anime en temps réel et filmer tes jutsus en HD. Télécharge Ninja Jutsu gratuitement sur Google Play.",
+    "description": "Fais des signes ninja pour déclencher 20 effets anime en temps réel et filmer tes jutsus en HD. Télécharge Ninja Jutsu gratuitement sur Google Play.",
     "ogAlt": "Une personne fait un signe de main ninja et des clones de l’ombre apparaissent derrière elle"
   },
   "skip": "Aller au contenu",
@@ -10,7 +10,7 @@
     "lab": "Jutsu Lab",
     "clip": "Clips",
     "access": "Gratuit et PRO",
-    "miller": "The Miller Ninjas",
+    "signs": "Signes",
     "languageLabel": "Langue",
     "playShort": "Google Play",
     "suggest": "Voir cette page en {language} ?",
@@ -25,7 +25,7 @@
     "toLab": "Ouvre le Jutsu Lab",
     "hudSign": "SIGNE",
     "castLabel": "Kage Bunshin",
-    "castNote": "Dans l’application, jusqu’à 15 clones apparaissent derrière toi.",
+    "castNote": "Dans l’application, jusqu’à 16 clones apparaissent derrière toi.",
     "composition": "La démo web utilise les images et effets de l’application. Ta caméra n’est pas utilisée ici.",
     "hold": "Maintiens appuyé",
     "holdHint": "Maintiens le doigt sur l’anneau jusqu’à ce qu’il se remplisse. Un appui bref lance l’effet tout de suite.",
@@ -50,7 +50,7 @@
   },
   "lab": {
     "kicker": "Jutsu Lab",
-    "title": "17 techniques. À toi de choisir.",
+    "title": "20 techniques. À toi de choisir.",
     "intro": "Choisis une technique pour voir le signe, l’effet et la façon de le déclencher.",
     "listLabel": "Techniques",
     "prev": "Technique précédente",
@@ -63,7 +63,6 @@
     "weeklyTag": "Gratuit cette semaine",
     "subtitles": {
       "katon_goukakyuu": "Boule de feu",
-      "fuuton_daitoppa": "Rafale de vent",
       "doton_doryuheki": "Mur de terre",
       "kage_bunshin": "Multiclonage",
       "rasengan": "Sphère de chakra",
@@ -78,15 +77,23 @@
       "amaterasu": "Flammes noires",
       "shinra_tensei": "Onde de choc",
       "rasenshuriken": "Shuriken de vent",
-      "susanoo": "Gardien de chakra"
+      "susanoo": "Gardien de chakra",
+      "kawarimi": "Permutation",
+      "karasu_bunshin": "Clone de corbeaux",
+      "kamui": "Technique oculaire",
+      "kurama": "Mode Chakra"
     },
     "steps": [
       "Préparation",
       "Final"
     ],
     "badge": "Scène d’exemple",
-    "all": "Les 17",
+    "all": "Les 20",
     "allClose": "Fermer"
+  },
+  "signs": {
+    "title": "Les 20 signes de la main",
+    "intro": "Chaque carte montre le signe que l’app reconnaît. Touche-en une pour la voir dans le Jutsu Lab."
   },
   "clip": {
     "kicker": "Mode CLIP",
@@ -112,55 +119,22 @@
   },
   "access": {
     "kicker": "Gratuit et PRO",
-    "title": "Commence gratuitement. Débloque les 17 techniques à vie.",
+    "title": "Commence gratuitement. Débloque les 20 techniques à vie.",
     "freeTitle": "Gratuit",
     "freeItems": [
-      "5 techniques gratuites à vie",
+      "6 techniques gratuites à vie",
       "1 technique PRO gratuite chaque semaine",
       "10 utilisations par jour. Une pub disponible permet d’en obtenir plus."
     ],
     "proTitle": "PRO à vie",
     "proItems": [
-      "Les 17 techniques",
+      "Les 20 techniques",
       "Utilisations illimitées",
       "Achat unique · sans abonnement"
     ],
     "thisWeek": "Gratuit cette semaine :",
     "weeklyFallback": "La technique PRO gratuite change chaque lundi.",
-    "legend": "5 gratuites · 12 PRO"
-  },
-  "miller": {
-    "kicker": "Mini-série d’animation",
-    "title": "The Miller Ninjas",
-    "lead": "Une famille, un téléphone et beaucoup trop de signes ninja. Une comédie en quatre épisodes au format vertical.",
-    "fiction": "La série est une fiction animée. Dans l’application, les effets apparaissent sur ta propre image.",
-    "screenLabel": "Affiche du premier épisode",
-    "soon": "Bientôt",
-    "statusSoon": "Bientôt",
-    "statusMaking": "En production",
-    "statusPlanned": "Prévu",
-    "episodes": [
-      {
-        "n": "E01",
-        "title": "Le Ninja secret",
-        "line": "Noah s’entraîne en cachette. Son père arrive pile au mauvais moment."
-      },
-      {
-        "n": "E02",
-        "title": "Père contre fils",
-        "line": "Un duel dans le jardin avec les cinq techniques gratuites."
-      },
-      {
-        "n": "E03",
-        "title": "Le Mauvais Baby-sitter",
-        "line": "Trois Daniel, un tout-petit et une matinée qui n’en finit pas."
-      },
-      {
-        "n": "E04",
-        "title": "Le Dernier Ninja",
-        "line": "Une bataille nocturne épique, entièrement dans la chambre de Noah."
-      }
-    ]
+    "legend": "6 gratuites · 14 PRO"
   },
   "privacy": {
     "title": "Tes images restent sur ton téléphone.",
@@ -176,7 +150,7 @@
       },
       {
         "q": "Est-ce gratuit ?",
-        "a": "Oui. Cinq techniques restent gratuites, une technique PRO est gratuite chaque semaine et tu disposes de dix utilisations par jour. Si une pub est disponible, regarde-la pour obtenir des utilisations supplémentaires. PRO à vie débloque les 17 techniques et un nombre illimité d’utilisations en un achat unique."
+        "a": "Oui. Six techniques restent gratuites, une technique PRO est gratuite chaque semaine et tu disposes de dix utilisations par jour. Si une pub est disponible, regarde-la pour obtenir des utilisations supplémentaires. PRO à vie débloque les 20 techniques et un nombre illimité d’utilisations en un achat unique."
       },
       {
         "q": "Les images de ma caméra sont-elles envoyées en ligne ?",

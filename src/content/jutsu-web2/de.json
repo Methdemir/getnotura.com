@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ninja Jutsu: Anime-Effekte für deine Android-Kamera",
-    "description": "Löse mit Ninja-Handzeichen 17 Anime-Effekte live auf deiner Kamera aus und nimm deine Jutsu in HD auf. Ninja Jutsu gibt’s gratis bei Google Play.",
+    "description": "Löse mit Ninja-Handzeichen 20 Anime-Effekte live auf deiner Kamera aus und nimm deine Jutsu in HD auf. Ninja Jutsu gibt’s gratis bei Google Play.",
     "ogAlt": "Eine Person formt ein Ninja-Handzeichen. Dahinter erscheinen Schattenklone."
   },
   "skip": "Zum Inhalt",
@@ -10,7 +10,7 @@
     "lab": "Jutsu-Labor",
     "clip": "Clips",
     "access": "Gratis und PRO",
-    "miller": "The Miller Ninjas",
+    "signs": "Handzeichen",
     "languageLabel": "Sprache",
     "playShort": "Google Play",
     "suggest": "Diese Seite auf {language} ansehen?",
@@ -25,7 +25,7 @@
     "toLab": "Zum Jutsu-Labor",
     "hudSign": "ZEICHEN",
     "castLabel": "Kage Bunshin",
-    "castNote": "In der App erscheinen bis zu 15 Schattenklone hinter dir.",
+    "castNote": "In der App erscheinen bis zu 16 Schattenklone hinter dir.",
     "composition": "Die Web-Demo nutzt Bilder und Effekte aus der App. Deine Kamera bleibt dabei aus.",
     "hold": "Gedrückt halten",
     "holdHint": "Halte den Ring gedrückt, bis er sich füllt. Tippe kurz, um das Jutsu sofort auszulösen.",
@@ -50,7 +50,7 @@
   },
   "lab": {
     "kicker": "Jutsu-Labor",
-    "title": "17 Techniken. Wähle eine aus.",
+    "title": "20 Techniken. Wähle eine aus.",
     "intro": "Wähle eine Technik und sieh dir das Handzeichen und den Effekt an. Du erfährst auch, wie du ihn auslöst.",
     "listLabel": "Techniken",
     "prev": "Vorherige Technik",
@@ -63,7 +63,6 @@
     "weeklyTag": "Diese Woche gratis",
     "subtitles": {
       "katon_goukakyuu": "Feuerball",
-      "fuuton_daitoppa": "Windstoß",
       "doton_doryuheki": "Erdwall",
       "kage_bunshin": "Schattenklone",
       "rasengan": "Chakra-Kugel",
@@ -78,15 +77,23 @@
       "amaterasu": "Schwarze Flammen",
       "shinra_tensei": "Druckwelle",
       "rasenshuriken": "Wind-Shuriken",
-      "susanoo": "Chakra-Wächter"
+      "susanoo": "Chakra-Wächter",
+      "kawarimi": "Tausch",
+      "karasu_bunshin": "Krähenklon",
+      "kamui": "Augentechnik",
+      "kurama": "Chakra-Modus"
     },
     "steps": [
       "Vorbereiten",
       "Abschließen"
     ],
     "badge": "Beispielszene",
-    "all": "Alle 17",
+    "all": "Alle 20",
     "allClose": "Schließen"
+  },
+  "signs": {
+    "title": "Alle 20 Handzeichen",
+    "intro": "Jede Karte zeigt das Zeichen, das die App erkennt. Tippe darauf, um es im Jutsu-Labor zu sehen."
   },
   "clip": {
     "kicker": "CLIP-Modus",
@@ -112,55 +119,22 @@
   },
   "access": {
     "kicker": "Gratis und PRO",
-    "title": "Starte gratis. Schalte alle 17 Techniken dauerhaft frei.",
+    "title": "Starte gratis. Schalte alle 20 Techniken dauerhaft frei.",
     "freeTitle": "Gratis",
     "freeItems": [
-      "5 Techniken dauerhaft gratis",
+      "6 Techniken dauerhaft gratis",
       "Jede Woche 1 PRO-Technik gratis",
       "10 Anwendungen pro Tag. Ist ein Werbeclip verfügbar, kannst du dir damit weitere holen."
     ],
     "proTitle": "Dauerhaft PRO",
     "proItems": [
-      "Alle 17 Techniken",
+      "Alle 20 Techniken",
       "Unbegrenzte Anwendungen",
       "Einmalkauf · kein Abo"
     ],
     "thisWeek": "Diese Woche gratis:",
     "weeklyFallback": "Die kostenlose PRO-Technik wechselt jeden Montag.",
-    "legend": "5 gratis · 12 PRO"
-  },
-  "miller": {
-    "kicker": "Animierte Miniserie",
-    "title": "The Miller Ninjas",
-    "lead": "Eine Familie, ein Handy und viel zu viele Handzeichen. Eine Comedy in vier Folgen im Hochformat.",
-    "fiction": "Die Serie erzählt eine fiktive Geschichte. In der App siehst du die Effekte in deinem eigenen Kamerabild.",
-    "screenLabel": "Poster zur ersten Folge",
-    "soon": "Demnächst",
-    "statusSoon": "Demnächst",
-    "statusMaking": "In Produktion",
-    "statusPlanned": "Geplant",
-    "episodes": [
-      {
-        "n": "E01",
-        "title": "Der geheime Ninja",
-        "line": "Noah übt heimlich. Sein Vater platzt genau im falschen Moment herein."
-      },
-      {
-        "n": "E02",
-        "title": "Vater gegen Sohn",
-        "line": "Ein Duell im Garten mit allen fünf kostenlosen Techniken."
-      },
-      {
-        "n": "E03",
-        "title": "Der falsche Babysitter",
-        "line": "Drei Daniels, ein Kleinkind und ein Morgen, der einfach nicht enden will."
-      },
-      {
-        "n": "E04",
-        "title": "Der letzte Ninja",
-        "line": "Eine epische Schlacht bei Nacht. Schauplatz ist allein Noahs Zimmer."
-      }
-    ]
+    "legend": "6 gratis · 14 PRO"
   },
   "privacy": {
     "title": "Dein Kamerabild bleibt auf deinem Handy.",
@@ -176,7 +150,7 @@
       },
       {
         "q": "Ist die App kostenlos?",
-        "a": "Ja. Fünf Techniken sind dauerhaft gratis, jede Woche kommt eine PRO-Technik dazu. Du hast zehn Anwendungen pro Tag. Ist ein Werbeclip verfügbar, kannst du damit weitere freischalten. Mit einem Einmalkauf bekommst du alle 17 Techniken und kannst sie unbegrenzt verwenden."
+        "a": "Ja. Sechs Techniken sind dauerhaft gratis, jede Woche kommt eine PRO-Technik dazu. Du hast zehn Anwendungen pro Tag. Ist ein Werbeclip verfügbar, kannst du damit weitere freischalten. Mit einem Einmalkauf bekommst du alle 20 Techniken und kannst sie unbegrenzt verwenden."
       },
       {
         "q": "Werden meine Kamerabilder hochgeladen?",

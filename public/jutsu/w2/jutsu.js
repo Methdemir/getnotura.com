@@ -193,6 +193,7 @@
     var tex = $("[data-tex]", lab);
     var bigkj = $("[data-bigkj]", lab);
     var count = $("[data-count]", lab);
+    var signT = $("[data-sign-t]", lab);
     var toggle = $("[data-toggle]", lab);
     var media = $(".lab__media", lab);
     var stage = $("[data-stage]", lab);
@@ -218,10 +219,8 @@
     };
     setPlayUi(!userPaused);
 
-    var casting = false;
     var playVideo = function () {
-      // no autoplay during the ring window
-      if (userPaused || !inView || casting || doc.hidden) return;
+      if (userPaused || !inView || doc.hidden) return;
       var id = ids[current];
       if (video.getAttribute("data-id") !== id) { video.src = base + id + ".mp4"; video.setAttribute("data-id", id); }
       var p = video.play();
@@ -249,6 +248,7 @@
       lab.style.setProperty("--ax", card.getAttribute("data-ax") + "%");
       lab.style.setProperty("--ay", card.getAttribute("data-ay") + "%");
       bigkj.textContent = card.getAttribute("data-kanji");
+      if (signT) signT.textContent = card.getAttribute("data-coach");
       var t = card.getAttribute("data-tex");
       if (t) { tex.src = t; tex.hidden = false; tex.setAttribute("data-blend", card.getAttribute("data-blend")); } else tex.hidden = true;
       count.textContent = (i < 9 ? "0" : "") + (i + 1);
@@ -278,24 +278,7 @@
         });
       } else if (opts.scrollItem !== false) centerItem(items[i], reduce ? "auto" : "smooth");
       if (opts.hash !== false && history.replaceState) history.replaceState(null, "", "#jutsu-" + id);
-      // Show the pose ring before the preview.
-      lab.classList.remove("is-casting", "is-cast");
-      casting = false;
-      if (reduce || opts.quiet) { playVideo(); return; }
-      casting = true;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          if (my !== seq) return;
-          lab.classList.add("is-casting");
-          setTimeout(function () {
-            if (my !== seq) return;
-            casting = false;
-            lab.classList.remove("is-casting");
-            if (inView && !doc.hidden) lab.classList.add("is-cast");
-            playVideo();
-          }, 560);
-        });
-      });
+      playVideo();
     };
 
     items.forEach(function (b, i) { b.addEventListener("click", function () { select(i, { fromList: true }); }); });
@@ -336,6 +319,15 @@
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
+    $$("[data-sign-open]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var i = ids.indexOf(a.getAttribute("data-sign-open"));
+        if (i < 0) return;
+        e.preventDefault();
+        select(i, { quiet: true });
+        stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      });
+    });
 
     if ("IntersectionObserver" in window) {
       var stripReady = false;

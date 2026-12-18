@@ -21,7 +21,7 @@ lab = json.loads((CONTENT / "lab.json").read_text(encoding="utf-8"))
 for locale in ("ja", "ko", "ar", "ru"):
     copy = json.loads((CONTENT / f"{locale}.json").read_text(encoding="utf-8"))
     snippets = [copy, lab["ui"][locale], "影 · → ↗ ‹ › ×"]
-    snippets.extend((jutsu["kanji"], jutsu["howto"][locale]) for jutsu in lab["jutsus"])
+    snippets.extend((jutsu["kanji"], jutsu["howto"][locale], jutsu["coach"][locale]) for jutsu in lab["jutsus"])
     chars = set(map(ord, json.dumps(snippets, ensure_ascii=False)))
     chars.update(range(0x20, 0x100))
     if locale == "ja":

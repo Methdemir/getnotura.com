@@ -46,7 +46,7 @@ with sync_playwright() as p:
             assert page.locator("html").get_attribute("dir") == ("rtl" if code == "ar" else "ltr")
             page.evaluate("document.fonts.ready")
             assert page.locator("link[hreflang]").count() == 13
-            assert page.locator("[data-card]").count() == 17
+            assert page.locator("[data-card]").count() == len(ids)
             assert page.locator("[data-pill].pill--week").count() == 1
             copy = json.loads((data / f"{code}.json").read_text(encoding="utf-8"))
             expect(page.locator("#clip-title")).to_have_text(copy["clip"]["title"])
@@ -56,14 +56,14 @@ with sync_playwright() as p:
                     active(page, tech)
                 page.locator("[data-all]").click()
                 expect(page.locator("[data-all]")).to_have_attribute("aria-expanded", "true")
-                expect(page.locator(".lab.is-grid .lab__item:visible")).to_have_count(17)
+                expect(page.locator(".lab.is-grid .lab__item:visible")).to_have_count(len(ids))
                 page.set_viewport_size({"width": 320, "height": 844})
                 assert page.locator("[data-lab-list]").evaluate("""list =>
                     list.scrollWidth <= list.clientWidth && [...list.querySelectorAll('.lab__nm')]
                     .every(name => name.scrollWidth <= name.clientWidth + 1)"""), code
                 page.set_viewport_size(viewport)
                 page.locator(".lab__dock").screenshot(path=output / f"{code}-lab-selector.png", animations="disabled")
-                page.locator('[data-id="rasengan"]').click()
+                page.locator('.lab__item[data-id="rasengan"]').click()
                 expect(page.locator("#jn-rasengan")).to_be_focused()
                 active(page, "rasengan")
                 assert page.locator("[data-clip-toggle]").evaluate("(b) => b.closest('.clip__scene').querySelector('video').paused")
@@ -127,7 +127,7 @@ with sync_playwright() as p:
     nxt.click()
     next_id = ids[ids.index("rasengan")+1]
     active(page, next_id)
-    page.locator(f'[data-id="{next_id}"]').press("ArrowRight")
+    page.locator(f'.lab__item[data-id="{next_id}"]').press("ArrowRight")
     active(page, "rasengan")
     media.evaluate("""e => {
        const touch = (clientX, clientY) => new Touch({identifier: 0, target: e, clientX, clientY});
@@ -156,7 +156,7 @@ with sync_playwright() as p:
     page = observe(browser.new_page(viewport=viewport, java_script_enabled=False))
     for path in ("/jutsu/ar/", "/jutsu/tr/", "/jutsu/"):
         load(page, path)
-        expect(page.locator(".lab__card:visible")).to_have_count(17)
+        expect(page.locator(".lab__card:visible")).to_have_count(len(ids))
         expect(page.locator(".nj-langs summary")).to_be_visible()
         assert page.locator(".clip noscript a").count() == 1
     page.close()

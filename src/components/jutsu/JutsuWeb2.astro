@@ -57,6 +57,7 @@ const jutsus = labData.jutsus.map((j, i) => ({
   short: j.name.replace(/^(Katon|Fūton|Doton|Suiton): /, "").replace(/ no Jutsu$/, ""),
   subtitle: (c.lab.subtitles as Record<string, string>)[j.id] ?? "",
   steps: j.howto[locale],
+  coach: j.coach[locale],
   groupLabel: (ui as Record<string, string>)[j.group],
   chipLabels: j.chips
     .filter((k) => !k.startsWith("chipHold"))
@@ -123,8 +124,6 @@ const suggestions = JSON.stringify(Object.fromEntries(jutsuLocales.map((lang) =>
     dismiss: nav.dismissSuggestion,
   }];
 })));
-const statusOf = (n: string) =>
-  n === "E01" ? c.miller.statusSoon : n === "E02" ? c.miller.statusMaking : c.miller.statusPlanned;
 ---
 
 <!doctype html>
@@ -175,8 +174,8 @@ const statusOf = (n: string) =>
       <nav class="nj-nav" aria-label={c.nav.label}>
         <a href="#lab">{c.nav.lab}</a>
         <a href="#clip">{c.nav.clip}</a>
+        <a href="#signs">{c.nav.signs}</a>
         <a href="#access">{c.nav.access}</a>
-        <a href="#miller">{c.nav.miller}</a>
       </nav>
       <details class="nj-langs" data-languages>
         <summary aria-label={locale.toUpperCase() + " · " + c.nav.languageLabel + " · " + meta.nativeName}>
@@ -296,6 +295,7 @@ const statusOf = (n: string) =>
               data-card={j.id}
               data-color={j.color}
               data-kanji={j.kanji}
+              data-coach={j.coach}
               data-tex={j.texture ? `${W}/${j.texture}` : ""}
               data-blend={j.blend}
               data-ax={j.anchor[0]}
@@ -335,15 +335,14 @@ const statusOf = (n: string) =>
             <div class="lab__media">
               <img class="lab__poster" data-poster src={`${W}/clip/${first.id}.webp`} width="720" height="900" alt="" loading="lazy" decoding="async" />
               <video class="lab__video" data-video muted loop playsinline preload="none" width="720" height="900" poster={`${W}/clip/${first.id}.webp`} aria-hidden="true"></video>
-              <svg class="lab__ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="lab__ring-fill" cx="60" cy="60" r="54" pathLength="100" /></svg>
-              <span class="lab__flash" aria-hidden="true"></span>
               <i class="hud__c hud__c--tl"></i><i class="hud__c hud__c--tr"></i><i class="hud__c hud__c--bl"></i><i class="hud__c hud__c--br"></i>
               <span class="lab__badge"><b aria-hidden="true"></b>{c.lab.badge}</span>
-              <span class="lab__count"><bdi data-count>{first.num}</bdi> <bdi>{c.lab.countOf}</bdi> <bdi>17</bdi></span>
+              <span class="lab__count"><bdi data-count>{first.num}</bdi> <bdi>{c.lab.countOf}</bdi> <bdi>{jutsus.length}</bdi></span>
               <button type="button" class="lab__arrow lab__arrow--prev" data-step="-1" aria-label={c.lab.prev}><span aria-hidden="true">‹</span></button>
               <button type="button" class="lab__arrow lab__arrow--next" data-step="1" aria-label={c.lab.next}><span aria-hidden="true">›</span></button>
               <button type="button" class="lab__play" data-toggle aria-label={c.lab.pause}><span class="lab__play-i" aria-hidden="true"></span></button>
             </div>
+            <figcaption class="lab__sign" data-sign><span class="lab__sign-i" aria-hidden="true">✋</span><span data-sign-t>{first.coach}</span></figcaption>
           </figure>
           <p class="lab__note">{c.lab.previewNote}</p>
 
@@ -371,16 +370,40 @@ const statusOf = (n: string) =>
         </div>
       </section>
 
-      <!-- 03 · CLIP: a staged example of the app effect -->
+      <!-- 03 · Every hand sign at a glance: the app's own guide frame + its camera hint -->
+      <section id="signs" class="signs" aria-labelledby="signs-title">
+        <header class="sec-head">
+          <p class="kicker">{ui.howToHeading}</p>
+          <h2 id="signs-title">{c.signs.title}</h2>
+          <p class="sec-head__intro">{c.signs.intro}</p>
+        </header>
+        <ol class="signs__grid">
+          {jutsus.map((j) => (
+            <li class="sign" style={`--c:${j.color}`}>
+              <a class="sign__a" href={`#jutsu-${j.id}`} data-sign-open={j.id}>
+                <img class="sign__img" src={`${W}/clip/${j.id}.webp`} width="720" height="900" alt="" loading="lazy" decoding="async" />
+                <span class="sign__top">
+                  <span class="sign__kj kj" aria-hidden="true">{j.kanji}</span>
+                  <bdi class="sign__nm">{j.short}</bdi>
+                  <span class:list={["sign__tag", j.premium ? "is-pro" : "is-free"]} data-tag={j.id}>{j.premium ? ui.proBadge : ui.freeBadge}</span>
+                </span>
+                <span class="sign__coach">{j.coach}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- 04 · CLIP: a staged example of the app effect -->
       <section id="clip" class="clip" aria-labelledby="clip-title">
         <figure class="clip__media">
           <div class="clip__scene">
-            <video data-autoplay muted loop playsinline preload="none" width="720" height="900" poster={`${W}/clip/katon_goukakyuu.webp`} aria-describedby="clip-caption">
-              <source data-src={`${W}/clip/katon_goukakyuu.mp4`} type="video/mp4" />
+            <video data-autoplay muted loop playsinline preload="none" width="720" height="900" poster={`${W}/scene/katon_goukakyuu.webp`} aria-describedby="clip-caption">
+              <source data-src={`${W}/scene/katon_goukakyuu.mp4`} type="video/mp4" />
             </video>
             <button type="button" class="clip__play" data-clip-toggle aria-label={c.clip.pause} data-play={c.clip.play} data-pause={c.clip.pause}><span class="lab__play-i" aria-hidden="true"></span></button>
           </div>
-          <noscript><a href="/jutsu/w2/clip/katon_goukakyuu.mp4">{c.clip.play}</a></noscript>
+          <noscript><a href="/jutsu/w2/scene/katon_goukakyuu.mp4">{c.clip.play}</a></noscript>
           <figcaption id="clip-caption">{c.clip.sceneCaption}</figcaption>
         </figure>
         <div class="clip__copy">
@@ -395,7 +418,7 @@ const statusOf = (n: string) =>
         </div>
       </section>
 
-      <!-- 04 · Free & PRO: the seal row -->
+      <!-- 05 · Free & PRO: the seal row -->
       <section id="access" class="access" aria-labelledby="access-title">
         <header class="sec-head">
           <p class="kicker">{c.access.kicker}</p>
@@ -421,35 +444,6 @@ const statusOf = (n: string) =>
             <ul>{c.access.proItems.map((t) => <li>{t}</li>)}</ul>
             <a class="nj-btn nj-btn--gold" href={play.access} rel="noopener">{c.nav.playShort} <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-      </section>
-
-      <!-- 05 · The Miller Ninjas -->
-      <section id="miller" class="miller" aria-labelledby="miller-title">
-        <div class="miller__screen">
-          <img src={`${W}/mn/kf-06-three-daniels.webp`} width="540" height="960" alt={c.miller.screenLabel} loading="lazy" decoding="async" />
-          <span class="miller__soon">{c.miller.soon}</span>
-        </div>
-        <div class="miller__copy">
-          <p class="kicker">{c.miller.kicker}</p>
-          <h2 id="miller-title">{c.miller.title}</h2>
-          <p class="miller__lead">{c.miller.lead}</p>
-          <ol class="eps">
-            {c.miller.episodes.map((e) => (
-              <li class:list={["ep", e.n === "E01" && "ep--next"]}>
-                <span class="ep__n">{e.n}</span>
-                <span class="ep__t">{e.title}</span>
-                <span class="ep__s">{statusOf(e.n)}</span>
-                <span class="ep__l">{e.line}</span>
-              </li>
-            ))}
-          </ol>
-          <div class="miller__strip" aria-hidden="true">
-            <img src={`${W}/mn/kf-e02-01-fire-vs-rock.webp`} width="540" height="960" alt="" loading="lazy" decoding="async" />
-            <img src={`${W}/mn/kf-e02-07-emma-daitoppa.webp`} width="540" height="960" alt="" loading="lazy" decoding="async" />
-            <img src={`${W}/mn/kf-e01-01-fire-ring.webp`} width="540" height="960" alt="" loading="lazy" decoding="async" />
-          </div>
-          <p class="miller__fiction">{c.miller.fiction}</p>
         </div>
       </section>
 

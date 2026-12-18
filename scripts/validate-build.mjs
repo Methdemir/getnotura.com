@@ -428,7 +428,7 @@ for (const group of [jutsuHomes, ...jutsuGuidePairs.map(([en, tr]) => [["en", en
     }
     if (group === jutsuHomes) {
       if (!/<html[^>]*dir="(?:ltr|rtl)"/.test(html) || (language === "ar") !== /<html[^>]*dir="rtl"/.test(html)) throw new Error("Invalid Jutsu direction: " + pagePath);
-      if ((html.match(/<article[^>]*data-card=/g) ?? []).length !== 17) throw new Error("Missing Jutsu Lab cards: " + pagePath);
+      if ((html.match(/<article[^>]*data-card=/g) ?? []).length !== 20) throw new Error("Missing Jutsu Lab cards: " + pagePath);
       if (!html.includes('"MobileApplication"') || !html.includes("hl=" + language.replace("-", "_"))) throw new Error("Missing Jutsu app metadata: " + pagePath);
     } else if (html.includes("/jutsu/w2/jutsu.js") || !html.includes('"BreadcrumbList"') ||
       (!jutsuGuidePairs[0].includes(pagePath) && !html.includes('"Article"'))) {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ninja Jutsu – Android için anime kamera efektleri",
-    "description": "El işaretiyle kameranda 17 anime efektini canlandır. Gölge klonları ve Ateş Topu tekniklerini keşfet, HD klip kaydet. Android için Google Play’de.",
+    "description": "El işaretiyle kameranda 20 anime efektini canlandır. Gölge klonları ve Ateş Topu tekniklerini keşfet, HD klip kaydet. Android için Google Play’de.",
     "ogAlt": "Ninja Jutsu: çapraz el işareti yapan bir kişinin arkasında gölge klonlar beliriyor"
   },
   "skip": "İçeriğe geç",
@@ -10,7 +10,7 @@
     "lab": "Jutsu Lab",
     "clip": "Klip",
     "access": "Ücretsiz ve PRO",
-    "miller": "The Miller Ninjas",
+    "signs": "El işaretleri",
     "languageLabel": "Dil",
     "playShort": "Google Play",
     "suggest": "Bu sayfayı {language} okumak ister misin?",
@@ -25,7 +25,7 @@
     "toLab": "Jutsu Lab'i aç",
     "hudSign": "POZ",
     "castLabel": "Kage Bunshin",
-    "castNote": "Uygulamada arkanda 15'e kadar gölge klon belirir.",
+    "castNote": "Uygulamada arkanda 16'ya kadar gölge klon belirir.",
     "composition": "Bu web demosu, uygulamanın görselleri ve efektleriyle hazırlandı. Demoda kameran açılmaz.",
     "beats": [
       {
@@ -50,7 +50,7 @@
   },
   "lab": {
     "kicker": "Jutsu Lab",
-    "title": "17 teknik. Birini seç.",
+    "title": "20 teknik. Birini seç.",
     "intro": "Bir teknik seç ve efektini, el işaretini, nasıl yapıldığını keşfet.",
     "listLabel": "Teknikler",
     "prev": "Önceki teknik",
@@ -63,7 +63,6 @@
     "weeklyTag": "Bu hafta ücretsiz",
     "subtitles": {
       "katon_goukakyuu": "Ateş Topu",
-      "fuuton_daitoppa": "Rüzgâr Patlaması",
       "doton_doryuheki": "Toprak Duvar",
       "kage_bunshin": "Gölge Klonlar",
       "rasengan": "Chakra Küresi",
@@ -78,15 +77,23 @@
       "amaterasu": "Kara Alevler",
       "shinra_tensei": "Yerçekimi İtişi",
       "rasenshuriken": "Rüzgâr Shurikeni",
-      "susanoo": "Chakra Muhafızı"
+      "susanoo": "Chakra Muhafızı",
+      "kawarimi": "Yer Değiştirme",
+      "karasu_bunshin": "Karga Klonu",
+      "kamui": "Göz Tekniği",
+      "kurama": "Çakra Modu"
     },
     "steps": [
       "Hazırla",
       "Tamamla"
     ],
     "badge": "Örnek sahne",
-    "all": "Tümü · 17",
+    "all": "Tümü · 20",
     "allClose": "Kapat"
+  },
+  "signs": {
+    "title": "20 el işaretinin hepsi",
+    "intro": "Her kart, uygulamanın tanıdığı işareti gösterir. Jutsu Lab'da izlemek için birine dokun."
   },
   "clip": {
     "kicker": "KLİP modu",
@@ -115,52 +122,19 @@
     "title": "Ücretsiz başla. Tüm jutsulara ömür boyu eriş.",
     "freeTitle": "Ücretsiz",
     "freeItems": [
-      "Süresiz ücretsiz 5 teknik",
+      "Süresiz ücretsiz 6 teknik",
       "Her hafta ücretsiz 1 PRO teknik",
       "Günde 10 kullanım. Ödüllü reklam varsa izleyerek ek hak kazan."
     ],
     "proTitle": "Ömür Boyu PRO",
     "proItems": [
-      "17 tekniğin tamamı",
+      "20 tekniğin tamamı",
       "Sınırsız kullanım",
       "Tek seferlik ödeme · abonelik yok"
     ],
     "thisWeek": "Bu hafta ücretsiz:",
     "weeklyFallback": "Her pazartesi farklı bir PRO teknik.",
-    "legend": "5 ücretsiz · 12 PRO"
-  },
-  "miller": {
-    "kicker": "Animasyon mini dizi",
-    "title": "The Miller Ninjas",
-    "lead": "Bir aile, bir telefon ve fazlasıyla el işareti. Dört bölümlük dikey bir komedi.",
-    "fiction": "Bu bir animasyon hikâyesidir. Uygulamada efektler kendi kameranda belirir.",
-    "screenLabel": "1. bölüm afişi",
-    "soon": "Yakında",
-    "statusSoon": "Yakında",
-    "statusMaking": "Yapımda",
-    "statusPlanned": "Planlandı",
-    "episodes": [
-      {
-        "n": "E01",
-        "title": "Gizli Ninja",
-        "line": "Noah gizlice çalışır. Babası tam yanlış anda içeri girer."
-      },
-      {
-        "n": "E02",
-        "title": "Baba ile Oğul",
-        "line": "Beş ücretsiz teknikle bahçede baba-oğul düellosu."
-      },
-      {
-        "n": "E03",
-        "title": "Yanlış Bakıcı",
-        "line": "Üç Daniel, bir bebek ve çok uzun bir sabah."
-      },
-      {
-        "n": "E04",
-        "title": "Son Ninja",
-        "line": "Tamamen Noah'nın odasında geçen destansı bir gece savaşı."
-      }
-    ]
+    "legend": "6 ücretsiz · 14 PRO"
   },
   "privacy": {
     "title": "Kameran telefonunda kalır.",
@@ -176,7 +150,7 @@
       },
       {
         "q": "Ücretsiz mi?",
-        "a": "Evet. Beş teknik süresiz ücretsiz. Her hafta bir PRO tekniği ücretsiz deneyebilirsin. Günde 10 kullanım hakkın var. Ödüllü reklam varsa izleyerek ek hak kazanabilirsin. Ömür Boyu PRO, tek ödemeyle 17 tekniğin tamamını sınırsız kullanıma açar."
+        "a": "Evet. Altı teknik süresiz ücretsiz. Her hafta bir PRO tekniği ücretsiz deneyebilirsin. Günde 10 kullanım hakkın var. Ödüllü reklam varsa izleyerek ek hak kazanabilirsin. Ömür Boyu PRO, tek ödemeyle 20 tekniğin tamamını sınırsız kullanıma açar."
       },
       {
         "q": "Kamera görüntüm yükleniyor mu?",

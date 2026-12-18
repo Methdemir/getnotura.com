@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ninja Jutsu: Efeitos de anime na câmera do Android",
-    "description": "Faça selos ninja para ativar 17 efeitos de anime ao vivo na câmera e gravar seus jutsus em HD. Baixe Ninja Jutsu de graça no Google Play.",
+    "description": "Faça selos ninja para ativar 20 efeitos de anime ao vivo na câmera e gravar seus jutsus em HD. Baixe Ninja Jutsu de graça no Google Play.",
     "ogAlt": "Uma pessoa faz um selo ninja com as mãos e clones das sombras surgem atrás dela"
   },
   "skip": "Ir para o conteúdo",
@@ -10,7 +10,7 @@
     "lab": "Jutsu Lab",
     "clip": "Clipes",
     "access": "Grátis e PRO",
-    "miller": "The Miller Ninjas",
+    "signs": "Selos",
     "languageLabel": "Idioma",
     "playShort": "Google Play",
     "suggest": "Quer ver esta página em {language}?",
@@ -25,7 +25,7 @@
     "toLab": "Abra o Jutsu Lab",
     "hudSign": "SELO",
     "castLabel": "Kage Bunshin",
-    "castNote": "No app, até 15 clones das sombras aparecem atrás de você.",
+    "castNote": "No app, até 16 clones das sombras aparecem atrás de você.",
     "composition": "Esta demonstração usa imagens e efeitos do app. Sua câmera não é usada aqui.",
     "hold": "Pressione e segure",
     "holdHint": "Mantenha o anel pressionado até ele encher. Toque uma vez para ativar o efeito na hora.",
@@ -50,7 +50,7 @@
   },
   "lab": {
     "kicker": "Jutsu Lab",
-    "title": "17 técnicas. Escolha uma.",
+    "title": "20 técnicas. Escolha uma.",
     "intro": "Escolha uma técnica para ver o selo, o efeito e como ativá-lo.",
     "listLabel": "Técnicas",
     "prev": "Técnica anterior",
@@ -63,7 +63,6 @@
     "weeklyTag": "Grátis nesta semana",
     "subtitles": {
       "katon_goukakyuu": "Bola de fogo",
-      "fuuton_daitoppa": "Rajada de vento",
       "doton_doryuheki": "Muralha de terra",
       "kage_bunshin": "Clones das sombras",
       "rasengan": "Esfera de chakra",
@@ -78,15 +77,23 @@
       "amaterasu": "Chamas negras",
       "shinra_tensei": "Empurrão gravitacional",
       "rasenshuriken": "Shuriken de vento",
-      "susanoo": "Guardião de chakra"
+      "susanoo": "Guardião de chakra",
+      "kawarimi": "Substituição",
+      "karasu_bunshin": "Clone de corvos",
+      "kamui": "Técnica ocular",
+      "kurama": "Modo Chakra"
     },
     "steps": [
       "Prepare",
       "Finalize"
     ],
     "badge": "Cena de exemplo",
-    "all": "Todas as 17",
+    "all": "Todas as 20",
     "allClose": "Fechar"
+  },
+  "signs": {
+    "title": "Os 20 selos de mão",
+    "intro": "Cada cartão mostra o selo que o app reconhece. Toque em um para ver no Jutsu Lab."
   },
   "clip": {
     "kicker": "Modo CLIPE",
@@ -112,55 +119,22 @@
   },
   "access": {
     "kicker": "Grátis e PRO",
-    "title": "Comece de graça. Libere as 17 técnicas para sempre.",
+    "title": "Comece de graça. Libere as 20 técnicas para sempre.",
     "freeTitle": "Grátis",
     "freeItems": [
-      "5 técnicas grátis para sempre",
+      "6 técnicas grátis para sempre",
       "1 técnica PRO grátis por semana",
       "10 usos por dia. Ganhe usos extras vendo um anúncio, quando disponível."
     ],
     "proTitle": "PRO vitalício",
     "proItems": [
-      "As 17 técnicas",
+      "As 20 técnicas",
       "Usos ilimitados",
       "Pagamento único · sem assinatura"
     ],
     "thisWeek": "Grátis nesta semana:",
     "weeklyFallback": "A técnica PRO grátis muda toda segunda-feira.",
-    "legend": "5 grátis · 12 PRO"
-  },
-  "miller": {
-    "kicker": "Minissérie animada",
-    "title": "The Miller Ninjas",
-    "lead": "Uma família, um celular e selos ninja demais. Uma comédia em quatro episódios no formato vertical.",
-    "fiction": "A série conta uma história de ficção. No app, os efeitos aparecem na imagem da sua câmera.",
-    "screenLabel": "Pôster do primeiro episódio",
-    "soon": "Em breve",
-    "statusSoon": "Em breve",
-    "statusMaking": "Em produção",
-    "statusPlanned": "Planejado",
-    "episodes": [
-      {
-        "n": "E01",
-        "title": "O ninja secreto",
-        "line": "Noah treina escondido. O pai entra bem na pior hora."
-      },
-      {
-        "n": "E02",
-        "title": "Pai contra filho",
-        "line": "Um duelo no quintal com as cinco técnicas grátis."
-      },
-      {
-        "n": "E03",
-        "title": "A babá errada",
-        "line": "Três Daniels, uma criança pequena e uma manhã que parece não acabar."
-      },
-      {
-        "n": "E04",
-        "title": "O último ninja",
-        "line": "Uma batalha noturna épica que acontece inteira no quarto do Noah."
-      }
-    ]
+    "legend": "6 grátis · 14 PRO"
   },
   "privacy": {
     "title": "Sua imagem fica no seu celular.",
@@ -176,7 +150,7 @@
       },
       {
         "q": "É grátis?",
-        "a": "Sim. Cinco técnicas são grátis para sempre, uma técnica PRO fica grátis por semana e você tem dez usos por dia. Quando houver um anúncio disponível, assista para ganhar usos extras. O PRO vitalício libera as 17 técnicas com usos ilimitados em um pagamento único."
+        "a": "Sim. Seis técnicas são grátis para sempre, uma técnica PRO fica grátis por semana e você tem dez usos por dia. Quando houver um anúncio disponível, assista para ganhar usos extras. O PRO vitalício libera as 20 técnicas com usos ilimitados em um pagamento único."
       },
       {
         "q": "As imagens da minha câmera são enviadas para algum lugar?",
