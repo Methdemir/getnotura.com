@@ -1,12 +1,26 @@
 ---
 import Layout from "../../layouts/VergiWebLayout.astro";
+import {learning} from "../../content/vergi-learning";
+import {vhAdsEnabled} from "../../config/vergi-web";
 import AppBanner from "./AppBanner.astro";
 import { activeTools, guides, sources, toolPath, vhCatalog, vhGuides } from "../../content/vergi-tools";
 const { tool, heading, period } = Astro.props as { tool: (typeof activeTools)[number]; heading: string; period?: string };
+const info=learning[tool.id];
+if(!info || !tool.sources?.length) throw Error("Incomplete resource page for "+tool.id);
+const title=tool.title+(/hesaplama|hadleri/i.test(tool.title)?"":" hesaplama");
+const url=new URL(toolPath(tool),Astro.site!).href;
+const structured={
+  "@context":"https://schema.org","@type":"WebApplication",name:tool.title,url,
+  applicationCategory:"FinanceApplication",operatingSystem:"Web",inLanguage:"tr-TR",
+  description:tool.description,offers:{"@type":"Offer",price:"0",priceCurrency:"TRY"},
+  citation:tool.sources.map(k=>sources[k].href),
+  mainEntity:{"@type":"Question",name:info.question,acceptedAnswer:{"@type":"Answer",text:info.answer}}
+};
 const related = activeTools.filter(item => item.id !== tool.id && item.category === tool.category);
 ---
-<Layout title={tool.title + " hesaplama | Vergi Hesabım"} description={tool.description + ". Ücretsiz ve tarayıcıda."} path={toolPath(tool)}
+<Layout title={title + " | Vergi Hesabım"} description={tool.description + ". Ücretsiz ve tarayıcıda."} path={toolPath(tool)}
   crumbs={[{name:"Hesaplayıcılar",href:vhCatalog},{name:tool.title}]}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)} />
   <header class="vx-tool-head">
     <h1>{heading}</h1>
     {period && <p class="vx-period" id="income-period">{period}</p>}
@@ -15,15 +29,18 @@ const related = activeTools.filter(item => item.id !== tool.id && item.category 
   <div class="vx-details">
     <section class="vx-card">
       <slot name="explanation" />
-      <slot name="examples" />
-      <details class="vx-accordion"><summary>İlgili rehberler</summary><ul>{guides.filter(g=>tool.guides?.includes(g.id)).map(g=><li><a href={vhGuides + "#" + g.id}>{g.title}</a></li>)}</ul></details>
+      <h2>{tool.id==="vuk"?"Tablo nasıl okunur?":"Nasıl hesaplanır?"}</h2>
+      <p>{info.formula}</p>
+      <details class="vx-accordion"><summary>Örnek {tool.id==="vuk"?"sorgu":"hesap"}</summary><div><p>{info.example}</p></div></details>
+      <details class="vx-accordion"><summary>{info.question}</summary><div><p>{info.answer}</p></div></details>
+      {tool.guides?.length && <details class="vx-accordion"><summary>İlgili rehberler</summary><ul>{guides.filter(g=>tool.guides?.includes(g.id)).map(g=><li><a href={vhGuides + "#" + g.id}>{g.title}</a></li>)}</ul></details>}
       {related.length > 0 && <details class="vx-accordion"><summary>İlgili hesaplayıcılar</summary><ul>{related.map(item=><li><a href={toolPath(item)}>{item.title}</a></li>)}</ul></details>}
     </section>
     <aside class="vx-card">
-      <h2>Resmî kaynaklar</h2>
+      <h2>{tool.id==="mtv"?"Mevzuat ve kasko kaynakları":"Resmî kaynaklar"}</h2>
       <ul>{tool.sources?.map(key=><li><a href={sources[key].href} rel="noreferrer">{sources[key].name}</a></li>)}</ul>
     </aside>
   </div>
-  <slot name="ad" />
+  {vhAdsEnabled && <aside class="vx-ad" aria-label="Reklam" data-ad-placement="vergi-after-content" hidden></aside>}
   <AppBanner />
 </Layout>

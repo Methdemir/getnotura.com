@@ -1,9 +1,11 @@
 ---
+import ReceiptActions from "./ReceiptActions.astro";
 import Icon from "./Icon.astro";
 import MoneyField from "./MoneyField.astro";
 import { gmsi } from "../../content/vergi-tools";
 const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / stopaj", "Giderler", "Kontrol"];
 ---
+<details class="vx-accordion vx-scope"><summary>Kimler hesaplayabilir?</summary><div>Türkiye’de yerleşik olmanız ve kira dışında beyana tabi gelirinizin bulunmaması gerekir. En fazla 20 konut veya 20 iş yeri girebilirsiniz. Konutla iş yerini ya da stopajlı ve stopajsız iş yerlerini birlikte beyan ediyorsanız bu araç toplam verginizi hesaplayamaz.</div></details>
 <div class="vx-calc" id="gmsi-app" data-engine="/vergi-hesabim/tax-engine.js" data-rules="/vergi-hesabim/assets/rules/">
   <p id="gmsi-loading" role="status">Hesaplayıcı hazırlanıyor…</p>
   <noscript><p>Hesaplama için tarayıcınızda JavaScript’i açın.</p></noscript>
@@ -18,7 +20,7 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
             <legend tabindex="-1">Gelir yılı</legend>
             <p class="vx-help">Kirayı tahsil ettiğiniz takvim yılını seçin. Beyan dönemi bir sonraki yıldır.</p>
             <label class="vx-field">Hangi yılın kira gelirini hesaplıyorsunuz?
-              <select data-field="yil">{[...gmsi.years].reverse().map(year=><option value={year}>{year} gelirleri</option>)}</select>
+              <select data-field="yil"><option value="">Gelir yılını seçin</option>{[...gmsi.years].reverse().map(year=><option value={year}>{year} gelirleri</option>)}</select>
             </label>
           </fieldset>
           <fieldset data-step="1" hidden>
@@ -123,6 +125,7 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
         <article id="gmsi-result" class="vx-receipt" hidden aria-labelledby="gmsi-result-title">
           <h2 id="gmsi-result-title" tabindex="-1">Hesaplama sonucu</h2>
           <div id="gmsi-receipt"></div>
+          <ReceiptActions target="gmsi-receipt" />
           <div class="vx-form-actions">
             <button type="button" class="vx-button" id="gmsi-edit">← Girdileri düzenle</button>
             <button type="button" class="vx-button vx-secondary" id="gmsi-reset">Yeni hesap</button>
@@ -160,6 +163,8 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
   </div>
 </template>
 <script>
+  import {prepareExport} from "../../scripts/vergi-export";
+  prepareExport();
   import { startGmsi } from "../../scripts/vergi-gmsi";
-  void startGmsi();
+  if(document.getElementById("gmsi-app")) void startGmsi();
 </script>

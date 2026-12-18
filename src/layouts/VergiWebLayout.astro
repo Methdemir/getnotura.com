@@ -65,7 +65,7 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
     <div class="vx-row"><h2 id="vx-search-title">Araç ara</h2><form method="dialog"><button class="vx-icon-button" aria-label="Kapat"><Icon name="close" /></button></form></div>
     <label for="vx-query">Hesaplayıcı adı</label>
     <input id="vx-query" type="search" placeholder="Örn. kira, KDV, maaş" autocomplete="off" />
-    <ul id="vx-search-results">{activeTools.map(tool=><li data-lookup={[tool.title,tool.aliases].join(" ")}><a href={toolPath(tool)}>{tool.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+    <ul id="vx-search-results">{activeTools.map(tool=><li data-lookup={[tool.title,tool.aliases,tool.category,tool.description].join(" ")}><a href={toolPath(tool)}>{tool.title} <span aria-hidden="true">→</span></a></li>)}</ul>
     <p id="vx-search-empty" role="status" hidden>Bu adla çalışan bir web aracı bulunamadı.</p>
     <a href={vhCatalog}>Tüm vergi araçlarını gör →</a>
   </dialog>
@@ -80,7 +80,22 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
   const empty = document.querySelector<HTMLElement>("#vx-search-empty")!;
   button.hidden = false;
   button.addEventListener("click", () => { dialog.showModal(); query.focus(); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !dialog.open &&
+        !(event.target as HTMLElement).closest("input,textarea,select,[contenteditable]")) {
+      event.preventDefault(); button.click();
+    }
+  });
   dialog.addEventListener("keydown", event => {
+    const links = list.filter(row=>!row.hidden).map(row=>row.querySelector("a")!);
+    const i = links.findIndex(link=>link === document.activeElement);
+    if (event.key === "Enter" && event.target === query && links.length) {
+      event.preventDefault(); links[0]?.click();
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      (links[i + (event.key === "ArrowDown" ? 1 : -1)] ?? query).focus();
+    }
     if (event.key === "Escape") { event.preventDefault(); dialog.close(); }
   });
   dialog.addEventListener("close", () => button.focus());

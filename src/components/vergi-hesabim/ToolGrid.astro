@@ -5,7 +5,7 @@ const { items = tools, searchable = false } = Astro.props as { items?: typeof to
 ---
 <ul class="vx-tools" data-tool-list>
   {items.map(tool => (
-    <li data-tool={searchable ? tool.category : undefined} data-keywords={searchable ? [tool.title,tool.description,tool.aliases,tool.category].join(" ") : undefined}>
+    <li data-id={tool.id} data-tool={searchable ? tool.category : undefined} data-keywords={searchable ? [tool.title,tool.description,tool.aliases,tool.category].join(" ") : undefined}>
       <div class:list={["vx-tile", {"vx-tile-active":tool.active}]} style={`--accent:${tool.color}`}>
         <span class="vx-tile-icon"><Icon name={tool.icon} /></span>
         <div>

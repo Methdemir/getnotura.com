@@ -1,0 +1,10 @@
+---
+const { target } = Astro.props as {target:string};
+---
+<section class="vx-export" data-receipt={target} aria-label="Sonucu kaydet">
+  <p class="vx-help">Paylaşım ve görsel yalnızca sonuç özetini içerir. Yazdırırken ayrıntılar da görünür.</p>
+  <div><button type="button" class="vx-button vx-secondary" data-share-summary>Paylaş</button>
+    <button type="button" class="vx-button" data-png>Görsel indir</button>
+    <button type="button" class="vx-button" data-print>Yazdır</button></div>
+  <p role="status"></p>
+</section>

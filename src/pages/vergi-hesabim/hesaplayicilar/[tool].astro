@@ -3,10 +3,9 @@ import type { GetStaticPaths } from "astro";
 import GmsiTool from "../../../components/vergi-hesabim/GmsiTool.astro";
 import { activeTools } from "../../../content/vergi-tools";
 
-const calculators = { gmsi: GmsiTool };
+import OtherTool from "../../../components/vergi-hesabim/OtherTool.astro";
 export const getStaticPaths = (() => activeTools.map(tool => ({ params: {tool: tool.slug}, props: {tool} }))) satisfies GetStaticPaths;
 const {tool} = Astro.props;
-const Calculator = calculators[tool.id as keyof typeof calculators];
-if (!Calculator) throw new Error(`Missing registered calculator: ${tool.id}`);
+
 ---
-<Calculator />
+{tool.id === "gmsi" ? <GmsiTool /> : <OtherTool {tool} />}

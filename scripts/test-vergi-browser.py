@@ -1,4 +1,5 @@
 """Playwright smoke and visual evidence for the local Vergi Hesabım build."""
+import os
 import argparse
 import re
 from pathlib import Path
@@ -68,7 +69,8 @@ def main():
             return
 
         kwargs = {"executable_path":str(CHROME)} if CHROME.exists() else {}
-        browser = playwright.chromium.launch(**kwargs)
+        kind=os.environ.get("VH_BROWSER","chromium")
+        browser = getattr(playwright,kind).launch(**(kwargs if kind=="chromium" else {}))
         context = browser.new_context(viewport={"width":1440,"height":1024},locale="tr-TR")
         page = context.new_page()
         requests, errors = [], []
@@ -94,7 +96,7 @@ def main():
         page.keyboard.press("Enter")
         assert page.get_by_role("dialog").is_visible()
         page.locator("#vx-query").fill("GMSI")
-        assert page.locator("#vx-search-results a").is_visible()
+        assert page.locator("#vx-search-results a:visible").is_visible()
         page.keyboard.press("Escape")
         page.get_by_role("dialog").wait_for(state="hidden")
         page.wait_for_function("document.activeElement.id === 'vx-search-open'")
@@ -105,8 +107,11 @@ def main():
         page.locator("#catalog-category").select_option("Faiz ve süre")
         assert page.locator("[data-tool]:visible").count() == 0
         assert "bulunamadı" in page.locator("#catalog-status").inner_text()
-        assert page.request.get(CATALOG+"kdv/").status == 404
+        assert page.request.get(CATALOG+"kdv/").status == 200
 
+        page.goto(GMSI)
+        next_step(page)
+        assert page.locator('[data-field="yil"]').get_attribute('aria-invalid') == 'true'
         begin(page)
         next_step(page)
         assert page.locator("#gmsi-error").is_visible()

@@ -1,0 +1,44 @@
+---
+import CalculatorPage from "./CalculatorPage.astro";
+import ReceiptActions from "./ReceiptActions.astro";
+import type {tools} from "../../content/vergi-tools";
+const {tool} = Astro.props as {tool:(typeof tools)[number]};
+---
+<CalculatorPage {tool} heading={tool.title} period={tool.description}>
+  <div class="vx-calc" id="vh-app" data-tool-id={tool.id}>
+    <p id="vh-loading" role="status">Hesaplayıcı hazırlanıyor…</p>
+    <noscript>Bu araç için JavaScript’i etkinleştirin.</noscript>
+    <div class="vx-calc-grid" id="vh-ready" hidden>
+      <section class="vx-form-card vx-card">
+        <form id="vh-form" autocomplete="off" novalidate>
+          <div class="vx-fields" id="vh-fields"></div>
+          <p class="vx-error" role="alert" id="vh-error" tabindex="-1" hidden></p>
+          <div class="vx-form-actions">
+            <button class="vx-button" type="reset">Temizle</button>
+            <button class="vx-button vx-secondary" type="submit" id="vh-submit">{tool.id === 'vuk' ? 'Hadleri göster' : 'Hesapla'} →</button>
+          </div>
+        </form>
+        <article id="vh-result" class="vx-receipt" hidden>
+          <h2 id="vh-title" tabindex="-1">Hesaplama sonucu</h2>
+          <div id="vh-receipt"></div>
+          <ReceiptActions target="vh-receipt" />
+          <div class="vx-form-actions">
+            <button class="vx-button" type="button" id="vh-edit">← Girdileri düzenle</button>
+            <button class="vx-button vx-secondary" type="reset" form="vh-form">Yeni hesap</button>
+          </div>
+        </article>
+      </section>
+      <aside class="vx-card vx-summary">
+        <header class="vx-summary-head"><h2>Hesaplama özeti</h2><p id="vh-period"></p></header>
+        <dl id="vh-summary"></dl>
+        <p class="vx-summary-foot">Bilgileriniz bu sekmede kalır. Sonuç tahminidir. Beyan ve ödeme öncesi ilgili resmî kaynağı kontrol edin.</p>
+      </aside>
+    </div>
+  </div>
+</CalculatorPage>
+<script>
+  import {prepareExport} from "../../scripts/vergi-export";
+  prepareExport();
+  import {start} from "../../scripts/vergi-app";
+  if(document.getElementById("vh-app")) void start();
+</script>

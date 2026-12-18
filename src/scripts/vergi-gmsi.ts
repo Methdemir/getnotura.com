@@ -53,6 +53,7 @@ function renderReceipt(out: HTMLElement, result: Result, comparison?: Reply["com
   const total = node("div", m.beyan_gerekli ? "Ödenecek gelir vergisi" : "Bu kira için beyanname gerekmiyor", "vx-result-total");
   total.append(node("strong", money(result.total)));
   out.replaceChildren(node("p", `${result.meta.gelir_yili} gelir yılı · ${method(m.gider_yontemi)}`, "vx-help"), total);
+  out.firstElementChild!.setAttribute("data-period","");
   const breakdown = result.lines.filter(line => line.kind !== "finalAmount");
   if (positive(m.indirilen_gecmis_zarar as string)) breakdown.push({ label:"Mahsup edilen geçmiş kira zararı", amount: m.indirilen_gecmis_zarar as string });
   if (m.beyan_gerekli && !breakdown.some(line=>line.label === "Vergi Matrahı")) breakdown.push({ label:"Vergi matrahı", amount:result.taxBase });
@@ -61,10 +62,12 @@ function renderReceipt(out: HTMLElement, result: Result, comparison?: Reply["com
   if (m.istisna_uygulanmama_nedeni) out.append(node("p", String(m.istisna_uygulanmama_nedeni), "vx-help"));
   if (comparison) {
     const other = comparison.alternative;
-    out.append(node("h3","Gider yöntemlerinin karşılaştırması"),rows([
+    const box = node("section",undefined,"vx-comparison");
+    box.append(node("h3","Gider yöntemlerinin karşılaştırması"),rows([
       {label:method(m.gider_yontemi),amount:String(m.hesaplanan_gv),note:"Stopaj mahsubundan önce"},
       {label:method(other.meta.gider_yontemi),amount:String(other.meta.hesaplanan_gv),note:"Stopaj mahsubundan önce"},
     ]), node("p", comparison.advantageous ? `${method(comparison.advantageous)} ile ${money(comparison.saving)} daha az gelir vergisi hesaplandı.` : "İki yöntemde de hesaplanan gelir vergisi aynı.", "vx-note"));
+    total.after(box);
   }
   if (Array.isArray(m.taksitler)) {
     out.append(node("h3", `Ödeme planı · ${m.beyan_yili}`), rows(m.taksitler as Line[]));
@@ -170,6 +173,13 @@ export async function startGmsi() {
     }
   }
   function update() {
+    if(!selectedYear()){
+      $("income-period").textContent=rules.map(r=>r.year).sort().join(" ve ")+" gelirleri";
+      $("summary-period").textContent="Gelir yılı seçilmedi";
+      $("summary-annual").textContent="—";
+      annual=undefined;
+      return;
+    }
     const data = getRule().data;
     const period = `${selectedYear()} gelir yılı · ${selectedYear()+1} beyan dönemi`;
     $("income-period").textContent = $("summary-period").textContent = period;
@@ -216,6 +226,7 @@ export async function startGmsi() {
     const prior = field("goturu_baslangic_yili") as HTMLSelectElement;
     const previous = prior.value;
     prior.options.length = 2;
+    if(!selectedYear()){prior.value="";return;}
     for (const year of [selectedYear()-1,selectedYear()]) prior.add(new Option(String(year),String(year)));
     prior.value = [...prior.options].some(option=>option.value === previous) ? previous : "";
   }
@@ -240,8 +251,24 @@ export async function startGmsi() {
     if (focus) stepPanels[step]!.querySelector("legend")?.focus();
   }
   function submitProblem(index: number): [string, (Field | undefined)?] | undefined {
+    if (index === 0 && !selectedYear()) return ["Gelir yılını seçin.",field("yil")];
+    // Reject malformed optional amounts before they can be interpreted as absent.
+    const panel=stepPanels[index]!;
+    for(const amount of panel.querySelectorAll<HTMLInputElement>('input[inputmode="decimal"][data-field]')){
+      if(!amount.closest("[hidden]:not(fieldset)") && moneyInput(amount.value)==="invalid")
+        return ["Geçerli bir tutar girin. Örneğin 1.250,50",amount];
+    }
     if (index === 1 && !value("tur")) return ["Taşınmaz türünü seçin.",field("tur")];
     if (index === 2 && !annual) {
+      for(const [i,property] of properties().entries()){
+        const get=(name:string)=>getProperty(property,name);
+        if(get("period").value==="monthly"&&!get("kira_ayi_sayisi").value)
+          return [(i+1)+". taşınmaz için tahsil edilen ay sayısını seçin.",get("kira_ayi_sayisi")];
+        if(get("gelir_kapsami").value!=="bana_ait"){
+          const rate=moneyInput(get("hisse_orani").value);
+          if(!positive(rate)||Number(rate)>100) return ["Hisse oranı 0’dan büyük ve en fazla 100 olmalı.",get("hisse_orani")];
+        }
+      }
       const issue = request({operation:"annual",rules:getRule(),input:{rental_details:propertyData()}}).errors?.[0];
       const property = properties()[Number(issue?.field?.split("-")[1]) || 0];
       return [issue?.message ?? "Kira tutarlarını kontrol edin.",property && getProperty(property,"amount")];
@@ -331,7 +358,7 @@ export async function startGmsi() {
       loader.onload = ()=>resolve(); loader.onerror = reject; document.head.append(loader);
     });
     [rules] = await Promise.all([
-      Promise.all([...form.querySelectorAll<HTMLOptionElement>('[data-field="yil"] option')].map(async option=>{
+      Promise.all([...form.querySelectorAll<HTMLOptionElement>('[data-field="yil"] option')].filter(option=>option.value).map(async option=>{
         const url = app.dataset.rules + "rules_gmsi_" + option.value + ".json";
         const response = await fetch(url,{credentials:"omit"});
         if (!response.ok) throw new Error("Rule download failed");
@@ -351,7 +378,11 @@ export async function startGmsi() {
     setYearOptions();
     addProperty();
     form.addEventListener("input", event=>{
-      if (event.target === field("yil")) setYearOptions();
+      if (event.target === field("yil")) {
+        setYearOptions();
+        visited=0;
+        stepButtons.forEach((button,i)=>button.disabled=i>0);
+      }
       clearError();
       update();
     });
@@ -379,6 +410,9 @@ export async function startGmsi() {
     show("gmsi-loading",false);
     show("gmsi-interactive",true);
   } catch {
-    $("gmsi-loading").textContent = "Hesaplayıcı yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
+    $("gmsi-loading").textContent = "Hesaplayıcı yüklenemedi. ";
+    const retry=node("button","Yeniden dene","vx-button");
+    retry.onclick=()=>location.reload();
+    $("gmsi-loading").append(retry);
   }
 }

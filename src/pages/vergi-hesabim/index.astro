@@ -1,16 +1,21 @@
 ---
 import Layout from "../../layouts/VergiWebLayout.astro";
 import Icon from "../../components/vergi-hesabim/Icon.astro";
+import VergiCatalogFilter from "../../components/vergi-hesabim/VergiCatalogFilter.astro";
 import ToolGrid from "../../components/vergi-hesabim/ToolGrid.astro";
 import AppBanner from "../../components/vergi-hesabim/AppBanner.astro";
-import { vhHome, vhCatalog, vhGuides, gmsi, toolPath, guides } from "../../content/vergi-tools";
+import { categories, vhHome, vhCatalog, vhGuides, gmsi, toolPath, guides } from "../../content/vergi-tools";
 const incomeYear = Math.max(...gmsi.years);
 ---
 <Layout title="Vergi Hesaplama Merkezi | Vergi Hesabım" description="Kira gelir verginizi hesaplayın, gerçek ve götürü gideri karşılaştırın ve ödeme takviminizi görün." path={vhHome}>
   <section class="vx-intro">
-    <p class="vx-kicker">Vergi hesaplama merkezi</p>
-    <h1>Vergi hesaplamak<br />artık daha kolay.</h1>
-    <p class="vx-lede">Kira gelir verginizi hesaplayın. KDV, maaş, MTV ve diğer vergi araçlarına tek yerden ulaşın.</p>
+    <div><p class="vx-kicker">Vergi hesaplama merkezi</p>
+    <h1>Vergi hesaplamak <br />artık daha kolay.</h1>
+    </div>
+    <div class="vx-quick">
+      <p class="vx-lede">Bir konu seçin veya tüm araçlar içinde arayın. Girdiğiniz bilgiler tarayıcınızda kalır.</p>
+      <nav aria-label="Hızlı kategori seçimi">{categories.map(category=><a href="#hesaplar" data-category={category}>{category}</a>)}</nav>
+    </div>
   </section>
   <section class="vx-hero" aria-labelledby="vx-gmsi">
     <div class="vx-hero-copy">
@@ -23,7 +28,8 @@ const incomeYear = Math.max(...gmsi.years);
   </section>
   <section class="vx-section" id="hesaplar">
     <div class="vx-section-title"><h2>Vergi hesaplama araçları</h2><a href={vhCatalog}>Tüm araçlar <span aria-hidden="true">→</span></a></div>
-    <ToolGrid />
+    <VergiCatalogFilter />
+    <ToolGrid searchable />
   </section>
   <section class="vx-section">
     <div class="vx-section-title"><h2>Vergi rehberleri</h2><a href={vhGuides}>Tüm rehberler <span aria-hidden="true">→</span></a></div>

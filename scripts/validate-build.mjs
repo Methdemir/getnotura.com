@@ -64,8 +64,10 @@ const jutsuScript = path.join(dist, "jutsu", "w2", "jutsu.js");
 const vergiEngine = path.join(dist, "vergi-hesabim", "tax-engine.js");
 const vergiModules = [
   /^VergiWebLayout\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
+  /^(?:ReceiptActions|OtherTool)\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
   /^GmsiForm\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
   /^VergiCatalogFilter\.astro_astro_type_script_index_0_lang\.[\w-]+\.js$/,
+  /^vergi-export\.[\w-]+\.js$/,
   /^vergi-search\.[\w-]+\.js$/,
 ];
 const isVergiModule = file => path.dirname(file) === path.join(dist, "_astro") &&
@@ -90,7 +92,7 @@ for (const file of inspectableFiles.filter(file => file.endsWith(".html"))) {
     if (src.includes("GmsiForm.") && relative !== "vergi-hesabim/hesaplayicilar/kira-gelir-vergisi/index.html") {
       throw new Error(`GMSİ module loaded on ${relative}`);
     }
-    if (src.includes("VergiCatalogFilter.") && relative !== "vergi-hesabim/hesaplayicilar/index.html") {
+    if (src.includes("VergiCatalogFilter.") && !["vergi-hesabim/index.html","vergi-hesabim/hesaplayicilar/index.html"].includes(relative)) {
       throw new Error(`Vergi catalog filter loaded on ${relative}`);
     }
   }
@@ -101,7 +103,7 @@ for (const file of files.filter(file => file === vergiEngine || isVergiModule(fi
     throw new Error(`Unexpected storage, analytics or network API in ${file}`);
   }
 }
-if (gzipSync(await readFile(vergiEngine)).length > 50 * 1024) throw new Error("Vergi engine exceeds 50 KiB gzip.");
+if (gzipSync(await readFile(vergiEngine)).length > 96 * 1024) throw new Error("Vergi engine exceeds 96 KiB gzip.");
 const inspectableText = (
   await Promise.all(inspectableFiles.map((file) => readFile(file, "utf8")))
 ).join("\n");
@@ -313,7 +315,12 @@ if (/^\s*Disallow:\s*\/\s*$/m.test(robotsTxt)) {
  * exactly one self-canonical and no hreflang set, and is indexable so store and
  * ad-network reviewers can read the privacy policy.
  */
-const vergiPages = ["/vergi-hesabim/", "/vergi-hesabim/privacy/"];
+const vergiPages = files.filter(f=>f.startsWith(path.join(dist,"vergi-hesabim")+path.sep) && f.endsWith("index.html"))
+  .map(f=>"/"+path.relative(dist,f).replaceAll("\\","/").replace(/index\.html$/,""));
+for(const required of ["/vergi-hesabim/","/vergi-hesabim/privacy/","/vergi-hesabim/hesaplayicilar/"])
+  if(!vergiPages.includes(required)) throw Error("Missing "+required);
+if(vergiPages.filter(p=>p.startsWith("/vergi-hesabim/hesaplayicilar/")&&p.split("/").length===5).length<13)
+  throw Error("Vergi calculator route missing");
 for (const vergiPath of vergiPages) {
   const file = pageFile(vergiPath);
   if (!(await exists(file))) {

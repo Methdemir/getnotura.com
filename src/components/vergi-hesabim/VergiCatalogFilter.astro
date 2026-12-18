@@ -2,10 +2,10 @@
 import { categories } from "../../content/vergi-tools";
 ---
 <div class="vx-filters" id="vx-filters" hidden>
-    <label>Araç ara<input id="catalog-query" type="search" autocomplete="off" placeholder="Örn. kira stopajı" /></label>
+    <label>Hesaplayıcı ara<input id="catalog-query" type="search" autocomplete="off" placeholder="Örn. kira stopajı" /></label>
     <label>Kategori<select id="catalog-category"><option value="">Tüm kategoriler</option>{categories.map(category=><option>{category}</option>)}</select></label>
   </div>
-  <p id="catalog-status" role="status"></p>
+  <div class="vx-filter-line"><p id="catalog-status" role="status"></p><button type="button" id="catalog-clear" hidden>Filtreleri temizle</button></div>
 <script>
   import { matchesSearch } from "../../scripts/vergi-search";
   const filters = document.querySelector<HTMLElement>("#vx-filters")!;
@@ -13,15 +13,29 @@ import { categories } from "../../content/vergi-tools";
   const category = document.querySelector<HTMLSelectElement>("#catalog-category")!;
   const status = document.querySelector<HTMLElement>("#catalog-status")!;
   const rows = [...document.querySelectorAll<HTMLElement>("[data-tool]")];
+  const clear = document.querySelector<HTMLButtonElement>("#catalog-clear")!;
+  clear.onclick = () => {query.value = category.value = ""; filter(); query.focus()};
   function filter() {
+    clear.hidden = !(query.value || category.value);
+    let shown=0;
     for (const row of rows) {
       row.hidden = (category.value !== "" && category.value !== row.dataset.tool) ||
         !matchesSearch(row.dataset.keywords ?? "", query.value);
+      if (!row.hidden && clear.hidden && document.getElementById("vx-gmsi")) {
+        row.hidden = row.dataset.id === "gmsi" || shown >= 12;
+        if (!row.hidden) shown++;
+      }
     }
     const count = rows.filter(row => !row.hidden).length;
     status.textContent = count ? `${count} araç` : "Aramanıza uygun araç bulunamadı.";
   }
-  filters.hidden = false;
+  document.querySelectorAll<HTMLAnchorElement>("[data-category]").forEach(link=>{
+    link.onclick=()=>{
+      query.value="";category.value=link.dataset.category!;filter();
+      category.focus({preventScroll:true});
+    };
+  });
+  filters.hidden = false; filter();
   query.addEventListener("input", filter);
   category.addEventListener("change", filter);
 </script>

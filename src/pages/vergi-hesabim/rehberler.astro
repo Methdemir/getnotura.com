@@ -1,8 +1,9 @@
 ---
 import Layout from "../../layouts/VergiWebLayout.astro";
-import { guides, sources, vhGuides, gmsi, toolPath } from "../../content/vergi-tools";
+import {learning} from "../../content/vergi-learning";
+import { activeTools, guides, sources, vhGuides, gmsi, toolPath } from "../../content/vergi-tools";
 ---
-<Layout title="Kira Geliri Rehberleri | Vergi Hesabım" description="Kira beyannamesi, gider yöntemleri ve hisseli kira geliri için kısa rehberler." path={vhGuides} crumbs={[{name:"Rehberler"}]}>
+<Layout title="Vergi Hesaplama Rehberleri | Vergi Hesabım" description="Kira, ücret, KDV ve vergi araçlarında kullanılan yöntemler, örnekler ve kaynaklar." path={vhGuides} crumbs={[{name:"Rehberler"}]}>
   <h1>Vergi rehberleri</h1>
   <div class="vx-prose">
     <article id={guides[0]!.id}><h2>{guides[0]!.title}</h2>
@@ -17,5 +18,6 @@ import { guides, sources, vhGuides, gmsi, toolPath } from "../../content/vergi-t
       <p>Her taşınmaz için ilgili yılda tahsil edilen kirayı yazın. Tam kira tutarını yazarsanız hisse oranınızı seçerek payınızı hesaplatabilirsiniz. Zaten payınıza düşen tutarı yazıyorsanız “Sadece benim payım” seçeneğini kullanın. Birden fazla konutun kira gelirine konut istisnası toplam üzerinden bir kez uygulanır.</p>
       <p><a href={toolPath(gmsi)}>Kira gelir vergisi hesaplayıcı</a></p>
     </article>
+    {activeTools.filter(t=>t.id!=="gmsi").map(t=><article id={t.slug}><h2>{t.title}</h2><p>{learning[t.id]!.formula}</p><p><a href={toolPath(t)}>{t.title} aracını aç →</a></p></article>)}
   </div>
 </Layout>
