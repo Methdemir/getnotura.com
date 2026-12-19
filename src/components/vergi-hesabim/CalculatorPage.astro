@@ -20,7 +20,7 @@ const structured={
   applicationCategory:"FinanceApplication",operatingSystem:"Web",inLanguage:"tr-TR",
   dateModified:reviewed,description:page.description,
   image:new URL(vhHome+"share/"+tool.id+".png",Astro.site!).href,
-  publisher:{"@type":"Organization",name:"Sarper Studios",url:Astro.site!.href},
+  publisher:{"@type":"Organization",name:"Vergi Hesabım",url:new URL(vhHome,Astro.site!).href},
   offers:{"@type":"Offer",price:"0",priceCurrency:"TRY"},
   citation:tool.sources.map(k=>sources[k].href),
   mainEntity:{"@type":"Question",name:info.question,acceptedAnswer:{"@type":"Answer",text:info.answer}}

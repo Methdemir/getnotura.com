@@ -32,9 +32,8 @@ img{display:block;max-width:100%}
 .vx-head{min-height:70px}
 .vx-brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:inherit;line-height:1.16;white-space:nowrap}
 .vx-brand img{border-radius:9px}
-.vx-brand strong,.vx-brand small{display:block}
+.vx-brand strong{display:block}
 .vx-brand strong{font-weight:790;letter-spacing:-.04em}
-.vx-brand small{font-size:.67rem;opacity:.83}
 .vx-nav,.vx-actions,.vx-footer nav{display:flex;align-items:center;gap:clamp(.6rem,2.15vw,1.8rem)}
 .vx-nav a,.vx-footer a{color:inherit;font-size:.86rem;font-weight:650;text-decoration:none}
 .vx-nav a:hover,.vx-footer a:hover{text-decoration:underline}

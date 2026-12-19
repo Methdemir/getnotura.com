@@ -13,7 +13,7 @@ const url=new URL(path,Astro.site!).href;
 const metadata={
  "@context":"https://schema.org","@type":"Article",headline:guide.title,description:guide.description,inLanguage:"tr-TR",
  mainEntityOfPage:url,url,dateModified:reviewed,image:new URL(vhHome+"share/"+guide.slug+".png",Astro.site!).href,
- author:{"@type":"Organization",name:"Sarper Studios",url:Astro.site!.href},
+ author:{"@type":"Organization",name:"Vergi Hesabım",url:new URL(vhHome,Astro.site!).href},
  citation:guide.refs.map(k=>sources[k].href),
  about:{"@type":"Thing",name:"Gayrimenkul sermaye iradı"}
 };
@@ -25,7 +25,7 @@ const metadata={
   <header>
    <p class="vx-kicker">2026 gelirleri · Mart 2027</p>
    <h1>{guide.title}</h1>
-   <p class="ve-byline">Sarper Studios · İçerik kontrolü <time datetime={reviewed}>{reviewedLabel}</time></p>
+   <p class="ve-byline">Vergi Hesabım · İçerik kontrolü <time datetime={reviewed}>{reviewedLabel}</time></p>
    <p class="ve-lead">{guide.lead}</p>
   </header>
   <div class="ve-columns">

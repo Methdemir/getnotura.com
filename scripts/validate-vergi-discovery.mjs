@@ -12,6 +12,7 @@ const files=readdirSync(root,{recursive:true}).map(p=>p.replaceAll("\\","/")).fi
 let calculators=0, articles=0;
 for(const file of files) {
   const html=read(join(root,file)),url=canonical(file);
+  if(file!=="web-gizlilik/index.html") assert.doesNotMatch(html,/sarper studios/i,file);
   assert.equal(attr(html,"robots"),"index,follow",file);
   assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url],file);
   assert.ok(sitemap.includes("<loc>"+url+"</loc>"),file);

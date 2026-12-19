@@ -241,12 +241,6 @@ main:focus {
   letter-spacing: -0.01em;
 }
 
-.vh-brand__by {
-  padding-left: 0.65rem;
-  border-left: 1px solid var(--vh-on-navy-rule);
-  color: var(--vh-on-navy-soft);
-  font-size: var(--vh-xs);
-}
 
 .vh-nav ul {
   display: flex;
@@ -278,9 +272,6 @@ main:focus {
 }
 
 @media (max-width: 30rem) {
-  .vh-brand__by {
-    display: none;
-  }
 
   .vh-nav {
     margin-inline: -0.8rem;

@@ -53,7 +53,6 @@ export function prepareExport(){
         }
         ctx.fillText(buffer,72,y,930);y+=100;
       }
-      ctx.font="500 30px Inter";ctx.fillText("sarperstudios.com/vergi-hesabim/",72,canvas.height-80);
       canvas.toBlob(blob=>{
         if(!blob){status.textContent="Görsel üretilemedi.";return;}
         const link=document.createElement("a");

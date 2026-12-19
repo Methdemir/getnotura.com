@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         </style></head><body><div class="grid"></div><header><img src="icon-64.png" width=64 height=64>Vergi Hesabım</header>
         <main><small>{topic}</small><h1>{escape(label)}</h1><p>{escape(sub)}</p></main>
         <div class="icon">{chr(int(glyphs[icon],16))}</div>
-        <footer><span>sarperstudios.com/vergi-hesabim</span><span>Sarper Studios</span></footer></body></html>""")
+        <footer>Bağımsız vergi hesaplama araçları</footer></body></html>""")
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.images[0].naturalWidth && document.fonts.check('700 75px Inter') && document.fonts.check('145px Icons') && document.querySelector('main').getBoundingClientRect().bottom < 530"),name
         page.screenshot(path=dest/(name+'.png'))

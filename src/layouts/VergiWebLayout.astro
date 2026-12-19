@@ -51,7 +51,7 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
     <div class="vx-shell vx-head">
       <a href={vhHome} class="vx-brand">
         <img src="/vergi-hesabim/icon-64.png" alt="" width="38" height="38" />
-        <span><strong>Vergi Hesabım</strong><small>Sarper Studios</small></span>
+        <span><strong>Vergi Hesabım</strong></span>
       </a>
       <nav class="vx-nav" aria-label="Ana menü">
         {nav.map(item=><a href={item.href} aria-current={item.href === path ? "page" : undefined}>{item.name}</a>)}
@@ -72,7 +72,7 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
   </main>
   <footer class="vx-footer">
     <div class="vx-shell vx-foot">
-      <a href={vhHome} class="vx-brand"><img src="/vergi-hesabim/icon-64.png" width="30" height="30" alt="" /><span><strong>Vergi Hesabım</strong><small>Sarper Studios</small></span></a>
+      <a href={vhHome} class="vx-brand"><img src="/vergi-hesabim/icon-64.png" width="30" height="30" alt="" /><span><strong>Vergi Hesabım</strong></span></a>
       <p>Bağımsız bir hesaplama aracıdır.</p>
       <nav aria-label="Alt bağlantılar">
         <a href={vhHome+"hesaplama-yontemi/"}>Hesaplama yöntemi</a><a href={vhHome+"mevzuat-guncellemeleri/"}>Güncellemeler</a><a href={vhSources}>Resmî kaynaklar</a><a href={vhPolicy}>Gizlilik ve çerezler</a><a href="mailto:support@sarperstudios.com">Destek</a>

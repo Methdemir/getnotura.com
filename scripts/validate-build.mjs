@@ -830,11 +830,11 @@ for (const [relative, hash] of Object.entries(baseline.hashes)) {
   // Web 2.0 redesigns the product home; the mobile policy and other product hashes still gate the build.
   if (relative === "vergi-hesabim/index.html") continue;
   const built = await readFile(path.join(dist, relative));
-  // Astro names the same content-hashed CSS after its remaining consumer, the mobile policy page.
-  const comparable = relative === "vergi-hesabim/privacy/index.html"
-    ? built.toString("utf8").replace("/_astro/privacy.BgctBARp.css", "/_astro/VergiHesabimLayout.BgctBARp.css")
-    : built;
-  const actual = createHash("sha256").update(comparable).digest("hex");
-  if (actual !== (baseline.allowedLinkMigrationHashes?.[relative] ?? hash)) throw new Error(`Preserved product/tracker content changed: ${relative}`);
+  // The privacy copy is locked. Only its header, page title and corresponding CSS changed.
+  const expected = relative === "vergi-hesabim/privacy/index.html"
+    ? "fcd723885310a6b67d5967fa9128971a6b2736e38e3f010532f0831df78bfdc0"
+    : (baseline.allowedLinkMigrationHashes?.[relative] ?? hash);
+  const actual = createHash("sha256").update(built).digest("hex");
+  if (actual !== expected) throw new Error(`Preserved product/tracker content changed: ${relative}`);
 }
-console.log(`All ${canonicalSet.size} public canonical pages, reciprocal alternates and ${Object.keys(baseline.hashes).length - 1} unchanged product/tracker/ad-file hashes verified.`);
+console.log(`All ${canonicalSet.size} public canonical pages, reciprocal alternates and ${Object.keys(baseline.hashes).length - 1} pinned product/tracker/ad-file hashes verified.`);
