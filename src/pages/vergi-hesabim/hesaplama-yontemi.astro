@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/VergiWebLayout.astro";
+import { vhHome, vhSources, vhCatalog } from "../../content/vergi-tools";
+---
+<Layout title="Vergi hesaplama yöntemi | Vergi Hesabım" description="Vergi Hesabım’da matrah, dönem, kuruş yuvarlaması ve ters hesaplama nasıl çalışır? Maaş ve kira örnekleriyle sonuçları kontrol edin." path={vhHome+"hesaplama-yontemi/"} crumbs={[{name:"Vergi hesaplama yöntemi"}]}>
+<h1>Vergi hesaplama yöntemi</h1>
+<div class="vx-prose">
+<h2>Hangi dönemi seçmeliyim?</h2>
+<p>Önce gelirin elde edildiği yılı veya işlemin tarihini seçin. Örneğin 2027’de beyan edeceğiniz 2026 kira gelirini 2026 gelir yılıyla hesaplayın. Ödeme tarihine bağlı araçlarda vade ve ödeme günlerini ayrıca kontrol edin.</p>
+<h2>Sonuç neden birkaç kuruş değişebilir?</h2>
+<p>Web ve mobil aynı Dart hesaplama kodunu kullanır. Parasal işlemler ondalık veya kesirli sayılarla yapılır. Ortak para kuralı tam yarım kuruşu sıfırdan uzağa yuvarlar. Örneğin 10,005 TL, 10,01 TL olur. İki ayrı satırda bu tutarın yuvarlanıp toplanması 20,02 TL verir. Ham toplamı tek seferde yuvarlarsanız 20,01 TL bulursunuz. Kontrol ederken kesintileri satır satır karşılaştırın.</p>
+<h2>Netten brüte nasıl dönülür?</h2>
+<p><a href={vhCatalog+"maas/"}>Maaş hesabında</a> aynı ay, önceki matrah ve indirimlerle farklı brüt tutarların netini hesaplayıp hedefe yaklaşırız. Örneğin Ocak 2026’da standart tam ay, ilk işveren ve önceki matrah sıfırken 33.030 TL brütün neti 28.075,50 TL’dir. Bu net rakam tüm bordrolara uygulanan sabit bir alt sınır değildir. SGDP, kısmi süre ve eksik gün ayrı kurallar gerektirir.</p>
+<h2>Kirada neyi karşılaştırıyorum?</h2>
+<p>Önce size düşen tahsilatı kontrol edin. Örneğin yıllık 240.000 TL kiranın yarısı size aitse gelir payınız 120.000 TL’dir. Payı forma ayrıca giriyorsanız kirayı ikinci kez bölmeyin. Gerçek ve götürü gider seçeneklerini aynı gelir üzerinden karşılaştırın. Belge ve yöntem değiştirme koşullarını seçimden önce doğrulayın.</p>
+<a href={vhHome+"mevzuat-guncellemeleri/"}>Kural sürümleri ve değişiklikler</a>
+<p><a href={vhSources}>Resmî kaynakları inceleyin</a></p>
+</div>
+</Layout>

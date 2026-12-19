@@ -63,6 +63,10 @@ for (const rate of [1,10,20]) {
   run('kdv','kdv_2026',{yil:2026,yon:'dahilden_harice',oran:rate,tutar:String(200+2*rate)},
     r=>assert.equal(r.taxBase,'200'));
 }
+// rule-case: ucret-2026-floor
+for(const extra of [{brut:'33029.99'},{calisma_durumu:'sgdp'},{prim_gunu:15},{kismi_sureli:true}]) {
+  run('salary','ucret_2026',{yil:2026,ay:1,yon:'brutten_nete',brut:'33030',...extra},null);
+}
 for(const ay of [1,7,12]) {
   run('salary','ucret_2026',{yil:2026,ay,yon:'brutten_nete',ayni_is_maas:true,brut:'33030'},'28075.5');
 }

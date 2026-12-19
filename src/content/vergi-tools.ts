@@ -90,4 +90,4 @@ export const tools: Tool[] = [
 export const toolPath = (tool: Tool) => vhCatalog + tool.slug + "/";
 export const activeTools = tools.filter(tool => tool.active);
 export const gmsi = activeTools.find(tool => tool.id === "gmsi")!;
-export const vhNewPaths = [vhCatalog, vhGuides, vhSources, vhPolicy, ...activeTools.map(toolPath)];
+export const vhNewPaths = [vhCatalog, vhGuides, vhSources, vhPolicy, vhHome + "hesaplama-yontemi/", vhHome + "mevzuat-guncellemeleri/", ...activeTools.map(toolPath)];

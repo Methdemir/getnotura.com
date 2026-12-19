@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/VergiWebLayout.astro";
+import { vhHome, vhSources } from "../../content/vergi-tools";
+import policy from "../../../tax-engine/rule-review.json";
+import {fileVersions} from "../../../tax-engine/snapshot/revision.json";
+const changes=Object.values(policy.changes) as Array<Record<string,string>>;
+const files=Object.entries(fileVersions).map(([name,version])=>({name,version}));
+---
+<Layout title="Mevzuat güncellemeleri | Vergi Hesabım" description="Hesaplamada kullanılan kural sürümleri, dönemler ve hesaplama kapsamındaki değişiklikler. Mevzuat kaynağını ve yürürlük tarihini kontrol edin." path={vhHome+"mevzuat-guncellemeleri/"} crumbs={[{name:"Mevzuat güncellemeleri"}]}>
+<h1>Mevzuat güncellemeleri</h1>
+<div class="vx-prose">
+<p>Tarihler hesaplayıcıda yapılan incelemeyi gösterir. Resmî yayın ve yürürlük tarihleri ayrıca belirtilir. Bu liste tüm mevzuat değişikliklerini kapsamaz.</p>
+<h2>19 Aralık 2026 · Maaş ve kira</h2>
+<p>Standart tam ay ücret hesabına seçilen yılın asgari brüt kontrolü eklendi. Netten brüte geçişte alt sınır bordro bilgileriyle yeniden hesaplanıyor. <a href="https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39">SGK kazanç sınırları</a></p>
+<p>Kira hesabında stopaj mahsubu kuruşa yuvarlanan vergi üzerinden kontrol edildi. 2027 beyan dönemi, 2026 gelirleri için gösterilir. Yeni gelir yılı tahminle açılmaz.</p>
+{changes.map(c=><section><h2>{c.checked} · {c.reference}</h2><p>{c.summary}</p><p>Resmî yayın {c.published} · Yürürlük {c.effective} · <a href={c.source}>Belgeyi aç</a></p></section>)}
+<h2>Kullanılan kural dosyaları</h2>
+<p>Dosya adındaki yıl ilgili tarife dönemidir. Birden fazla dönem içeren dosyalarda işlem tarihini esas alın.</p>
+<ul>{files.map(f=><li><a href={vhHome+"assets/rules/"+f.name+".json"}>{f.name.replace(/^rules_/,"").replaceAll("_"," ")} · {f.version}</a></li>)}</ul>
+<a href={vhHome+"hesaplama-yontemi/"}>Sonuçları nasıl kontrol ederim?</a>
+<p><a href={vhSources}>Resmî kaynakları inceleyin</a></p>
+</div>
+</Layout>

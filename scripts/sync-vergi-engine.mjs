@@ -1,3 +1,4 @@
+import { checkRule } from './vergi-rule-review.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -18,13 +19,16 @@ const calculators = list.filter(path => /^lib\/modules\/[a-z_]+\/(?:[a-z_]+_calc
 // UI assets are managed independently of fiscal rule updates.
 const tracked = [...list.filter(path => path.startsWith('lib/core/') && path.endsWith('.dart') && !path.endsWith('/rules_loader.dart')), ...calculators, 'lib/ai/turkish_amounts.dart', ...rules];
 const versions = {};
+const fileVersions = {};
 for (const path of tracked) {
   const data = git('show', revision + ':' + path);
   if (rules.includes(path)) {
+    checkRule(path.split("/").at(-1).slice(0,-5),data);
     const {type, year, version} = JSON.parse(data);
     const key = type + ':' + year;
     if (!/^[a-z_0-9]+:\d{4}$/.test(key) || !/^[a-zA-Z_0-9.-]+$/.test(version) || key in versions) throw Error(path);
     versions[key] = version;
+    fileVersions[path.split("/").at(-1).slice(0,-5)] = version;
   }
   const source = path === 'lib/core/core.dart'
     ? data.replace(/^export 'rules\/rules_loader\.dart';\r?\n/m, '')
@@ -35,7 +39,7 @@ for (const path of tracked) {
 outputs.set('tax-engine/lib/versions.g.dart',
   '// Generated from the pinned mobile revision. Do not edit.\nconst versions = <String, String>{\n' +
   Object.entries(versions).map(([key,v]) => `  '${key}': '${v}',`).join('\n') + '\n};\n');
-outputs.set(file, JSON.stringify({ revision, rules: rules.length, stems: rules.map(path=>path.split("/").at(-1).slice(0,-5)) }, null, 2) + '\n');
+outputs.set(file, JSON.stringify({ revision, rules: rules.length, fileVersions, stems: rules.map(path=>path.split("/").at(-1).slice(0,-5)) }, null, 2) + '\n');
 
 
 // Never silently keep a retired rule or delete a hand-edited snapshot.

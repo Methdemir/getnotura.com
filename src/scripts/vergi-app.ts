@@ -71,6 +71,8 @@ export async function start(){
    else if(count>6) list.append(row("Diğer bilgiler",(count-6)+" alan daha"));
  }
  function refresh(){
+   const outside=id==='salary' && state.calisma_durumu && state.calisma_durumu!=='standart';
+   ($("vh-submit") as HTMLButtonElement).disabled=Boolean(outside);
    // Resolve conditional controls before painting, including dependent selects.
    let fieldsNow:Field[]=[];
    for(let pass=0;pass<12;pass++){
@@ -168,7 +170,7 @@ export async function start(){
    form.addEventListener("reset",e=>{e.preventDefault();state={};edit()});
    $("vh-edit").onclick=edit;
    form.onsubmit=e=>{
-     e.preventDefault();if(form.hidden) return;
+     e.preventDefault();if(form.hidden || ($("vh-submit") as HTMLButtonElement).disabled) return;
      clear();
      try{
        const values=Object.fromEntries(visible.map(f=>[f.key,normalize(f,controls.get(f.key)!.value)]));

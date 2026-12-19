@@ -21,9 +21,18 @@ const months = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Eki
 const salaryRules = annual('ucret');
 const salary: Spec = {
   rules: salaryRules,
-  fields(v) {
+  fields(v, rules) {
+    const status = pick('calisma_durumu','Bordro kapsamı',[
+      ['standart','Standart 4/a · tam ay'],['sgdp','SGDP · emekli çalışan'],
+      ['kismi','Kısmi süreli veya eksik gün'],['diger','Diğer statüler']
+    ],{wide:true,hint:!v.calisma_durumu || v.calisma_durumu==='standart'
+      ?'Ücret dışı ödeme ve ek kesinti içermeyen tam aylık bordrolar için.'
+      :'Bu bordro türü kapsam dışında. SGDP için prim oranları, eksik gün için prim gün sayısı ve kazanç sınırları farklıdır.'});
+    if(v.calisma_durumu && v.calisma_durumu!=='standart') return [status];
+    const floor=rules['rules_ucret_'+(v.yil || yearsOf(salaryRules)[0])].data.asgari_ucret_brut;
     const reverse = v.yon === 'netten_brute';
     const fields: Field[] = [
+      status,
       pick('yon', 'Hesap yönü', [
         ['brutten_nete', 'Brütten nete'],
         ['netten_brute', 'Netten brüte'],
@@ -31,6 +40,7 @@ const salary: Spec = {
       {
         key: reverse ? 'net' : 'brut',
         label: reverse ? 'Aylık net maaş' : 'Aylık brüt ücret',
+        hint: reverse?'Net alt sınır, ay ve bordro koşullarına göre hesaplanır.':'Tam ay için en az '+tl(floor)+'.',
         type: 'money',
       },
       pick('yil', 'Bordro yılı', options(yearsOf(salaryRules))),
@@ -102,6 +112,7 @@ const salary: Spec = {
   },
   request(v) {
     const input: Record<string, unknown> = {
+      calisma_durumu:v.calisma_durumu,
       yil: Number(v.yil),
       ay: Number(v.ay),
       yon: v.yon,

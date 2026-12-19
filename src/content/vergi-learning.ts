@@ -25,7 +25,7 @@ export const learning:Record<string,{formula:string;example:string;question:stri
   answer:"KDV tutarından matrah bul seçeneğini kullanın. Mal veya hizmetinize uygulanacak oranı ilgili listeden kontrol edin."
  },
  salary:{
-  formula:"Brüt ücretten çalışan primleri ve istisna sonrası vergiler çıkarılır. Gelir vergisi için önceki ayların birikimli matrahı dikkate alınır.",
+  formula:"Hesap yalnız tam ay standart 4/a içindir. SGDP, kısmi süreli çalışma ve eksik gün kapsam dışındadır. Brüt ücretten çalışan primleri ve istisna sonrası vergiler çıkarılır. Gelir vergisi için önceki ayların birikimli matrahı dikkate alınır.",
   example:"Ocak 2026’da standart çalışan için 60.000 TL brüt ücret, varsayılan koşullarda 47.356,63 TL net ücret verir.",
   question:"Aynı brüt ücretle net maaşım neden değişir?",
   answer:"Yıl içinde vergi dilimi ve istisna değişebilir. Önceki aylara ait matrahı bordronuzdan girerek tahmin yerine kendi birikiminizi kullanın."

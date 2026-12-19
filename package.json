@@ -11,11 +11,12 @@
     "dev": "node scripts/run-astro.mjs dev",
     "check": "node scripts/run-astro.mjs check",
     "build": "node scripts/run-astro.mjs build",
+    "vergi:rules": "node scripts/vergi-rule-review.mjs",
     "vergi:sync": "node scripts/sync-vergi-engine.mjs",
     "vergi:build": "node scripts/build-vergi-engine.mjs",
     "vergi:test": "node scripts/test-vergi-engine.mjs",
     "vergi:verify": "node scripts/build-vergi-engine.mjs --check",
-    "validate:build": "node scripts/verify-vergi-artifacts.mjs && node scripts/test-vergi-audit.mjs && node scripts/validate-build.mjs && node scripts/validate-vergi-discovery.mjs",
+    "validate:build": "node scripts/vergi-rule-review.mjs && node scripts/verify-vergi-artifacts.mjs && node scripts/test-vergi-audit.mjs && node scripts/validate-build.mjs && node scripts/validate-vergi-discovery.mjs",
     "validate": "npm run check && npm run build && npm run validate:build"
   },
   "devDependencies": {

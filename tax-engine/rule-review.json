@@ -1,0 +1,29 @@
+{
+  "baselineRevision": "c0e02cd44373aa59dc6f92f0ee235e97fa9a7436",
+  "baseline": {
+    "rules_damga_2026": "0a62908a427bde1ffa21605ced5dc990b042557a21ac5f4ea36d8d0c804d42f1",
+    "rules_gecikme_zammi": "7c4d1fb7187aeced9121457a3b546e090d5f981138aabb8dab38f67bef080cac",
+    "rules_gelir_vergisi_2025": "eb49fd69196a9dea5fdf7593f6a9996325051089f14e377b888fd1de31beaa68",
+    "rules_gelir_vergisi_2026": "1fe3956a30dfc2ed5da7a77c737bf21488886d93a2e4649e9fe5f4af5da04c35",
+    "rules_gmsi_2025": "2642f1d88d529f9617e86a3d7d54b2874b8c77b95fed3784f5013f0b5272d2a0",
+    "rules_gmsi_2026": "c5b8e04fef20aabc0d61967cd8f9ca79443695234714a4796e2089fcd3f09907",
+    "rules_kdv1_2026": "7584043f9f6ce5391ea87d6fbc0a71f5a0a4529a0e4908fdac05ab90ec3845b7",
+    "rules_kdv_2026": "59be76fbeca0c78b535f199c2347a29b09f0d391f174e592559778fd3b954438",
+    "rules_kira_stopaj_2026": "e7517a97f8575854cfe9718d38c526e4be1abaf33d977a70ada5e607018a9ef2",
+    "rules_mtv_2026": "aff46ddf18bd438424127e6f811e3a6e4b826719df3e41910ad202968479f2af",
+    "rules_smm_2026": "7dba42473e010ea56ab6147fd9f7eae0ee3c7d4d4c8d186a58aae848f3e87d62",
+    "rules_tapu_2026": "556831eb461b8af1ceb18e12e708653b431bc357e52b6df38b48902cf3e79aac",
+    "rules_tapu_doner_2026": "8c3d80544c680a416c884e7c73e5c9770ddb2a4a7a14064452fd5d8c0aeb2f80",
+    "rules_tecil_faizi": "ed101ef7122a849798bbc9932d34868ce0e916ccf84b6e6d0079cfa67a024243",
+    "rules_ucret_2025": "3ebf4d6c5a3d6c1f49e3dd0ec767685addc4d1dda60e969d9b05a43d4a70e67c",
+    "rules_ucret_2026": "61672fe3542effdf00191fe55bd3534c9d5811475bd9f9454d120742d72e5d8c",
+    "rules_vuk_ceza_had_2020": "1f452facc73d7c8bac9b0524324e8fb5256786a0aa9d09e25dc4d6f93d9012bb",
+    "rules_vuk_ceza_had_2021": "a601968d79ef80a3896add6e2ca84cc3583245f0f1c305fe137473c600fb8556",
+    "rules_vuk_ceza_had_2022": "427f70fd804f6fecd9ead5290b310ef57a36aa8dbf3d47623bf7d4e234d5c9ce",
+    "rules_vuk_ceza_had_2023": "a884cdc12138995fc17868bb6ed55d1a4bc471b44884e6fdfc207b7cf8a26f85",
+    "rules_vuk_ceza_had_2024": "b3754893fa467ca01836a582c38082a8e54472d07d05c62ae52528ea368aabc4",
+    "rules_vuk_ceza_had_2025": "ec70f5e8a1a1aaa264d52cc7eeb667281e8c9aad4cb0831ebb04b56c821096b2",
+    "rules_vuk_ceza_had_2026": "a49838f390075f257eabed4792fb92d2431d2897610056e8ac76e847600b86af"
+  },
+  "changes": {}
+}

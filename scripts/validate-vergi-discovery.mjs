@@ -12,6 +12,8 @@ const files=readdirSync(root,{recursive:true}).map(p=>p.replaceAll("\\","/")).fi
 let calculators=0, articles=0;
 for(const file of files) {
   const html=read(join(root,file)),url=canonical(file);
+  assert.equal(attr(html,"robots"),"index,follow",file);
+  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url],file);
   assert.ok(sitemap.includes("<loc>"+url+"</loc>"),file);
   const title=html.match(/<title>([^<]+)<\/title>/)?.[1],description=attr(html,"description");
   assert.ok(title&&description&&!titles.has(title)&&!descriptions.has(description),file);
@@ -43,4 +45,8 @@ for(const file of files) {
 }
 assert.ok(articles>=5&&calculators>=13);
 assert.match(read("dist/robots.txt"),/User-agent: \*\s+Allow: \//);
+assert.doesNotMatch(read("dist/robots.txt"),/^Disallow:\s*\/(?:vergi-hesabim.*)?$/mi);
+for(const section of read("dist/_headers").split(/\r?\n(?=\/)/)){
+  if(/^\/(?:\*|vergi-hesabim.*)\s/m.test(section)) assert.doesNotMatch(section,/X-Robots-Tag:.*noindex/i);
+}
 console.log(calculators+" tools, "+articles+" GMSI articles, "+files.length+" indexable pages checked for metadata, links and ad isolation.");

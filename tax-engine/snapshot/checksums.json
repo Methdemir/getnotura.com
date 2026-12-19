@@ -22,7 +22,7 @@
   "public/vergi-hesabim/assets/rules/rules_vuk_ceza_had_2024.json": "b3754893fa467ca01836a582c38082a8e54472d07d05c62ae52528ea368aabc4",
   "public/vergi-hesabim/assets/rules/rules_vuk_ceza_had_2025.json": "ec70f5e8a1a1aaa264d52cc7eeb667281e8c9aad4cb0831ebb04b56c821096b2",
   "public/vergi-hesabim/assets/rules/rules_vuk_ceza_had_2026.json": "a49838f390075f257eabed4792fb92d2431d2897610056e8ac76e847600b86af",
-  "public/vergi-hesabim/tax-engine.js": "f1a96f4f42e5752d2fbd6e7c546a58976f92916cb40a3cf0f32f422eaf3f82b8",
+  "public/vergi-hesabim/tax-engine.js": "222dceb69b8a1797e5ad8ecd930b89c966e317a08133c41bdd5c85f5d7a820c6",
   "tax-engine/bin/browser.dart": "83a6b9aab2fa8a84065028ec3c7d916b2fa0c0c1275b3e0618347ee8acf33c4e",
   "tax-engine/bin/native.dart": "15358d8fb0057fb4442db65fc4748eff3aae7f3308ba021b97dccac311d61306",
   "tax-engine/lib/dispatch.dart": "95558a11e3cddfd8e12c24bf04179c4dd0b9bf25ad527dbd4435f5270b874a55",
@@ -53,10 +53,10 @@
   "tax-engine/lib/snapshot/modules/tapu/tapu_calculator.dart": "a8816dafe5e1822d135a1e3ac4c557877ae8fc6f210313a88fb29bd9795ace86",
   "tax-engine/lib/snapshot/modules/tapu/tapu_doner.dart": "b0bc6b540f84c476ac83f2e4299f8260c2bb671c24a52bc9a04eae6d07914ea4",
   "tax-engine/lib/snapshot/modules/tecil_faizi/tecil_faizi_calculator.dart": "42e06db9c659a129b94c59a0e7c6bfe9262fbe07105d7e860461a148da259b5f",
-  "tax-engine/lib/snapshot/modules/ucret/ucret_calculator.dart": "80a1372b2cfaa694136a7c0983ec1944489510274d37bc7effba512fd062d598",
+  "tax-engine/lib/snapshot/modules/ucret/ucret_calculator.dart": "14db84a7e576a53f29a071d81834adaabe11436a2f8115c43fbfac410c14d60f",
   "tax-engine/lib/snapshot/modules/vuk_ceza_had/vuk_ceza_had_table.dart": "b4cd786bbcc8592ae1b827d6ec599a2e015fec850eb0888a0de4155ba4b717ee",
   "tax-engine/lib/versions.g.dart": "6f709d0dc46f96b1ab71ac760f50d4312897d149b02e93359b276ff85756af29",
   "tax-engine/pubspec.lock": "f520b7c2ccb88673397c0b6561682ba7e3d49fe90349c5234d25a35eeb20bff3",
   "tax-engine/pubspec.yaml": "3d07ed14f859667ccc24114317fb229eaad77859be536b024fa5d9ad0ac78dda",
-  "tax-engine/snapshot/revision.json": "89528122eb6cce069ce2a554086e057761452c325cba36b5bc16f7309683d24f"
+  "tax-engine/snapshot/revision.json": "77d8c0298d7c54112e1e7bf19876d4f766a6b33145d8fb5d30a0ca54b5739ba9"
 }

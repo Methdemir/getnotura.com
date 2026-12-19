@@ -107,6 +107,13 @@ scenario('kdv','kdv_2026',{yil:2026,tutar:'1200',yon:'dahilden_harice',oran:20},
 scenario('salary','ucret_2026',{yil:2026,brut:'33030',yon:'brutten_nete'},'28075.5');
 scenario('salary','ucret_2026',{yil:2026,net:'28075.50',yon:'netten_brute'},r=>assert.equal(r.result.taxBase,'33030'));
 scenario('mtv','mtv_2026',{yil:2026,arac_tipi:'otomobil',motor_hacmi:1800,model_yili:2021,ilk_tescil_yili:2021,tasit_degeri:'800000'},'16600');
+for (const [yil, brut, net] of [[2025,'26005.50','22104.67'],[2026,'33030','28075.5']]) {
+  scenario('salary','ucret_'+yil,{yil,ay:1,yon:'brutten_nete',brut},net);
+  scenario('salary','ucret_'+yil,{yil,ay:1,yon:'netten_brute',net},net);
+}
+for (const extra of [{brut:'33029.99'},{calisma_durumu:'emekli'},{sgdp:true},{prim_gunu:12},{kismi_sureli:true},{yil:2027}])
+  scenario('salary','ucret_2026',{yil:2026,yon:'brutten_nete',brut:'60000',...extra},invalid);
+scenario('salary','ucret_2026',{yil:2026,yon:'netten_brute',net:'28075.49'},invalid);
 const deed = {yil:2026,satis_bedeli:'1000000',emlak_vergi_degeri:'1200000',rol:'alici'};
 scenario('deed','tapu_2026',deed,'48000');
 scenario('deed','tapu_2026',{...deed,doner_ekle:true,doner_standart_onay:true,doner_tapu_ilce_id:1},r=>{

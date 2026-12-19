@@ -76,6 +76,9 @@ class UcretCalculator implements TaxCalculator {
   static const Set<int> supportedYears = {2025, 2026};
 
   // Şema alan adları — manuel form ve ileride AI aynı anahtarları kullanır.
+  static const fieldStatus = 'calisma_durumu';
+  static const scope =
+      'Tam ay çalışan standart 4/a bordrosu içindir. SGDP, kısmi süreli çalışma ve eksik gün hesaplanmaz.';
   static const String fieldBrut = 'brut';
   static const String fieldNet = 'net';
   static const String fieldYon = 'yon';
@@ -90,7 +93,7 @@ class UcretCalculator implements TaxCalculator {
   static const String fieldAy = 'ay';
 
   /// İşveren SGK payına uygulanacak puan indirimi (5510 m.81). Verilmezse
-  /// yılın genel indirimi uygulanır (2025: 5, 2026: 2 puan).
+  /// yılın genel indirimi uygulanır (2025 Ocak 5, sonrasında 4, 2026 genel 2 puan).
   /// İşveren maliyeti hesabında SGK işveren oranından düşülür (örn. %21,75 − 5 = %16,75).
   static const String fieldIsverenIndirimPuani = 'isveren_indirim_puani';
 
@@ -105,6 +108,21 @@ class UcretCalculator implements TaxCalculator {
     final ti = TaxInput(input);
     final b = ValidationBuilder();
 
+    final status = ti.text(fieldStatus);
+    if ((status != null && status != 'standart') ||
+        input['sgdp'] == true ||
+        input['kismi_sureli'] == true ||
+        (ti.has('prim_gunu') && ti.integer('prim_gunu') != 30)) {
+      b.add(fieldStatus, scope);
+    }
+    final previous = ti.decimal(fieldOncekiKumulatif);
+    if (ti.has(fieldOncekiKumulatif) &&
+        (previous == null || previous < Decimal.zero)) {
+      b.add(
+        fieldOncekiKumulatif,
+        'Önceki matrahı sıfır veya pozitif bir tutar olarak girin.',
+      );
+    }
     final yon = _parseYon(ti.text(fieldYon));
     if (yon == null) {
       b.add(fieldYon, 'Yön "brutten_nete" veya "netten_brute" olmalıdır.');
@@ -163,7 +181,26 @@ class UcretCalculator implements TaxCalculator {
 
   @override
   TaxResult calculate(Map<String, dynamic> input, RuleSet rules) {
-    final month = input[fieldAy] as int? ?? 1;
+    final validation = validate(input);
+    if (!validation.isValid) throw TaxInputException(validation);
+    final ti = TaxInput(input);
+    final yon = _parseYon(ti.text(fieldYon))!;
+    final yil = ti.integer(fieldYil)!;
+    if (rules.type != ruleType || rules.year != yil) {
+      throw const RuleFormatException(
+        'Bordro yılı ile ücret kuralları eşleşmiyor.',
+      );
+    }
+    final month = ti.integer(fieldAy) ?? 1;
+    final floor = rules.getDecimal('asgari_ucret_brut');
+    if (yon == UcretYon.bruttenNete && ti.decimal(fieldBrut)! < floor) {
+      throw TaxInputException(
+        ValidationResult.single(
+          fieldBrut,
+          'Tam ay için $yil brüt asgari ücretinin (${MoneyPolicy.format(floor)}) altında tutar girdiniz. Kısmi süreli veya eksik günlü bordro bu kapsamda değildir.',
+        ),
+      );
+    }
     if (input['ayni_is_maas'] == true &&
         month > 1 &&
         input[fieldOncekiKumulatif] == null) {
@@ -182,11 +219,11 @@ class UcretCalculator implements TaxCalculator {
         return value;
       }
 
-      var gross = Decimal.tryParse('${input[fieldBrut]}');
+      var gross = yon == UcretYon.bruttenNete ? ti.decimal(fieldBrut) : null;
       if (gross == null && input[fieldYon] == 'netten_brute') {
         final target = Decimal.tryParse('${input[fieldNet]}');
         if (target != null && target > Decimal.zero) {
-          var low = target;
+          var low = floor;
           var high = target * Decimal.fromInt(4);
           Decimal netAt(Decimal b) => calculate({
             ...input,
@@ -194,6 +231,10 @@ class UcretCalculator implements TaxCalculator {
             fieldBrut: b.toString(),
             fieldOncekiKumulatif: cumulative(b).toString(),
           }, rules).total;
+          final minNet = netAt(floor);
+          _checkNetFloor(target, minNet);
+          if (target == minNet) high = floor;
+          if (high < floor) high = floor;
           while (netAt(high) < target) {
             high *= Decimal.fromInt(2);
           }
@@ -218,12 +259,6 @@ class UcretCalculator implements TaxCalculator {
         }, rules);
       }
     }
-    final validation = validate(input);
-    if (!validation.isValid) throw TaxInputException(validation);
-
-    final ti = TaxInput(input);
-    final yon = _parseYon(ti.text(fieldYon))!;
-    final yil = ti.integer(fieldYil)!;
     final oncekiKumulatif =
         ti.optionalDecimal(fieldOncekiKumulatif) ?? Decimal.zero;
     final derece = ti.integer(fieldEngellilik) ?? 0;
@@ -474,6 +509,17 @@ class UcretCalculator implements TaxCalculator {
     );
   }
 
+  void _checkNetFloor(Decimal target, Decimal minimum) {
+    if (target < minimum) {
+      throw TaxInputException(
+        ValidationResult.single(
+          fieldNet,
+          'Bu ay ve bordro bilgileriyle tam aylık asgari brütün net karşılığı ${MoneyPolicy.format(minimum)}. Daha düşük net tutar için eksik gün, özel prim veya ek kesintileri kontrol edin.',
+        ),
+      );
+    }
+  }
+
   /// net→brüt: net hedefini veren brüt'ü ikili aramayla bulur (kuruş hassasiyeti).
   /// Net, brüt'te monoton arttığından arama güvenlidir.
   Decimal _solveBrutForNet(
@@ -484,7 +530,17 @@ class UcretCalculator implements TaxCalculator {
     int ay,
     int isverenSirasi,
   ) {
-    var lo = hedefNet.toRational();
+    final minimum = _compute(
+      p.asgariUcret,
+      p,
+      oncekiKumulatif,
+      derece,
+      ay,
+      isverenSirasi,
+    ).net;
+    _checkNetFloor(hedefNet, minimum);
+    if (hedefNet == minimum) return p.asgariUcret;
+    var lo = p.asgariUcret.toRational();
     var hi = hedefNet.toRational() * Rational.fromInt(2);
     final hedefR = hedefNet.toRational();
 
