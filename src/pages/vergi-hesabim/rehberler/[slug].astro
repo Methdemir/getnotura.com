@@ -15,15 +15,15 @@ const metadata={
  mainEntityOfPage:url,url,dateModified:reviewed,image:new URL(vhHome+"share/"+guide.slug+".png",Astro.site!).href,
  author:{"@type":"Organization",name:"Vergi Hesabım",url:new URL(vhHome,Astro.site!).href},
  citation:guide.refs.map(k=>sources[k].href),
- about:{"@type":"Thing",name:"Gayrimenkul sermaye iradı"}
+ about:{"@type":"Thing",name:guide.tool?guide.short:"Gayrimenkul sermaye iradı"}
 };
 ---
-<Layout title={guide.short+" | 2026 Kira Geliri – Vergi Hesabım"} description={guide.description} {path}
+<Layout title={guide.short+(guide.tool?" | Vergi Hesabım":" | 2026 Kira Geliri – Vergi Hesabım")} description={guide.description} {path}
  crumbs={[{name:"Rehberler",href:vhGuides},{name:guide.short}]}>
  <script is:inline type="application/ld+json" set:html={JSON.stringify(metadata)} />
  <article class="ve-story">
   <header>
-   <p class="vx-kicker">2026 gelirleri · Mart 2027</p>
+   <p class="vx-kicker">{guide.tool?"Gayrimenkul rehberi":"2026 gelirleri · Mart 2027"}</p>
    <h1>{guide.title}</h1>
    <p class="ve-byline">Vergi Hesabım · İçerik kontrolü <time datetime={reviewed}>{reviewedLabel}</time></p>
    <p class="ve-lead">{guide.lead}</p>
@@ -44,7 +44,7 @@ const metadata={
    <aside>
     <section class="vx-card">
       <h2>Hesaplayıcılar</h2>
-      {activeTools.filter(t=>["gmsi","brackets","withholding"].includes(t.id)).map(t=><a href={toolPath(t)}>{t.title} →</a>)}
+      {activeTools.filter(t=>["gmsi",guide.tool,"brackets","withholding"].includes(t.id)).map(t=><a href={toolPath(t)}>{t.title} →</a>)}
     </section>
     <section class="vx-card">
       <h2>Resmî dayanaklar</h2>

@@ -8,7 +8,9 @@
     "body": "Yıl boyunca ödenmeyen ayı gelire eklemeyin. Hissenize düşen tutarı yazdıysanız ikinci kez hisse oranı uygulamayın.",
     "related": [
       "withholding",
-      "brackets"
+      "brackets",
+      "rent-rise",
+      "gains"
     ]
   },
   "kdv": {
@@ -56,7 +58,8 @@
     "body": "Emlak vergisi değerini belediyeden kontrol edin. Harcın alıcı ve satıcı paylarını ayrı okuyun. Döner sermaye tahminini iki tarafa da eklemeyin.",
     "related": [
       "stamp",
-      "gmsi"
+      "gmsi",
+      "gains"
     ]
   },
   "delay-fee": {
@@ -92,7 +95,8 @@
     "body": "Mal sahibine aktarılan tutarla sözleşmedeki brüt kirayı ayırın. Yıllık GMSİ hesabına her ödeme döneminin brüt tutarını ve gerçek kesintiyi taşıyın.",
     "related": [
       "gmsi",
-      "stamp"
+      "stamp",
+      "rent-rise"
     ]
   },
   "stamp": {
@@ -153,6 +157,33 @@
     "related": [
       "delay-interest",
       "stamp"
+    ]
+  },
+  "rent-rise": {
+    "title": "Kira Artış Oranı Hesaplama – Konut ve İş Yeri",
+    "description": "Yenileme tarihine göre TÜFE tavanını ve yeni aylık kirayı bulun. Sözleşme oranını, istenen kirayı ve geçmişteki %25 sınırını karşılaştırın.",
+    "card": "Kira artış oranı",
+    "subtitle": "TÜFE tavanı, sözleşme ve teklif farkı",
+    "tip": "İlk sözleşme tarihi mi, yenileme günü mü?",
+    "body": "Yeni kira döneminin başladığı günü seçin. Örneğin 1 Temmuz 2024 ve 2 Temmuz 2024 aynı TÜFE verisini kullanır ancak konut için farklı sınırlara tabidir. Dövizli sözleşmeler, ilk kiralama ve yargısal bedel tespiti kapsam dışıdır.",
+    "related": [
+      "gmsi",
+      "withholding",
+      "gains"
+    ]
+  },
+  "gains": {
+    "title": "Gayrimenkul Değer Artış Kazancı Vergisi Hesaplama",
+    "description": "Ev veya arsa satışında beş yıl, Yİ-ÜFE endekslemesi ve yıllık istisnayı kontrol edin. Giderler ve diğer matrahla satışın ek gelir vergisini bulun.",
+    "card": "Değer artış kazancı",
+    "subtitle": "Beş yıl, endeksleme ve satış vergisi",
+    "tip": "Tapudaki tarihe hangi durumda dikkat etmeli?",
+    "body": "Genellikle tescil tarihi esas alınır. Tescilden önce fiilî kullanım belgelenmişse tarih değişebilir. Kat karşılığı edinim, cins değişikliği ve farklı günlerde edinilmiş paylarda önce iktisap tarihini doğrulayın.",
+    "related": [
+      "gmsi",
+      "deed",
+      "brackets",
+      "rent-rise"
     ]
   }
 }

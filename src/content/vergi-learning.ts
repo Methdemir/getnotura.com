@@ -1,5 +1,17 @@
 // Examples are dated fixtures, never inputs to the calculation engine.
 export const learning:Record<string,{formula:string;example:string;question:string;answer:string}>={
+ "rent-rise":{
+  formula:"Yenileme ayından önceki ayın TÜFE on iki aylık ortalamalara göre değişim oranını alın. Konutta geçici sınır varsa düşük oranı kullanın. Sözleşmede daha düşük sabit artış varsa bu oranı mevcut aylık kirayla çarpıp kiraya ekleyin.",
+  example:"1 Temmuz 2024’te yenilenen 20.000 TL konut kirasında tavan 25.000 TL’dir. Sözleşmede %18 varsa yeni bedel 23.600 TL olur. 26.000 TL talep bu hesabın 2.400 TL üzerindedir.",
+  question:"Beş yıl dolunca kira otomatik olarak rayice çıkar mı?",
+  answer:"Hayır. Emsal kiralar, kiralananın durumu, TÜFE değişimi ve hakkaniyet mahkemece değerlendirilebilir. Burada yalnızca olağan yıllık yenileme hesaplanır. Artış şartı yoksa tavan tek başına borç doğurmaz."
+ },
+ gains:{
+  formula:"Satış bedelinden maliyet ve kabul edilen satıcı giderlerini çıkarın. Önceki ayların Yİ-ÜFE artışı en az %10 ise maliyeti endeksleyin. Aynı yıla ait istisnayı bir kez uygulayın. Satış dahil ve hariç ücret dışı gelir vergileri arasındaki fark bu satışa ait ek vergidir.",
+  example:"2026’da aynı ayda 2.000.000 TL’ye alınıp 2.300.000 TL’ye satılan bir evde 50.000 TL uygun gider varsa kazanç 250.000 TL olur. Başka gelir yoksa 150.000 TL istisnadan sonra 100.000 TL matrah ve 15.000 TL vergi çıkar.",
+  question:"Miras kalan ev beş yıl içinde satılırsa vergi çıkar mı?",
+  answer:"Karşılıksız edinilen taşınmazın kişisel satışı değer artışı kazancı kapsamı dışındadır. Ticari faaliyet, veraset ve intikal vergisi ile tapu masrafları ayrıca değerlendirilir."
+ },
  gmsi:{
   formula:"Kira payınızdan geçerli istisna, indirilebilen giderler ve beyanname indirimleri düşülür. Artan oranlı tarifeyle hesaplanan vergiden kesilmiş stopaj mahsup edilir.",
   example:"2026’da istisnaya uygun bir konuttan 240.000 TL tahsil ettiyseniz götürü gider yöntemiyle matrah 154.700 TL, gelir vergisi 23.205 TL olur.",

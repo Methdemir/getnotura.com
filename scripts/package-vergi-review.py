@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1] / "dist"
 app = root / "vergi-hesabim"
 files = set(app.rglob("index.html"))
 files.update((app / "share").glob("*.png"))
-if len(list((app / "hesaplayicilar").glob("*/index.html"))) < 13:
+if len(list((app / "hesaplayicilar").glob("*/index.html"))) < 15:
     raise SystemExit("Build and validate first.")
 files.update((app / "assets" / "rules").glob("rules_*.json"))
 files.update(app / name for name in (

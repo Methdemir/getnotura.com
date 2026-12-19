@@ -9,6 +9,19 @@ type Table={caption:string; headers:string[];rows:string[][];notes:string;files:
 const tl=(x:string)=>Number(x).toLocaleString("tr-TR")+" TL";
 const pct=(v:string)=>new Intl.NumberFormat("tr-TR",{style:"percent",maximumFractionDigits:3}).format(Number(v));
 function table():Table|undefined{
+ if(id==="rent-rise"){
+   const files=["rules_kira_artis"];
+   const rows=Object.entries(read(files[0]!).data.tufe).slice(-12).reverse().map(([month,value])=>{
+     const date=new Date(month+"-01T00:00:00Z");
+     date.setUTCMonth(date.getUTCMonth()+1);
+     return [date.toISOString().slice(0,7),month,"%"+String(value).replace(".",",")];
+   });
+   return {caption:"Son 12 yenileme ayı",headers:["Yenileme","Veri ayı","TÜFE ortalama değişimi"],rows,notes:"Önceki ayın on iki aylık ortalamalara göre değişimi. Geçmiş dönemlerde konut sınırı ayrıca kontrol edilir.",files,ref:"tufe"};
+ }
+ if(id==="gains"){
+   const files=["rules_deger_artis"];
+   return {caption:"Gayrimenkul satışında yıllık istisna",headers:["Satış yılı","İstisna"],rows:Object.entries(read(files[0]!).data.istisna).reverse().map(([year,value])=>[year,tl(String(value))]),notes:"Kişi bazında aynı kapsamdaki kazançların toplamına uygulanır.",files,ref:"kazanc"};
+ }
  if(id==="gmsi"){
    const files=annual("gmsi");
    return {caption:"Kira gelirinin türüne göre yıllık tutarlar",headers:["Gelir / beyan yılı","Konut istisnası","Stopajlı iş yeri sınırı","Kesintisiz ve istisnasız sınır"],

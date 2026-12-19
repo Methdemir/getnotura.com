@@ -172,6 +172,58 @@ function delaySpec(interest: boolean): Spec {
 }
 
 export const standard: Record<string, Spec> = {
+  'rent-rise': {
+    rules: ['rules_kira_artis'],
+    fields: v => [
+      select('tur','Kiralanan yer',[['konut','Konut'],['isyeri','Çatılı iş yeri']],{initial:'konut'}),
+      date('yenileme_tarihi','Yenileme günü',{hint: v.tur==='isyeri'?'Temmuz 2020 – Aralık 2026':'Ocak 2019 – Aralık 2026'}),
+      money('kira','Mevcut aylık kira',{hint:'Aidat hariç TL tutarını yazın.'}),
+      {key:'sozlesme_orani',type:'decimal',label:'Sözleşmedeki sabit artış (%)',optional:true,placeholder:'Örn. 18,5',hint:'Boş bırakırsanız yalnızca tavan hesaplanır. Sıfır, artış yok demektir.'},
+      money('talep','İstenen yeni aylık kira',{optional:true,hint:'Farkı görmek için doldurun.'}),
+      select('bes_yil','Beş yıl doldu mu?',[['hayir','Hayır'],['evet','Evet']],{initial:'hayir',hint:v.bes_yil==='evet'?'Mahkemenin emsal kira tespiti bu hesaptan farklı olabilir.':'Olağan yıllık TL yenilemesi içindir.'}),
+    ],
+    request: v => ({primary:'rules_kira_artis',input:{...v,bes_yil:v.bes_yil==='evet'}}),
+    totalLabel: 'Yeni aylık kira',
+    details({meta},v) {
+      const rows:Choice[]=[
+        ['Mevcut aylık kira',tl(v.kira)],['TÜFE veri ayı',meta.tufe_ayi],['12 aylık ortalama değişimi','%'+String(meta.tufe).replace('.',',')],
+        ['Tavan oranı','%'+String(meta.tavan_orani).replace('.',',')],['Tavan kira',tl(meta.tavan_kira)],
+        [v.sozlesme_orani?'Sözleşme ve sınır sonrası':'Tavan senaryosu','%'+String(meta.oran).replace('.',',')],
+        ['Aylık artış',tl(meta.artis)],['12 aylık bedel',tl(meta.yillik_kira)]];
+      if(meta.gecici_sinir) rows.push(['Geçici konut sınırı','%25']);
+      if(!v.sozlesme_orani) rows.push(['Sözleşme oranı yok','Tavan tek başına artış hakkı doğurmaz.']);
+      if(meta.bes_yil) rows.push(['Beş yıl dolmuş','Mahkeme emsal kiraları da dikkate alabilir.']);
+      if(v.talep) rows.push(['İstenen kira',tl(v.talep)],
+        [String(meta.talep_farki).startsWith('-')?'Talep hesaplanandan düşük':'Taleple oluşan ek tutar',tl(String(meta.talep_farki).replace('-',''))]);
+      return rows;
+    },
+    hideLines:true,
+  },
+  gains:{
+    rules:['rules_deger_artis',...income],
+    fields(v){
+      const fields=[select('edinim','Taşınmaz nasıl edinildi?',[
+        ['bedelli','Bedelle satın aldım'],['ivazsiz','Miras veya bağış'],['ticari','Ticari faaliyet kapsamında']],
+        {initial:'bedelli',wide:true,hint:v.edinim==='ticari'?'Ticari kazanç bu hesap kapsamı dışındadır.':'Tek edinim tarihli kişisel satış. Hisseli mülkte yalnızca payınıza düşen tutarları yazın.'})];
+      if(v.edinim==='ticari') return fields;
+      fields.push(date('alis_tarihi','Edinim tarihi'),date('satis_tarihi','Satış tarihi',{hint:'2020 – 2026'}));
+      if(v.edinim==='bedelli') fields.push(
+        money('alis','Alış maliyeti',{optional:true,hint:'Beş yıl içindeki satışlarda zorunlu.'}),
+        money('satis','Satış bedeli',{optional:true,hint:'Beş yıl içindeki satışlarda zorunlu.'}),
+        money('gider','Satıcı giderleri, vergi ve harçlar',{wide:true,optional:true,hint:'Ödediğiniz belgeli tutarı yazın. Maliyete eklediğiniz gideri tekrar girmeyin.'}),
+        money('diger_kazanc','Diğer değer artış kazancı',{group:'Aynı yıl başka gelir varsa',optional:true,hint:'Aynı istisnaya tabi diğer safi kazançların istisna öncesi toplamı.'}),
+        money('diger_matrah','Diğer ücret dışı matrah',{optional:true,hint:'Örneğin beyana giren net kira matrahı. Yukarıdaki kazancı eklemeyin.'}));
+      return fields;
+    },
+    request:v=>({primary:'rules_deger_artis',input:v}),
+    totalLabel:({meta})=>({ivazsiz:'Karşılıksız edinim',sure:'Beş yıl geçmiş',zarar:'Vergilendirilecek kazanç yok',istisna:'İstisna kapsamında'} as Record<string,string>)[meta.durum]??'Satışın ek gelir vergisi',
+    details({meta},v){
+      const rows:Choice[]=[['Edinim',trDate(v.alis_tarihi!)]];
+      if(meta.sinir_tarihi) rows.push(['Beşinci yıl dönümü',trDate(meta.sinir_tarihi)]);
+      if(!['ivazsiz','sure'].includes(meta.durum)) rows.push(['Yİ-ÜFE endekslemesi',meta.endekslendi?'Uygulandı':'Uygulanmadı']);
+      return rows;
+    }
+  },
   withholding: {
     rules: [withholding],
     fields: (_, rules) => {

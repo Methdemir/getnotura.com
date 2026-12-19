@@ -13,7 +13,7 @@ if(!info || !tool.sources?.length) throw Error("Incomplete resource page for "+t
 const page=seo[tool.id as keyof typeof seo];
 if(!page) throw Error("Missing editorial metadata: "+tool.id);
 const title=page.title;
-const selected=tool.id==="gmsi"?rentGuides:tool.id==="withholding"?rentGuides.filter(g=>g.slug==="isyeri-kira-stopaj-mahsup"):[];
+const selected=tool.id==="gmsi"?rentGuides:tool.id==="withholding"?rentGuides.filter(g=>g.slug==="isyeri-kira-stopaj-mahsup"):rentGuides.filter(g=>g.tool===tool.id);
 const url=new URL(toolPath(tool),Astro.site!).href;
 const structured={
   "@context":"https://schema.org","@type":"WebApplication",name:tool.title,url,
@@ -48,7 +48,7 @@ const related = activeTools.filter(item=>page.related.includes(item.id));
 
     </section>
     <aside class="vx-card">
-      {selected.length>0 && <section class="ve-related"><h2>Mart 2027 için hazırlık</h2>{selected.map(g=><a href={rentPath(g.slug)}>{g.short} →</a>)}</section>}
+      {selected.length>0 && <section class="ve-related"><h2>Örnekli rehberler</h2>{selected.map(g=><a href={rentPath(g.slug)}>{g.short} →</a>)}</section>}
       <section class="ve-related"><h2>İlgili hesaplayıcılar</h2>{related.map(item=><a href={toolPath(item)}>{item.title} →</a>)}</section>
       <h2>{tool.id==="mtv"?"Mevzuat ve kasko kaynakları":"Resmî kaynaklar"}</h2>
       <ul>{tool.sources?.map(key=><li><a href={sources[key].href} rel="noreferrer">{sources[key].name}</a></li>)}</ul>

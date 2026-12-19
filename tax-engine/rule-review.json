@@ -25,5 +25,36 @@
     "rules_vuk_ceza_had_2025": "ec70f5e8a1a1aaa264d52cc7eeb667281e8c9aad4cb0831ebb04b56c821096b2",
     "rules_vuk_ceza_had_2026": "a49838f390075f257eabed4792fb92d2431d2897610056e8ac76e847600b86af"
   },
-  "changes": {}
+  "changes": {
+    "rules_kira_artis": {
+      "version": "kira_artis_2026_12",
+      "year": 2026,
+      "reference": "6098 m.344, geçici 1 ve 2",
+      "summary": "2019–2026 konut yenilemeleri, Temmuz 2020 sonrası çatılı iş yeri ve geçici konut sınırı. Kasım 2026 TÜFE bülteni.",
+      "sha256": "a1ffc2cf970ef372f3bcf9fdcea83bf5125ea00f1a64f305aa69724656d43d98",
+      "decision": "approved",
+      "source": "https://veriportali.tuik.gov.tr/tr/press/58299",
+      "effective": "2019-01-01",
+      "published": "2026-12-03",
+      "checked": "2026-12-19",
+      "tests": [
+        "kira-artis"
+      ]
+    },
+    "rules_deger_artis": {
+      "version": "deger_artis_2026_11",
+      "year": 2026,
+      "reference": "GVK mükerrer 80–81 ve m.103",
+      "summary": "2020–2026 satışları, yıllık istisnalar, tarifeler ve Kasım 2026 dahil Yİ-ÜFE serisi.",
+      "sha256": "6d64459ed679052cf3ebae898fcf78ffdd9b8e974556e032e516b97ead896d19",
+      "decision": "approved",
+      "source": "https://veriportali.tuik.gov.tr/tr/press/58036",
+      "effective": "2020-01-01",
+      "published": "2026-12-03",
+      "checked": "2026-12-19",
+      "tests": [
+        "deger-artis"
+      ]
+    }
+  }
 }

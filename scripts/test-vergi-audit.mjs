@@ -6,10 +6,10 @@ import '../public/vergi-hesabim/tax-engine.js';
 
 const covered = new Set();
 let count = 0;
-function run(tool, stem, input, expected) {
+function run(tool, stem, input, expected, extras) {
   const rules = JSON.parse(readFileSync(new URL(
     '../public/vergi-hesabim/assets/rules/rules_' + stem + '.json', import.meta.url)));
-  const {result, errors} = JSON.parse(globalThis.vhTaxRequest(JSON.stringify({tool,input,rules})));
+  const {result, errors} = JSON.parse(globalThis.vhTaxRequest(JSON.stringify({tool,input,rules,extras})));
   const name = tool + ' #' + (++count);
   if (expected === null) {
     assert.ok(errors?.length && !result, name + ' must fail closed');
@@ -92,5 +92,24 @@ const plan={tecil_turu:'genel',taksit_tutari:'36000',vade_tarihi:'2026-11-30',ba
 run('deferment','tecil_faizi',{...plan,odeme_tarihi:'2026-12-04'},'36058');
 run('deferment','tecil_faizi',{...plan,odeme_tarihi:'2027-02-28'},null);
 run('deferment','tecil_faizi',{...plan,tecil_turu:'b21_yeni',basvuru_tarihi:'2027-02-05',odeme_tarihi:'2027-02-28'},'36432');
-assert.equal(covered.size,13);
+const load=stem=>JSON.parse(readFileSync(new URL('../public/vergi-hesabim/assets/rules/rules_'+stem+'.json',import.meta.url)));
+// rule-case: kira-artis
+const renewal={yenileme_tarihi:'2024-07-01',kira:'20000',tur:'konut'};
+run('rent-rise','kira_artis',renewal,'25000');
+run('rent-rise','kira_artis',{...renewal,yenileme_tarihi:'2024-07-02'},'33014');
+run('rent-rise','kira_artis',{...renewal,tur:'isyeri'},'33014');
+run('rent-rise','kira_artis',{...renewal,sozlesme_orani:'18',talep:'26000'},'23600');
+run('rent-rise','kira_artis',{...renewal,yenileme_tarihi:'2026-12-01'},'26226');
+run('rent-rise','kira_artis',{...renewal,yenileme_tarihi:'2027-01-01'},null);
+// rule-case: deger-artis
+const sale={alis_tarihi:'2026-03-02',satis_tarihi:'2026-03-23',edinim:'bedelli',alis:'2000000',satis:'2300000',gider:'50000'};
+const tariff={rules_gelir_vergisi_2026:load('gelir_vergisi_2026')};
+run('gains','deger_artis',sale,'15000',tariff);
+run('gains','deger_artis',{...sale,diger_matrah:'190000'},'20000',tariff);
+run('gains','deger_artis',{...sale,diger_kazanc:'110000',satis:'2140000'},'7500',tariff);
+run('gains','deger_artis',{...sale,edinim:'ivazsiz'},'0',tariff);
+run('gains','deger_artis',{...sale,edinim:'ticari'},null,tariff);
+run('gains','deger_artis',{...sale,alis_tarihi:'2018-12-11'},'0',tariff);
+run('gains','deger_artis',{...sale,alis_tarihi:'2023-12-19',satis_tarihi:'2025-08-11',alis:'5000000',satis:'8000000',gider:'0'},'38027.55',{rules_gelir_vergisi_2025:load('gelir_vergisi_2025')});
+assert.equal(covered.size,15);
 console.log(count+' independent cases, '+covered.size+' calculators OK');

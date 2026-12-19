@@ -3,7 +3,7 @@ import {vhGuides, type sources} from "./vergi-tools";
 export const reviewed = "2026-12-19";
 export const reviewedLabel = "19 Aralık 2026";
 type Guide = {
-  slug:string; title:string; short:string; description:string;
+  tool?:string; slug:string; title:string; short:string; description:string;
   lead:string; sections:{heading:string;body:string}[];
   caption:string; rows:[string,string,string][]; compare:[string,string,string];
   check:string; refs:(keyof typeof sources)[]; next:string;
@@ -88,6 +88,36 @@ export const rentGuides:Guide[]=[
   ],
   check:"Yıllık beyanname damga vergisi gelir vergisi mahsubundan ayrı değerlendirilir. 2027 tutarı için güncel resmî tarifeyi kontrol edin.",
   refs:["kira","kesinti","tarife","beyan"],next:"konut-kira-istisnasi"
+ },{
+  tool:"rent-rise",slug:"kira-yenileme-gunu",short:"Kira artışında bir günün farkı",
+  title:"1 ve 2 Temmuz 2024’te aynı evin kira tavanı neden farklı?",
+  description:"Geçici %25 sınırının son gününü, çatılı iş yeri farkını ve sözleşmedeki daha düşük oranı 20.000 TL üzerinden karşılaştırın.",
+  lead:"Konut yenilemesinde geçici sınırın son günü 1 Temmuz 2024’tü. Ertesi gün başlayan dönemlerde olağan TÜFE sınırına dönüldü. Belirleyici olan havale günü değil, yenilenen dönemin başlangıcıdır.",
+  caption:"20.000 TL aylık kira ve Haziran 2024 verisiyle olağan yenileme",
+  compare:["Yenileme","Üst sınır","Aylık tavan"],
+  rows:[["Konut · 1 Temmuz","%25","25.000 TL"],["Konut · 2 Temmuz","%65,07","33.014 TL"],["Çatılı iş yeri · 1 Temmuz","%65,07","33.014 TL"]],
+  sections:[
+   {heading:"Hangi TÜFE satırına bakacağım?",body:"Yenilemeden önceki ayın genel endeksinde on iki aylık ortalamalara göre değişimi bulun. Yıllık enflasyon veya aylık değişim bu hesabı vermez. Örneğin Aralık 2026 yenilemesinde Kasım verisi %31,13 olduğundan 20.000 TL’nin tavanı 26.226 TL’dir. Ay başında bülten henüz çıkmadıysa oranı tahmin etmeyin."},
+   {heading:"Sözleşmede %18 yazarsa ne olur?",body:"Geçerli sabit artış koşulu %18 ise tablodaki üç örnekte de artış 3.600 TL olur. 26.000 TL talebinden yeni kira olan 23.600 TL’yi çıkarınca fark 2.400 TL’dir. Artış hükmü veya anlaşma yoksa dava ve bildirim sürelerini ayrıca inceleyin."},
+   {heading:"Yıllık tutar kira beyannamesine aynen yazılır mı?",body:"Temmuz başında 20.000 TL’den 23.600 TL’ye geçen konutta bütün aylar zamanında ödenirse takvim yılı tahsilatı 120.000 + 141.600 = 261.600 TL olur. Yeni kirayı 12 ile çarpmak gelecek kira dönemini gösterir. GMSİ hesabında tahsilatları ait oldukları yıllara ayırın."}
+  ],
+  check:"11 Haziran 2022 ile 1 Temmuz 2024 dahil geçici konut sınırı %25 veya daha düşükse TÜFE idi. Beş yılı aşan ilişkilerde mahkemece bedel tespiti, uyarlama ve dövizli kiralar ayrıca incelenir.",
+  refs:["tbk","tufe","kira"],next:"mart-2027-kira-beyannamesi"
+ },{
+  tool:"gains",slug:"ev-satisi-endeksleme",short:"Ev satışında Yİ-ÜFE ve istisna",
+  title:"Kiraya verdiğim evi sattım. Satış kazancı ile kira nasıl ayrılır?",
+  description:"Satıştaki beş yıllık süreyi, önceki ay endekslerini ve birden çok satışta kalan istisnayı adım adım izleyin.",
+  lead:"Kira tahsilatı ile satış bedelini ayrı kaydedin. Kira GMSİ hesabına girer. Kişisel taşınmaz satışında önce edinim şekli ve beş yıllık süreye, sonra maliyet artışına bakılır.",
+  caption:"19 Aralık 2023’te 5 milyon TL’ye alınıp 11 Ağustos 2025’te 8 milyon TL’ye satılan ev",
+  compare:["Adım","Sonuç","Nasıl bulundu?"],
+  rows:[["Endeksli maliyet","7.650.362,24 TL","Kasım 2023 ve Temmuz 2025 Yİ-ÜFE oranıyla"],["Safi kazanç","349.637,76 TL","Başka gider yoksa satış eksi maliyet"],["Ek matrah","229.637,76 TL","2025 istisnası 120.000 TL bir kez düşülür"],["Gelir vergisi","38.027,55 TL","Başka matrah yoksa ilk 158.000 TL %15, kalanı %20"]],
+  sections:[
+   {heading:"Alış fiyatını ne zaman artırabilirim?",body:"Satıştan önceki ayın Yİ-ÜFE değerini edinimden önceki ayın değerine bölün. Katsayı en az 1,10 ise maliyetinizi bu katsayıyla çarpın. GİB rehberindeki örnekte maliyet tam liraya gösterilir. Kuruş korunduğunda örneğin vergisinde beş kuruş fark oluşur."},
+   {heading:"İkinci satış için tekrar istisna var mı?",body:"2026’da aynı istisnaya giren ilk safi kazanç 110.000 TL ise 150.000 TL yıllık tutarın 40.000 TL’si kalır. Sonraki satışta 90.000 TL kazancın 50.000 TL’si ek matrah olur. İlk kazancı diğer kazanç alanına 110.000 TL olarak yazın. Satışların sıklığı ve organizasyonu ticari kazanç değerlendirmesi gerektirebilir."},
+   {heading:"Kiradan gelen matrahı nereye yazacağım?",body:"Beyana giren 100.000 TL kira matrahınız varsa diğer ücret dışı matrah alanına bunu yazın. Brüt tahsilatı veya kira vergisini yazmayın. Satışın başka istisnalara etkisini ayrıca kontrol edin. Sonuç, yıllık beyannameye ait tüm borcu veya damga vergisini göstermez."}
+  ],
+  check:"Miras ve bağış ayrı değerlendirilir. Tam beşinci yıl dönümünde, kat karşılığı işlemde veya birden fazla edinim tarihinde belgelerinizle GİB’den teyit alın.",
+  refs:["kazanc","satisRehberi","gvk","ufe","tarife2025","kira","beyan"],next:"kira-yenileme-gunu"
  }
 ];
 export const rentPath=(slug:string)=>vhGuides+slug+"/";

@@ -103,7 +103,7 @@ def main():
 
         page.goto(CATALOG)
         page.locator("#catalog-query").fill("isyeri")
-        assert page.locator("[data-tool]:visible").count() == 2
+        assert set(page.locator("[data-tool]:visible").evaluate_all("els=>els.map(e=>e.dataset.id)")) == {"gmsi","withholding","rent-rise"}
         page.locator("#catalog-category").select_option("Faiz ve süre")
         assert page.locator("[data-tool]:visible").count() == 0
         assert "bulunamadı" in page.locator("#catalog-status").inner_text()

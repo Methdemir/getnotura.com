@@ -3,7 +3,7 @@ import Layout from "../../layouts/VergiWebLayout.astro";
 import { vhHome, vhSources } from "../../content/vergi-tools";
 import policy from "../../../tax-engine/rule-review.json";
 import {fileVersions} from "../../../tax-engine/snapshot/revision.json";
-const changes=Object.values(policy.changes) as Array<Record<string,string>>;
+const changes=Object.values(policy.changes);
 const files=Object.entries(fileVersions).map(([name,version])=>({name,version}));
 ---
 <Layout title="Mevzuat güncellemeleri | Vergi Hesabım" description="Hesaplamada kullanılan kural sürümleri, dönemler ve hesaplama kapsamındaki değişiklikler. Mevzuat kaynağını ve yürürlük tarihini kontrol edin." path={vhHome+"mevzuat-guncellemeleri/"} crumbs={[{name:"Mevzuat güncellemeleri"}]}>

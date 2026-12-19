@@ -30,7 +30,7 @@ export type VergiPage = keyof typeof vergiHesabim.paths;
 
 export const vergiPath = (page: VergiPage) => vergiHesabim.paths[page];
 
-/** The 13 calculators, in the app's own order and wording (module_registry.dart). */
+/** The 15 calculators, in the app's own order and wording (module_registry.dart). */
 export const vergiModules = [
   { title: "Maaş", question: "Brüt maaşım net ne kadar?" },
   { title: "KDV", question: "Fiyata KDV ekle veya çıkar" },
@@ -39,6 +39,8 @@ export const vergiModules = [
   { title: "Kira geliri (GMSİ)", question: "Yıllık gelir vergisi" },
   { title: "Gecikme zammı", question: "Geç ödenen vergi borcu" },
   { title: "Gelir vergisi tarifesi", question: "Yıllık matraha göre vergi dilimleri" },
+  { title: "Kira artış oranı", question: "Konut ve çatılı iş yeri için yeni kira" },
+  { title: "Değer artış kazancı", question: "Gayrimenkul satışında gelir vergisi" },
   { title: "Kira stopajı", question: "İş yeri kirasında brüt, net ve kesinti" },
   { title: "Damga vergisi", question: "Sözleşme ve beyanname tutarları" },
   { title: "Serbest meslek makbuzu", question: "Brüt ücret, stopaj, KDV ve tahsilat" },

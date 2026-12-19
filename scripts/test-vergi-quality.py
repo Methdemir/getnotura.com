@@ -30,7 +30,7 @@ def run(pw, engine, shots, axe):
     expect(page.locator("[data-tool]:visible")).to_have_count(1)
     page.goto(CATALOG)
     urls = page.locator("[data-tool] a").evaluate_all("links=>links.map(l=>l.href)")
-    assert len(set(urls)) == len(urls) >= 13
+    assert len(set(urls)) == len(urls) >= 15
     sitemap = page.request.get(BASE + "/sitemap.xml").text()
     for url in urls:
         slug = url.split("/")[-2]

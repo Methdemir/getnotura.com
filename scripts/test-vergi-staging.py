@@ -40,6 +40,6 @@ with ZipFile(archive) as z, sync_playwright() as pw:
             page.locator('#gmsi-interactive,#vh-ready').wait_for(timeout=7000)
         page.evaluate('document.fonts.ready')
     assert not errors,errors[:6]
-    assert len(pages)>=24
+    assert len(pages)>=30
     print(len(pages),'pages, noindex, headers, offline dependencies OK')
     b.close()

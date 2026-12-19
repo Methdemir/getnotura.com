@@ -1,6 +1,7 @@
 // Generated from the pinned mobile revision. Do not edit.
 const versions = <String, String>{
   'damga:2026': 'rules_damga_2026',
+  'deger_artis:2026': 'deger_artis_2026_11',
   'gecikme_zammi:2026': 'gecikme_zammi_2026_11',
   'gelir_vergisi:2025': 'gelir_vergisi_2025',
   'gelir_vergisi:2026': 'gelir_vergisi_2026',
@@ -8,6 +9,7 @@ const versions = <String, String>{
   'gmsi:2026': 'gmsi_2026_20261005',
   'kdv1:2026': 'rules_kdv1_2026',
   'kdv:2026': 'kdv_2026',
+  'kira_artis:2026': 'kira_artis_2026_12',
   'kira_stopaj:2026': 'kira_stopaj_2026_20261128',
   'mtv:2026': 'mtv_2026',
   'smm:2026': 'smm_2026_20261128',

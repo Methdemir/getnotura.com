@@ -48,14 +48,23 @@ class GelirVergisiCalculator implements TaxCalculator {
       throw RuleFormatException('$yil gelir vergisi tarifesi yüklenemedi.');
     }
 
-    final tur = ti.text(fieldGelirTuru)!;
+    return calculateTariff(
+      ti.decimal(fieldMatrah)!,
+      ti.text(fieldGelirTuru)!,
+      rules,
+    );
+  }
+
+  /// Arşiv dönemleri dahil doğrulanmış matrahı verilen tarifeye uygular.
+  static TaxResult calculateTariff(Decimal amount, String tur, RuleSet rules) {
+    final yil = rules.year;
     final tarifeler = rules['tarifeler'];
     final tarife = tarifeler is Map<String, dynamic> ? tarifeler[tur] : null;
     if (tarife is! List<Object?> || tarife.isEmpty) {
       throw RuleFormatException('${rules.version}: Gelir tarifesi bulunamadı.');
     }
 
-    final matrah = MoneyPolicy.round(ti.decimal(fieldMatrah)!);
+    final matrah = MoneyPolicy.round(amount);
     final lines = <LineItem>[
       LineItem(
         label: 'Yıllık vergi matrahı',
@@ -107,7 +116,7 @@ class GelirVergisiCalculator implements TaxCalculator {
       ),
     );
     return TaxResult(
-      taxType: taxType,
+      taxType: const GelirVergisiCalculator().taxType,
       year: yil,
       taxBase: matrah,
       lineItems: lines,

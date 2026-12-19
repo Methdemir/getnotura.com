@@ -20,7 +20,7 @@ with sync_playwright() as pw:
                 not r.url.startswith('http://127.0.0.1:4178/') or 'tax-engine.js' in r.url else None)
         page.goto(base+'rehberler/')
         urls = page.locator('.ve-shelf a').evaluate_all('links=>links.map(a=>a.href)')
-        assert len(set(urls))==5
+        assert len(set(urls))==7
         for url in urls:
             slug=url.split('/')[-2]
             assert page.goto(url).ok
@@ -38,5 +38,5 @@ with sync_playwright() as pw:
                   values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}})).violations.map(v=>v.id)""")
                 if violations: errors.append((slug,violations))
         assert not errors,errors
-        print(kind,'5 articles, 4 widths, no tax bundle or external requests',flush=True)
+        print(kind,'7 articles, 4 widths, no tax bundle or external requests',flush=True)
         browser.close()

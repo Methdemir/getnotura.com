@@ -20,7 +20,7 @@ export function checkRule(stem,raw,record=policy.changes[stem]) {
   assert.equal(record.version,version,fail("Sürüm uyuşmuyor"));
   assert.equal(record.year,year,fail("Yıl uyuşmuyor"));
   assert.ok(Number.isInteger(year) && typeof version==="string" && version && data && Object.keys(data).length,fail("İçerik eksik"));
-  assert.ok(stem==="rules_"+type+"_"+year || (["tecil_faizi","gecikme_zammi"].includes(type) && stem==="rules_"+type),fail("Tür veya yıl yanlış"));
+  assert.ok(stem==="rules_"+type+"_"+year || (["tecil_faizi","gecikme_zammi","kira_artis","deger_artis"].includes(type) && stem==="rules_"+type),fail("Tür veya yıl yanlış"));
   assert.ok(record.decision==="approved" && record.reference?.trim() && record.summary?.trim(),fail("Karar, resmî belge numarası ve değişiklik özeti gerekli"));
   const source=new URL(record.source);
   assert.ok(source.protocol==="https:" && source.hostname.endsWith(".gov.tr") && !source.username && !source.password,fail("Resmî kaynak gerekli"));

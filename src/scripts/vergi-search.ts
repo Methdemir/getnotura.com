@@ -32,6 +32,8 @@ export function matchesSearch(text:string,query:string){
 
 // Extra phrases shared by the static catalog and quick-search dialog.
 export const related:Record<string,string>={
+  "rent-rise":"kira zammı tüfe 12 aylık ortalama kira zam oranı yasal sınır",
+  gains:"gayrimenkul satış kazancı gayrimenkul değer artışı satış karı yi üfe beş yıl",
   gmsi:"kira vergisi ev sahibi kira beyanname götürü gider gerçek gider hisseli konut",
   kdv:"kdv çıkarma kdv ekleme matrah bulma",
   salary:"brütten nete netten brüte asgari ücret işveren maliyeti sgk",

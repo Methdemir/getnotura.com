@@ -71,7 +71,7 @@ export async function start(){
    else if(count>6) list.append(row("Diğer bilgiler",(count-6)+" alan daha"));
  }
  function refresh(){
-   const outside=id==='salary' && state.calisma_durumu && state.calisma_durumu!=='standart';
+   const outside=(id==='gains' && state.edinim==='ticari') || id==='salary' && state.calisma_durumu && state.calisma_durumu!=='standart';
    ($("vh-submit") as HTMLButtonElement).disabled=Boolean(outside);
    // Resolve conditional controls before painting, including dependent selects.
    let fieldsNow:Field[]=[];
@@ -132,10 +132,11 @@ export async function start(){
    const amount=spec!.totalValue?.(r)??tl(r.total);
    const head=el("div",title,"vx-result-total"),total=el("strong",amount);
    total.id="vh-total";head.append(total);
-   const period=el("p",id==="withholding" ? values.odeme_tarihi!.split("-").reverse().join(".")+" ödemesi" :
+   const period=el("p",id==="gains"?values.satis_tarihi!.split("-").reverse().join(".")+" satışı":
+      id==="rent-rise"?values.yenileme_tarihi!.split("-").reverse().join(".")+" yenilemesi":id==="withholding" ? values.odeme_tarihi!.split("-").reverse().join(".")+" ödemesi" :
       values.yil ? values.yil+" dönemi" : $("vh-period").innerText,"vx-help");period.dataset.period="";
    const list=el("dl");
-   if(!spec!.hideLines) for(const line of r.lines) list.append(row(line.label,tl(line.amount),line.note));
+   if(!spec!.hideLines) for(const line of r.lines) list.append(row(line.label,(id==="gains"&&line.kind==="deduction"&&line.amount!=="0"?"− ":"")+tl(line.amount),line.note));
    for(const [label,value] of spec!.details?.(r,values,rules)??[]) list.append(row(label,value));
    const receipt=$("vh-receipt");
    receipt.replaceChildren(period,head,list);
@@ -157,7 +158,7 @@ export async function start(){
    ]);
    if(!window.vhTaxRequest) throw Error();
    const years=[...new Set(spec.rules.map(k=>k.match(/_(20\d\d)$/)?.[1]).filter(Boolean))].sort();
-   $("vh-period").textContent=id==="withholding"?"Ödeme tarihine göre":years.length? [years[0],years.at(-1)].filter((v,i,a)=>a.indexOf(v)===i).join(" – ")+" dönemi":"Tarih bazlı oranlar";
+   $("vh-period").textContent=id==="gains"?"2020 – 2026 satışları":id==="rent-rise"?"Yenileme gününe göre":id==="withholding"?"Ödeme tarihine göre":years.length? [years[0],years.at(-1)].filter((v,i,a)=>a.indexOf(v)===i).join(" – ")+" dönemi":"Tarih bazlı oranlar";
    refresh();
    form.addEventListener("input",e=>{
      if(!controls.size) return;
@@ -175,7 +176,7 @@ export async function start(){
      try{
        const values=Object.fromEntries(visible.map(f=>[f.key,normalize(f,controls.get(f.key)!.value)]));
        const {input,primary}=spec.request(values,rules);
-       const response=JSON.parse(window.vhTaxRequest!(JSON.stringify({tool:id,input,rules:rules[primary],extras:id==="deed"?rules:{}})));
+       const response=JSON.parse(window.vhTaxRequest!(JSON.stringify({tool:id,input,rules:rules[primary],extras:id==="deed"||id==="gains"?rules:{}})));
        const issue=response.errors?.[0];
        if(issue) return fail(issue.field,issue.message);
        render(response.result,values);

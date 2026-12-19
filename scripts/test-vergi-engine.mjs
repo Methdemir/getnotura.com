@@ -146,6 +146,24 @@ for (let yil=2020;yil<=2026;yil++) {
   });
 }
 scenario('vuk','vuk_ceza_had_2026',{yil:2026,date:'2026-02-29'},invalid);
+// rule-case: kira-artis
+const renewal={yenileme_tarihi:'2024-07-01',kira:'20000',tur:'konut'};
+scenario('rent-rise','kira_artis',renewal,'25000');
+scenario('rent-rise','kira_artis',{...renewal,yenileme_tarihi:'2024-07-02'},'33014');
+scenario('rent-rise','kira_artis',{...renewal,tur:'isyeri'},'33014');
+scenario('rent-rise','kira_artis',{...renewal,sozlesme_orani:'18',talep:'26000'},'23600');
+scenario('rent-rise','kira_artis',{...renewal,yenileme_tarihi:'2026-12-01'},'26226');
+scenario('rent-rise','kira_artis',{...renewal,yenileme_tarihi:'2027-01-01'},invalid);
+// rule-case: deger-artis
+const sale={alis_tarihi:'2026-03-02',satis_tarihi:'2026-03-23',edinim:'bedelli',alis:'2000000',satis:'2300000',gider:'50000'};
+const tariff={rules_gelir_vergisi_2026:load('gelir_vergisi_2026')};
+scenario('gains','deger_artis',sale,'15000',tariff);
+scenario('gains','deger_artis',{...sale,diger_matrah:'190000'},'20000',tariff);
+scenario('gains','deger_artis',{...sale,diger_kazanc:'110000',satis:'2140000'},'7500',tariff);
+scenario('gains','deger_artis',{...sale,edinim:'ivazsiz'},'0',tariff);
+scenario('gains','deger_artis',{...sale,edinim:'ticari'},invalid,tariff);
+scenario('gains','deger_artis',{...sale,alis_tarihi:'2018-12-11'},'0',tariff);
+scenario('gains','deger_artis',{...sale,alis_tarihi:'2023-12-19',satis_tarihi:'2025-08-11',alis:'5000000',satis:'8000000',gider:'0'},'38027.55',{rules_gelir_vergisi_2025:load('gelir_vergisi_2025')});
 const requests = cases.map(([,input,,request])=>JSON.stringify(request ?? {rules:rule(input.yil),input,compare:true}));
 const native = spawnSync(dart,['run','bin/native.dart'],{cwd:'tax-engine',input:requests.join('\n')+'\n',encoding:'utf8'});
 assert.equal(native.status,0,native.error?.message ?? native.stderr);

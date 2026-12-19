@@ -24,7 +24,7 @@ def verify(page):
                         ("arac vergisi", "mtv"), ("tapu masrafı", "deed"),
                         ("gecikme zammi", "delay-fee"), ("gelir vergisi tarifesi", "brackets"),
                         ("damga", "stamp"), ("e-smm", "smm"), ("gecikme faizi", "delay-interest"),
-                        ("tecil", "deferment"), ("vuk ceza", "vuk")]:
+                        ("2026 kira zammi","rent-rise"), ("2025 ev satisi","gains"), ("kira artisi", "rent-rise"), ("deger artis kazanci", "gains"), ("tecil", "deferment"), ("vuk ceza", "vuk")]:
         query.fill(text)
         expect(tiles.first, text).to_have_attribute("data-id", first)
     query.press("ArrowDown")
@@ -42,7 +42,7 @@ def verify(page):
         source = res.text()
         before, after = source.split('id="catalog-tools"', 1)
         extras = "".join(f'<li data-tool="Gelir ve kira" data-id="ux{i}" data-keywords="örnek {i}"><a href="#ux{i}">Örnek {i}</a></li>'
-                         for i in range(14, 101))
+                         for i in range(16, 101))
         route.fulfill(response=res,body=before+'id="catalog-tools"'+after.replace('</ul>', extras+'</ul>', 1))
     page.route(CAT, grow)
     page.goto(CAT)
@@ -100,4 +100,4 @@ if __name__ == "__main__":
         page.set_default_timeout(12000)
         verify(page)
         browser.close()
-        print(kind,"13 search intents, 100 tools, GMSI refund, summary and edit checks passed.")
+        print(kind,"19 search intents, 100 tools, GMSI refund, summary and edit checks passed.")

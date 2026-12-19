@@ -18,6 +18,11 @@ export type IconName = keyof typeof icons;
 
 export const categories = ["Gelir ve kira", "Alım ve satış", "Faiz ve süre", "Beyan ve belgeler"] as const;
 export const sources = {
+  tbk:{name:"Türk Borçlar Kanunu · 344 ve geçici 1–2",href:"https://mevzuat.adalet.gov.tr/mevzuat/103273?query=Madde+344"},
+  tufe:{name:"TÜİK · Tüketici fiyat endeksi",href:"https://veriportali.tuik.gov.tr/tr/press/58299"},
+  ufe:{name:"TÜİK · Yurt içi üretici fiyat endeksi",href:"https://veriportali.tuik.gov.tr/tr/press/58036"},
+  satisRehberi:{name:"GİB · Gayrimenkullerin elden çıkarılması, 2026 (PDF)",href:"https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2F2026_gayrimenkullerin_elden_cikarilmasi.pdf"},
+  kazanc:{name:"GİB · Diğer kazanç ve iratlar",href:"https://gib.gov.tr/vergi-konulari/1_bireysel/7_diger_kazanc_ve_iratlar/7"},
   sureler:{name:"GİB · Beyan ve ödeme süreleri (PDF)",href:"https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FBeyannameVermeveOdemeSureleri.pdf"},
   kiraRehberi:{name:"GİB · Kira geliri rehberi, 2026 baskısı (PDF)",href:"https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_Kira_Geliri.pdf"},
   karma:{name:"GİB · Konut ve iş yerinin birlikte beyanı",href:"https://gib.gov.tr/vergi-konulari/1/9_kira_geliri/9/59/237"},
@@ -84,6 +89,8 @@ export const tools: Tool[] = [
   {id:"smm",sources:["gvk", "kesinti", "kdvPdf"],slug:"serbest-meslek-makbuzu",title:"Serbest meslek makbuzu",description:"Ücret, stopaj, KDV ve tahsilat",aliases:"smm e-smm makbuz bağımsız",category:categories[3],icon:"invoice",color:"#5B629F",priority:10,years:annual("smm").map(key=>Number(key.slice(-4))),active:true},
   {id:"delay-interest",sources:["vukKanun", "tahsilat"],slug:"gecikme-faizi",title:"Gecikme faizi",description:"Sonradan tarh edilen vergi",aliases:"vuk 112 geç faiz",category:categories[2],icon:"percent",color:"#AC5300",priority:11,years:[],active:true},
   {id:"deferment",sources:["tecilGenel", "tecilOzel", "tahsilat"],slug:"tecil-faizi",title:"Tecil faizi",description:"Onaylı taksit ve tecil faizi",aliases:"seri b 21 erteleme taksit",category:categories[2],icon:"calendar",color:"#88602C",priority:12,years:[],active:true},
+  {id:"rent-rise",sources:["tbk","tufe"],slug:"kira-artis-orani",title:"Kira artış oranı",description:"Konut ve çatılı iş yerinde yeni kira, tavan ve teklif farkı",aliases:"tüfe zam oranı kira artışı ev sahibi kiracı kontrat yenileme",category:categories[0],icon:"home",color:"#007F89",priority:4.1,years:[2019,2020,2021,2022,2023,2024,2025,2026],active:true},
+  {id:"gains",sources:["kazanc","satisRehberi","gvk","ufe","gelirTarifesi","beyan"],slug:"gayrimenkul-deger-artis-kazanci",title:"Gayrimenkul değer artış kazancı",description:"Satışta beş yıl, Yİ-ÜFE, istisna ve ilave vergi",aliases:"ev satışı konut arsa alım satım kazanç vergisi daire tapu mülk",category:categories[1],icon:"chart",color:"#7756AD",priority:5.1,years:[2020,2021,2022,2023,2024,2025,2026],active:true},
   {id:"vuk",sources:["vukTeblig", "vukPdf", "vukKanun"],slug:"vuk-ceza-ve-hadleri",title:"VUK ceza ve hadleri",description:"Maddeye göre yıllık parasal sınırlar",aliases:"213 vergi usul kanunu had ceza",category:categories[3],icon:"checklist",color:"#8A5933",priority:13,years:annual("vuk_ceza_had").map(key=>Number(key.slice(-4))),active:true},
 ].sort((a,b)=>a.priority-b.priority) as Tool[];
 

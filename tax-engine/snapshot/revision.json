@@ -1,8 +1,9 @@
 {
-  "revision": "e7d44388f78df19586b2986a2945abe69577b12d",
-  "rules": 23,
+  "revision": "5464c36f7319c2fa2e0753e6dcbd56a60297c865",
+  "rules": 25,
   "fileVersions": {
     "rules_damga_2026": "rules_damga_2026",
+    "rules_deger_artis": "deger_artis_2026_11",
     "rules_gecikme_zammi": "gecikme_zammi_2026_11",
     "rules_gelir_vergisi_2025": "gelir_vergisi_2025",
     "rules_gelir_vergisi_2026": "gelir_vergisi_2026",
@@ -10,6 +11,7 @@
     "rules_gmsi_2026": "gmsi_2026_20261005",
     "rules_kdv1_2026": "rules_kdv1_2026",
     "rules_kdv_2026": "kdv_2026",
+    "rules_kira_artis": "kira_artis_2026_12",
     "rules_kira_stopaj_2026": "kira_stopaj_2026_20261128",
     "rules_mtv_2026": "mtv_2026",
     "rules_smm_2026": "smm_2026_20261128",
@@ -28,6 +30,7 @@
   },
   "stems": [
     "rules_damga_2026",
+    "rules_deger_artis",
     "rules_gecikme_zammi",
     "rules_gelir_vergisi_2025",
     "rules_gelir_vergisi_2026",
@@ -35,6 +38,7 @@
     "rules_gmsi_2026",
     "rules_kdv1_2026",
     "rules_kdv_2026",
+    "rules_kira_artis",
     "rules_kira_stopaj_2026",
     "rules_mtv_2026",
     "rules_smm_2026",

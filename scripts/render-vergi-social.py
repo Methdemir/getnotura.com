@@ -13,15 +13,17 @@ tools=(content/'vergi-tools.ts').read_text(encoding='utf8')
 glyphs=dict(re.findall(r'(\w+): (0x[\da-f]+)',tools))
 icons=dict(re.findall(r'{id:"([\w-]+)",.*?icon:"(\w+)"',tools))
 cards={
- 'home':('Vergi hesaplama','Kira, maaş, KDV ve MTV dahil 13 araç','chart','HESAPLAMA MERKEZİ'),
- 'catalog':('Vergi hesaplama araçları','Gelirden tapu harcına, 13 hesap tek yerde','checklist','KATALOG'),
+ 'home':('Vergi hesaplama','Kira, maaş, KDV ve MTV dahil 15 araç','chart','HESAPLAMA MERKEZİ'),
+ 'catalog':('Vergi hesaplama araçları','Gelirden tapu harcına, 15 hesap tek yerde','checklist','KATALOG'),
  'guides':('Vergi rehberleri','Örnekler, hesap yöntemleri ve kaynaklar','document','REHBERLER'),
 }
 for key,m in seo.items():
     cards[key]=(m['card'],m['subtitle'],icons[key],'HESAPLAYICI')
 for slug,title in re.findall(r'slug:"([^"]+)",short:"([^"]+)"',(content/'vergi-rent.ts').read_text(encoding='utf8')):
     cards[slug]=(title,'2026 kira gelirleri için örnekli rehber','apartment','MART 2027')
-assert len(cards)>=21
+cards['kira-yenileme-gunu']=('Kira yenileme günü','Aynı ayda iki farklı tavan nasıl oluştu?','home','KİRA REHBERİ')
+cards['ev-satisi-endeksleme']=('Ev satışında Yİ-ÜFE','Endeksleme ve kalan istisna örneği','chart','SATIŞ REHBERİ')
+assert len(cards)>=25
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={'width':1200,'height':630})

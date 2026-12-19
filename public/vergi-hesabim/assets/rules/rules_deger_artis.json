@@ -1,0 +1,250 @@
+{
+  "type": "deger_artis",
+  "year": 2026,
+  "version": "deger_artis_2026_11",
+  "data": {
+    "kaynak": "GVK mükerrer 80, mükerrer 81 ve md. 103. GİB 2026 Gayrimenkullerin Elden Çıkarılması Rehberi, TÜİK Yİ-ÜFE (2003=100).",
+    "kaynaklar": [
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2F2026_gayrimenkullerin_elden_cikarilmasi.pdf",
+      "https://veriportali.tuik.gov.tr/tr/press/58036",
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fdeger-artisi-kazanclarina-iliskin-istisna-tutari.pdf",
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2020.pdf",
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2021.pdf",
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2022.pdf",
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2023.pdf",
+      "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2024.pdf"
+    ],
+    "endeks_esik": "0.10",
+    "istisna": {
+      "2020": "18000",
+      "2021": "19000",
+      "2022": "25000",
+      "2023": "55000",
+      "2024": "87000",
+      "2025": "120000",
+      "2026": "150000"
+    },
+    "arsiv_oran": [
+      "0.15",
+      "0.20",
+      "0.27",
+      "0.35",
+      "0.40"
+    ],
+    "arsiv_ust": {
+      "2020": [
+        22000,
+        49000,
+        120000,
+        600000
+      ],
+      "2021": [
+        24000,
+        53000,
+        130000,
+        650000
+      ],
+      "2022": [
+        32000,
+        70000,
+        170000,
+        880000
+      ],
+      "2023": [
+        70000,
+        150000,
+        370000,
+        1900000
+      ],
+      "2024": [
+        110000,
+        230000,
+        580000,
+        3000000
+      ]
+    },
+    "yi_ufe": {
+      "2014": [
+        "229.10",
+        "232.27",
+        "233.98",
+        "234.18",
+        "232.96",
+        "233.09",
+        "234.79",
+        "235.78",
+        "237.79",
+        "239.97",
+        "237.65",
+        "235.84"
+      ],
+      "2015": [
+        "236.61",
+        "239.46",
+        "241.97",
+        "245.42",
+        "248.15",
+        "248.78",
+        "247.99",
+        "250.43",
+        "254.25",
+        "253.74",
+        "250.13",
+        "249.31"
+      ],
+      "2016": [
+        "250.67",
+        "250.16",
+        "251.17",
+        "252.47",
+        "256.21",
+        "257.27",
+        "257.81",
+        "258.01",
+        "258.77",
+        "260.94",
+        "266.16",
+        "274.09"
+      ],
+      "2017": [
+        "284.99",
+        "288.59",
+        "291.58",
+        "293.79",
+        "295.31",
+        "295.52",
+        "297.65",
+        "300.18",
+        "300.90",
+        "306.04",
+        "312.21",
+        "316.48"
+      ],
+      "2018": [
+        "319.60",
+        "328.17",
+        "333.21",
+        "341.88",
+        "354.85",
+        "365.60",
+        "372.06",
+        "396.62",
+        "439.78",
+        "443.78",
+        "432.55",
+        "422.94"
+      ],
+      "2019": [
+        "424.86",
+        "425.26",
+        "431.98",
+        "444.85",
+        "456.74",
+        "457.16",
+        "452.63",
+        "449.96",
+        "450.55",
+        "451.31",
+        "450.97",
+        "454.08"
+      ],
+      "2020": [
+        "462.42",
+        "464.64",
+        "468.69",
+        "474.69",
+        "482.02",
+        "485.37",
+        "490.33",
+        "501.85",
+        "515.13",
+        "533.44",
+        "555.18",
+        "568.27"
+      ],
+      "2021": [
+        "583.38",
+        "590.52",
+        "614.93",
+        "641.63",
+        "666.79",
+        "693.54",
+        "710.61",
+        "730.28",
+        "741.58",
+        "780.45",
+        "858.43",
+        "1022.25"
+      ],
+      "2022": [
+        "1129.03",
+        "1210.60",
+        "1321.90",
+        "1423.27",
+        "1548.01",
+        "1652.75",
+        "1738.21",
+        "1780.05",
+        "1865.09",
+        "2011.13",
+        "2026.08",
+        "2021.19"
+      ],
+      "2023": [
+        "2105.17",
+        "2138.04",
+        "2147.44",
+        "2164.94",
+        "2179.02",
+        "2320.72",
+        "2511.75",
+        "2659.60",
+        "2749.98",
+        "2803.29",
+        "2882.04",
+        "2915.02"
+      ],
+      "2024": [
+        "3035.59",
+        "3149.03",
+        "3252.79",
+        "3369.98",
+        "3435.96",
+        "3483.25",
+        "3550.88",
+        "3610.51",
+        "3659.84",
+        "3707.10",
+        "3731.43",
+        "3746.52"
+      ],
+      "2025": [
+        "3861.33",
+        "3943.01",
+        "4017.30",
+        "4128.19",
+        "4230.69",
+        "4334.94",
+        "4409.73",
+        "4518.89",
+        "4632.89",
+        "4708.20",
+        "4747.63",
+        "4783.04"
+      ],
+      "2026": [
+        "4910.53",
+        "5029.76",
+        "5145.36",
+        "5308.46",
+        "5454.58",
+        "5552.52",
+        "5637.14",
+        "5781.74",
+        "5901.26",
+        "5998.51",
+        "6076.82"
+      ]
+    }
+  }
+}

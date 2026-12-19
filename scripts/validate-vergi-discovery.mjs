@@ -44,10 +44,10 @@ for(const file of files) {
     assert.ok(read(join("dist",href,"index.html")).includes('id="'+fragment+'"'),href);
   }
 }
-assert.ok(articles>=5&&calculators>=13);
+assert.ok(articles>=7&&calculators>=15);
 assert.match(read("dist/robots.txt"),/User-agent: \*\s+Allow: \//);
 assert.doesNotMatch(read("dist/robots.txt"),/^Disallow:\s*\/(?:vergi-hesabim.*)?$/mi);
 for(const section of read("dist/_headers").split(/\r?\n(?=\/)/)){
   if(/^\/(?:\*|vergi-hesabim.*)\s/m.test(section)) assert.doesNotMatch(section,/X-Robots-Tag:.*noindex/i);
 }
-console.log(calculators+" tools, "+articles+" GMSI articles, "+files.length+" indexable pages checked for metadata, links and ad isolation.");
+console.log(calculators+" tools, "+articles+" guides, "+files.length+" indexable pages checked for metadata, links and ad isolation.");

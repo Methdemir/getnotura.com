@@ -1,6 +1,8 @@
 import 'package:decimal/decimal.dart';
 import 'snapshot/core/core.dart';
 import 'versions.g.dart';
+import 'snapshot/modules/deger_artis/deger_artis_calculator.dart';
+import 'snapshot/modules/kira_artis/kira_artis_calculator.dart';
 import 'snapshot/modules/damga/damga_calculator.dart';
 import 'snapshot/modules/gecikme_faizi/gecikme_faizi_calculator.dart';
 import 'snapshot/modules/gecikme_zammi/gecikme_zammi_calculator.dart';
@@ -34,6 +36,8 @@ Json dispatch(String tool, Json input, RuleSet rules, Json? extras) {
     return _table(input, rules);
   }
   final TaxCalculator calculator = switch (tool) {
+    'gains' => const DegerArtisCalculator(),
+    'rent-rise' => const KiraArtisCalculator(),
     'deed' => const TapuCalculator(),
     'salary' => const UcretCalculator(),
     'kdv' => const KdvCalculator(),
@@ -52,6 +56,14 @@ Json dispatch(String tool, Json input, RuleSet rules, Json? extras) {
   verifyRule(rules, calculator.ruleType, input['yil']);
   final validation = calculator.validate(input);
   if (!validation.isValid) throw TaxInputException(validation);
+  if (tool == 'gains') {
+    final year = DateTime.parse(input['satis_tarihi']).year;
+    if (year >= 2025) {
+      final tariff = RuleSet.fromJson(extras!['rules_gelir_vergisi_$year']);
+      verifyRule(tariff, 'gelir_vergisi', year);
+      rules = DegerArtisCalculator.withTariff(rules, tariff);
+    }
+  }
   final base = calculator.calculate(input, rules);
   if (tool != 'deed' || input['doner_ekle'] != true) {
     return {'result': serializeResult(base)};
