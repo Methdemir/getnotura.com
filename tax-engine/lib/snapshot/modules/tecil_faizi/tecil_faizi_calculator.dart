@@ -141,6 +141,16 @@ class TecilFaiziCalculator implements TaxCalculator {
     for (final (index, row) in rows.indexed) {
       final payment = TaxInput(row);
       final date = _date(payment, 'odeme_tarihi')!;
+      // B/21 için doğrulanmış özel oran korunur. Genel tecilde
+      // son oranı yeni yıla kendiliğinden taşımayız.
+      if (mode == 'genel' && date.year > rules.year) {
+        throw TaxInputException(
+          ValidationResult.single(
+            isPlan ? 'taksitler.$index.odeme_tarihi' : 'odeme_tarihi',
+            '${rules.year} sonrası genel tecil oranı doğrulanmadı.',
+          ),
+        );
+      }
       final principal = MoneyPolicy.round(payment.decimal('taksit_tutari')!);
       final segments = _interestSegments(
         rules,
@@ -209,7 +219,7 @@ class TecilFaiziCalculator implements TaxCalculator {
                 'Hesap plan uygunluğunu veya ihlal durumunu değerlendirmez.'
           else
             'Onaylı planın şartlarına uygun tek taksit. Kurumun belirlediği taksit anaparası kullanıldı.',
-          if (lastPayment.isAfter(observedThrough))
+          if (mode == 'genel' && lastPayment.isAfter(observedThrough))
             'İleri tarih için son yayımlanan oran geçerli kabul edildi.',
           'Hesap dayanağı 6183/48, Seri A/1 ve ${mode == 'genel' ? 'Seri C/10' : 'Seri B/21'}.',
         ],

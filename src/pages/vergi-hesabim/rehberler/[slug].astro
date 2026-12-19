@@ -1,0 +1,61 @@
+---
+import Layout from "../../../layouts/VergiWebLayout.astro";
+import {rentGuides,rentPath,reviewed,reviewedLabel} from "../../../content/vergi-rent";
+import {vhGuides,vhHome,toolPath,gmsi,activeTools,sources} from "../../../content/vergi-tools";
+import AppBanner from "../../../components/vergi-hesabim/AppBanner.astro";
+export function getStaticPaths(){
+ return rentGuides.map(guide=>({params:{slug:guide.slug},props:{guide}}));
+}
+const {guide} = Astro.props;
+const path=rentPath(guide.slug);
+const next=rentGuides.find(g=>g.slug===guide.next)!;
+const url=new URL(path,Astro.site!).href;
+const metadata={
+ "@context":"https://schema.org","@type":"Article",headline:guide.title,description:guide.description,inLanguage:"tr-TR",
+ mainEntityOfPage:url,url,dateModified:reviewed,image:new URL(vhHome+"share/"+guide.slug+".png",Astro.site!).href,
+ author:{"@type":"Organization",name:"Sarper Studios",url:Astro.site!.href},
+ citation:guide.refs.map(k=>sources[k].href),
+ about:{"@type":"Thing",name:"Gayrimenkul sermaye iradı"}
+};
+---
+<Layout title={guide.short+" | 2026 Kira Geliri – Vergi Hesabım"} description={guide.description} {path}
+ crumbs={[{name:"Rehberler",href:vhGuides},{name:guide.short}]}>
+ <script is:inline type="application/ld+json" set:html={JSON.stringify(metadata)} />
+ <article class="ve-story">
+  <header>
+   <p class="vx-kicker">2026 gelirleri · Mart 2027</p>
+   <h1>{guide.title}</h1>
+   <p class="ve-byline">Sarper Studios · İçerik kontrolü <time datetime={reviewed}>{reviewedLabel}</time></p>
+   <p class="ve-lead">{guide.lead}</p>
+  </header>
+  <div class="ve-columns">
+   <div class="ve-copy">
+    <section class="ve-sheet">
+     <h2>Örnek üzerinden</h2>
+     <table><caption>{guide.caption}</caption>
+      <thead><tr>{guide.compare.map(col=><th scope="col">{col}</th>)}</tr></thead>
+      <tbody>{guide.rows.map(([name,a,b])=><tr><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+     </table>
+    </section>
+    {guide.sections.map(s=><section><h2>{s.heading}</h2><p>{s.body}</p></section>)}
+    <p class="ve-callout">{guide.check}</p>
+    <a class="vx-button vx-secondary" href={toolPath(gmsi)}>Kendi kiranızı hesaplayın →</a>
+   </div>
+   <aside>
+    <section class="vx-card">
+      <h2>Hesaplayıcılar</h2>
+      {activeTools.filter(t=>["gmsi","brackets","withholding"].includes(t.id)).map(t=><a href={toolPath(t)}>{t.title} →</a>)}
+    </section>
+    <section class="vx-card">
+      <h2>Resmî dayanaklar</h2>
+      {guide.refs.map(k=><a href={sources[k].href} rel="noreferrer">{sources[k].name} ↗</a>)}
+      <p>Örnekler bilgilendirme amaçlıdır. Güncel süre ve beyan koşullarını GİB’den doğrulayın.</p>
+    </section>
+   </aside>
+  </div>
+  <nav class="ve-next" aria-label="Diğer kira rehberleri">
+    <a href={vhGuides}>← Tüm rehberler</a><a href={rentPath(next.slug)}>{next.short} →</a>
+  </nav>
+ </article>
+ <AppBanner />
+</Layout>

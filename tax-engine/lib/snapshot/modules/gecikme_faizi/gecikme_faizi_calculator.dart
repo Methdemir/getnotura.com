@@ -57,6 +57,14 @@ class GecikmeFaiziCalculator implements TaxCalculator {
     final principal = MoneyPolicy.round(ti.decimal(fieldAnapara)!);
     final due = _parseDate(ti.text(fieldVade))!;
     final end = _parseDate(ti.text(fieldBitis))!;
+    if (due.year > rules.year) {
+      throw TaxInputException(
+        ValidationResult.single(
+          fieldVade,
+          '${rules.year} sonrasına ait oranlar doğrulanmadı.',
+        ),
+      );
+    }
     timeline.at(due);
     timeline.at(end);
 
@@ -66,6 +74,14 @@ class GecikmeFaiziCalculator implements TaxCalculator {
     for (var month = 1; !next.isAfter(end); month++) {
       // GİB, tam ayı başlangıç günündeki oranla hesaplar. Kısa aylar
       // sonraki ayların asıl vade gününü değiştirmez.
+      if (start.year > rules.year) {
+        throw TaxInputException(
+          ValidationResult.single(
+            fieldBitis,
+            '${rules.year} sonrasına ait oranlar doğrulanmadı.',
+          ),
+        );
+      }
       final period = timeline.at(start);
       final previous = periods[period];
       periods[period] = (

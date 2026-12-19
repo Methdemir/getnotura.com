@@ -54,6 +54,10 @@ function renderReceipt(out: HTMLElement, result: Result, comparison?: Reply["com
   total.append(node("strong", money(result.total)));
   out.replaceChildren(node("p", `${result.meta.gelir_yili} gelir yılı · ${method(m.gider_yontemi)}`, "vx-help"), total);
   out.firstElementChild!.setAttribute("data-period","");
+  if (positive(m.iade_edilebilir_tevkifat as string)) {
+    const refund=node("p","İade talep edilebilecek stopaj · "+money(m.iade_edilebilir_tevkifat),"vx-refund");
+    total.append(refund);
+  }
   const breakdown = result.lines.filter(line => line.kind !== "finalAmount");
   if (positive(m.indirilen_gecmis_zarar as string)) breakdown.push({ label:"Mahsup edilen geçmiş kira zararı", amount: m.indirilen_gecmis_zarar as string });
   if (m.beyan_gerekli && !breakdown.some(line=>line.label === "Vergi Matrahı")) breakdown.push({ label:"Vergi matrahı", amount:result.taxBase });
@@ -63,14 +67,24 @@ function renderReceipt(out: HTMLElement, result: Result, comparison?: Reply["com
   if (comparison) {
     const other = comparison.alternative;
     const box = node("section",undefined,"vx-comparison");
-    box.append(node("h3","Gider yöntemlerinin karşılaştırması"),rows([
-      {label:method(m.gider_yontemi),amount:String(m.hesaplanan_gv),note:"Stopaj mahsubundan önce"},
-      {label:method(other.meta.gider_yontemi),amount:String(other.meta.hesaplanan_gv),note:"Stopaj mahsubundan önce"},
-    ]), node("p", comparison.advantageous ? `${method(comparison.advantageous)} ile ${money(comparison.saving)} daha az gelir vergisi hesaplandı.` : "İki yöntemde de hesaplanan gelir vergisi aynı.", "vx-note"));
+    const choices=[m,other.meta];
+    const table=rows(choices.map((item,i)=>({
+      label:method(item.gider_yontemi),
+      amount:String(item.hesaplanan_gv),
+      note:i===0?"Seçiminiz":"Alternatif",
+    })));
+    choices.forEach((item,i)=>{
+      if(comparison.advantageous===item.gider_yontemi) table.children[i]!.classList.add("vx-saving");
+    });
+    box.append(node("h3","Gider yöntemlerinin karşılaştırması"));
+    if(m.tevkifata_tabi) box.append(node("p","Tutarlar stopaj mahsubundan önceki vergiyi gösterir.","vx-help"));
+    box.append(table,node("p", comparison.advantageous ? `${method(comparison.advantageous)} ile ${money(comparison.saving)} daha az gelir vergisi hesaplandı.` : "İki yöntemde de hesaplanan gelir vergisi aynı.", "vx-note"));
     total.after(box);
   }
   if (Array.isArray(m.taksitler)) {
-    out.append(node("h3", `Ödeme planı · ${m.beyan_yili}`), rows(m.taksitler as Line[]));
+    const schedule=rows(m.taksitler as Line[]);
+    schedule.className="vx-schedule";
+    out.append(node("h3", `Ödeme planı · ${m.beyan_yili}`), schedule);
     out.append(node("p","Taksit aylarını gösterir. Son ödeme günleri için GİB takvimini kontrol edin.", "vx-help"));
   }
   if (m.beyan_gerekli) {
@@ -214,12 +228,16 @@ export async function startGmsi() {
       const remove = property.querySelector<HTMLButtonElement>("[data-remove]")!;
       remove.hidden = list.length === 1;
       remove.setAttribute("aria-label",`${index+1}. taşınmazı sil`);
-      property.querySelector<HTMLElement>("[data-months]")!.hidden = getProperty(property,"period").value !== "monthly";
+      const monthly=getProperty(property,"period").value==="monthly";
+      property.querySelector<HTMLElement>("[data-months]")!.hidden = !monthly;
+      property.querySelector<HTMLElement>("[data-rent-label]")!.textContent =
+        (monthly?"Aylık":"Yıllık toplam")+(residential()?" kira":" brüt kira");
       property.querySelector<HTMLElement>("[data-share]")!.hidden = getProperty(property,"gelir_kapsami").value === "bana_ait";
     }
     add.disabled = list.length === 20;
     annual = list.length ? request({operation:"annual",rules:getRule(),input:{rental_details:propertyData()}}).annual : undefined;
     $("summary-annual").textContent = money(annual);
+    $("rent-subtotal").textContent = annual ? "Yıllık kira payınız · "+money(annual) : "Tüm taşınmazları doldurduğunuzda yıllık kira payınızı burada görebilirsiniz.";
     $("gmsi-review").textContent = `${list.length} taşınmaz · ${residential() ? "Konut" : "İş yeri"} · ${money(annual)} yıllık kira · ${value("method") === "gercek" ? "Gerçek gider" : "Götürü gider"}`;
   }
   function setYearOptions() {
@@ -378,10 +396,15 @@ export async function startGmsi() {
     setYearOptions();
     addProperty();
     form.addEventListener("input", event=>{
-      if (event.target === field("yil")) {
-        setYearOptions();
-        visited=0;
-        stepButtons.forEach((button,i)=>button.disabled=i>0);
+      const yearChanged=event.target===field("yil");
+      if(yearChanged || (event.target as Field).dataset.field==="tur"){
+        // Revisit scope and withholding when the context for the answers changes.
+        if(yearChanged) setYearOptions();
+        visited=yearChanged?0:1;
+        stepButtons.forEach((button,i)=>button.disabled=i>visited);
+        for (const key of ["scope","stopaj","istisna"]) {
+          for (const radio of fields(key)) (radio as HTMLInputElement).checked=false;
+        }
       }
       clearError();
       update();
@@ -400,6 +423,7 @@ export async function startGmsi() {
       }
     });
     add.addEventListener("click",()=>{ if (properties().length < 20) addProperty(true); });
+    $("gmsi-check-inputs").addEventListener("click",()=>showStep(2));
     $("gmsi-back").addEventListener("click",()=>showStep(step-1));
     $("gmsi-edit").addEventListener("click",()=>showStep(6));
     $("gmsi-reset").addEventListener("click",()=>{

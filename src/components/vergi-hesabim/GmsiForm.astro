@@ -35,6 +35,7 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
             <legend tabindex="-1">Taşınmaz bilgileri</legend>
             <p class="vx-help" id="property-help"></p>
             <div id="gmsi-properties"></div>
+            <p id="rent-subtotal"></p>
             <button type="button" class="vx-button vx-primary" id="gmsi-add"><Icon name="add" /> Taşınmaz ekle</button>
             <p class="vx-note"><Icon name="info" /> Aynı türde en fazla 20 taşınmaz ekleyebilirsiniz.</p>
           </fieldset>
@@ -70,7 +71,7 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
             <legend tabindex="-1">Gider yöntemi</legend>
             <div class="vx-choice-set">
               <label class="vx-choice"><input type="radio" name="method-ui" data-field="method" value="goturu" /><span>Götürü gider<small id="flat-rate"></small></span></label>
-              <label class="vx-choice"><input type="radio" name="method-ui" data-field="method" value="gercek" /><span>Gerçek gider<small>Kanunen indirilebilen belgeli giderler</small></span></label>
+              <label class="vx-choice"><input type="radio" name="method-ui" data-field="method" value="gercek" /><span>Gerçek gider<small>Belgeli giderlerinizi girin. Götürü giderle farkı da görün.</small></span></label>
               <label class="vx-choice" id="compare-choice" hidden><input type="checkbox" data-field="compare" /><span>Gerçek gideri de hesapla ve karşılaştır</span></label>
             </div>
             <div id="real-expenses" hidden>
@@ -100,6 +101,7 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
           <fieldset data-step="6" hidden>
             <legend tabindex="-1">Kontrol ve ek indirimler</legend>
             <p class="vx-help" id="gmsi-review"></p>
+            <button type="button" class="vx-review-link" id="gmsi-check-inputs">Taşınmazları kontrol et</button>
             <details class="vx-accordion">
               <summary>Beyanname indirimleri (GVK 89)</summary>
               <div><p class="vx-help">Uygun indirim tutarlarını yazın. Yasal sınırlar hesap sırasında uygulanır.</p><div id="deduction-items" class="vx-fields"></div></div>
@@ -156,7 +158,9 @@ const steps = ["Dönem", "Kira türü", "Taşınmazlar", "Kapsam", "İstisna / s
     <div class="vx-fields">
       <label class="vx-field">Tahsilat biçimi<select data-property-field="period"><option value="monthly">Aylık kira</option><option value="annual">Yıllık toplam</option></select></label>
       <label class="vx-field" data-months>Tahsil edilen ay<select data-property-field="kira_ayi_sayisi"><option value="">Ayı seçin</option>{Array.from({length:12},(_,i)=><option value={i+1}>{i+1} ay</option>)}</select></label>
-      <MoneyField property name="amount" label="Tahsil edilen kira" required />
+      <label class="vx-field"><span data-rent-label>Aylık kira</span>
+        <span class="vx-money"><input type="text" data-property-field="amount" inputmode="decimal" autocomplete="off" maxlength="26" placeholder="0,00" required /></span>
+      </label>
       <label class="vx-field">Tutar kime ait?<select data-property-field="gelir_kapsami"><option value="bana_ait">Sadece benim payım</option><option value="tasinmazin_tamami">Taşınmazın tamamı</option></select></label>
       <label class="vx-field" data-share hidden>Hisse oranınız (%)<input type="text" data-property-field="hisse_orani" inputmode="decimal" maxlength="6" placeholder="50" autocomplete="off" /></label>
     </div>

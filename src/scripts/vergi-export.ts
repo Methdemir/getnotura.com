@@ -7,6 +7,7 @@ export function prepareExport(){
       const total = root.querySelector<HTMLElement>(".vx-result-total")!;
       return [title,root.querySelector<HTMLElement>("[data-period]")?.innerText ?? "",
         total.firstChild!.textContent!.trim(),total.querySelector("strong")!.innerText,
+        total.querySelector<HTMLElement>(".vx-refund")?.innerText ?? "",
         root.querySelector<HTMLElement>(".vx-comparison .vx-note")?.innerText ?? "",
         "Bilgilendirme amaçlıdır. Resmî belge değildir."].filter(Boolean);
     };
@@ -32,10 +33,10 @@ export function prepareExport(){
       const lines=summary();
       await document.fonts.ready;
       const canvas=document.createElement("canvas");
-      canvas.width=1080; canvas.height=1160;
+      canvas.width=1080; canvas.height=lines.length>6?1440:1160;
       const ctx=canvas.getContext("2d");
       if(!ctx){status.textContent="Tarayıcı görsel oluşturamıyor.";return;}
-      ctx.fillStyle="#08283d";ctx.fillRect(0,0,1080,1160);
+      ctx.fillStyle="#08283d";ctx.fillRect(0,0,1080,canvas.height);
       ctx.fillStyle="#48dfae";ctx.fillRect(72,80,68,10);
       ctx.font="700 42px Inter";ctx.fillText("Vergi Hesabım",72,160);
       let y=260;
@@ -52,7 +53,7 @@ export function prepareExport(){
         }
         ctx.fillText(buffer,72,y,930);y+=100;
       }
-      ctx.font="500 30px Inter";ctx.fillText("sarperstudios.com/vergi-hesabim/",72,1080);
+      ctx.font="500 30px Inter";ctx.fillText("sarperstudios.com/vergi-hesabim/",72,canvas.height-80);
       canvas.toBlob(blob=>{
         if(!blob){status.textContent="Görsel üretilemedi.";return;}
         const link=document.createElement("a");

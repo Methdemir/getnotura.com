@@ -1,0 +1,158 @@
+{
+  "gmsi": {
+    "title": "Kira Gelir Vergisi Hesaplama 2026 (GMSİ)",
+    "description": "2026 kira geliriniz için Mart 2027 beyanını hazırlayın. Hisseli konut veya iş yeri kiralarında gider yöntemlerini, stopajı ve iki taksiti karşılaştırın.",
+    "card": "Kira gelir vergisi",
+    "subtitle": "Hisse, gider karşılaştırması ve taksitler",
+    "tip": "Kira tahsilatı",
+    "body": "Yıl boyunca ödenmeyen ayı gelire eklemeyin. Hissenize düşen tutarı yazdıysanız ikinci kez hisse oranı uygulamayın.",
+    "related": [
+      "withholding",
+      "brackets"
+    ]
+  },
+  "kdv": {
+    "title": "KDV Hesaplama 2026 – Dahil, Hariç ve Matrah",
+    "description": "KDV dahil tutardan vergiyi ayırın, hariç tutara KDV ekleyin veya yalnızca vergi tutarından matrahı bulun. Özel oran girişi ve üç yönlü hesap.",
+    "card": "KDV hesaplama",
+    "subtitle": "Dahil, hariç veya yalnızca vergi tutarı",
+    "tip": "Fatura kontrolü",
+    "body": "KDV dahil 1.200 TL için %20 ile 240 TL düşmek hatalı olur. Önce 1,20’ye bölün. 1.000 TL matrah ve 200 TL vergi çıkar.",
+    "related": [
+      "smm",
+      "stamp"
+    ]
+  },
+  "salary": {
+    "title": "Brütten Nete ve Netten Brüte Maaş Hesaplama 2026",
+    "description": "Aylık net veya brüt maaşı 2025 ve 2026 bordro verileriyle hesaplayın. Önceki vergi matrahı, SGK kesintileri, istisnalar ve işveren maliyetini inceleyin.",
+    "card": "Net ve brüt maaş",
+    "subtitle": "Bordro ayı, vergi dilimi ve işveren maliyeti",
+    "tip": "Bordroda hangi satır?",
+    "body": "Şubat ve sonrası için önceki ay bordrosundaki kümülatif gelir vergisi matrahına bakın. Bu alana elinize geçen ücretlerin toplamını yazmayın.",
+    "related": [
+      "brackets",
+      "smm"
+    ]
+  },
+  "mtv": {
+    "title": "MTV Hesaplama 2026 – Motorlu Taşıtlar Vergisi",
+    "description": "Otomobil, elektrikli araç, motosiklet ve diğer taşıtların yıllık MTV tutarı ile taksitlerini bulun. Model yılı, ilk tescil ve değer dilimini kontrol edin.",
+    "card": "Motorlu taşıtlar vergisi",
+    "subtitle": "İlk tescil, değer dilimi ve yıllık MTV",
+    "tip": "Ruhsattan faturaya",
+    "body": "İkinci el araçta size satış tarihini ilk tescil olarak girmeyin. Taşıt değeri isteniyorsa güncel ikinci el piyasa fiyatı yerine ilk satışa ait değeri kontrol edin.",
+    "related": [
+      "delay-fee",
+      "stamp"
+    ]
+  },
+  "deed": {
+    "title": "Tapu Harcı Hesaplama 2026 – Alıcı ve Satıcı Payı",
+    "description": "Satış bedeli ile emlak vergisi değerini karşılaştırın. Alıcı ve satıcı tapu harcını ayrı görün. Uygun standart satışlarda müdürlüğe göre döner sermayeyi ekleyin.",
+    "card": "Tapu harcı",
+    "subtitle": "Alıcı ve satıcı payı ile döner sermaye",
+    "tip": "Satıştan önce",
+    "body": "Emlak vergisi değerini belediyeden kontrol edin. Harcın alıcı ve satıcı paylarını ayrı okuyun. Döner sermaye tahminini iki tarafa da eklemeyin.",
+    "related": [
+      "stamp",
+      "gmsi"
+    ]
+  },
+  "delay-fee": {
+    "title": "Gecikme Zammı Hesaplama – Vergi Borcu ve Vade",
+    "description": "Vergi borcunuzun vade ve ödeme tarihlerini girin. Oran değişimlerini, ay ve gün hesabını, asgari zammı ve toplam borcu görün.",
+    "card": "Gecikme zammı",
+    "subtitle": "Vade, ödeme günü ve değişen oranlar",
+    "tip": "Vade günü",
+    "body": "Ödeme emrini aldığınız günü değil, borcun geçerli son ödeme gününü kullanın. Anaparaya daha önce hesaplanmış zammı eklemeyin.",
+    "related": [
+      "delay-interest",
+      "deferment"
+    ]
+  },
+  "brackets": {
+    "title": "Gelir Vergisi Hesaplama 2026 – Vergi Dilimleri",
+    "description": "2025 ve 2026 gelir vergisi tarifelerinde ücret ile ücret dışı matrahı karşılaştırın. Hangi dilimde ne kadar vergi oluştuğunu adım adım inceleyin.",
+    "card": "Gelir vergisi dilimleri",
+    "subtitle": "Ücret ve ücret dışı gelir tarifeleri",
+    "tip": "Matrah seçimi",
+    "body": "Kira vergisi için gider sonrası matrahı kullanın. Bordro için ücret tarifesini seçin. Burada hesaplanan tarife vergisi tek başına net maaşınızı vermez.",
+    "related": [
+      "salary",
+      "gmsi"
+    ]
+  },
+  "withholding": {
+    "title": "Kira Stopajı Hesaplama 2026 – Netten Brüte İşyeri Kirası",
+    "description": "İş yeri kirasını net, brüt veya kesilen stopajdan hesaplayın. Ödeme tarihindeki oranı ve kiraya verene kalan tutarı görün.",
+    "card": "Kira stopajı",
+    "subtitle": "Net, brüt ve kesilen tutar arasında dönüşüm",
+    "tip": "Dekontu okurken",
+    "body": "Mal sahibine aktarılan tutarla sözleşmedeki brüt kirayı ayırın. Yıllık GMSİ hesabına her ödeme döneminin brüt tutarını ve gerçek kesintiyi taşıyın.",
+    "related": [
+      "gmsi",
+      "stamp"
+    ]
+  },
+  "stamp": {
+    "title": "Damga Vergisi Hesaplama 2026 – Sözleşme ve Beyanname",
+    "description": "Kira sözleşmesi, diğer kâğıtlar ve beyannamelerde matrahı, istisnayı, maktu veya nispi damga vergisini ve üst sınırı kontrol edin.",
+    "card": "Damga vergisi",
+    "subtitle": "Belge türü, süre, istisna ve üst sınır",
+    "tip": "Belgeyi hazırlarken",
+    "body": "Aylık sabit kira tutarı ve ay sayısı ayrı sorulduğunda kira toplamını tekrar girmeyin. Bedeli değişen veya kefalet içeren belgelerde tüm hükümleri birlikte inceleyin.",
+    "related": [
+      "withholding",
+      "deed"
+    ]
+  },
+  "smm": {
+    "title": "Serbest Meslek Makbuzu Hesaplama 2026 – SMM",
+    "description": "Brüt ücret, KDV hariç net ücret veya tahsilattan serbest meslek makbuzu hesaplayın. Gelir vergisi stopajı ile KDV tevkifatını ayrı görün.",
+    "card": "Serbest meslek makbuzu",
+    "subtitle": "Stopaj, KDV ve tevkifat sonrası tahsilat",
+    "tip": "İki farklı kesinti",
+    "body": "Gelir vergisi stopajı brüt ücret üzerinden, KDV tevkifatı hesaplanan KDV üzerinden bulunur. Örneğin 5/10 payını brüt ücretin yarısı olarak uygulamayın.",
+    "related": [
+      "kdv",
+      "brackets"
+    ]
+  },
+  "delay-interest": {
+    "title": "Gecikme Faizi Hesaplama – VUK 112 ve Tam Aylar",
+    "description": "Sonradan tarh edilen vergi için normal vadeden bitiş tarihine kadar tam ayları ve aylık oranları inceleyin. Vergi aslı ile faizi ayrı görün.",
+    "card": "Gecikme faizi",
+    "subtitle": "VUK 112 kapsamında tam ay hesabı",
+    "tip": "Bitiş tarihi",
+    "body": "Ödeme tarihi her durumda faiz bitiş tarihi değildir. Tarhiyatın tahakkuku veya yargı kararının tebliği gibi dosyanıza uygun olayı belge üzerinden belirleyin.",
+    "related": [
+      "delay-fee",
+      "vuk"
+    ]
+  },
+  "deferment": {
+    "title": "Tecil Faizi Hesaplama – Taksit Planı ve Seri B/21",
+    "description": "Onaylı borç taksitlerinin anaparasını, ödeme gününü ve tecil kapsamını girin. Genel tecil ile Seri B/21 planlarının faiz satırlarını inceleyin.",
+    "card": "Tecil faizi",
+    "subtitle": "Taksit anaparası, ödeme tarihi ve faiz",
+    "tip": "Planı aktarırken",
+    "body": "Kurumun çizelgesindeki faiz dahil taksit tutarını anapara hanesine taşımayın. Her taksit için faiz öncesi tutarı ve ilgili ödeme gününü eşleyin.",
+    "related": [
+      "delay-fee",
+      "delay-interest"
+    ]
+  },
+  "vuk": {
+    "title": "VUK Ceza ve Hadleri 2026 – Madde ve Yıl Karşılaştırma",
+    "description": "2020–2026 Vergi Usul Kanunu hadlerini madde veya konuya göre arayın. Aynı satırı iki yılda ve 2024 içindeki ayrı dönemlerde karşılaştırın.",
+    "card": "VUK ceza ve hadleri",
+    "subtitle": "Yıl, yürürlük dönemi ve madde karşılaştırması",
+    "tip": "Cetvelde dönem seçimi",
+    "body": "2024 içindeki değişikliklerde işlem tarihine uyan cetveli açın. Karşılaştırmada eşleşme bulunmaması, önceki yıldaki tutarın sıfır olduğu anlamına gelmez.",
+    "related": [
+      "delay-interest",
+      "stamp"
+    ]
+  }
+}

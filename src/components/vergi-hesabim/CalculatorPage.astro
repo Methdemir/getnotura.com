@@ -1,46 +1,61 @@
 ---
+import FiscalTable from "./FiscalTable.astro";
+import seo from "../../content/vergi-seo.json";
+import {rentGuides,rentPath,reviewed,reviewedLabel} from "../../content/vergi-rent";
 import Layout from "../../layouts/VergiWebLayout.astro";
 import {learning} from "../../content/vergi-learning";
-import {vhAdsEnabled} from "../../config/vergi-web";
+import {vhAdsEnabled, adPlacement} from "../../config/vergi-web";
 import AppBanner from "./AppBanner.astro";
-import { activeTools, guides, sources, toolPath, vhCatalog, vhGuides } from "../../content/vergi-tools";
+import { activeTools, sources, toolPath, vhCatalog, vhHome } from "../../content/vergi-tools";
 const { tool, heading, period } = Astro.props as { tool: (typeof activeTools)[number]; heading: string; period?: string };
 const info=learning[tool.id];
 if(!info || !tool.sources?.length) throw Error("Incomplete resource page for "+tool.id);
-const title=tool.title+(/hesaplama|hadleri/i.test(tool.title)?"":" hesaplama");
+const page=seo[tool.id as keyof typeof seo];
+if(!page) throw Error("Missing editorial metadata: "+tool.id);
+const title=page.title;
+const selected=tool.id==="gmsi"?rentGuides:tool.id==="withholding"?rentGuides.filter(g=>g.slug==="isyeri-kira-stopaj-mahsup"):[];
 const url=new URL(toolPath(tool),Astro.site!).href;
 const structured={
   "@context":"https://schema.org","@type":"WebApplication",name:tool.title,url,
   applicationCategory:"FinanceApplication",operatingSystem:"Web",inLanguage:"tr-TR",
-  description:tool.description,offers:{"@type":"Offer",price:"0",priceCurrency:"TRY"},
+  dateModified:reviewed,description:page.description,
+  image:new URL(vhHome+"share/"+tool.id+".png",Astro.site!).href,
+  publisher:{"@type":"Organization",name:"Sarper Studios",url:Astro.site!.href},
+  offers:{"@type":"Offer",price:"0",priceCurrency:"TRY"},
   citation:tool.sources.map(k=>sources[k].href),
   mainEntity:{"@type":"Question",name:info.question,acceptedAnswer:{"@type":"Answer",text:info.answer}}
 };
-const related = activeTools.filter(item => item.id !== tool.id && item.category === tool.category);
+const related = activeTools.filter(item=>page.related.includes(item.id));
 ---
-<Layout title={title + " | Vergi Hesabım"} description={tool.description + ". Ücretsiz ve tarayıcıda."} path={toolPath(tool)}
+<Layout title={title + " | Vergi Hesabım"} description={page.description} path={toolPath(tool)}
   crumbs={[{name:"Hesaplayıcılar",href:vhCatalog},{name:tool.title}]}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)} />
   <header class="vx-tool-head">
-    <h1>{heading}</h1>
+    <h1>{tool.id==="gmsi" ? heading : page.title.split(" – ")[0]}</h1>
     {period && <p class="vx-period" id="income-period">{period}</p>}
   </header>
   <slot />
-  <div class="vx-details">
+  <div class="vx-details ve-learn">
     <section class="vx-card">
       <slot name="explanation" />
       <h2>{tool.id==="vuk"?"Tablo nasıl okunur?":"Nasıl hesaplanır?"}</h2>
-      <p>{info.formula}</p>
-      <details class="vx-accordion"><summary>Örnek {tool.id==="vuk"?"sorgu":"hesap"}</summary><div><p>{info.example}</p></div></details>
+      <p class="ve-answer">{info.formula}</p>
+      <div class="ve-fact"><strong>{page.tip}</strong><p>{page.body}</p></div>
+      <h3>{tool.id==="vuk"?"Örnek sorgu":"Örnek hesap"}</h3><p>{info.example}</p>
+
       <details class="vx-accordion"><summary>{info.question}</summary><div><p>{info.answer}</p></div></details>
-      {tool.guides?.length && <details class="vx-accordion"><summary>İlgili rehberler</summary><ul>{guides.filter(g=>tool.guides?.includes(g.id)).map(g=><li><a href={vhGuides + "#" + g.id}>{g.title}</a></li>)}</ul></details>}
-      {related.length > 0 && <details class="vx-accordion"><summary>İlgili hesaplayıcılar</summary><ul>{related.map(item=><li><a href={toolPath(item)}>{item.title}</a></li>)}</ul></details>}
+      <FiscalTable id={tool.id} />
+
     </section>
     <aside class="vx-card">
+      {selected.length>0 && <section class="ve-related"><h2>Mart 2027 için hazırlık</h2>{selected.map(g=><a href={rentPath(g.slug)}>{g.short} →</a>)}</section>}
+      <section class="ve-related"><h2>İlgili hesaplayıcılar</h2>{related.map(item=><a href={toolPath(item)}>{item.title} →</a>)}</section>
       <h2>{tool.id==="mtv"?"Mevzuat ve kasko kaynakları":"Resmî kaynaklar"}</h2>
       <ul>{tool.sources?.map(key=><li><a href={sources[key].href} rel="noreferrer">{sources[key].name}</a></li>)}</ul>
+      <p>İçerik kontrolü · <time datetime={reviewed}>{reviewedLabel}</time></p>
+      <p>Vergi Hesabım bağımsız bir araçtır. Bir kamu kurumunu temsil etmez.</p>
     </aside>
   </div>
-  {vhAdsEnabled && <aside class="vx-ad" aria-label="Reklam" data-ad-placement="vergi-after-content" hidden></aside>}
+  {vhAdsEnabled && <aside class="vx-ad" aria-label="Reklam" data-ad-placement={adPlacement.slot} hidden></aside>}
   <AppBanner />
 </Layout>

@@ -2,10 +2,11 @@
 import { toolPath, tools } from "../../content/vergi-tools";
 import Icon from "./Icon.astro";
 const { items = tools, searchable = false } = Astro.props as { items?: typeof tools; searchable?: boolean };
+import {related} from "../../scripts/vergi-search";
 ---
-<ul class="vx-tools" data-tool-list>
+<ul id={searchable ? "catalog-tools" : undefined} class="vx-tools" data-tool-list>
   {items.map(tool => (
-    <li data-id={tool.id} data-tool={searchable ? tool.category : undefined} data-keywords={searchable ? [tool.title,tool.description,tool.aliases,tool.category].join(" ") : undefined}>
+    <li data-id={tool.id} data-tool={searchable ? tool.category : undefined} data-keywords={searchable ? [tool.title,tool.description,tool.aliases,related[tool.id],tool.category,...tool.years].join(" ") : undefined}>
       <div class:list={["vx-tile", {"vx-tile-active":tool.active}]} style={`--accent:${tool.color}`}>
         <span class="vx-tile-icon"><Icon name={tool.icon} /></span>
         <div>
@@ -18,3 +19,4 @@ const { items = tools, searchable = false } = Astro.props as { items?: typeof to
     </li>
   ))}
 </ul>
+{searchable && <button id="catalog-more" type="button" class="vx-button" aria-controls="catalog-tools" hidden>Daha fazla araç göster</button>}

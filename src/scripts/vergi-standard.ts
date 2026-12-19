@@ -160,16 +160,8 @@ function delaySpec(interest: boolean): Spec {
           : 'Vade gününden sonraki ödeme tarihini girin.',
       }),
     ],
-    request(v, rules) {
-      // Do not extrapolate a future year's delay rates from an open-ended row.
-      // The final complete month in January starts in December.
-      const coveredJanuary = interest && v[end]?.startsWith((rules[delay].year+1)+'-01-') &&
-        Number(v.vade_tarihi?.slice(0,4)) <= rules[delay].year;
-      if (!coveredJanuary && Number(v[end]?.split('-')[0]) > rules[delay].year) {
-        throw new Invalid(end, rules[delay].year + ' sonrasına ait oranlar henüz doğrulanmadı.');
-      }
-      return { primary: delay, input: v };
-    },
+    // Verified dates and complete-month boundaries are checked by the shared engine.
+    request: input => ({primary:delay,input}),
     totalLabel: interest ? 'Vergi aslı ve gecikme faizi' : 'Anapara ve gecikme zammı',
     details: ({ meta, taxBase }) => [
       [interest ? 'Vergi aslı' : 'Anapara', tl(taxBase)],

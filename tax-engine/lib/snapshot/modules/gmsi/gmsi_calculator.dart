@@ -441,23 +441,17 @@ class GmsiCalculator implements TaxCalculator {
       (e) => e['sinir_asildi'] == true,
     );
 
-    final hesaplananGvR = _gv(matrahR, tarife);
-    final odenecekGvR = _maxR(
-      hesaplananGvR - kesilenTevkifat.toRational(),
-      Rational.zero,
-    );
-    final iadeR = _maxR(
-      kesilenTevkifat.toRational() - hesaplananGvR,
-      Rational.zero,
-    );
+    // Aynı kuruş tutarını hem sonuç fişinde hem mahsupta kullan.
+    // Aksi halde yarım kuruşta hem vergi hem iade yukarı yuvarlanır.
+    final hesaplananGv = MoneyPolicy.fromRational(_gv(matrahR, tarife));
+    final bakiye = hesaplananGv - MoneyPolicy.round(kesilenTevkifat);
+    final odenecekGv = bakiye > Decimal.zero ? bakiye : Decimal.zero;
+    final iade = bakiye < Decimal.zero ? -bakiye : Decimal.zero;
 
     final gider = MoneyPolicy.fromRational(giderR);
     final safiIrat = MoneyPolicy.fromRational(safiIratR);
     final indirim = MoneyPolicy.fromRational(indirimR);
     final matrah = MoneyPolicy.fromRational(matrahR);
-    final hesaplananGv = MoneyPolicy.fromRational(hesaplananGvR);
-    final odenecekGv = MoneyPolicy.fromRational(odenecekGvR);
-    final iade = MoneyPolicy.fromRational(iadeR);
 
     // Götürü ↔ gerçek karşılaştırma ipucu: kullanıcı gerçek gider seçtiyse,
     // aynı hasılat/istisna/indirim altında götürü yöntemin vergisi ne olurdu?

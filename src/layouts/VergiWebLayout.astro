@@ -1,8 +1,11 @@
 ---
+import {related} from "../scripts/vergi-search";
 import SeoHead from "../components/SeoHead.astro";
 import Icon from "../components/vergi-hesabim/Icon.astro";
 import { vhHome, vhCatalog, vhGuides, vhSources, vhPolicy, activeTools, toolPath } from "../content/vergi-tools";
 import "../styles/vergi-web.css";
+import "../styles/vergi-editorial.css";
+import { rentPaths } from "../content/vergi-rent";
 interface Props {
   title: string;
   description: string;
@@ -10,6 +13,11 @@ interface Props {
   crumbs?: { name: string; href?: string }[];
 }
 const { title, description, path, crumbs = [] } = Astro.props;
+const pageTool=activeTools.find(tool=>toolPath(tool)===path);
+const shareKey=pageTool?.id ?? (rentPaths.includes(path)?path.split("/").at(-2):path===vhCatalog?"catalog":path===vhGuides?"guides":"home");
+const image=vhHome+"share/"+shareKey+".png";
+const collection = path===vhCatalog || path===vhGuides;
+const collectionLinks=path===vhGuides ? rentPaths : activeTools.map(toolPath);
 const nav = [
   { name:"Hesaplayıcılar", href:vhCatalog },
   { name:"Rehberler", href:vhGuides },
@@ -24,7 +32,17 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
 <!doctype html>
 <html lang="tr">
 <head>
-  <SeoHead {title} {description} canonicalPath={path} ogLocale="tr_TR" robots={import.meta.env.DEV ? "noindex,follow" : "index,follow"} siteName="Vergi Hesabım" iconHref="/vergi-hesabim/icon-192.png" colorScheme="light dark" themeColor="#08283d" ogImage={{src:"/vergi-hesabim/icon-192.png",width:192,height:192,alt:"Vergi Hesabım"}} />
+  <SeoHead {title} {description} canonicalPath={path} ogLocale="tr_TR" robots={import.meta.env.DEV ? "noindex,follow" : "index,follow"} siteName="Vergi Hesabım" iconHref="/vergi-hesabim/icon-192.png" colorScheme="light dark" themeColor="#08283d" ogImage={{src:image,width:1200,height:630,alt:title}} />
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
+  <link rel="preload" as="font" href="/vergi-hesabim/Inter.woff2" type="font/woff2" crossorigin="anonymous" />
+  {pageTool && <link rel="preload" as="script" href="/vergi-hesabim/tax-engine.js" />}
+  {collection && <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context":"https://schema.org","@type":"CollectionPage",name:title,inLanguage:"tr-TR",
+    url:new URL(path,Astro.site!).href,description,
+    mainEntity:{"@type":"ItemList",numberOfItems:collectionLinks.length,itemListElement:collectionLinks.map((href,i)=>({
+      "@type":"ListItem",position:i+1,url:new URL(href,Astro.site!).href
+    }))}
+  })}/>}
   {crumbs.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbsData})} />}
 </head>
 <body>
@@ -65,19 +83,21 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
     <div class="vx-row"><h2 id="vx-search-title">Araç ara</h2><form method="dialog"><button class="vx-icon-button" aria-label="Kapat"><Icon name="close" /></button></form></div>
     <label for="vx-query">Hesaplayıcı adı</label>
     <input id="vx-query" type="search" placeholder="Örn. kira, KDV, maaş" autocomplete="off" />
-    <ul id="vx-search-results">{activeTools.map(tool=><li data-lookup={[tool.title,tool.aliases,tool.category,tool.description].join(" ")}><a href={toolPath(tool)}>{tool.title} <span aria-hidden="true">→</span></a></li>)}</ul>
+    <ul id="vx-search-results">{activeTools.map(tool=><li data-lookup={[tool.title,tool.aliases,tool.category,tool.description,related[tool.id],...tool.years].join(" ")}><a href={toolPath(tool)}>{tool.title} <span aria-hidden="true">→</span></a></li>)}</ul>
     <p id="vx-search-empty" role="status" hidden>Bu adla çalışan bir web aracı bulunamadı.</p>
     <a href={vhCatalog}>Tüm vergi araçlarını gör →</a>
   </dialog>
 </body>
 </html>
 <script>
-  import { matchesSearch } from "../scripts/vergi-search";
+  import { searchIndex, searchTerms, score } from "../scripts/vergi-search";
   const button = document.querySelector<HTMLButtonElement>("#vx-search-open")!;
   const dialog = document.querySelector<HTMLDialogElement>("#vx-search-dialog")!;
   const query = document.querySelector<HTMLInputElement>("#vx-query")!;
   const list = [...dialog.querySelectorAll<HTMLElement>("[data-lookup]")];
+  const index=list.map(row=>({row,key:searchIndex(row.dataset.lookup??"",row.querySelector("a")!.textContent??"")}));
   const empty = document.querySelector<HTMLElement>("#vx-search-empty")!;
+  for(const row of list.slice(12)) row.hidden=true;
   button.hidden = false;
   button.addEventListener("click", () => { dialog.showModal(); query.focus(); });
   document.addEventListener("keydown", event => {
@@ -87,7 +107,7 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
     }
   });
   dialog.addEventListener("keydown", event => {
-    const links = list.filter(row=>!row.hidden).map(row=>row.querySelector("a")!);
+    const links = [...dialog.querySelectorAll<HTMLAnchorElement>("[data-lookup]:not([hidden]) a")];
     const i = links.findIndex(link=>link === document.activeElement);
     if (event.key === "Enter" && event.target === query && links.length) {
       event.preventDefault(); links[0]?.click();
@@ -100,8 +120,11 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
   });
   dialog.addEventListener("close", () => button.focus());
   query.addEventListener("input", () => {
-    for (const row of list) row.hidden = !matchesSearch(row.dataset.lookup ?? "", query.value);
-    empty.hidden = list.some(row => !row.hidden);
+    const terms=searchTerms(query.value);
+    const hits=index.map(({row,key})=>({row,rank:score(key,terms)})).filter(hit=>hit.rank>=0).sort((a,b)=>b.rank-a.rank);
+    for(const row of list) row.hidden=true;
+    for(const {row} of hits.slice(0,12)){row.hidden=false;row.parentElement!.append(row);}
+    empty.hidden=hits.length>0;
   });
   const theme = document.querySelector<HTMLButtonElement>("#vx-theme")!;
   const darkPreference = matchMedia("(prefers-color-scheme: dark)");

@@ -1,0 +1,49 @@
+---
+import {readRule as read} from "../../../scripts/vergi-static.mjs";
+import {annual} from "../../scripts/vergi-years";
+import {sources,vhHome} from "../../content/vergi-tools";
+const {id}=Astro.props as {id:string};
+type Band={ust:string|null; oran:string};
+type Table={caption:string; headers:string[];rows:string[][];notes:string;files:string[];ref:keyof typeof sources};
+
+const tl=(x:string)=>Number(x).toLocaleString("tr-TR")+" TL";
+const pct=(v:string)=>new Intl.NumberFormat("tr-TR",{style:"percent",maximumFractionDigits:3}).format(Number(v));
+function table():Table|undefined{
+ if(id==="gmsi"){
+   const files=annual("gmsi");
+   return {caption:"Kira gelirinin türüne göre yıllık tutarlar",headers:["Gelir / beyan yılı","Konut istisnası","Stopajlı iş yeri sınırı","Kesintisiz ve istisnasız sınır"],
+     rows:files.map(key=>{const d=read(key).data;return [d.gelir_yili+" / "+d.beyan_yili,tl(d.konut_istisnasi),tl(d.tevkifatli_isyeri_beyan_siniri),tl(d.tevkifatsiz_beyan_siniri)]}),
+     notes:"İstisna koşulları ayrıca değerlendirilir. İş yeri sınırları gelirden düşülmez. Başka beyana tabi gelir veya karma kira varsa birleşik değerlendirme gerekir.",files,ref:"kira"};
+ }
+ if(id==="brackets"||id==="salary"){
+   const files=annual("gelir_vergisi");
+   const rows=files.flatMap(key=>{
+     const {year,data:{tarifeler}}=read(key);
+     const cap=(v:string|null)=>v?tl(v):"Üst sınır yok";
+     return tarifeler.ucret.map((b:Band,i:number)=>[String(year),pct(b.oran),cap(b.ust),cap(tarifeler.ucret_disi[i].ust)]);
+   });
+   return {caption:"Gelir vergisi dilimlerinin üst sınırları",headers:["Yıl","Oran","Ücret","Ücret dışı"],rows,
+     notes:"Her dilimin oranı yalnızca o dilimde kalan matraha uygulanır. Üst sınıra eşit tutar bir sonraki dilime taşmaz.",files,ref:"gelirTarifesi"};
+ }
+ if(id==="delay-fee"||id==="delay-interest"){
+   const files=["rules_gecikme_zammi"];
+   const date=(iso:string)=>iso.split("-").reverse().join(".");
+   const {year,data}=read(files[0]!);
+   return {caption:"Aylık gecikme oranları · Son dört dönem",headers:["Başlangıç","Bitiş","Aylık oran"],
+     rows:data.donemler.slice(-4).reverse().map((p:{baslangic:string;bitis:string|null;aylik_oran:string})=>[date(p.baslangic),p.bitis?date(p.bitis):"Açık dönem","%"+p.aylik_oran.replace(".",",")]),
+     notes:year+" sonrasındaki yeni oranlar için resmî duyuruyu kontrol edin. Gecikme faizi tam ay, gecikme zammı ise ay kesri de dikkate alınarak hesaplanır.",files,ref:"tahsilat"};
+ }
+ return undefined;
+}
+const t=table();
+---
+{t && <section class="ve-sheet">
+  <h2>{t.caption}</h2>
+  <table>
+    <caption>Kaynak · <a href={sources[t.ref].href} rel="noreferrer">{sources[t.ref].name}</a></caption>
+    <thead><tr>{t.headers.map(h=><th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{t.rows.map(([a,...rest])=><tr><th scope="row">{a}</th>{rest.map(v=><td>{v}</td>)}</tr>)}</tbody>
+  </table>
+  <p>{t.notes}</p>
+  <p>Tablo verileri · {t.files.map(file=><a class="ve-json" href={vhHome+"assets/rules/"+file+".json"} download>{read(file).year} JSON</a>)}</p>
+</section>}

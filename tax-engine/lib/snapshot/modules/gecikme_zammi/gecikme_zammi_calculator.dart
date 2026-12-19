@@ -176,8 +176,21 @@ class GecikmeZammiCalculator implements TaxCalculator {
         ? vade.subtract(const Duration(days: 1))
         : vade;
 
+    // Bir tam ayın oranı başladığı gün bellidir. Yeni yıla taşan
+    // ayı koru, doğrulanmamış bir günde oran seçilmesini engelle.
+    final cutoff = DateTime.utc(rules.year, 12, 31);
+    if (odeme.isAfter(cutoff) &&
+        (anchorMode != MonthAnchorMode.globalVade ||
+            odeme.isAfter(_addMonths(cutoff, 1)))) {
+      _unsupportedPayment(rules.year);
+    }
     final contributions = switch (anchorMode) {
-      MonthAnchorMode.globalVade => _buildGlobal(periods, startExcl, odeme),
+      MonthAnchorMode.globalVade => _buildGlobal(
+        periods,
+        startExcl,
+        odeme,
+        cutoff,
+      ),
       MonthAnchorMode.perSegment => _buildPerSegment(periods, startExcl, odeme),
     };
 
@@ -307,6 +320,7 @@ class GecikmeZammiCalculator implements TaxCalculator {
     List<RatePeriod> periods,
     DateTime startExcl,
     DateTime odeme,
+    DateTime cutoff,
   ) {
     final months = List<int>.filled(periods.length, 0);
     final days = List<int>.filled(periods.length, 0);
@@ -321,11 +335,15 @@ class GecikmeZammiCalculator implements TaxCalculator {
       final reached = !anchor.isAfter(odeme);
       if (!reached && odeme.difference(cursor).inDays < 30) break;
       final firstDay = cursor.add(const Duration(days: 1));
+      if (firstDay.isAfter(cutoff)) _unsupportedPayment(cutoff.year);
       months[_periodIndexFor(periods, firstDay)] += 1;
       cursor = reached ? anchor : cursor.add(const Duration(days: 30));
     }
 
     // Artık günler: son ay çapasından ödemeye kadar, dönem dönem böl.
+    if (odeme.isAfter(cutoff) && odeme.isAfter(cursor)) {
+      _unsupportedPayment(cutoff.year);
+    }
     for (var i = 0; i < periods.length; i++) {
       final p = periods[i];
       final segLo = _maxDate(cursor, p.start.subtract(const Duration(days: 1)));
@@ -476,10 +494,17 @@ class GecikmeZammiCalculator implements TaxCalculator {
   static DateTime _maxDate(DateTime a, DateTime b) => a.isAfter(b) ? a : b;
   static DateTime _minDate(DateTime a, DateTime b) => a.isBefore(b) ? a : b;
 
+  static Never _unsupportedPayment(int year) => throw TaxInputException(
+    ValidationResult.single(
+      fieldOdeme,
+      '$year sonrasına ait gecikme oranı doğrulanmadı.',
+    ),
+  );
+
   static DateTime? _tryParseDate(String? s) {
     if (s == null || s.trim().isEmpty) return null;
     final p = DateTime.tryParse(s.trim());
-    if (p == null) return null;
+    if (p == null || _iso(p) != s.trim()) return null;
     return DateTime.utc(p.year, p.month, p.day);
   }
 

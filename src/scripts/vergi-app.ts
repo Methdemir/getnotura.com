@@ -58,16 +58,17 @@ export async function start(){
  }
  function summary(){
    const list=$("vh-summary");list.replaceChildren();
+   let count=0;
    for(const f of visible){
      const c=controls.get(f.key); if(!c) continue;
      if(!c.value) continue;
+     if(++count>6) continue;
      const value=c instanceof HTMLSelectElement? c.selectedOptions[0]?.textContent??"" :
        f.type==="date"?c.value.split("-").reverse().join("."):c.value;
-     list.append(row(f.label,value));
-     if(list.children.length>=6) break;
+     list.append(row(f.label,!f.type||f.type==="money"?value+" TL":value));
    }
    if(!list.children.length) list.append(row("Bilgiler","Giriş bekleniyor"));
-   else if(visible.length>6) list.append(row("Alan sayısı",String(visible.length)));
+   else if(count>6) list.append(row("Diğer bilgiler",(count-6)+" alan daha"));
  }
  function refresh(){
    // Resolve conditional controls before painting, including dependent selects.
@@ -105,7 +106,12 @@ export async function start(){
      }
      c.name=f.key;c.value=state[f.key]??"";c.required=!f.optional;
      controls.set(f.key,c);
-     label.append(c);
+     if(!f.type||f.type==="money"){
+       const money=el("span",undefined,"vx-money");
+       money.append(c);
+       label.append(money);
+       c.setAttribute("aria-label",f.label+" (TL)");
+     } else label.append(c);
      if(f.hint){
        const hint=el("small",f.hint);hint.id="vh-hint-"+index;
        c.setAttribute("aria-describedby",hint.id);label.append(hint);
@@ -124,7 +130,8 @@ export async function start(){
    const amount=spec!.totalValue?.(r)??tl(r.total);
    const head=el("div",title,"vx-result-total"),total=el("strong",amount);
    total.id="vh-total";head.append(total);
-   const period=el("p",values.yil ? values.yil+" dönemi" : $("vh-period").innerText,"vx-help");period.dataset.period="";
+   const period=el("p",id==="withholding" ? values.odeme_tarihi!.split("-").reverse().join(".")+" ödemesi" :
+      values.yil ? values.yil+" dönemi" : $("vh-period").innerText,"vx-help");period.dataset.period="";
    const list=el("dl");
    if(!spec!.hideLines) for(const line of r.lines) list.append(row(line.label,tl(line.amount),line.note));
    for(const [label,value] of spec!.details?.(r,values,rules)??[]) list.append(row(label,value));
@@ -148,7 +155,7 @@ export async function start(){
    ]);
    if(!window.vhTaxRequest) throw Error();
    const years=[...new Set(spec.rules.map(k=>k.match(/_(20\d\d)$/)?.[1]).filter(Boolean))].sort();
-   $("vh-period").textContent=years.length? [years[0],years.at(-1)].filter((v,i,a)=>a.indexOf(v)===i).join(" – ")+" dönemi":"Tarih bazlı oranlar";
+   $("vh-period").textContent=id==="withholding"?"Ödeme tarihine göre":years.length? [years[0],years.at(-1)].filter((v,i,a)=>a.indexOf(v)===i).join(" – ")+" dönemi":"Tarih bazlı oranlar";
    refresh();
    form.addEventListener("input",e=>{
      if(!controls.size) return;

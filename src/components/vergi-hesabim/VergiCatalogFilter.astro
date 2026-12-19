@@ -2,32 +2,50 @@
 import { categories } from "../../content/vergi-tools";
 ---
 <div class="vx-filters" id="vx-filters" hidden>
-    <label>Hesaplayıcı ara<input id="catalog-query" type="search" autocomplete="off" placeholder="Örn. kira stopajı" /></label>
-    <label>Kategori<select id="catalog-category"><option value="">Tüm kategoriler</option>{categories.map(category=><option>{category}</option>)}</select></label>
-  </div>
-  <div class="vx-filter-line"><p id="catalog-status" role="status"></p><button type="button" id="catalog-clear" hidden>Filtreleri temizle</button></div>
+  <label>Hesaplayıcı ara<input id="catalog-query" aria-controls="catalog-tools" type="search" autocomplete="off" placeholder="Örn. maaş, kira stopajı, araç vergisi" /></label>
+  <label>Kategori<select id="catalog-category" aria-controls="catalog-tools"><option value="">Tüm kategoriler</option>{categories.map(category=><option>{category}</option>)}</select></label>
+</div>
+<div class="vx-filter-line">
+  <p id="catalog-status" role="status" aria-atomic="true"></p>
+  <button type="button" id="catalog-clear" hidden>Filtreleri temizle</button>
+</div>
 <script>
-  import { matchesSearch } from "../../scripts/vergi-search";
+  import { score, searchIndex, searchTerms } from "../../scripts/vergi-search";
   const filters = document.querySelector<HTMLElement>("#vx-filters")!;
   const query = document.querySelector<HTMLInputElement>("#catalog-query")!;
   const category = document.querySelector<HTMLSelectElement>("#catalog-category")!;
   const status = document.querySelector<HTMLElement>("#catalog-status")!;
-  const rows = [...document.querySelectorAll<HTMLElement>("[data-tool]")];
+  const list = document.querySelector<HTMLElement>("#catalog-tools")!;
+  const rows = [...list.querySelectorAll<HTMLElement>("[data-tool]")].map(row=>({
+    row,index:searchIndex(row.dataset.keywords ?? "",row.querySelector("a")?.textContent ?? "")
+  }));
   const clear = document.querySelector<HTMLButtonElement>("#catalog-clear")!;
+  const more = document.querySelector<HTMLButtonElement>("#catalog-more")!;
+  const home = !!document.getElementById("vx-gmsi");
+  const chunk=24;
+  let limit=chunk;
   clear.onclick = () => {query.value = category.value = ""; filter(); query.focus()};
-  function filter() {
-    clear.hidden = !(query.value || category.value);
-    let shown=0;
-    for (const row of rows) {
-      row.hidden = (category.value !== "" && category.value !== row.dataset.tool) ||
-        !matchesSearch(row.dataset.keywords ?? "", query.value);
-      if (!row.hidden && clear.hidden && document.getElementById("vx-gmsi")) {
-        row.hidden = row.dataset.id === "gmsi" || shown >= 12;
-        if (!row.hidden) shown++;
-      }
-    }
-    const count = rows.filter(row => !row.hidden).length;
-    status.textContent = count ? `${count} araç` : "Aramanıza uygun araç bulunamadı.";
+  function filter(expand=false) {
+    const terms=searchTerms(query.value);
+    const initial=home && !terms.length && !category.value;
+    clear.hidden=!(query.value || category.value);
+    const matches=rows.filter(({row})=>
+      (!category.value || category.value===row.dataset.tool) && !(initial && row.dataset.id==="gmsi")
+    ).map(({row,index})=>({row,rank:score(index,terms)})).filter(({rank})=>rank>=0)
+      .sort((a,b)=>b.rank-a.rank);
+    const previous=limit;
+    limit=expand?limit+chunk:initial?12:chunk;
+    const shown=Math.min(limit,matches.length);
+    const visible=matches.slice(0,shown);
+    for(const {row} of rows) row.hidden=true;
+    for(const {row} of visible){row.hidden=false;list.append(row)}
+    const count=matches.length;
+    more.hidden=initial || shown===count;
+    more.textContent="Sonraki "+Math.min(chunk,count-shown)+" aracı göster";
+    status.textContent=!count?"Aramanıza uygun araç bulunamadı. Daha kısa bir sözcük deneyin.":
+      initial?"Öne çıkan "+shown+" araç · Toplam "+rows.length:
+      shown<count?count+" araçtan "+shown+" tanesi gösteriliyor":count+" araç";
+    if(expand) visible[previous]?.row.querySelector("a")?.focus();
   }
   document.querySelectorAll<HTMLAnchorElement>("[data-category]").forEach(link=>{
     link.onclick=()=>{
@@ -35,7 +53,19 @@ import { categories } from "../../content/vergi-tools";
       category.focus({preventScroll:true});
     };
   });
+  more.onclick=()=>filter(true);
   filters.hidden = false; filter();
-  query.addEventListener("input", filter);
-  category.addEventListener("change", filter);
+  query.addEventListener("input", ()=>filter());
+  category.addEventListener("change", ()=>filter());
+  query.addEventListener("keydown",event=>{
+    if(event.isComposing) return;
+    if(event.key==="ArrowDown"){
+      event.preventDefault();
+      list.querySelector<HTMLAnchorElement>("li:not([hidden]) a")?.focus();
+    }
+    if(event.key==="Enter"){
+      event.preventDefault();
+      list.querySelector<HTMLAnchorElement>("li:not([hidden]) a")?.click();
+    }
+  });
 </script>

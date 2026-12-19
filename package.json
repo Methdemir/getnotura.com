@@ -15,7 +15,7 @@
     "vergi:build": "node scripts/build-vergi-engine.mjs",
     "vergi:test": "node scripts/test-vergi-engine.mjs",
     "vergi:verify": "node scripts/build-vergi-engine.mjs --check",
-    "validate:build": "node scripts/verify-vergi-artifacts.mjs && node scripts/validate-build.mjs",
+    "validate:build": "node scripts/verify-vergi-artifacts.mjs && node scripts/test-vergi-audit.mjs && node scripts/validate-build.mjs && node scripts/validate-vergi-discovery.mjs",
     "validate": "npm run check && npm run build && npm run validate:build"
   },
   "devDependencies": {
