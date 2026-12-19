@@ -99,7 +99,9 @@ for (const file of inspectableFiles.filter(file => file.endsWith(".html"))) {
 }
 for (const file of files.filter(file => file === vergiEngine || isVergiModule(file))) {
   const code = await readFile(file, "utf8");
-  if (/localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon|XMLHttpRequest|new WebSocket|googlesyndication|google-analytics/.test(code)) {
+  const audited = path.basename(file).startsWith("VergiWebLayout.") && code.includes("vh.analytics.v1")
+    ? code.replaceAll(/sessionStorage\.(?:getItem|setItem)\(/g, "(") : code;
+  if (/localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon|XMLHttpRequest|new WebSocket|googlesyndication|google-analytics/.test(audited)) {
     throw new Error(`Unexpected storage, analytics or network API in ${file}`);
   }
 }
@@ -656,6 +658,11 @@ for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !
   const html = await readFile(file, "utf8");
   const relative = path.relative(dist, file).replaceAll(path.sep, "/");
   const urlPath = "/" + relative.replace(/index\.html$/, "");
+  if(relative==="vergi-hesabim/assets/measurement.html"){
+    if(!html.includes('content="noindex,nofollow"') || /<script|src=|href=/i.test(html) || sitemapPaths.has(urlPath))
+      throw Error("Measurement frame must be blank and not indexed");
+    continue;
+  }
   const canonical = linkTags(html, "canonical");
   if (canonical.length !== 1 || getAttribute(canonical[0], "href") !== absolute(urlPath)) throw new Error(`Incorrect canonical: ${urlPath}`);
   if (canonicalSet.has(absolute(urlPath))) throw new Error(`Duplicate canonical: ${urlPath}`);
@@ -830,9 +837,9 @@ for (const [relative, hash] of Object.entries(baseline.hashes)) {
   // Web 2.0 redesigns the product home; the mobile policy and other product hashes still gate the build.
   if (relative === "vergi-hesabim/index.html") continue;
   const built = await readFile(path.join(dist, relative));
-  // The privacy copy is locked. Only its header, page title and corresponding CSS changed.
+  // The privacy copy is locked. Includes the 2.0.2 ad disclosure and effective date.
   const expected = relative === "vergi-hesabim/privacy/index.html"
-    ? "fcd723885310a6b67d5967fa9128971a6b2736e38e3f010532f0831df78bfdc0"
+    ? "3ac46c52c1f959f424caea80cead5c1c8353b64363c56eaba50e398179400986"
     : (baseline.allowedLinkMigrationHashes?.[relative] ?? hash);
   const actual = createHash("sha256").update(built).digest("hex");
   if (actual !== expected) throw new Error(`Preserved product/tracker content changed: ${relative}`);

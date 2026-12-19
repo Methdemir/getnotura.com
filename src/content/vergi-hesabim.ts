@@ -18,8 +18,8 @@ export const vergiHesabim = {
   publisher: "Sarper Studios",
   supportEmail: "support@sarperstudios.com",
   androidPackage: "com.taxai.vergi_hesabi",
-  effectiveDate: "28 Kasım 2026",
-  effectiveDateIso: "2026-11-28",
+  effectiveDate: "19 Aralık 2026",
+  effectiveDateIso: "2026-12-19",
   paths: {
     home: "/vergi-hesabim/",
     privacy: "/vergi-hesabim/privacy/",
@@ -79,7 +79,7 @@ export const privacyGlance = [
     where: "İsteğe bağlı · Android konum hizmeti",
     local: false,
   },
-  { what: "Reklamlar", where: "Google AdMob · vergi bilgisi gitmez", local: false },
+  { what: "Reklamlar", where: "2.0.2 sürümünde kapalı", local: false },
 ] as const;
 
 export const privacyIntro =
@@ -146,7 +146,7 @@ export const privacySections: PolicySection[] = [
     id: "reklam",
     heading: "Reklamlar (Google AdMob)",
     paragraphs: [
-      "Uygulama, Google AdMob aracılığıyla reklam gösterir. Android'de sonuç ekranlarında uyarlanabilir banner reklam, bazı hesaplardan sonra uygulama içindeki doğal geçişlerde tam ekran reklam gösterilir. Hesap sonuçlarına erişim, paylaşım, elle hesaplama ve yardım konuşması reklama bağlı değildir; reklam yüklenmese de hesaplar çalışır.",
+      "2.0.2 sürümünde reklam gösterimi kapalıdır. Google AdMob SDK’sı pakette bulunur. Reklam açık olan önceki Android sürümlerinde sonuç ekranlarında uyarlanabilir banner reklam, bazı hesaplardan sonra uygulama içindeki doğal geçişlerde tam ekran reklam gösterilir. Hesap sonuçlarına erişim, paylaşım, elle hesaplama ve yardım konuşması reklama bağlı değildir; reklam yüklenmese de hesaplar çalışır.",
       "Google; reklamları sunmak, ölçmek ve kötüye kullanımı önlemek için cihaz tanımlayıcıları, IP üzerinden yaklaşık konum, reklam etkileşimleri ve tanılama verileri gibi bilgileri işleyebilir.",
     ],
     list: [

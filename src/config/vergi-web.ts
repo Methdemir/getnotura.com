@@ -1,4 +1,4 @@
-// No third-party script, publisher ID, bid or tracking request in this release.
+// No advertising script, publisher ID, bid or advertising request.
 // Only a reviewed CMP adapter may supply a decision in a later release.
 export const adPlacement = {
   slot: "vergi-after-content",

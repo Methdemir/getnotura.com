@@ -32,6 +32,7 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
 <!doctype html>
 <html lang="tr">
 <head>
+  <meta name="referrer" content="no-referrer" />
   <SeoHead {title} {description} canonicalPath={path} ogLocale="tr_TR" robots={import.meta.env.DEV ? "noindex,follow" : "index,follow"} siteName="Vergi Hesabım" iconHref="/vergi-hesabim/icon-192.png" colorScheme="light dark" themeColor="#08283d" ogImage={{src:image,width:1200,height:630,alt:title}} />
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <link rel="preload" as="font" href="/vergi-hesabim/Inter.woff2" type="font/woff2" crossorigin="anonymous" />
@@ -78,6 +79,15 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
         <a href={vhHome+"hesaplama-yontemi/"}>Hesaplama yöntemi</a><a href={vhHome+"mevzuat-guncellemeleri/"}>Güncellemeler</a><a href={vhSources}>Resmî kaynaklar</a><a href={vhPolicy}>Gizlilik ve çerezler</a><a href="mailto:support@sarperstudios.com">Destek</a>
       </nav>
     </div>
+    <div class="vx-shell" id="vh-preference" hidden>
+      <button type="button" class="vx-button" id="vh-choice" aria-controls="vh-consent">Analitik tercihi</button>
+      <section id="vh-consent" class="vx-card" hidden aria-label="Analitik tercihi">
+        <p id="vh-status" role="status"></p>
+        <p>Sayfa görüntülemelerini Google Analytics ile ölçmemize izin verir misiniz? Google bağlantı ve cihaz bilgilerinizi yurt dışında işleyebilir. Hesap tutarları paylaşılmaz. Tercihinizi bu sekmede değiştirebilirsiniz. <a href={vhPolicy}>Gizlilik ve çerezler</a></p>
+        <button class="vx-button" id="vh-deny" type="button">Reddet / izni geri çek</button>
+        <button class="vx-button" id="vh-allow" type="button">İzin ver</button>
+      </section>
+    </div>
   </footer>
   <dialog class="vx-search-dialog" id="vx-search-dialog" aria-labelledby="vx-search-title">
     <div class="vx-row"><h2 id="vx-search-title">Araç ara</h2><form method="dialog"><button class="vx-icon-button" aria-label="Kapat"><Icon name="close" /></button></form></div>
@@ -90,6 +100,7 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
 </body>
 </html>
 <script>
+  import "../scripts/vergi-analytics";
   import { searchIndex, searchTerms, score } from "../scripts/vergi-search";
   const button = document.querySelector<HTMLButtonElement>("#vx-search-open")!;
   const dialog = document.querySelector<HTMLDialogElement>("#vx-search-dialog")!;
