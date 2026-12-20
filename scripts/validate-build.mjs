@@ -451,13 +451,53 @@ const jutsuHomes = [
   ["", "en"], ["tr", "tr"], ["ja", "ja"], ["es", "es"], ["pt-br", "pt-BR"],
   ["fr", "fr"], ["de", "de"], ["id", "id"], ["ko", "ko"], ["ar", "ar"], ["it", "it"], ["ru", "ru"],
 ].map(([segment, language]) => [language, segment ? "/jutsu/" + segment + "/" : "/jutsu/"]);
-const jutsuGuidePairs = [
-  ["/jutsu/guides/", "/jutsu/tr/rehberler/"],
-  ["/jutsu/guides/anime-camera-effects-android/", "/jutsu/tr/rehberler/android-anime-kamera-efekti/"],
-  ["/jutsu/guides/record-share-anime-effect-clips/", "/jutsu/tr/rehberler/anime-efektli-klip-kaydetme-paylasma/"],
-  ["/jutsu/guides/shadow-clone-camera-effect/", "/jutsu/tr/rehberler/golge-klon-kamera-efekti/"],
+const jutsuGuideGroups = [
+  {
+    "en": "/jutsu/guides/",
+    "tr": "/jutsu/tr/rehberler/",
+    "de": "/jutsu/de/guides/",
+    "fr": "/jutsu/fr/guides/",
+    "it": "/jutsu/it/guides/",
+    "es": "/jutsu/es/guides/"
+  },
+  {
+    "en": "/jutsu/guides/anime-camera-effects-android/",
+    "tr": "/jutsu/tr/rehberler/android-anime-kamera-efekti/"
+  },
+  {
+    "en": "/jutsu/guides/record-share-anime-effect-clips/",
+    "tr": "/jutsu/tr/rehberler/anime-efektli-klip-kaydetme-paylasma/"
+  },
+  {
+    "en": "/jutsu/guides/shadow-clone-camera-effect/",
+    "tr": "/jutsu/tr/rehberler/golge-klon-kamera-efekti/",
+    "de": "/jutsu/de/guides/schattendoppelgaenger/",
+    "fr": "/jutsu/fr/guides/clones-ombre/",
+    "it": "/jutsu/it/guides/cloni-ombra/",
+    "es": "/jutsu/es/guides/clones-de-sombra/"
+  },
+  {
+    "en": "/jutsu/guides/rasengan-camera-effect/",
+    "de": "/jutsu/de/guides/rasengan-kamera/",
+    "fr": "/jutsu/fr/guides/rasengan-camera/",
+    "it": "/jutsu/it/guides/rasengan-fotocamera/",
+    "es": "/jutsu/es/guides/rasengan-camara/"
+  },
+  {
+    "en": "/jutsu/guides/jutsu-hand-signs/",
+    "de": "/jutsu/de/guides/jutsu-handzeichen/",
+    "fr": "/jutsu/fr/guides/signes-de-mains-jutsu/",
+    "it": "/jutsu/it/guides/sigilli-jutsu/",
+    "es": "/jutsu/es/guides/sellos-jutsu/"
+  },
+  {
+    "en": "/jutsu/guides/sharingan-camera-effect/"
+  },
+  {
+    "en": "/jutsu/guides/chidori-camera-effect/"
+  }
 ];
-for (const group of [jutsuHomes, ...jutsuGuidePairs.map(([en, tr]) => [["en", en], ["tr", tr]])]) {
+for (const group of [jutsuHomes, ...jutsuGuideGroups.map((g) => Object.entries(g))]) {
   const expected = [...group, ["x-default", group[0][1]]];
   for (const [language, pagePath] of group) {
     const html = await singlePage(pagePath, language);
@@ -475,7 +515,7 @@ for (const group of [jutsuHomes, ...jutsuGuidePairs.map(([en, tr]) => [["en", en
       if ((html.match(/<article[^>]*data-card=/g) ?? []).length !== 20) throw new Error("Missing Jutsu Lab cards: " + pagePath);
       if (!html.includes('"MobileApplication"') || !html.includes("hl=" + language.replace("-", "_"))) throw new Error("Missing Jutsu app metadata: " + pagePath);
     } else if (html.includes("/jutsu/w2/jutsu.js") || !html.includes('"BreadcrumbList"') ||
-      (!jutsuGuidePairs[0].includes(pagePath) && !html.includes('"Article"'))) {
+      (!Object.values(jutsuGuideGroups[0]).includes(pagePath) && !html.includes('"Article"'))) {
       throw new Error("Invalid Jutsu guide markup: " + pagePath);
     }
   }
@@ -485,7 +525,7 @@ for (const relative of await walk(jutsuMediaDir)) {
   if (relative.endsWith(".mp4") && (await stat(relative)).size > 1100 * 1024) throw new Error("Jutsu video over 1100 KiB: " + relative);
   if (/noto-.*\.woff2$/.test(relative) && (await stat(relative)).size > 170 * 1024) throw new Error("Jutsu locale font over 170 KiB: " + relative);
 }
-console.log("Jutsu: 12 product homes and 8 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
+console.log("Jutsu: 12 product homes and 28 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
 if (!sitemapPaths.has("/")) {
   throw new Error("The studio root is missing from the sitemap.");
 }

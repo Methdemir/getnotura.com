@@ -1,15 +1,15 @@
 ---
 import { studioRobotsPolicy } from "../../config/site-release";
 import {
-  guideIndex, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides,
+  guideLabels, guideIndex, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides,
   jutsuGuidesPath, type GuideLocale,
 } from "../../content/jutsu-guides";
-import { getJutsuCopy, jutsuHomePath, jutsuPlayUrl, jutsuPrivacyPath } from "../../content/jutsu-web2";
+import { labData, jutsuLocaleMeta, getJutsuCopy, jutsuHomePath, jutsuPlayUrl, jutsuPrivacyPath } from "../../content/jutsu-web2";
 import "../../styles/jutsu-web2.css";
 
 interface Props { locale: GuideLocale; slug: string | undefined }
 const { locale, slug } = Astro.props;
-const tr = locale === "tr";
+
 const copy = getJutsuCopy(locale);
 const index = guideIndex[locale];
 const list = jutsuGuides.filter((guide) => guide.locale === locale);
@@ -20,8 +20,12 @@ const home = jutsuHomePath(locale);
 const path = article ? jutsuGuidePath(article) : hub;
 const absolute = (href: string) => new URL(href, Astro.site ?? "https://sarperstudios.com").href;
 const alternates = jutsuGuideAlternates(article?.id);
-const translation = alternates.find(({ hreflang }) => hreflang === (tr ? "en" : "tr"))!;
+const translations = alternates.filter(({ hreflang }) => hreflang !== locale && hreflang !== "x-default");
+const labels = guideLabels[locale];
+const techniques = labData.jutsus.filter((item) => article?.id === "signs" ? !item.premium : item.id === article?.lab);
 const image = "/jutsu/w2/og.jpg";
+const access = labData.ui[locale];
+const isSingle = techniques.length === 1;
 const breadcrumbs = [{ title: "Ninja Jutsu", path: home }, { title: index.title, path: hub }];
 if (article) breadcrumbs.push({ title: article.title, path });
 const publisher = { "@type": "Organization", name: "Sarper Studios", url: absolute("/") };
@@ -35,13 +39,11 @@ const jsonLd = [{
   headline: article.title,
   description: article.description,
   inLanguage: locale,
-  image: absolute(image),
+  image: absolute(isSingle ? "/jutsu/w2/clip/" + article.lab + ".webp" : image),
   author: publisher,
   publisher,
   mainEntityOfPage: absolute(path),
 }] : [])];
-const previewImage = article?.image === "kage_bunshin" ? "/jutsu/w2/clip/kage_bunshin.webp" : "/jutsu/w2/clip/katon_goukakyuu.webp";
-const previewAlt = tr ? "Temsili efekt sahnesi" : "Staged effect example";
 ---
 
 <!doctype html>
@@ -61,7 +63,7 @@ const previewAlt = tr ? "Temsili efekt sahnesi" : "Staged effect example";
     <meta property="og:title" content={text.title} />
     <meta property="og:description" content={text.description} />
     <meta property="og:url" content={absolute(path)} />
-    <meta property="og:locale" content={tr ? "tr_TR" : "en_US"} />
+    <meta property="og:locale" content={jutsuLocaleMeta[locale].ogLocale} />
     <meta property="og:image" content={absolute(image)} />
     <meta property="og:image:alt" content={copy.meta.ogAlt} />
     <meta property="og:image:width" content="1200" />
@@ -73,10 +75,16 @@ const previewAlt = tr ? "Temsili efekt sahnesi" : "Staged effect example";
     <a class="nj-skip" href="#main">{copy.skip}</a>
     <header class="guide-header">
       <a class="nj-brand" href={home}><img src="/jutsu/w2/brand/swirl.webp" width="30" height="30" alt="" /> Ninja Jutsu</a>
-      <a lang={translation.hreflang} hreflang={translation.hreflang} href={translation.href}>{tr ? "English" : "Türkçe"}</a>
+      {translations.length > 0 && (
+        <nav class="languages" aria-label={copy.nav.languageLabel}>
+          {translations.map(({ hreflang, href }) => (
+            <a lang={hreflang} hreflang={hreflang} href={href}>{jutsuLocaleMeta[hreflang as GuideLocale].nativeName}</a>
+          ))}
+        </nav>
+      )}
     </header>
     <main id="main" tabindex="-1" class="guide">
-      <nav aria-label={tr ? "Sayfa yolu" : "Breadcrumb"}>
+      <nav aria-label={index.title}>
         <ol class="trail">
           {breadcrumbs.slice(0, -1).map(({ title, path }) => <li><a href={path}>{title}</a></li>)}
           <li aria-current="page">{article ? article.title : index.title}</li>
@@ -86,24 +94,43 @@ const previewAlt = tr ? "Temsili efekt sahnesi" : "Staged effect example";
         <article>
           <h1>{article.title}</h1>
           <p class="lead">{article.description}</p>
-          <figure>
-            <img src={previewImage} width="720" height="900" alt={previewAlt} loading="lazy" decoding="async" />
-            <figcaption>{article.image === "katon_goukakyuu" ? copy.clip.sceneCaption : copy.lab.previewNote}</figcaption>
-          </figure>
+          {article.id === "signs" && (
+            <nav class="jump" aria-label={labels.free}>
+              {techniques.map((item) => <a href={"#step-" + item.id}>{item.name}</a>)}
+            </nav>
+          )}
+          <p class="top-link"><a href={jutsuPlayUrl(locale, "guide_" + article.id + "_top")}>{copy.hero.playAlt} ↗</a></p>
+          {techniques.map((item) => (
+            <section class="demo" id={"step-" + item.id}>
+              <figure>
+                <video controls playsinline muted preload="none" width="720" height="900"
+                  aria-label={labels.demo + " · " + item.name}
+                  poster={"/jutsu/w2/clip/" + item.id + ".webp"}
+                  src={"/jutsu/w2/clip/" + item.id + ".mp4"}></video>
+                <figcaption>{copy.lab.previewNote}</figcaption>
+              </figure>
+              <div>
+                <p class="tier">{item.premium ? access.proBadge : access.freeBadge}</p>
+                <h2><a href={home + "#jutsu-" + item.id}>{item.name}</a></h2>
+                <ol>{item.howto[locale].map((step) => <li>{step}</li>)}</ol>
+              </div>
+            </section>
+          ))}
           {article.sections.map(({ title, body }) => <section><h2>{title}</h2><p>{body}</p></section>)}
           <div class="actions">
             <a class="nj-btn" href={jutsuPlayUrl(locale, "guide_" + article.id)}>{copy.hero.playAlt}</a>
-            <a class="nj-link" href={home + "#jutsu-" + article.lab}>{copy.hero.toLab}</a>
+            <a class="nj-link" href={article.lab ? home + "#jutsu-" + article.lab : home + "#lab"}>{copy.hero.toLab}</a>
           </div>
         </article>
       ) : (
         <>
           <h1>{index.title}</h1>
           <p class="lead">{index.description}</p>
+          <a class="nj-link" href={jutsuPlayUrl(locale, "guide_hub")}>{copy.hero.playAlt} ↗</a>
         </>
       )}
-      <nav class="guide-links" aria-label={tr ? "Rehberler" : "Guides"}>
-        {article && <h2>{tr ? "Diğer rehberler" : "More guides"}</h2>}
+      <nav class="guide-links" aria-label={copy.footer.guides}>
+        {article && <h2>{labels.related}</h2>}
         <ul>
           {list.filter(({ id }) => id !== article?.id).map((entry) => (
             <li><a href={jutsuGuidePath(entry)}>{entry.title}</a><p>{entry.description}</p></li>
@@ -129,7 +156,19 @@ const previewAlt = tr ? "Temsili efekt sahnesi" : "Staged effect example";
   section { margin-block-start: 26px; }
   section p { margin-block-start: 8px; }
   figure { margin: 25px 0; }
-  figure img { width: min(100%, 280px); height: auto; border-radius: 6px; }
+  .jump { display:flex; gap:10px 20px; flex-wrap:wrap; }
+  .jump a, .top-link a { text-decoration:underline; text-underline-offset:4px; }
+  .top-link, .tier { color: var(--ember); font-weight:700; margin-block:16px 8px; }
+  .guide-header, .languages { flex-wrap: wrap; }
+  .languages { display: flex; gap: 8px 14px; }
+  .demo { display: grid; grid-template-columns: minmax(0, 235px) minmax(0, 1fr); gap: 24px; align-items: center; border-block-start: 1px solid var(--line); padding-block: 18px; }
+  .demo figure { margin: 0; }
+  .demo ol { padding-inline-start: 1.35em; list-style: decimal; }
+  .demo li { margin-block-start: 12px; }
+  .demo a, .languages a { text-decoration: underline; text-underline-offset: 4px; }
+  .guide { overflow-wrap: anywhere; }
+  @media (max-width: 600px) { .demo { grid-template-columns: minmax(0, 1fr); } }
+  figure video { width: min(100%, 235px); height: auto; border-radius: 6px; }
   figcaption { margin-block-start: 8px; color: var(--mute); font-size: 15px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-block: 28px; }
   .guide-links li { border-block-start: 1px solid var(--line); padding-block: 16px; }

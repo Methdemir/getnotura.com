@@ -32,7 +32,7 @@ const c = getJutsuCopy(locale);
 const meta = jutsuLocaleMeta[locale];
 const ui = labData.ui[locale];
 const privacyLocale = jutsuPrivacyLocale(locale);
-const guideLocale = locale === "tr" ? "tr" : "en";
+const guideLocale = locale === "tr" || locale === "de" || locale === "fr" || locale === "it" || locale === "es" ? locale : "en";
 const W = "/jutsu/w2";
 // Cache-busting version of the client script (public/ files are not fingerprinted by Astro).
 let scriptHash = 5381;
