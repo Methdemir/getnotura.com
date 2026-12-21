@@ -1,5 +1,5 @@
 ---
-import { studioApps } from "../content/studio";
+import { catalog } from "../content/studio-catalog";
 import StudioLayout from "../layouts/StudioLayout.astro";
 ---
 
@@ -14,18 +14,18 @@ import StudioLayout from "../layouts/StudioLayout.astro";
     <p>This address does not exist. Each app on this site has its own page:</p>
     <ul class="ss-apps">
       {
-        studioApps.map((app) => (
+        catalog.map((app) => (
           <li class="ss-app">
-            <img class="ss-app__mark" src={app.mark} width="52" height="52" alt="" />
+            <img class="ss-app__mark" src={app.icon} width="52" height="52" alt="" />
             <div>
               <h2 class="ss-app__name">
-                <a href={app.href}>{app.name}</a>
+                <a href={app.slug.en}>{app.name}</a>
               </h2>
-              <p class="ss-app__kind">{app.kind}</p>
+              <p class="ss-app__kind">{app.text.en.kind}</p>
             </div>
-            <p class="ss-app__line">{app.line}</p>
+            <p class="ss-app__line">{app.text.en.description}</p>
             <ul class="ss-app__links" aria-label={app.name}>
-              {app.privacyHref && <li><a href={app.privacyHref}>Privacy policy</a></li>}
+              <li><a href={app.privacy.en}>Privacy policy</a></li>
             </ul>
           </li>
         ))

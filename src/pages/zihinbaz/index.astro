@@ -1,4 +1,5 @@
 ---
+import PlayLink from "../../components/PlayLink.astro";
 import CueCard from "../../components/zihinbaz/CueCard.astro";
 import {
   howItWorksSteps,
@@ -6,6 +7,7 @@ import {
   zihinbazFeatures,
   zihinbazPath,
 } from "../../content/zihinbaz";
+import { playListing } from "../../config/store-availability";
 import ZihinbazLayout from "../../layouts/ZihinbazLayout.astro";
 
 const mailto = `mailto:${zihinbaz.supportEmail}`;
@@ -27,10 +29,7 @@ const mailto = `mailto:${zihinbaz.supportEmail}`;
           {zihinbaz.characterCount} karakter, {zihinbaz.questionCount} soru ve çevrimdışı çalışan tahmin motoru —
           hesap yok, kayıt yok.
         </p>
-        <p class="zh-status">
-          <span class="zh-status__dot" aria-hidden="true"></span>
-          Henüz mağazada değil. Google Play sayfası açıldığında bağlantısı burada yer alacak.
-        </p>
+        <PlayLink app="zihinbaz" locale="tr" class="zh-play" />
       </div>
       <div>
         <CueCard
@@ -108,7 +107,11 @@ const mailto = `mailto:${zihinbaz.supportEmail}`;
         </div>
         <div>
           <dt>Platform</dt>
-          <dd>Android · mağaza sayfası henüz yok</dd>
+          <dd>Android</dd>
+        </div>
+        <div>
+          <dt>Mağaza</dt>
+          <dd><a href={playListing("zihinbaz")} rel="noopener">Google Play</a></dd>
         </div>
         <div>
           <dt>Paket adı</dt>

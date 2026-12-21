@@ -1,0 +1,44 @@
+---
+/** Line art behind the phone. One quiet motif per app, drawn in the card's own tones; `rings` is the default. */
+import type { Motif } from "../../content/studio-catalog";
+
+interface Props {
+  motif?: Motif | undefined;
+}
+const { motif = "rings" } = Astro.props;
+
+const spiral = (() => {
+  let d = "";
+  for (let i = 0; i <= 150; i++) {
+    const angle = i * 0.16;
+    const radius = 5 + i * 1.62;
+    d += `${i ? "L" : "M"}${(200 + Math.cos(angle) * radius).toFixed(1)} ${(180 + Math.sin(angle) * radius).toFixed(1)}`;
+  }
+  return d;
+})();
+const hexagon = (r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const angle = (Math.PI / 3) * i + Math.PI / 6;
+    return `${(200 + Math.cos(angle) * r).toFixed(1)},${(180 + Math.sin(angle) * r).toFixed(1)}`;
+  }).join(" ");
+const pixels = [
+  [1, 1], [2, 1], [1, 2], [8, 0], [9, 1], [8, 2], [9, 2], [0, 5], [1, 5], [1, 6], [9, 5], [8, 6], [9, 6], [9, 7], [0, 8], [8, 8],
+];
+---
+
+<svg class="sh-motif" viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {motif === "rings" && [90, 140, 190, 240].map((r) => <circle cx="200" cy="180" r={r} />)}
+  {motif === "swirl" && <path d={spiral} stroke-width="9" stroke-linecap="round" />}
+  {
+    motif === "rewind" &&
+      [112, 160, 208].map((r) => (
+        <circle cx="200" cy="180" r={r} stroke-width="12" stroke-dasharray={`${r * 4.7} ${r * 2}`} transform={`rotate(${r - 160} 200 180)`} />
+      ))
+  }
+  {motif === "ledger" && Array.from({ length: 11 }, (_, i) => <path d={`M0 ${i * 34 + 10}H400`} />)}
+  {motif === "ledger" && <path d="M84 0V360M316 0V360" stroke-width="3" />}
+  {motif === "pixels" && pixels.map(([x = 0, y = 0]) => <rect class="sh-motif__fill" x={x * 40 + 3} y={y * 40 + 3} width="34" height="34" rx="7" />)}
+  {motif === "runes" && [104, 150, 196, 242].map((r) => <polygon points={hexagon(r)} stroke-linejoin="round" />)}
+  {motif === "runes" && <path d="M200 0V360M44 90L356 270M356 90L44 270" />}
+  {motif === "beams" && ["M60 -10L-60 370H190Z", "M340 -10L210 370H460Z", "M200 -10L110 370H290Z"].map((d) => <path class="sh-motif__fill" d={d} />)}
+</svg>

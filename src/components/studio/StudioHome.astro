@@ -1,0 +1,201 @@
+---
+/**
+ * The Sarper Studios home page, one component for `/` and `/tr/`.
+ *
+ * Everything is in the HTML: public/studio/home.js only narrows the list
+ * (category and search), and those controls stay hidden without scripting.
+ * Styles live in studio-home.css; studio.css belongs to the 999KB, Jutsu
+ * privacy and 404 pages and is not loaded here.
+ */
+import SeoHead from "../SeoHead.astro";
+import AppCard from "./AppCard.astro";
+import { studioRobotsPolicy } from "../../config/site-release";
+import { studio } from "../../content/studio";
+import {
+  catalog,
+  categories,
+  studioAlternates,
+  studioCopy,
+  studioPaths,
+  type StudioLocale,
+} from "../../content/studio-catalog";
+import "../../styles/studio-home.css";
+
+interface Props {
+  locale: StudioLocale;
+}
+
+const { locale } = Astro.props;
+const copy = studioCopy[locale];
+const path = studioPaths[locale];
+const absolute = (href: string) => new URL(href, Astro.site).href;
+const mailto = `mailto:${studio.email}`;
+const names = catalog.map((app) => app.name.split(":")[0]);
+const description = copy.description(`${names.slice(0, -1).join(", ")} ${copy.and} ${names.at(-1)}`);
+const count = `${catalog.length} ${catalog.length === 1 ? copy.catalog.count.one : copy.catalog.count.other}`;
+const usedCategories = categories.filter((category) => catalog.some((app) => app.category === category));
+const languages: { locale: StudioLocale; label: string; name: string }[] = [
+  { locale: "en", label: "EN", name: "English" },
+  { locale: "tr", label: "TR", name: "Türkçe" },
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": absolute("/#organization"),
+      name: studio.name,
+      url: absolute("/"),
+      logo: absolute("/studio/mark.svg"),
+      email: studio.email,
+    },
+    {
+      "@type": "ItemList",
+      name: copy.catalog.heading,
+      itemListElement: catalog.map((app, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: app.name,
+        url: absolute(app.slug[locale]),
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <SeoHead
+      title={copy.title}
+      description={description}
+      canonicalPath={path}
+      alternates={studioAlternates}
+      ogLocale={copy.ogLocale}
+      robots={studioRobotsPolicy}
+      siteName={studio.name}
+      iconHref="/studio/mark.svg"
+      themeColor="#EEF4EF"
+      colorScheme="light"
+      ogImage={{ src: `/studio/og-${locale}.jpg`, width: 1200, height: 630, alt: `${studio.name}: ${copy.hero.lines.join(" ")}` }}
+    />
+    <link rel="preload" href="/studio/fonts/jakarta-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline src="/studio/home.js" defer></script>
+  </head>
+  <body class="sh">
+    <a class="sh-skip" href="#apps">{copy.skip}</a>
+    <header class="sh-head">
+      <div class="sh-shell sh-head__in">
+        <a class="sh-brand" href={path}>
+          <img src="/studio/mark.svg" width="32" height="32" alt="" />
+          <span>{studio.name}</span>
+        </a>
+        <nav class="sh-nav" aria-label={copy.navLabel}>
+          <a href="#apps">{copy.nav.apps}</a>
+          <a href="#studio">{copy.nav.studio}</a>
+          <a href="#contact">{copy.nav.contact}</a>
+        </nav>
+        <nav class="sh-lang" aria-label={copy.languageLabel}>
+          {
+            languages.map((item) => (
+              <a
+                href={studioPaths[item.locale]}
+                hreflang={item.locale}
+                lang={item.locale}
+                aria-label={`${item.label}, ${item.name}`}
+                aria-current={item.locale === locale ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="sh-shell">
+      <section class="sh-hero" aria-labelledby="hero-title">
+        <div>
+          <p class="sh-hero__eyebrow">{copy.hero.eyebrow}</p>
+          <h1 id="hero-title">
+            <span>{copy.hero.lines[0]}</span>{" "}<span class="sh-hero__accent">{copy.hero.lines[1]}</span>
+          </h1>
+        </div>
+        <div class="sh-hero__aside">
+          <p>{copy.hero.intro}</p>
+          <a class="sh-button" href="#apps">{copy.hero.cta}</a>
+          <p class="sh-hero__place">{copy.hero.place}</p>
+        </div>
+      </section>
+
+      <section class="sh-catalog" id="apps" tabindex="-1" aria-labelledby="apps-title">
+        <div class="sh-catalog__head">
+          <div>
+            <h2 id="apps-title">{copy.catalog.heading}</h2>
+            <p>{copy.catalog.intro}</p>
+          </div>
+          <p class="sh-count" id="count" role="status" data-one={copy.catalog.count.one} data-other={copy.catalog.count.other}>{count}</p>
+        </div>
+        <div class="sh-tools">
+          <div class="sh-filters" role="group" aria-label={copy.catalog.filterLabel}>
+            <button type="button" data-filter="all" aria-pressed="true">{copy.catalog.all}</button>
+            {
+              usedCategories.map((category) => (
+                <button type="button" data-filter={category} aria-pressed="false">{copy.catalog.categories[category]}</button>
+              ))
+            }
+          </div>
+          <div class="sh-search">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.8 12.8L17 17"></path></svg>
+            <input id="search" type="search" autocomplete="off" placeholder={copy.catalog.search} aria-label={copy.catalog.search} />
+          </div>
+        </div>
+        <ul class="sh-grid" id="cards">
+          {catalog.map((app, index) => <AppCard app={app} locale={locale} eager={index < 3} />)}
+        </ul>
+        <div class="sh-empty" id="empty" hidden>
+          <p>{copy.catalog.empty}</p>
+          <button type="button" class="sh-button" id="reset">{copy.catalog.reset}</button>
+        </div>
+      </section>
+
+      <section class="sh-studio" id="studio" aria-labelledby="studio-title">
+        <div>
+          <h2 id="studio-title">{copy.studio.heading}</h2>
+          <p>{copy.studio.intro}</p>
+        </div>
+        <ul>
+          {
+            copy.studio.principles.map((item) => (
+              <li>
+                <h3>{item.heading}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="sh-contact" id="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">{copy.contact.heading}</h2>
+          <p>{copy.contact.body}</p>
+        </div>
+        <a href={mailto}>{studio.email}</a>
+      </section>
+    </main>
+
+    <footer class="sh-foot">
+      <div class="sh-shell sh-foot__in">
+        <p>© 2026 {studio.name}</p>
+        <nav aria-label={copy.footer}>
+          <a href="#apps">{copy.nav.apps}</a>
+          <a href="#studio">{copy.nav.studio}</a>
+          <a href="#contact">{copy.nav.contact}</a>
+          <a href="/app-ads.txt">app-ads.txt</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

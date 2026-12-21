@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { appPages, appPath, type AppLocale } from "../content/studio";
 import { mergekin } from "../content/mergekin";
+import { studioAlternates, studioPaths } from "../content/studio-catalog";
 import { rentPaths, reviewed } from "../content/vergi-rent";
 import { vhNewPaths } from "../content/vergi-tools";
 import { vergiHesabim } from "../content/vergi-hesabim";
@@ -101,7 +102,7 @@ export const GET: APIRoute = () => {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[
-  plainEntry("/"),
+  ...Object.values(studioPaths).map((path) => translatedEntry(path, studioAlternates)),
   ...mergekinEntries,
   ...Object.values(zihinbaz.paths).map(plainEntry),
   ...momentBackHomeEntries,

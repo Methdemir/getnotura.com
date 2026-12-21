@@ -1,6 +1,7 @@
 ---
 import SeoHead from "../components/SeoHead.astro";
 import { zihinbazRobotsPolicy } from "../config/site-release";
+import { playListing } from "../config/store-availability";
 import { zihinbaz, zihinbazPath, type ZihinbazPage } from "../content/zihinbaz";
 import "../styles/zihinbaz.css";
 
@@ -14,6 +15,20 @@ const { page, title, description } = Astro.props;
 const canonicalPath = zihinbazPath(page);
 const home = zihinbazPath("home");
 const mailto = `mailto:${zihinbaz.supportEmail}`;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: zihinbaz.name,
+  description,
+  url: absolute(home),
+  image: absolute("/zihinbaz/og.jpg"),
+  applicationCategory: "GameApplication",
+  operatingSystem: "Android",
+  inLanguage: "tr",
+  installUrl: playListing("zihinbaz"),
+  publisher: { "@type": "Organization", name: zihinbaz.publisher, url: absolute("/") },
+};
 
 const navigation = [
   { href: page === "home" ? "#nasil" : `${home}#nasil`, label: "Nasıl oynanır" },
@@ -36,7 +51,9 @@ const navigation = [
       iconHref="/zihinbaz/icon-192.png"
       themeColor="#0B1026"
       colorScheme="dark"
+      ogImage={{ src: "/zihinbaz/og.jpg", width: 1024, height: 500, alt: "Zihinbaz: Sen düşün, ben bulayım." }}
     />
+    {page === "home" && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>
   <body class="zh">
     <a class="zh-skip" href="#icerik">İçeriğe geç</a>
@@ -78,7 +95,7 @@ const navigation = [
           <ul class="zh-foot__links">
             <li><a href={home}>Ürün sayfası</a></li>
             <li><a href={zihinbazPath("privacy")}>Gizlilik politikası</a></li>
-            <li><a href="/">Sarper Studios</a></li>
+            <li><a href="/tr/">Sarper Studios</a></li>
             <li><a href={mailto}>{zihinbaz.supportEmail}</a></li>
           </ul>
         </nav>

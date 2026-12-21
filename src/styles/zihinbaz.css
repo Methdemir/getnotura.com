@@ -267,25 +267,23 @@ body.zh {
   color: var(--zh-ink-soft);
 }
 
-.zh-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 1.75rem 0 0;
-  padding: 0.6rem 0.95rem;
-  border-radius: 0.6rem;
-  background: rgba(11, 16, 38, 0.55);
-  border: 1px solid var(--zh-rule);
-  font-size: var(--zh-sm);
-  color: var(--zh-ink);
+.zh-play {
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 0.75rem;
+  background: var(--zh-gold);
+  color: var(--zh-stage);
+  font-weight: 600;
+  transition: background-color 0.2s;
 }
 
-.zh-status__dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--zh-gold);
-  flex: 0 0 auto;
+.zh-play:hover {
+  background: var(--zh-gold-soft);
+  color: var(--zh-stage);
+}
+
+.zh-play svg path {
+  fill: currentColor;
 }
 
 /* ── Cue-Card (signature component) ──────────────────────────────── */

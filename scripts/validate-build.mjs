@@ -60,6 +60,8 @@ const isQuote = (file) => file.startsWith(path.join(dist, "hmm", "onay") + path.
 const momentBackReplayScript = path.join(dist, "momentback", "replay.js");
 // Ninja Jutsu home (/jutsu/ and /jutsu/tr/): one scoped script for the hold-to-cast hero and the Jutsu Lab.
 const jutsuScript = path.join(dist, "jutsu", "w2", "jutsu.js");
+// Studio home (/ and /tr/): one scoped script that filters the server-rendered app list.
+const studioScript = path.join(dist, "studio", "home.js");
 // Vergi pages use only build-generated modules and the local Dart calculation bundle.
 const vergiEngine = path.join(dist, "vergi-hesabim", "tax-engine.js");
 const vergiModules = [
@@ -74,7 +76,7 @@ const isVergiModule = file => path.dirname(file) === path.join(dist, "_astro") &
   vergiModules.some(pattern => pattern.test(path.basename(file)));
 const scriptFiles = files.filter(
   (file) =>
-    file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript && file !== jutsuScript && file !== vergiEngine && !isVergiModule(file),
+    file.endsWith(".js") && !isTracker(file) && !isQuote(file) && file !== momentBackReplayScript && file !== jutsuScript && file !== studioScript && file !== vergiEngine && !isVergiModule(file),
 );
 if (scriptFiles.length) {
   throw new Error(`W1 client JavaScript budget exceeded: ${scriptFiles.join(", ")}`);
@@ -114,11 +116,13 @@ const jsonLdBlocks = [
 ];
 for (const [, json] of jsonLdBlocks) JSON.parse(json);
 const momentBackReplayTag = '<script src="/momentback/replay.js" defer></script>';
+const studioScriptTag = '<script src="/studio/home.js" defer></script>';
 const clientText = inspectableText
   .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g,
     (tag, src) => isVergiModule(path.join(dist, src)) ? "" : tag)
   .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
   .replaceAll(momentBackReplayTag, "")
+  .replaceAll(studioScriptTag, "")
   .replace(/<script src="\/jutsu\/w2\/jutsu\.js\?v=[a-z0-9]+" defer><\/script>/g, "");
 const bannedOutput = [
   /<script\b/i,
@@ -151,6 +155,26 @@ if (await exists(momentBackReplayScript)) {
     if (pattern.test(replaySource)) throw new Error(`momentback/replay.js matched forbidden ${pattern}.`);
   }
   if ((await stat(momentBackReplayScript)).size > 14 * 1024) throw new Error("momentback/replay.js is over its 14 KB budget.");
+}
+
+// The studio home script only shows and hides cards: no network, no storage, nothing dynamic.
+{
+  const studioSource = await readFile(studioScript, "utf8");
+  for (const pattern of [
+    ...bannedOutput.slice(1),
+    /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /\bimport\s*\(/, /importScripts/,
+    /https?:\/\//, /localStorage/, /sessionStorage/, /indexedDB/, /document\.cookie/, /innerHTML/,
+    /\beval\s*\(/, /new\s+Function/, /navigator\./, /serviceWorker/,
+  ]) {
+    if (pattern.test(studioSource)) throw new Error(`studio/home.js matched forbidden ${pattern}.`);
+  }
+  if (Buffer.byteLength(studioSource) > 5 * 1024) throw new Error("studio/home.js is over its 5 KB budget.");
+  for (const file of files.filter((candidate) => candidate.endsWith(".html"))) {
+    const isStudioHome = ["index.html", "tr/index.html"].includes(path.relative(dist, file).split(path.sep).join("/"));
+    if ((await readFile(file, "utf8")).includes(studioScriptTag) !== isStudioHome) {
+      throw new Error(`studio/home.js belongs to the studio home pages only: ${file}`);
+    }
+  }
 }
 
 // The Ninja Jutsu script is held to the same promise (it never touches the camera: the page shows recordings).
@@ -380,6 +404,11 @@ for (const zihinbazPath of zihinbazPages) {
   }
 }
 
+const zihinbazHome = await readFile(pageFile("/zihinbaz/"), "utf8");
+if (!zihinbazHome.includes("id=com.sarperstudios.zihinbaz") || /Henüz mağazada değil|mağaza sayfası henüz yok/.test(zihinbazHome)) {
+  throw new Error("/zihinbaz/ must link to its Google Play listing.");
+}
+
 /** The studio site publishes no redirect rules. */
 if (await exists(path.join(dist, "_redirects"))) throw new Error("_redirects must not exist: the studio site publishes no redirects.");
 
@@ -410,9 +439,36 @@ const singlePage = async (pagePath, lang) => {
   return html;
 };
 
-const studioHtml = await singlePage("/", "en");
-if (linkTags(studioHtml, "alternate").length) {
-  throw new Error("The studio root is English-only and must not declare hreflang alternates.");
+/**
+ * The studio home is an English + Turkish pair. Every app in the catalogue has a card in the HTML itself
+ * (product page, privacy policy, optimized local screens), so the list works without scripting.
+ */
+const studioCatalog = await readFile(path.join(root, "src/content/studio-catalog.ts"), "utf8");
+const studioAppCount = (studioCatalog.match(/^    id: "/gm) ?? []).length;
+const studioExpected = new Map([["en", absolute("/")], ["tr", absolute("/tr/")], ["x-default", absolute("/")]]);
+for (const [pagePath, lang] of [["/", "en"], ["/tr/", "tr"]]) {
+  const html = await singlePage(pagePath, lang);
+  const alternates = new Map(linkTags(html, "alternate").map((tag) => [getAttribute(tag, "hreflang"), getAttribute(tag, "href")]));
+  const entry = sitemapXml.split("<url>").find((part) => part.includes(`<loc>${absolute(pagePath)}</loc>`));
+  if (alternates.size !== studioExpected.size || !entry) throw new Error(`Incomplete hreflang set for ${pagePath}.`);
+  for (const [hreflang, href] of studioExpected) {
+    if (alternates.get(hreflang) !== href || !entry.includes(`hreflang="${hreflang}" href="${href}"`)) {
+      throw new Error(`Invalid ${hreflang} alternate on ${pagePath}.`);
+    }
+  }
+  const cards = html.split(/<li class="sh-card"/).slice(1);
+  if (!studioAppCount || cards.length !== studioAppCount) throw new Error(`${pagePath} must render all ${studioAppCount} catalogue apps.`);
+  for (const card of cards) {
+    if (!/<h3><a [^>]*href="\/[^"]+\/"/.test(card) || new Set([...card.matchAll(/href="(\/[^"]+\/)"/g)].map((m) => m[1])).size < 2) {
+      throw new Error(`A card on ${pagePath} lacks its product or privacy link.`);
+    }
+  }
+  for (const [, list] of html.matchAll(/(?:srcset|src|content)="([^"]*\/studio\/[^"]*)"/g)) {
+    for (const candidate of list.split(",")) {
+      const asset = new URL(candidate.trim().split(" ")[0], siteOrigin).pathname;
+      if (!(await exists(path.join(dist, asset)))) throw new Error(`Missing studio asset ${asset} on ${pagePath}.`);
+    }
+  }
 }
 
 const appBases = ["/999kb/", "/jutsu/"];

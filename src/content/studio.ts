@@ -17,9 +17,7 @@
  *   franchise name stays off this page.
  * When either app changes what it collects, this file changes with it.
  *
- * MERGEKIN: Echo Defense has its own sub-brand surface at /mergekin/ (copy in
- * src/content/mergekin.ts); this list only carries its index row and its mark,
- * the game's launcher icon (runelegion art_source/brand/icon_v5.png).
+ * The list of every published product lives in src/content/studio-catalog.ts.
  */
 
 export const studio = {
@@ -27,86 +25,6 @@ export const studio = {
   email: "support@sarperstudios.com",
   location: "Türkiye",
 } as const;
-
-export type AppStatus = "soon" | "preview";
-
-export interface StudioApp {
-  id: string;
-  name: string;
-  href: string;
-  /** Absent while the app has only a placeholder page. */
-  privacyHref?: string;
-  /** One line, English, for the studio index. */
-  line: string;
-  kind: string;
-  status: string;
-  /** Mark shown in the index: an image path. */
-  mark: string;
-}
-
-/** Every product the studio publishes, in the order the index lists them. */
-export const studioApps: StudioApp[] = [
-  {
-    id: "momentback",
-    name: "MomentBack",
-    href: "/momentback/",
-    privacyHref: "/momentback/privacy/",
-    line: "A replay camera that keeps the last moments, so you save what already happened.",
-    kind: "Camera · Android",
-    status: "On Google Play",
-    mark: "/momentback/mark.svg",
-  },
-  {
-    id: "vergi-hesabim",
-    name: "Vergi Hesabım",
-    href: "/vergi-hesabim/",
-    privacyHref: "/vergi-hesabim/privacy/",
-    line: "Salary, VAT, vehicle tax and title-deed fees for Türkiye, worked out on your phone.",
-    kind: "Finance · Android · Turkish",
-    status: "On Google Play",
-    mark: "/vergi-hesabim/icon-64.png",
-  },
-  {
-    id: "999kb",
-    name: "999KB",
-    href: "/999kb/",
-    privacyHref: "/999kb/privacy/",
-    line: "One hundred games in an app smaller than one megabyte. Offline, no ads.",
-    kind: "Games · Android",
-    status: "On Google Play",
-    mark: "/999kb/icon-192.png",
-  },
-  {
-    id: "jutsu",
-    name: "Jutsu",
-    href: "/jutsu/",
-    privacyHref: "/jutsu/privacy/",
-    line: "Make hand signs at the camera and watch the effect fire on screen.",
-    kind: "Entertainment · Android",
-    status: "On Google Play",
-    mark: "/jutsu/icon-64.png",
-  },
-  {
-    id: "mergekin",
-    name: "Mergekin: Rune Legion",
-    href: "/mergekin/",
-    privacyHref: "/mergekin/privacy/",
-    line: "Place heroes, merge them stronger and hold the road across sixteen hand-built battlefields.",
-    kind: "Games · Android",
-    status: "On Google Play",
-    mark: "/mergekin/icon-192.png",
-  },
-  {
-    id: "zihinbaz",
-    name: "Zihinbaz",
-    href: "/zihinbaz/",
-    privacyHref: "/zihinbaz/privacy/",
-    line: "A Turkish pop-culture character guessing game. Think of someone; Puhu finds them.",
-    kind: "Games · Android · Turkish",
-    status: "In development",
-    mark: "/zihinbaz/icon-192.png",
-  },
-];
 
 export type AppLocale = "en" | "tr";
 

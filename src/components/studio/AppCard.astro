@@ -1,0 +1,109 @@
+---
+import {
+  foldSearch,
+  isReleased,
+  platformNames,
+  studioCopy,
+  type CatalogApp,
+  type StudioLocale,
+} from "../../content/studio-catalog";
+import CardMotif from "./CardMotif.astro";
+
+interface Props {
+  app: CatalogApp;
+  locale: StudioLocale;
+  /** First-row cards load their screen right away. */
+  eager?: boolean;
+}
+
+const { app, locale, eager = false } = Astro.props;
+const copy = studioCopy[locale].catalog;
+const text = app.text[locale];
+const screens = app.screens?.[locale] ?? [];
+const several = screens.length > 1;
+const source = (file: string, type: string) => [320, 640].map((w) => `/studio/screens/${file}-${w}.${type} ${w}w`).join(", ");
+const sizes = "(min-width: 1220px) 170px, (min-width: 1000px) 14vw, (min-width: 640px) 21vw, 41vw";
+const released = isReleased(app);
+const stores = [
+  { name: "Google Play", href: app.stores.googlePlay },
+  { name: "App Store", href: app.stores.appStore },
+].filter((store) => store.href);
+// Both languages are searchable on both pages.
+const search = foldSearch(
+  [
+    app.name,
+    ...Object.values(app.text).flatMap((t) => [t.kind, t.description]),
+    ...Object.values(studioCopy).map((c) => c.catalog.categories[app.category]),
+  ].join(" "),
+);
+---
+
+<li class="sh-card" data-category={app.category} data-search={search} style={`--light:${app.theme.light};--deep:${app.theme.deep}`}>
+  <div class="sh-art">
+    <CardMotif motif={app.theme.motif} />
+    <div class="sh-phone">
+      <div class="sh-phone__screen">
+        <div class="sh-splash" aria-hidden="true">
+          <img src={app.icon} width="64" height="64" alt="" loading="lazy" decoding="async" />
+          {!screens.length && <span>{app.name}</span>}
+        </div>
+        {
+          screens.length > 0 && (
+            <div class="sh-slides" {...(several ? { tabindex: 0, role: "group", "aria-label": copy.screensOf(app.name) } : {})}>
+              {screens.map((screen, index) => (
+                <a class="sh-slide" href={app.slug[locale]} tabindex="-1" draggable="false">
+                  <picture>
+                    <source type="image/avif" srcset={source(screen.file, "avif")} sizes={sizes} />
+                    <img
+                      class="sh-phone__shot"
+                      src={`/studio/screens/${screen.file}-640.webp`}
+                      srcset={source(screen.file, "webp")}
+                      sizes={sizes}
+                      width="640"
+                      height="1387"
+                      alt={screen.alt}
+                      loading={eager && index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </picture>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+    {
+      several && (
+        <div class="sh-swipe">
+          <span class="sh-swipe__dots" aria-hidden="true">{screens.map((_, index) => <i class:list={[{ on: index === 0 }]} />)}</span>
+          <button type="button" data-step="-1" aria-label={`${copy.previous}: ${app.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" /></svg></button>
+          <button type="button" data-step="1" aria-label={`${copy.next}: ${app.name}`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" /></svg></button>
+        </div>
+      )
+    }
+    <img class="sh-card__icon" src={app.icon} width="56" height="56" alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+  </div>
+  <div class="sh-card__body">
+    <p class="sh-card__meta">
+      <span>{text.kind}</span>
+      <span class:list={[{ "sh-card__dev": !released }]}>
+        {released ? app.platforms.map((p) => platformNames[p]).join(", ") : copy.development}
+      </span>
+    </p>
+    <h3><a class="sh-card__main" href={app.slug[locale]}>{app.name}</a></h3>
+    <p class="sh-card__text">{text.description}</p>
+    <ul class="sh-card__links">
+      <li><a href={app.slug[locale]} aria-label={copy.detailsOf(app.name)}>{copy.details}</a></li>
+      <li><a href={app.privacy[locale]} aria-label={copy.privacyOf(app.name)}>{copy.privacy}</a></li>
+      {
+        stores.map((store) => (
+          <li class="sh-card__store">
+            <a href={store.href} rel="noopener" aria-label={copy.storeOf(app.name, store.name)}>{store.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</li>
