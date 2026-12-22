@@ -9,6 +9,7 @@ import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBac
 import { zihinbaz } from "../content/zihinbaz";
 import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
 import { jutsuAlternates, jutsuHomePath, jutsuLocales } from "../content/jutsu-web2";
+import { jutsuListAlternates, jutsuListPath } from "../content/jutsu-list";
 import { guideLocales, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides, jutsuGuidesPath } from "../content/jutsu-guides";
 import { editorialAlternates, editorialPages } from "../content/momentback-editorial";
 
@@ -47,6 +48,7 @@ const translatedEntry = (path: string, alternates: { hreflang: string; href: str
 
 const jutsuEntries = [
   ...jutsuLocales.map((locale) => translatedEntry(jutsuHomePath(locale), jutsuAlternates())),
+  ...jutsuLocales.map((locale) => translatedEntry(jutsuListPath(locale), jutsuListAlternates())),
   ...guideLocales.map((locale) => translatedEntry(jutsuGuidesPath(locale), jutsuGuideAlternates())),
   ...jutsuGuides.map((guide) => translatedEntry(jutsuGuidePath(guide), jutsuGuideAlternates(guide.id))),
 ];

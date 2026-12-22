@@ -534,6 +534,7 @@ const jutsuGuideGroups = [
   },
   {
     "en": "/jutsu/guides/rasengan-camera-effect/",
+    "tr": "/jutsu/tr/rehberler/rasengan-nasil-yapilir/",
     "de": "/jutsu/de/guides/rasengan-kamera/",
     "fr": "/jutsu/fr/guides/rasengan-camera/",
     "it": "/jutsu/it/guides/rasengan-fotocamera/",
@@ -541,6 +542,7 @@ const jutsuGuideGroups = [
   },
   {
     "en": "/jutsu/guides/jutsu-hand-signs/",
+    "tr": "/jutsu/tr/rehberler/naruto-el-isaretleri/",
     "de": "/jutsu/de/guides/jutsu-handzeichen/",
     "fr": "/jutsu/fr/guides/signes-de-mains-jutsu/",
     "it": "/jutsu/it/guides/sigilli-jutsu/",
@@ -576,12 +578,32 @@ for (const group of [jutsuHomes, ...jutsuGuideGroups.map((g) => Object.entries(g
     }
   }
 }
+const jutsuLists = jutsuHomes.map(([language, homePath]) => [language, homePath + "naruto-jutsu-list/"]);
+for (const [language, pagePath] of jutsuLists) {
+  const html = await singlePage(pagePath, language);
+  const entry = sitemapXml.split("<url>").find((part) => part.includes("<loc>" + absolute(pagePath) + "</loc>"));
+  const tags = linkTags(html, "alternate");
+  const expected = [...jutsuLists, ["x-default", jutsuLists[0][1]]];
+  if (!entry || tags.length !== expected.length) throw new Error("Incomplete jutsu list alternates: " + pagePath);
+  for (const [tagLang, target] of expected) {
+    if (!tags.some((tag) => getAttribute(tag, "hreflang") === tagLang && getAttribute(tag, "href") === absolute(target))
+      || !entry.includes('hreflang="' + tagLang + '" href="' + absolute(target) + '"')) throw new Error("Invalid jutsu list alternate " + tagLang + ": " + pagePath);
+  }
+  if ((html.match(/<img src="\/jutsu\/w2\/clip\//g) ?? []).length !== 20 || !/<p class="note"/.test(html)) throw new Error("Jutsu list needs all 20 jutsu and the independence note: " + pagePath);
+  if (/<script\b(?![^>]*ld\+json)/.test(html)) throw new Error("Jutsu list must stay without client JavaScript: " + pagePath);
+}
+console.log("Jutsu list: " + jutsuLists.length + " languages, 20 jutsu each, alternates, sitemap and independence note verified.");
+// Pages that name the series must say the app is independent of it.
+for (const file of files.filter((f) => f.endsWith("index.html"))) {
+  const html = await readFile(file, "utf8");
+  if (/<h1[^>]*>[^<]*Naruto/.test(html) && !/<p class="note"[^>]*>[^<]*Naruto/.test(html)) throw new Error("Missing independence note: " + file);
+}
 const jutsuMediaDir = path.join(dist, "jutsu", "w2");
 for (const relative of await walk(jutsuMediaDir)) {
   if (relative.endsWith(".mp4") && (await stat(relative)).size > 1100 * 1024) throw new Error("Jutsu video over 1100 KiB: " + relative);
   if (/noto-.*\.woff2$/.test(relative) && (await stat(relative)).size > 170 * 1024) throw new Error("Jutsu locale font over 170 KiB: " + relative);
 }
-console.log("Jutsu: 12 product homes and 28 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
+console.log("Jutsu: 12 product homes and 30 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
 if (!sitemapPaths.has("/")) {
   throw new Error("The studio root is missing from the sitemap.");
 }
@@ -881,11 +903,12 @@ function checkMomentBackHomeContent(homePath, lang, html) {
   if (!html.includes(`src="${expectedBadge}"`)) fail(`localized Play badge ${expectedBadge} is missing`);
 }
 /**
- * MomentBack Editorial Wave 1: 6 EN/TR guides and use-case pages, each zero-JS, self-canonical,
+ * MomentBack Editorial: 8 EN/TR guides and use-case pages, each zero-JS, self-canonical,
  * reciprocal EN/TR + x-default hreflang, listed in sitemap, Article + BreadcrumbList JSON-LD,
  * localized Play badge, and verified UTM Play URL.
  */
 const editorialPairs = [
+  ["/momentback/guides/replay-cam-app-android/", "/momentback/tr/rehberler/replay-kamera-uygulamasi/", "web_guide_replaycam"],
   ["/momentback/guides/save-last-30-seconds-android/", "/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/", "web_guide_save30s"],
   ["/momentback/uses/fishing/", "/momentback/tr/kullanim/balikcilik/", "web_use_fishing"],
   ["/momentback/uses/pets/", "/momentback/tr/kullanim/evcil-hayvanlar/", "web_use_pets"],
@@ -917,7 +940,7 @@ for (const [enPath, trPath, campaignBase] of editorialPairs) {
     if (!html.includes(`src="${wantBadge}"`)) throw new Error(`${pagePath} missing localized badge ${wantBadge}`);
   }
 }
-console.log("MomentBack Editorial Wave 1: 6 EN/TR pages verified (zero-JS, reciprocal hreflang, sitemap, Article/BreadcrumbList JSON-LD, badges & UTM Play links).");
+console.log("MomentBack Editorial: 8 EN/TR pages verified (zero-JS, reciprocal hreflang, sitemap, Article/BreadcrumbList JSON-LD, badges & UTM Play links).");
 if (!(await exists(path.join(dist, "momentback", "web2", "og-image.jpg")))) throw new Error("Missing MomentBack share image.");
 for (const file of files.filter((f) => f.endsWith(".html"))) {
   const relativePath = "/" + path.relative(dist, file).replaceAll(path.sep, "/").replace(/index\.html$/, "");

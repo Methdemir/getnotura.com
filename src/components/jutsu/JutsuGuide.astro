@@ -4,6 +4,8 @@ import {
   guideLabels, guideIndex, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides,
   jutsuGuidesPath, type GuideLocale,
 } from "../../content/jutsu-guides";
+import { japaneseName, jutsuAlias, jutsuList, jutsuListPath } from "../../content/jutsu-list";
+import { narutoCopy, sealNames } from "../../content/jutsu-naruto";
 import { labData, jutsuLocaleMeta, getJutsuCopy, jutsuHomePath, jutsuPlayUrl, jutsuPrivacyPath } from "../../content/jutsu-web2";
 import "../../styles/jutsu-web2.css";
 
@@ -22,10 +24,18 @@ const absolute = (href: string) => new URL(href, Astro.site ?? "https://sarperst
 const alternates = jutsuGuideAlternates(article?.id);
 const translations = alternates.filter(({ hreflang }) => hreflang !== locale && hreflang !== "x-default");
 const labels = guideLabels[locale];
-const techniques = labData.jutsus.filter((item) => article?.id === "signs" ? !item.premium : item.id === article?.lab);
+// The hand-sign guide opens with the two most searched signs and uses the names people know them by.
+const signsOrder = ["kage_bunshin", "katon_goukakyuu", "rasengan"];
+const rank = (id: string) => (signsOrder.indexOf(id) + 1) || 9;
+const techniques = article?.id === "signs"
+  ? labData.jutsus.filter((item) => !item.premium).sort((a, b) => rank(a.id) - rank(b.id))
+  : labData.jutsus.filter((item) => item.id === article?.lab);
+const known = (item: (typeof techniques)[number]) => jutsuAlias[locale][item.id] ?? item.name;
 const image = "/jutsu/w2/og.jpg";
 const access = labData.ui[locale];
 const isSingle = techniques.length === 1;
+const naruto = narutoCopy[locale];
+const sections = article?.id === "orb" ? [naruto.orb, ...article.sections] : article?.sections ?? [];
 const breadcrumbs = [{ title: "Ninja Jutsu", path: home }, { title: index.title, path: hub }];
 if (article) breadcrumbs.push({ title: article.title, path });
 const publisher = { "@type": "Organization", name: "Sarper Studios", url: absolute("/") };
@@ -69,6 +79,8 @@ const jsonLd = [{
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href="/jutsu/w2/fonts/RussoOne-Regular.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/jutsu/w2/fonts/Rajdhani-Medium.woff2" crossorigin />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="nj">
@@ -96,10 +108,25 @@ const jsonLd = [{
           <p class="lead">{article.description}</p>
           {article.id === "signs" && (
             <nav class="jump" aria-label={labels.free}>
-              {techniques.map((item) => <a href={"#step-" + item.id}>{item.name}</a>)}
+              <a href="#signs-12">{naruto.seals.heading}</a>
+              {techniques.map((item) => <a href={"#step-" + item.id}>{known(item)}</a>)}
             </nav>
           )}
           <p class="top-link"><a href={jutsuPlayUrl(locale, "guide_" + article.id + "_top")}>{copy.hero.playAlt} ↗</a></p>
+          {article.id === "signs" && (
+              <section>
+                <h2>{naruto.compare.heading}</h2>
+                <p>{naruto.compare.intro}</p>
+                <table class="compare">
+                  <thead><tr>{naruto.compare.headers.map((head) => <th scope="col">{head}</th>)}</tr></thead>
+                  <tbody>
+                    {naruto.compare.rows.map(([name, anime, app]) => (
+                      <tr><th scope="row">{name}</th><td data-label={naruto.compare.headers[1]}>{anime}</td><td data-label={naruto.compare.headers[2]}>{app}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+          )}
           {techniques.map((item) => (
             <section class="demo" id={"step-" + item.id}>
               <figure>
@@ -111,16 +138,27 @@ const jsonLd = [{
               </figure>
               <div>
                 <p class="tier">{item.premium ? access.proBadge : access.freeBadge}</p>
-                <h2><a href={home + "#jutsu-" + item.id}>{item.name}</a></h2>
+                <h2><a href={home + "#jutsu-" + item.id}>{article.id === "signs" ? known(item) : item.name}</a></h2>
+                {article.id === "signs" && known(item) !== item.name && <p class="romaji"><span lang="ja-Latn">{japaneseName(item)}</span></p>}
                 <ol>{item.howto[locale].map((step) => <li>{step}</li>)}</ol>
               </div>
             </section>
           ))}
-          {article.sections.map(({ title, body }) => <section><h2>{title}</h2><p>{body}</p></section>)}
+          {article.id === "signs" && (
+              <section id="signs-12">
+                <h2>{naruto.seals.heading}</h2>
+                <p>{naruto.seals.intro}</p>
+                <ol class="seal-list">
+                  {naruto.seals.names.map((name, i) => <li><b>{name}</b> <span lang="ja-Latn">{sealNames[i]}</span><p>{naruto.seals.uses[i]}</p></li>)}
+                </ol>
+              </section>
+          )}
+          {sections.map(({ title, body }) => <section><h2>{title}</h2><p>{body}</p></section>)}
           <div class="actions">
             <a class="nj-btn" href={jutsuPlayUrl(locale, "guide_" + article.id)}>{copy.hero.playAlt}</a>
             <a class="nj-link" href={article.lab ? home + "#jutsu-" + article.lab : home + "#lab"}>{copy.hero.toLab}</a>
           </div>
+          {(article.id === "signs" || article.id === "orb") && <p class="note">{naruto.note}</p>}
         </article>
       ) : (
         <>
@@ -132,6 +170,7 @@ const jsonLd = [{
       <nav class="guide-links" aria-label={copy.footer.guides}>
         {article && <h2>{labels.related}</h2>}
         <ul>
+          <li><a href={jutsuListPath(locale)}>{jutsuList[locale].homeLink}</a><p>{jutsuList[locale].description}</p></li>
           {list.filter(({ id }) => id !== article?.id).map((entry) => (
             <li><a href={jutsuGuidePath(entry)}>{entry.title}</a><p>{entry.description}</p></li>
           ))}
@@ -151,6 +190,23 @@ const jsonLd = [{
   .trail { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 15px; color: var(--mute); margin-block-end: 26px; }
   .trail li + li::before { content: "/"; margin-inline-end: 10px; }
   h1 { font-size: clamp(32px, 5.6vw, 56px); line-height: 1.07; }
+  .seal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 20px; margin-block-start: 16px; list-style: decimal inside; }
+  .seal-list li { border-block-start: 1px solid var(--line); padding-block: 10px; }
+  .seal-list span, .seal-list p { color: var(--mute); }
+  .seal-list p { margin-block-start: 2px; font-size: 16px; line-height: 1.35; }
+  .compare { width: 100%; margin-block-start: 16px; border-collapse: collapse; text-align: start; }
+  .compare :is(th, td) { border-block-start: 1px solid var(--line); padding: 12px 16px 12px 0; text-align: start; vertical-align: top; }
+  .compare th { overflow-wrap: break-word; }
+  .compare thead th { border: 0; color: var(--mute); font-size: 15px; }
+  .note, .romaji { color: var(--mute); font-size: 15px; }
+  .note { margin-block-end: 40px; }
+  @media (max-width: 600px) {
+    .compare thead { position: absolute; clip-path: inset(50%); }
+    .compare :is(tr, th, td) { display: block; }
+    .compare tr { border-block-start: 1px solid var(--line); padding-block: 12px; }
+    .compare tbody :is(th, td) { border: 0; padding: 3px 0; }
+    .compare td::before { content: attr(data-label) ": "; color: var(--mute); }
+  }
   h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.16; }
   .lead { margin-block: 18px 28px; color: var(--mute); font-size: 21px; }
   section { margin-block-start: 26px; }

@@ -1,5 +1,5 @@
 /**
- * MomentBack Organic Growth — Wave 1 Editorial Content (6 pages: 3 EN + 3 TR).
+ * MomentBack Organic Growth — Wave 1 Editorial Content (8 pages: 4 EN + 4 TR).
  *
  * Honesty & technical accuracy rules (aligned with ASO v3 & ReplayCamera source):
  * - Camera must be open/armed before the moment; footage prior to arming cannot be recovered.
@@ -13,8 +13,10 @@
  */
 
 export type EditorialLocale = "en" | "tr";
-export type EditorialPairId = "save-last-30s" | "fishing" | "pets";
+export type EditorialPairId = "replay-cam" | "save-last-30s" | "fishing" | "pets";
 export type EditorialSlug =
+  | "replay-cam-en"
+  | "replay-cam-tr"
   | "save-last-30s-en"
   | "save-last-30s-tr"
   | "fishing-en"
@@ -1304,6 +1306,235 @@ export const editorialPages: EditorialPage[] = [
         q: "Evcil hayvan videoları kaydetmek için abonelik gerekiyor mu?",
         a: "Hayır. 15 ve 30 saniyelik geri kayıtlar 720p30 ve 1080p30 kalitesinde reklamsız ve ücretsizdir. MomentBack Pro isteğe bağlı tek seferlik satın almadır.",
       },
+    ],
+  },
+  /* =========================================================================
+   * 4A. GUIDE — EN: Replay cam app for Android
+   * ========================================================================= */
+  {
+    slug: "replay-cam-en",
+    pairId: "replay-cam",
+    locale: "en",
+    category: "guide",
+    path: "/momentback/guides/replay-cam-app-android/",
+    campaignKey: "web_guide_replaycam_en",
+    publishedDate: "2026-12-21",
+    publishedLabel: "21 Dec 2026",
+    title: "Instant Replay Camera App for Android: Types and Setup",
+    description:
+      "An instant replay camera app keeps the latest seconds while its camera is open, so you can save a moment right after it. Compare three types and set one up.",
+    ogImage: `${W}/og-image.jpg`,
+    ogAlt: "MomentBack, a replay cam app for Android",
+    eyebrow: "Android Replay Guide",
+    h1: "Instant Replay Camera App for Android",
+    lede: "It can save what just happened, but only if the camera was already open. Here is how the three kinds of replay cam differ and how to get your phone ready.",
+    intro:
+      "Open the app before the action and leave the phone pointing at it. While the camera runs, it keeps the last few seconds of video. When something good happens, you tap once and those seconds are saved. If no camera was running, no app can bring the moment back.",
+    metaLine: "Android 10+ · No account or cloud",
+    cardTitle: "Instant Replay Camera App for Android",
+    cardSummary: "Three kinds of replay camera, what each one saves, and how to set up your phone before the action.",
+    breadcrumbs: [
+      { label: "MomentBack", href: "/momentback/" },
+      { label: "Replay Cam Guide", href: "/momentback/guides/replay-cam-app-android/" },
+    ],
+    heroVisual: {
+      src: `${W}/moments/sc3-800.webp`,
+      width: 800,
+      height: 533,
+      alt: "Illustration of a child kicking a football in a garden, the kind of moment a replay camera keeps.",
+      caption: "Generated illustration used on the MomentBack website, not footage from the app.",
+    },
+    factsAria: "Quick technical summary",
+    facts: [
+      { label: "What it keeps", value: "The last 15 or 30 s, free" },
+      { label: "Longer replays", value: "60 and 120 s with one-time Pro" },
+      { label: "You need to", value: "Open the camera before the moment" },
+      { label: "Where clips go", value: "One MP4 on your phone, no upload" },
+    ],
+    sections: [
+      {
+        id: "types",
+        tocLabel: "Three kinds of replay cam",
+        heading: "Three apps called “replay cam”, three different jobs",
+        paragraphs: ["Before you install anything, check which of these you are looking at. The names overlap, the results do not."],
+        table: {
+          headers: ["Type", "What it does", "Pick it when"],
+          rows: [
+            ["Retroactive replay camera", "Holds the last seconds in a loop and saves them when you tap afterwards.", "You never know when the good part will happen: kids, pets, casual matches, fishing."],
+            ["Delayed playback camera", "Shows the picture again a few seconds later on the same screen. Some of these apps can record as well.", "You are practising a swing or a jump and want to watch yourself right after."],
+            ["Dashcam app", "Records long driving loops and protects a file after an impact.", "The phone is mounted on a car windscreen."],
+          ],
+        },
+      },
+      {
+        id: "setup",
+        tocLabel: "Two-minute setup",
+        heading: "Set up your phone as a replay cam",
+        paragraphs: ["MomentBack is the first type, a retroactive replay camera. This is the whole routine:"],
+        steps: [
+          { lead: "Put the phone where the action will be.", body: "Lean it on something steady or use a small tripod, upright, with a little more space around the scene than you think you need. MomentBack records in portrait." },
+          { lead: "Open MomentBack and pick a replay length.", body: "30 seconds suits most situations. 15 seconds is enough when you will tap straight away." },
+          { lead: "Wait for READY.", body: "From here the last seconds are always held in the app’s private storage and older ones are overwritten. Nothing reaches your gallery yet." },
+          { lead: "Tap SAVE after it happens.", body: "The seconds before your tap become the start of the clip and recording goes on. Tap STOP when the moment is over." },
+        ],
+        showScreens: {
+          provenance: "Interface captured from MomentBack on a Samsung Galaxy M21. The illustrated kingfisher scene is placed in the viewfinder and newest clip thumbnail; the first screen also shows Pro replay lengths.",
+          items: [
+            { file: "hold", title: "1. Ready", body: "The last 30 seconds are being held.", alt: "MomentBack replay camera showing READY 30s and the SAVE button." },
+            { file: "save", title: "2. Saved", body: "The seconds before the tap are kept while recording continues.", alt: "MomentBack after tapping SAVE, with the clip timer running." },
+            { file: "keep", title: "3. In your clips", body: "One MP4, ready to play or share.", alt: "MomentBack clips list with a newly saved replay." },
+          ],
+        },
+      },
+      {
+        id: "sports",
+        tocLabel: "Using it for sport and family",
+        heading: "What works in practice",
+        paragraphs: ["A few habits make the difference between a clip you share and one you delete."],
+        bullets: [
+          { lead: "Garden football or basketball:", body: "stand the phone behind the goal line or beside the hoop and choose 30 seconds, so the build-up is in the clip too." },
+          { lead: "First steps and birthdays:", body: "arm the camera before you sit down. You can watch with your own eyes and tap later." },
+          { lead: "Screen off or another app open:", body: "with the phone still pointing at the scene, QUICK SAVE in the notification keeps the replay without going back to MomentBack." },
+        ],
+      },
+      {
+        id: "checklist",
+        tocLabel: "What to check in any replay cam",
+        heading: "Check these before you choose a replay cam app",
+        paragraphs: ["These questions apply to every app in this category, ours included."],
+        callout: {
+          title: "Four honest questions",
+          bullets: [
+            { lead: "Does it save after the fact?", body: "Look for “last 30 seconds” or “pre-record” in the description. Some delayed playback apps only show the replay, others can also record it." },
+            { lead: "Where do the videos go?", body: "MomentBack writes an MP4 to Movies/MomentBack on your phone. There is no account and no upload." },
+            { lead: "What does it cost?", body: "In MomentBack 15 and 30 seconds are free without ads. 60 and 120 seconds, plus 1080p60 and 4K30 on supported phones, come with a one-time Pro purchase." },
+            { lead: "What about battery?", body: "Any replay cam keeps the camera running, so the phone gets warmer and uses more power. Stop capture when you are done." },
+          ],
+        },
+      },
+    ],
+    faqEyebrow: "Common questions",
+    faqHeading: "Replay cam questions",
+    faq: [
+      { q: "Is there a free replay cam app for Android?", a: "Yes. MomentBack keeps the last 15 or 30 seconds for free, without ads or an account. Longer replays are an optional one-time purchase." },
+      { q: "Can a replay cam recover something from before I opened it?", a: "No app can. The camera has to be open and ready first. For a full 30-second replay it must have been ready for at least 30 seconds." },
+      { q: "Can I watch the replay in slow motion?", a: "MomentBack saves a normal-speed MP4. Open the clip in your gallery or a video editor if you want to slow it down." },
+      { q: "Can I use it as a dashcam?", a: "It is not made for driving. A dashcam app detects impacts and records long driving loops. MomentBack does neither." },
+    ],
+  },
+
+  /* =========================================================================
+   * 4B. REHBER — TR: Replay kamera uygulaması
+   * ========================================================================= */
+  {
+    slug: "replay-cam-tr",
+    pairId: "replay-cam",
+    locale: "tr",
+    category: "guide",
+    path: "/momentback/tr/rehberler/replay-kamera-uygulamasi/",
+    campaignKey: "web_guide_replaycam_tr",
+    publishedDate: "2026-12-21",
+    publishedLabel: "21 Aralık 2026",
+    title: "Replay Kamera Uygulaması: Türleri ve Kullanımı",
+    description:
+      "Replay kamera uygulaması, kamera açıkken son saniyeleri tutar, güzel bir an yaşanınca o saniyeleri kaydetmenizi sağlar. Üç türün farkı ve telefonu hazırlama adımları.",
+    ogImage: `${W}/og-image.jpg`,
+    ogAlt: "MomentBack, Android için replay kamera uygulaması",
+    eyebrow: "Android Geri Kayıt Rehberi",
+    h1: "Android için replay kamera uygulaması",
+    lede: "Az önce yaşanan anı kaydeder, ama tek şartla: kamera o sırada açık olmalı. Üç tür replay kameranın farkını ve telefonunuzu nasıl hazırlayacağınızı anlattık.",
+    intro:
+      "Maç başlamadan ya da çocuk oyuna dalmadan uygulamayı açıp telefonu o yöne çevirin. Kamera açık kaldıkça son saniyeler elinizin altında durur. Güzel bir şey olunca düğmeye basarsınız, o saniyeler kaydedilir. Kamera açık değilken yaşanan bir anı ise hiçbir uygulama geri getiremez.",
+    metaLine: "Android 10+ · Hesap ve bulut yok",
+    cardTitle: "Android için Replay Kamera Uygulaması",
+    cardSummary: "Üç tür replay kamera, hangisinin neyi kaydettiği ve olaydan önce yapılacak hazırlık.",
+    breadcrumbs: [
+      { label: "MomentBack", href: "/momentback/tr/" },
+      { label: "Replay Kamera Rehberi", href: "/momentback/tr/rehberler/replay-kamera-uygulamasi/" },
+    ],
+    heroVisual: {
+      src: `${W}/moments/sc3-800.webp`,
+      width: 800,
+      height: 533,
+      alt: "Bahçede topa vuran bir çocuğun çizimi; replay kameranın sakladığı türden bir an.",
+      caption: "MomentBack web sitesi için hazırlanmış temsilî çizim, uygulamayla çekilmiş görüntü değil.",
+    },
+    factsAria: "Kısa teknik özet",
+    facts: [
+      { label: "Ne saklar?", value: "Son 15 veya 30 sn, ücretsiz" },
+      { label: "Daha uzunu", value: "Tek seferlik Pro ile 60 ve 120 sn" },
+      { label: "Tek şart", value: "Kamera olaydan önce açık olmalı" },
+      { label: "Klip nerede?", value: "Telefonunuzda tek MP4, yükleme yok" },
+    ],
+    sections: [
+      {
+        id: "turler",
+        tocLabel: "Üç tür replay kamera",
+        heading: "Adı aynı, işi farklı üç uygulama",
+        paragraphs: ["İndirmeden önce hangisine baktığınızı bilin. Adları benziyor, yaptıkları iş benzemiyor."],
+        table: {
+          headers: ["Tür", "Ne yapar?", "Ne zaman seçilir?"],
+          rows: [
+            ["Geri kayıt kamerası", "Son saniyeleri sürekli tutar, siz sonradan basınca kaydeder.", "Güzel anın ne zaman geleceği belli değilse: çocuk, evcil hayvan, halı saha, balık."],
+            ["Gecikmeli izleme kamerası", "Görüntüyü birkaç saniye sonra aynı ekranda yeniden gösterir. Bazıları kayıt da yapabilir.", "Atış ya da hareket çalışırken kendinizi hemen izlemek istiyorsanız."],
+            ["Araç kamerası uygulaması", "Yolu uzun parçalar hâlinde çeker, darbe olunca dosyayı korur.", "Telefon ön camda duruyorsa."],
+          ],
+        },
+      },
+      {
+        id: "kurulum",
+        tocLabel: "İki dakikada hazırlık",
+        heading: "Telefonunuzu replay kameraya çevirin",
+        paragraphs: ["MomentBack ilk türden, yani geri kayıt kamerası. Yapmanız gerekenlerin hepsi bu:"],
+        steps: [
+          { lead: "Telefonu olan biteni görecek bir yere koyun.", body: "Sağlam bir yere yaslayın ya da küçük bir tripod kullanın. Telefon dik dursun, kadrajda biraz fazladan boşluk bırakın. MomentBack dikey çeker." },
+          { lead: "MomentBack’i açıp süreyi seçin.", body: "Çoğu durumda 30 saniye uygundur. Hemen basacaksanız 15 saniye yeter." },
+          { lead: "HAZIR yazısını bekleyin.", body: "Artık son saniyeler uygulamanın kendi alanında tutulur, eskilerin üzerine yazılır. Galerinize henüz bir şey düşmez." },
+          { lead: "Olay yaşanınca KAYDET’e basın.", body: "Bastığınız andan önceki saniyeler klibin başına girer, çekim sürer. Yeterli olunca DURDUR’a basın." },
+        ],
+        showScreens: {
+          provenance: "Arayüz, Samsung Galaxy M21’deki MomentBack’ten alındı. Vizördeki ve klip önizlemesindeki yalıçapkını sahnesi çizimdir. İlk ekranda Pro süreleri de görünür. Ekran görüntüleri İngilizce, uygulama Türkçe de kullanılıyor.",
+          items: [
+            { file: "hold", title: "1. Hazır", body: "Son 30 saniye tutuluyor.", alt: "READY 30s yazısı ve SAVE düğmesiyle MomentBack replay kamera ekranı." },
+            { file: "save", title: "2. Kaydedildi", body: "Önceki saniyeler korundu, çekim sürüyor.", alt: "SAVE’e basıldıktan sonra klip sayacı çalışan MomentBack ekranı." },
+            { file: "keep", title: "3. Kliplerde", body: "İzlemeye ve paylaşmaya hazır tek MP4.", alt: "Yeni kaydedilen klibi gösteren MomentBack klip listesi." },
+          ],
+        },
+      },
+      {
+        id: "kullanim",
+        tocLabel: "Maçta ve evde kullanım",
+        heading: "Çekimde işe yarayan alışkanlıklar",
+        paragraphs: ["İyi bir klip çoğu zaman birkaç küçük hazırlığa bakar."],
+        bullets: [
+          { lead: "Futbol ya da basketbol:", body: "telefonu kale arkasına ya da potanın yanına koyup 30 saniyeyi seçin. Golden ya da basketten önceki pas da klibe girer." },
+          { lead: "İlk adım, doğum günü:", body: "oturmadan önce kamerayı hazır edin. Anı kendi gözünüzle izleyin, düğmeye sonra basın." },
+          { lead: "Ekran kapalıyken ya da başka uygulamadayken:", body: "telefon hâlâ o yöne bakıyorsa bildirimdeki HIZLI KAYDET yeterli, MomentBack’e dönmeniz gerekmez." },
+        ],
+      },
+      {
+        id: "kontrol-listesi",
+        tocLabel: "Seçerken neye bakmalı?",
+        heading: "Replay kamera seçerken bunlara bakın",
+        paragraphs: ["Bu sorular yalnız bizim için değil, bu türdeki her uygulama için geçerli."],
+        callout: {
+          title: "Sormanız gereken dört soru",
+          bullets: [
+            { lead: "Olaydan sonra kaydediyor mu?", body: "Açıklamada “son 30 saniye” ya da “ön kayıt” ifadesini arayın. Gecikmeli izleme uygulamalarının bir kısmı yalnızca gösterir, bir kısmı kayıt da yapar." },
+            { lead: "Videolar nereye gidiyor?", body: "MomentBack klibi telefonunuzdaki Movies/MomentBack klasörüne yazar. Hesap da yükleme de yok." },
+            { lead: "Ücreti ne?", body: "MomentBack’te 15 ve 30 saniye reklamsız ve ücretsiz. 60 ve 120 saniye ile destekleyen telefonlarda 1080p60 ve 4K30 tek seferlik Pro’ya dahil." },
+            { lead: "Pili ne kadar yorar?", body: "Her replay kamera, kamerayı sürekli açık tutar. Telefon ısınır, pil daha hızlı biter. İşiniz bitince çekimi durdurun." },
+          ],
+        },
+      },
+    ],
+    faqEyebrow: "Sık sorulanlar",
+    faqHeading: "Replay kamera hakkında sorular",
+    faq: [
+      { q: "Android için ücretsiz replay kamera uygulaması var mı?", a: "Var. MomentBack son 15 veya 30 saniyeyi reklamsız, hesap açmadan ve ücretsiz saklar. Daha uzun süreler, isterseniz tek seferlik bir ödemeyle açılır." },
+      { q: "Uygulamayı açmadan önceki anı geri getirir mi?", a: "Hayır, bunu hiçbir uygulama yapamaz. Kameranın önceden açık ve hazır olması gerekir. Tam 30 saniyelik kayıt için de en az 30 saniye önce hazır duruma geçmiş olması gerekir." },
+      { q: "Klibi ağır çekimde izleyebilir miyim?", a: "MomentBack klibi normal hızda kaydeder. Yavaşlatmak için galerinizdeki düzenleyiciyi ya da bir video uygulamasını kullanabilirsiniz." },
+      { q: "Araç kamerası olarak kullanılır mı?", a: "Sürüş için tasarlanmadı. Araç kamerası uygulamaları darbeyi algılar ve uzun sürüşü döngüyle kaydeder. MomentBack bunları yapmaz." },
     ],
   },
 ];
