@@ -1,0 +1,24 @@
+---
+/** Renders the two marks of the copy: `**label**` and `[text](key)`; see RichText in content/notura/types.ts. */
+import { notura, noturaLinks, noturaPages, noturaPath, type NoturaLocale, type NoturaPage } from "../../content/notura";
+
+interface Props {
+  text: string;
+  locale: NoturaLocale;
+}
+const { text, locale } = Astro.props;
+
+const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).filter(Boolean).map((part) => {
+  const bold = part.match(/^\*\*(.+)\*\*$/);
+  if (bold) return { kind: "label" as const, text: bold[1]! };
+  const link = part.match(/^\[(.+)\]\((.+)\)$/);
+  if (!link) return { kind: "text" as const, text: part };
+  const [, label, key] = link as unknown as [string, string, string];
+  if (key === "email") return { kind: "email" as const, text: notura.email, href: `mailto:${notura.email}` };
+  const href = (noturaPages as string[]).includes(key) ? noturaPath(locale, key as NoturaPage) : noturaLinks[key];
+  if (!href) throw new Error(`Unknown link "${key}" in the Notura copy (${locale}).`);
+  return { kind: "link" as const, text: label, href };
+});
+---
+
+{parts.map((part) => part.kind === "label" ? <b class="nt-label">{part.text}</b> : part.kind === "email" ? <a href={part.href}>{part.text.split("@")[0]}@<wbr />{part.text.split("@")[1]}</a> : part.kind === "link" ? <a href={part.href} rel={part.href.startsWith("https:") ? "noopener" : undefined}>{part.text}</a> : <Fragment>{part.text}</Fragment>)}

@@ -6,6 +6,7 @@ import { rentPaths, reviewed } from "../content/vergi-rent";
 import { vhNewPaths } from "../content/vergi-tools";
 import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
+import { noturaAlternates, noturaLocales, noturaPages, noturaPath, noturaRoot } from "../content/notura";
 import { zihinbaz } from "../content/zihinbaz";
 import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
 import { jutsuAlternates, jutsuHomePath, jutsuLocales } from "../content/jutsu-web2";
@@ -51,6 +52,12 @@ const jutsuEntries = [
   ...jutsuLocales.map((locale) => translatedEntry(jutsuListPath(locale), jutsuListAlternates())),
   ...guideLocales.map((locale) => translatedEntry(jutsuGuidesPath(locale), jutsuGuideAlternates())),
   ...jutsuGuides.map((guide) => translatedEntry(jutsuGuidePath(guide), jutsuGuideAlternates(guide.id))),
+];
+
+/** Notura: the neutral root and four pages in seven languages. */
+const noturaEntries = [
+  translatedEntry(noturaRoot, noturaAlternates("home")),
+  ...noturaPages.flatMap((page) => noturaLocales.map((locale) => translatedEntry(noturaPath(locale, page), noturaAlternates(page)))),
 ];
 
 /** MERGEKIN: an English product page and its policy in English and Turkish. */
@@ -114,6 +121,7 @@ ${[
   ...[...vhNewPaths,...rentPaths].map(path=>plainEntry(path).replace("</loc>","</loc>\n    <lastmod>"+reviewed+"</lastmod>")),
   ...appEntries,
   ...jutsuEntries,
+  ...noturaEntries,
 ].join("\n")}
 </urlset>
 `;

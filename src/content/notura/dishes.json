@@ -1,0 +1,268 @@
+{
+  "tr": [
+    {
+      "photo": "hafifkahvalti",
+      "name": "Hafif kahvaltı tabağı",
+      "kcal": 296,
+      "protein": 18
+    },
+    {
+      "photo": "ezogelin_corbasi",
+      "name": "Ezogelin çorbası",
+      "kcal": 350,
+      "protein": 13
+    },
+    {
+      "photo": "hafiftavukcoban",
+      "name": "Izgara tavuk, çoban salatası ve yoğurt",
+      "kcal": 377,
+      "protein": 44
+    },
+    {
+      "photo": "hafifbaliksalata",
+      "name": "Fırında balık, yeşil salata ve 1 dilim ekmek",
+      "kcal": 337,
+      "protein": 45
+    },
+    {
+      "photo": "mercimek_koftesi",
+      "name": "Mercimek köftesi",
+      "kcal": 395,
+      "protein": 16
+    },
+    {
+      "photo": "asure",
+      "name": "Aşure",
+      "kcal": 247,
+      "protein": 5
+    }
+  ],
+  "en": [
+    {
+      "photo": "overnight_oats",
+      "name": "Overnight oats",
+      "kcal": 370,
+      "protein": 15
+    },
+    {
+      "photo": "lightlentilsoupsalad",
+      "name": "Lentil soup and salad",
+      "kcal": 284,
+      "protein": 15
+    },
+    {
+      "photo": "lightturkeywrap",
+      "name": "Turkey and salad wrap",
+      "kcal": 280,
+      "protein": 29
+    },
+    {
+      "photo": "lightchickenbroccoli",
+      "name": "Grilled chicken with broccoli and carrots",
+      "kcal": 376,
+      "protein": 46
+    },
+    {
+      "photo": "lightcodspinach",
+      "name": "Baked cod with spinach and potato",
+      "kcal": 371,
+      "protein": 48
+    },
+    {
+      "photo": "greekyogurthoneysnack",
+      "name": "Greek yogurt with honey",
+      "kcal": 160,
+      "protein": 17
+    }
+  ],
+  "de": [
+    {
+      "photo": "muesli",
+      "name": "Müsli",
+      "kcal": 355,
+      "protein": 13
+    },
+    {
+      "photo": "chickennoodlesoupbread",
+      "name": "Hühnersuppe mit Nudeln und Brot",
+      "kcal": 372,
+      "protein": 21
+    },
+    {
+      "photo": "leichthaehnchenkartoffel",
+      "name": "Hähnchenbrust mit Kartoffeln und Gurke",
+      "kcal": 341,
+      "protein": 41
+    },
+    {
+      "photo": "leichtgulasch",
+      "name": "Gulasch mit grünen Bohnen",
+      "kcal": 384,
+      "protein": 35
+    },
+    {
+      "photo": "lightcodspinach",
+      "name": "Kabeljau mit Spinat und Kartoffel",
+      "kcal": 371,
+      "protein": 48
+    },
+    {
+      "photo": "leichtquarkbeeren",
+      "name": "Magerquark mit Heidelbeeren und Granola",
+      "kcal": 303,
+      "protein": 31
+    }
+  ],
+  "es": [
+    {
+      "photo": "ligerotostadahuevo",
+      "name": "Tostada con tomate y huevo cocido",
+      "kcal": 234,
+      "protein": 12
+    },
+    {
+      "photo": "lightlentilsoupsalad",
+      "name": "Sopa de lentejas y ensalada",
+      "kcal": 284,
+      "protein": 15
+    },
+    {
+      "photo": "lighttunabeans",
+      "name": "Ensalada de atún y alubias",
+      "kcal": 309,
+      "protein": 34
+    },
+    {
+      "photo": "ligeropescadoverduras",
+      "name": "Pescado blanco con judías verdes y patata",
+      "kcal": 346,
+      "protein": 45
+    },
+    {
+      "photo": "lightchickenbroccoli",
+      "name": "Pollo a la plancha con brócoli y zanahoria",
+      "kcal": 376,
+      "protein": 46
+    },
+    {
+      "photo": "yogurtberriessnack",
+      "name": "Yogur con fresas",
+      "kcal": 143,
+      "protein": 10
+    }
+  ],
+  "fr": [
+    {
+      "photo": "legerfromageblanc",
+      "name": "Fromage blanc, fraises et granola",
+      "kcal": 267,
+      "protein": 20
+    },
+    {
+      "photo": "lightlentilsoupsalad",
+      "name": "Soupe de lentilles et salade",
+      "kcal": 284,
+      "protein": 15
+    },
+    {
+      "photo": "legerpouletharicots",
+      "name": "Poulet, haricots verts et carottes",
+      "kcal": 372,
+      "protein": 45
+    },
+    {
+      "photo": "legercabillaudaubergine",
+      "name": "Cabillaud, aubergine et tomate",
+      "kcal": 315,
+      "protein": 43
+    },
+    {
+      "photo": "lighttunabeans",
+      "name": "Salade de thon et haricots blancs",
+      "kcal": 309,
+      "protein": 34
+    },
+    {
+      "photo": "orangewalnutssnack",
+      "name": "Orange et noix",
+      "kcal": 190,
+      "protein": 4
+    }
+  ],
+  "it": [
+    {
+      "photo": "leggeroyogurtfette",
+      "name": "Yogurt con fragole e biscotti",
+      "kcal": 243,
+      "protein": 13
+    },
+    {
+      "photo": "pasta_e_fagioli",
+      "name": "Pasta e fagioli",
+      "kcal": 382,
+      "protein": 16
+    },
+    {
+      "photo": "insalata_di_riso",
+      "name": "Insalata di riso",
+      "kcal": 344,
+      "protein": 15
+    },
+    {
+      "photo": "leggeropollomelanzane",
+      "name": "Pollo alla griglia con melanzane",
+      "kcal": 339,
+      "protein": 44
+    },
+    {
+      "photo": "minestrone_di_verdure",
+      "name": "Minestrone di verdure",
+      "kcal": 390,
+      "protein": 15
+    },
+    {
+      "photo": "applealmondssnack",
+      "name": "Mela e mandorle",
+      "kcal": 211,
+      "protein": 4
+    }
+  ],
+  "pt-br": [
+    {
+      "photo": "leveovosbanana",
+      "name": "Ovos cozidos e banana",
+      "kcal": 240,
+      "protein": 13
+    },
+    {
+      "photo": "levecanja",
+      "name": "Canja de galinha e laranja",
+      "kcal": 326,
+      "protein": 20
+    },
+    {
+      "photo": "levefrangofeijao",
+      "name": "Frango grelhado, feijão e salada",
+      "kcal": 373,
+      "protein": 44
+    },
+    {
+      "photo": "lightcodspinach",
+      "name": "Bacalhau assado com espinafre e batata",
+      "kcal": 371,
+      "protein": 48
+    },
+    {
+      "photo": "feijao_preto",
+      "name": "Feijão preto",
+      "kcal": 472,
+      "protein": 21
+    },
+    {
+      "photo": "vitamina_de_banana",
+      "name": "Vitamina de banana",
+      "kcal": 201,
+      "protein": 6
+    }
+  ]
+}

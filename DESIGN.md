@@ -244,6 +244,57 @@ reading ground follows the system theme.
 The public name of the hand-sign app is **Jutsu**. The franchise name and its
 iconography stay off the site until the store name is decided.
 
+## Sub-brand: Notura (`/notura/`)
+
+Notura's calorie and meal tracker, in the app's seven languages: a product page,
+privacy policy, terms and account deletion per language, plus the neutral
+`/notura/` in English (x-default). Stylesheet `src/styles/notura.css`, prefix
+`nt-`, no script. Copy lives in `src/content/notura/<locale>.ts`, one typed shape
+for all languages, so a missing text fails the type check.
+
+**North star: "The table is set."** The headline is the question the app itself
+asks ("What did you eat?"), and the answer is on the cloth beside it: three plates
+from the reader's own kitchen around the app's Today screen.
+
+### Palette
+
+From the app (`app_brand_colors.dart`): cloth `#1e4a2e` and `#163a23`, forest
+`#2f5e3e`, mint `#b7d8be`, cream ground `#f7f1e6`, ink `#1b241e`. Linen `#e0d5cd`
+is measured from the edges of the app's meal pictures. The macro colours (blue,
+orange, pink) appear only inside the app's screens. One scheme in light and dark.
+
+### Material and signatures
+
+- **Cloth.** Green fields carry a one-pixel weave and a soft light; plates are cut
+  out of the app's own meal pictures and cast a shadow on it.
+- **One table.** In the meal ideas section the ground is the linen of the pictures
+  and their edges fade into it, so six pictures read as one laid table.
+- **≈.** The estimate has its own green field: the sign is the statement.
+
+### Type
+
+Plus Jakarta Sans 400, 600 and 800, cut to Latin (`public/notura/fonts`). The
+question is set per language (`questionSize` in `Home.astro`) so that it stays on
+two lines beside the cloth.
+
+### Motion
+
+Plates are set down once (700 ms) and turn up to 34° while the page scrolls
+(`animation-timeline: scroll()`); both only without `prefers-reduced-motion`.
+
+### Rules
+
+- Screens come from the app's code with sample data, and
+  the page says so. Meal pictures were made with AI, and the page says so; none is
+  shown as the result of an analysis.
+- The sample person wants to lose weight (1,680 kcal by the app's own calculator), and every
+  meal on the page is a light one: no fried or greasy food on the cloth, in the table or
+  opening the Explore screen. The page still promises no weight loss.
+- Dish names, calories and protein are the app's own (`dishes.json`), never typed.
+- Store status is a sentence. No store link before the listing is in `playListings`.
+- Version 1 has no community or sharing between people; the build check refuses
+  those words.
+
 ## 999KB product page (`/999kb/`, rebuilt 9 November 2026)
 
 Supersedes the 10 × 10 tile signature above for 999KB. Direction comes from the app logo; it was not derived from reference sites.

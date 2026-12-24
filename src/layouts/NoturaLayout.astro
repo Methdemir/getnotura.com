@@ -1,0 +1,121 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import { noturaRobotsPolicy } from "../config/site-release";
+import {
+  notura,
+  noturaAlternates,
+  noturaCopy,
+  noturaLocales,
+  noturaMeta,
+  noturaPath,
+  type NoturaLocale,
+  type NoturaPage,
+} from "../content/notura";
+import "../styles/notura.css";
+
+interface Props {
+  locale: NoturaLocale;
+  page: NoturaPage;
+  title: string;
+  description: string;
+  /** Only the neutral root differs from the page's own path. */
+  canonicalPath?: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const { ui } = noturaCopy[locale];
+const { canonicalPath = noturaPath(locale, page) } = Astro.props;
+const home = noturaPath(locale);
+const studioHome = locale === "tr" ? "/tr/" : "/";
+const section = (id: string) => (page === "home" ? `#${id}` : `${home}#${id}`);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: notura.name,
+  description,
+  url: absolute(canonicalPath),
+  image: absolute(notura.ogImage),
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Android",
+  inLanguage: noturaMeta[locale].lang,
+  publisher: { "@type": "Organization", name: notura.publisher, url: absolute("/") },
+};
+---
+
+<!doctype html>
+<html lang={noturaMeta[locale].lang}>
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      alternates={noturaAlternates(page)}
+      ogLocale={noturaMeta[locale].ogLocale}
+      robots={noturaRobotsPolicy}
+      siteName={notura.name}
+      iconHref="/notura/icon-64.png"
+      themeColor={page === "home" ? "#1E4A2E" : "#F7F1E6"}
+      colorScheme="light"
+      ogImage={{ src: notura.ogImage, width: 1200, height: 630, alt: "Notura" }}
+    />
+    <link rel="apple-touch-icon" href="/notura/icon-192.png" />
+    <link rel="preload" href="/notura/fonts/jakarta-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+    {page === "home" && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+  </head>
+  <body class:list={["nt", page === "home" ? "nt--home" : "nt--doc"]}>
+    <a class="nt-skip" href="#content">{ui.skip}</a>
+    <header class="nt-head">
+      <div class="nt-shell nt-head__in">
+        <a class="nt-brand" href={home} aria-label={notura.name}>
+          <img src={page === "home" ? "/notura/lockup-light.webp" : "/notura/lockup.webp"} width="480" height="175" alt="" />
+        </a>
+        <nav class="nt-nav" aria-label={ui.menu}>
+          <a href={section("how")}>{ui.nav.how}</a>
+          <a href={section("explore")}>{ui.nav.explore}</a>
+          <a href={section("plans")}>{ui.nav.plans}</a>
+          <a href={noturaPath(locale, "privacy")} aria-current={page === "privacy" ? "page" : undefined}>{ui.nav.privacy}</a>
+        </nav>
+        <details class="nt-lang">
+          <summary><span class="nt-hidden">{ui.language}: </span>{noturaMeta[locale].name}</summary>
+          <ul>
+            {
+              noturaLocales.map((code) => (
+                <li>
+                  <a href={noturaPath(code, page)} hreflang={noturaMeta[code].lang} lang={noturaMeta[code].lang} aria-current={code === locale ? "true" : undefined}>
+                    {noturaMeta[code].name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="nt-foot">
+      <div class="nt-shell nt-foot__in">
+        <div>
+          <img src="/notura/lockup-light.webp" width="480" height="175" alt="Notura" loading="lazy" decoding="async" />
+          <p>{ui.tagline}</p>
+        </div>
+        <nav aria-label={ui.footer}>
+          <ul>
+            <li><a href={noturaPath(locale, "privacy")}>{ui.privacy}</a></li>
+            <li><a href={noturaPath(locale, "terms")}>{ui.terms}</a></li>
+            <li><a href={noturaPath(locale, "delete")}>{ui.deleteAccount}</a></li>
+          </ul>
+          <ul>
+            <li><a href={`mailto:${notura.email}`}>{notura.email}</a></li>
+            <li><a href={studioHome}>{ui.studio}</a></li>
+            <li>© 2026 {notura.publisher}</li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

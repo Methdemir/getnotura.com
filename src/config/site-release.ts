@@ -53,3 +53,13 @@ export const zihinbazReleaseStatus = "public" as const;
 
 export const zihinbazRobotsPolicy =
   zihinbazReleaseStatus === "public" ? "index,follow" : "noindex,follow";
+
+/**
+ * Notura (Sarper Studios) at /notura/: product page, privacy policy, terms and
+ * account deletion in seven languages. The app is not in the store yet, but its
+ * own links, Google Play and the Google sign-in review need these pages open.
+ */
+export const noturaReleaseStatus = "public" as const;
+
+export const noturaRobotsPolicy =
+  noturaReleaseStatus === "public" ? "index,follow" : "noindex,follow";

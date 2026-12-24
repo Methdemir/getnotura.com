@@ -1,0 +1,13 @@
+---
+import Document from "../../../components/notura/Document.astro";
+import { noturaCopy, noturaStaticPaths, type NoturaLocale } from "../../../content/notura";
+import NoturaLayout from "../../../layouts/NoturaLayout.astro";
+
+export const getStaticPaths = noturaStaticPaths;
+const { locale } = Astro.props as { locale: NoturaLocale };
+const { meta } = noturaCopy[locale].deletion;
+---
+
+<NoturaLayout locale={locale} page="delete" title={meta.title} description={meta.description}>
+  <Document locale={locale} page="delete" />
+</NoturaLayout>

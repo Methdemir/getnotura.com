@@ -951,6 +951,48 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
 }
 console.log(`MomentBack Web 2.0: ${momentBackHomes.length} localized home pages, reciprocal hreflang, sitemap, share image, JSON-LD and the scoped replay script verified.`);
 
+/**
+ * Notura: the English root (x-default) and four pages in the app's seven languages. The app opens the policy
+ * and the terms at these exact addresses (`legal_links.dart`), Google Play the deletion page. The pages run no
+ * script, link to no store until the app is listed, and version 1 has no community, friends or feed to promise.
+ */
+const noturaSegments = [["tr", "tr"], ["en", "en"], ["de", "de"], ["es", "es"], ["fr", "fr"], ["it", "it"], ["pt-br", "pt-BR"]];
+const noturaListed = /^\s*notura:\s*"/m.test(storeConfig);
+const noturaSocial = /community|topluluk|gemeinschaft|comuni(?:dad|tà)|communauté|arkadaş|\bfriends?\b|\bfreund|\bamig[oa]|\bamis?\b|\bamic[io]|follower|takipçi|news ?feed/i;
+const noturaBuilt = files.filter((f) => f.startsWith(path.join(dist, "notura") + path.sep) && f.endsWith(".html"));
+if (noturaBuilt.length !== 1 + noturaSegments.length * 4) throw new Error(`Notura must have 29 pages, found ${noturaBuilt.length}.`);
+for (const page of ["", "privacy/", "terms/", "delete-account/"]) {
+  const family = noturaSegments.map(([segment, lang]) => [lang, `/notura/${segment}/${page}`]);
+  const expected = new Map([...family, ["x-default", page ? `/notura/en/${page}` : "/notura/"]]);
+  for (const [lang, pagePath] of page ? family : [["en", "/notura/"], ...family]) {
+    const html = await singlePage(pagePath, lang);
+    const fail = (message) => { throw new Error(`Notura ${pagePath}: ${message}`); };
+    const alternates = new Map(linkTags(html, "alternate").map((tag) => [getAttribute(tag, "hreflang"), getAttribute(tag, "href")]));
+    const entry = sitemapXml.split("<url>").find((part) => part.includes(`<loc>${absolute(pagePath)}</loc>`));
+    if (alternates.size !== expected.size || !entry) fail("incomplete hreflang set or sitemap entry");
+    for (const [hreflang, target] of expected) {
+      if (alternates.get(hreflang) !== absolute(target) || !entry.includes(`hreflang="${hreflang}" href="${absolute(target)}"`)) fail(`invalid ${hreflang} alternate`);
+    }
+    if (/<script\b(?![^>]*ld\+json)/i.test(html)) fail("must stay without client JavaScript");
+    const own = pagePath === "/notura/" ? "/notura/en/" : pagePath.slice(0, pagePath.length - page.length);
+    for (const link of [`${own}privacy/`, `${own}terms/`, `${own}delete-account/`, "mailto:support@sarperstudios.com"]) {
+      if (!html.includes(`href="${link}"`)) fail(`missing link to ${link}`);
+    }
+    if (!noturaListed && /play\.google\.com/i.test(html)) fail("links to Google Play before the app is listed");
+    const text = html.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
+    const social = text.match(noturaSocial);
+    if (social) fail(`mentions "${social[0]}", which version 1 does not have`);
+    if (page === "delete-account/" && !/<ol class="nt-steps">/.test(html)) fail("the in-app steps are missing");
+    for (const [, list] of html.matchAll(/(?:srcset|src)="([^"]*\/notura\/[^"]*)"/g)) {
+      for (const candidate of list.split(",")) {
+        const asset = candidate.trim().split(" ")[0];
+        if (!(await exists(path.join(dist, asset)))) fail(`missing asset ${asset}`);
+      }
+    }
+  }
+}
+console.log("Notura: 29 pages in 7 languages, reciprocal alternates, sitemap, policy links, no scripts, no store link, no community wording.");
+
 const baseline = JSON.parse(await readFile(path.join(root, "docs/seo-domain-split/studio-baseline-hashes.json"), "utf8"));
 for (const [relative, hash] of Object.entries(baseline.hashes)) {
   // Web 2.0 redesigns the product home; the mobile policy and other product hashes still gate the build.

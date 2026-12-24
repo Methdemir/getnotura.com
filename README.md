@@ -12,6 +12,7 @@ Every app owns one top-level path. A new app is added the same way: its own copy
 | `/999kb/` | 999KB (English, Turkish under `tr/`) |
 | `/jutsu/` | Jutsu (English, Turkish under `tr/`) |
 | `/mergekin/` | Mergekin: Rune Legion (English; privacy at `privacy/`, Turkish at `gizlilik/`, text from `docs/mergekin/PRIVACY_CONTENT.md`) |
+| `/notura/` | Notura (seven languages under `tr/`, `en/`, `de/`, `es/`, `fr/`, `it/`, `pt-br/`; each with privacy, terms and `delete-account/`; copy in `src/content/notura/`) |
 | `/kimo/` | Kim O? (placeholder) |
 | `/app-ads.txt` | AdMob seller declaration for every app |
 
