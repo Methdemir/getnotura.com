@@ -284,7 +284,7 @@ Plates are set down once (700 ms) and turn up to 34° while the page scrolls
 
 ### Rules
 
-- Screens come from the app's code with sample data, and
+- Screens come from the app's code with sample data (`docs/notura/render/`), and
   the page says so. Meal pictures were made with AI, and the page says so; none is
   shown as the result of an analysis.
 - The sample person wants to lose weight (1,680 kcal by the app's own calculator), and every

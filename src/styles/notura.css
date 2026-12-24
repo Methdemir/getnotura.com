@@ -531,7 +531,26 @@ html:has(> .nt) {
   font-weight: 600;
 }
 
-/* Good to know */
+/* Common questions, and good to know: one band, two lists */
+.nt-questions {
+  padding-top: clamp(4.5rem, 3rem + 6vw, 8rem);
+}
+.nt-questions > div {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.nt-questions > div > div {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.nt-questions h3 {
+  font-size: 1.1875rem;
+}
+.nt-questions p {
+  max-width: 38rem;
+  margin-top: 0.35rem;
+  color: var(--soft);
+}
 .nt-facts dl {
   margin-top: 2rem;
   border-top: 1px solid var(--line);
@@ -884,11 +903,13 @@ html:has(> .nt) {
   .nt-data .nt-pairs {
     margin-top: 0.4rem;
   }
+  .nt-questions,
   .nt-facts {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     gap: 5rem;
   }
+  .nt-questions > div,
   .nt-facts dl {
     margin-top: 0;
   }

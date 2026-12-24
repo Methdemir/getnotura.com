@@ -13,17 +13,17 @@ export const en: NoturaCopy = {
     studio: "All Sarper Studios apps",
     updated: "Last updated: 24 December 2026",
     contents: "On this page",
-    tagline: "A calorie and meal tracker for Android.",
+    tagline: "A calorie counter and food diary for Android.",
   },
   home: {
     meta: {
-      title: "Notura: calorie and meal tracker for Android",
+      title: "Notura: photo calorie counter and food diary for Android",
       description:
-        "Take a photo of your meal, describe it or scan the barcode. Notura estimates calories, protein, carbs and fat and adds up your day. Coming soon to Google Play.",
+        "Snap your plate, type what you ate or scan a barcode. Notura estimates calories, protein, carbs and fat. Coming soon to Google Play.",
     },
     hero: {
       question: "What did you eat?",
-      lead: "Notura is a calorie and meal tracker for Android. Show it your plate or tell it in your own words. It estimates the calories, protein, carbs and fat, and adds them to your day.",
+      lead: "Notura is a calorie counter and food diary for Android, made by Sarper Studios. Take a photo of your plate or describe it in your own words. The AI estimates the calories, protein, carbs and fat; you check the result and add it to your day.",
       soon: "Coming soon to Google Play",
       how: "See how it works",
     },
@@ -99,6 +99,15 @@ export const en: NoturaCopy = {
         { name: "AI only when you ask", text: "A photo or text goes to the AI when you send it for analysis. Your name and email don’t go with it." },
         { name: "Take it with you", text: "Export your records as a file whenever you like." },
         { name: "Delete it", text: "Delete your account in the app and everything in it goes from our server too." },
+      ],
+    },
+    questions: {
+      heading: "Common questions",
+      items: [
+        { name: "Can you count calories from a photo?", text: "Yes, as an estimate. You take a photo of your plate, and Notura’s AI names the foods and estimates their amounts and calories. You can change an amount or remove a food before you save." },
+        { name: "How accurate is it?", text: "It’s an estimate. Oil, sauces and portion sizes that a photo doesn’t show change the result. For packaged food, go by the label: barcode details come from a public database and can be out of date." },
+        { name: "Is Notura free?", text: "The diary, barcode scanner, water and weight tracking are free. On the free plan you can use the AI 15 times a day, up to 100 times a month. Premium raises those limits." },
+        { name: "Is there an iPhone app?", text: "No. Notura is only for Android." },
       ],
     },
     facts: {

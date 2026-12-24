@@ -18,13 +18,11 @@ interface Props {
   page: NoturaPage;
   title: string;
   description: string;
-  /** Only the neutral root differs from the page's own path. */
-  canonicalPath?: string;
 }
 
 const { locale, page, title, description } = Astro.props;
 const { ui } = noturaCopy[locale];
-const { canonicalPath = noturaPath(locale, page) } = Astro.props;
+const canonicalPath = noturaPath(locale, page);
 const home = noturaPath(locale);
 const studioHome = locale === "tr" ? "/tr/" : "/";
 const section = (id: string) => (page === "home" ? `#${id}` : `${home}#${id}`);

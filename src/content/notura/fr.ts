@@ -13,17 +13,17 @@ export const fr: NoturaCopy = {
     studio: "Toutes les applis de Sarper Studios",
     updated: "Dernière mise à jour : 24 décembre 2026",
     contents: "Sur cette page",
-    tagline: "Suivi des calories et des repas pour Android.",
+    tagline: "Compteur de calories et journal alimentaire pour Android.",
   },
   home: {
     meta: {
-      title: "Notura : suivi des calories et des repas pour Android",
+      title: "Notura : compteur de calories par photo, journal alimentaire",
       description:
-        "Prenez votre repas en photo, décrivez-le ou scannez le code-barres. Notura estime les calories, les protéines, les glucides et les lipides de votre journée. Bientôt sur Google Play.",
+        "Photographiez votre assiette, décrivez-la ou scannez un code-barres : Notura estime calories, protéines, glucides et lipides. Bientôt sur Google Play.",
     },
     hero: {
       question: "Qu’avez-vous mangé ?",
-      lead: "Notura est une appli Android de suivi des calories et des repas. Montrez-lui votre assiette ou racontez-la avec vos mots. Elle estime les calories, les protéines, les glucides et les lipides, puis les ajoute à votre journée.",
+      lead: "Notura est un compteur de calories et un journal alimentaire pour Android, par Sarper Studios. Photographiez votre assiette ou décrivez-la avec vos mots. L’IA estime calories, protéines, glucides et lipides ; vous vérifiez, puis vous ajoutez le repas à votre journée.",
       soon: "Bientôt sur Google Play",
       how: "Voir comment ça marche",
     },
@@ -99,6 +99,15 @@ export const fr: NoturaCopy = {
         { name: "L’IA seulement à votre demande", text: "Une photo ou un texte part vers l’IA quand vous l’envoyez pour analyse. Votre nom et votre e-mail ne partent pas avec." },
         { name: "Emportez-le", text: "Exportez vos données dans un fichier quand vous le souhaitez." },
         { name: "Supprimez-le", text: "Supprimez votre compte dans l’appli et tout son contenu disparaît aussi de notre serveur." },
+      ],
+    },
+    questions: {
+      heading: "Questions fréquentes",
+      items: [
+        { name: "Peut-on compter les calories avec une photo ?", text: "Oui, sous forme d’estimation. Vous photographiez votre assiette, et l’IA de Notura reconnaît les aliments et estime les quantités et les calories. Avant d’enregistrer, vous pouvez changer une quantité ou retirer un aliment." },
+        { name: "Est-ce précis ?", text: "C’est une estimation. L’huile, les sauces et les quantités invisibles sur la photo changent le résultat. Pour un produit emballé, fiez-vous à l’étiquette : les données du code-barres viennent d’une base publique et ne sont pas toujours à jour." },
+        { name: "Notura est-elle gratuite ?", text: "Le journal, le scanner de codes-barres et le suivi de l’eau et du poids sont gratuits. L’offre gratuite permet d’utiliser l’IA 15 fois par jour, jusqu’à 100 fois par mois ; Premium relève ces limites." },
+        { name: "Existe-t-elle sur iPhone ?", text: "Non, Notura est réservée à Android." },
       ],
     },
     facts: {

@@ -13,17 +13,17 @@ export const tr: NoturaCopy = {
     studio: "Tüm Sarper Studios uygulamaları",
     updated: "Son güncelleme: 24 Aralık 2026",
     contents: "Bu sayfada",
-    tagline: "Android için kalori ve öğün takibi.",
+    tagline: "Android için kalori sayacı ve öğün takibi.",
   },
   home: {
     meta: {
-      title: "Notura: Android için kalori ve öğün takibi",
+      title: "Notura: Fotoğraftan kalori hesaplama ve kalori takibi",
       description:
-        "Yemeğinin fotoğrafını çek, yazarak anlat ya da barkodu okut. Notura kaloriyi, proteini, karbonhidratı ve yağı tahmin eder, gününü toplar. Yakında Google Play’de.",
+        "Tabağını çek, yaz ya da barkodu okut. Notura kaloriyi, proteini, karbonhidratı ve yağı tahmin eder. Yakında Android için Google Play’de.",
     },
     hero: {
       question: "Ne yedin?",
-      lead: "Notura, Android için bir kalori ve öğün takip uygulaması. Tabağını göster ya da kendi cümlenle anlat. Kaloriyi, proteini, karbonhidratı ve yağı tahmin edip gününe ekler.",
+      lead: "Notura, Sarper Studios’un Android için kalori sayacı ve öğün takip uygulaması. Tabağının fotoğrafını çek ya da kendi cümlenle anlat. Yapay zekâ kaloriyi, proteini, karbonhidratı ve yağı tahmin eder; sonuca bakıp gününe eklersin.",
       soon: "Yakında Google Play’de",
       how: "Nasıl çalıştığına bak",
     },
@@ -99,6 +99,15 @@ export const tr: NoturaCopy = {
         { name: "Yapay zekâ yalnız sen isteyince", text: "Fotoğraf ya da yazı, sen analize gönderince gider. Adın ve e-postan onunla gitmez." },
         { name: "Kayıtlarını al", text: "İstediğin zaman hepsini dosya olarak dışa aktar." },
         { name: "Hesabını sil", text: "Hesabını uygulamadan silince içindeki her şey sunucumuzdan da silinir." },
+      ],
+    },
+    questions: {
+      heading: "Sık sorulanlar",
+      items: [
+        { name: "Fotoğraftan kalori hesaplanır mı?", text: "Evet, tahmin olarak. Tabağının fotoğrafını çekersin; Notura’nın yapay zekâsı yiyecekleri tanır, miktarlarını ve kalorilerini tahmin eder. Kaydetmeden önce miktarı değiştirebilir ya da bir yiyeceği çıkarabilirsin." },
+        { name: "Sonuç ne kadar doğru?", text: "Bir tahmindir. Fotoğrafta görünmeyen yağ, sos ve porsiyon farkı sonucu değiştirir. Paketli üründe etikete güven: barkod bilgileri herkese açık bir veritabanından gelir ve eski olabilir." },
+        { name: "Notura ücretsiz mi?", text: "Günlük, barkod okuma, su ve kilo takibi ücretsiz. Yapay zekâyı ücretsiz planda günde 15, ayda 100 kez kullanabilirsin; Premium bu sınırları yükseltir." },
+        { name: "iPhone’da var mı?", text: "Hayır, Notura yalnız Android için." },
       ],
     },
     facts: {

@@ -13,17 +13,17 @@ export const es: NoturaCopy = {
     studio: "Todas las apps de Sarper Studios",
     updated: "Última actualización: 24 de diciembre de 2026",
     contents: "En esta página",
-    tagline: "Diario de calorías y comidas para Android.",
+    tagline: "Contador de calorías y diario de comidas para Android.",
   },
   home: {
     meta: {
-      title: "Notura: diario de calorías y comidas para Android",
+      title: "Notura: contador de calorías con foto y diario de comidas",
       description:
-        "Haz una foto de tu comida, descríbela o escanea el código de barras. Notura calcula calorías, proteína, carbohidratos y grasa aproximados y suma tu día. Pronto en Google Play.",
+        "Haz una foto del plato, descríbelo o escanea el código de barras. Notura estima calorías, proteína, carbohidratos y grasa. Pronto en Google Play.",
     },
     hero: {
       question: "¿Qué comiste?",
-      lead: "Notura es un diario de calorías y comidas para Android. Enséñale tu plato o cuéntaselo con tus palabras. Estima las calorías, la proteína, los carbohidratos y la grasa, y los suma a tu día.",
+      lead: "Notura es un contador de calorías y diario de comidas para Android, creado por Sarper Studios. Haz una foto de tu plato o descríbelo con tus palabras. La IA estima las calorías, la proteína, los carbohidratos y la grasa; tú revisas el resultado y lo sumas a tu día.",
       soon: "Pronto en Google Play",
       how: "Mira cómo funciona",
     },
@@ -99,6 +99,15 @@ export const es: NoturaCopy = {
         { name: "IA solo cuando la usas", text: "Una foto o un texto llega a la IA cuando lo envías a analizar. Tu nombre y tu correo no van con él." },
         { name: "Llévatelo", text: "Exporta tus registros en un archivo cuando quieras." },
         { name: "Bórralo", text: "Elimina tu cuenta en la app y todo lo que contiene se borra también de nuestro servidor." },
+      ],
+    },
+    questions: {
+      heading: "Preguntas frecuentes",
+      items: [
+        { name: "¿Se pueden contar calorías con una foto?", text: "Sí, como estimación. Haces una foto del plato y la IA de Notura reconoce los alimentos y estima las cantidades y las calorías. Antes de guardar puedes cambiar una cantidad o quitar un alimento." },
+        { name: "¿Qué precisión tiene?", text: "Es una estimación. El aceite, las salsas y las cantidades que no se ven en la foto cambian el resultado. En productos envasados, fíate de la etiqueta: los datos del código de barras vienen de una base de datos pública y pueden estar desactualizados." },
+        { name: "¿Notura es gratis?", text: "El diario, el escáner de códigos de barras y el registro de agua y peso son gratis. Con el plan gratuito puedes usar la IA 15 veces al día y hasta 100 al mes; Premium amplía esos límites." },
+        { name: "¿Hay versión para iPhone?", text: "No, Notura es solo para Android." },
       ],
     },
     facts: {

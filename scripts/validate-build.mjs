@@ -417,7 +417,7 @@ if (await exists(path.join(dist, "_redirects"))) throw new Error("_redirects mus
  * English + Turkish product surfaces with reciprocal hreflang. All are public
  * so store and ad-network reviewers can read them.
  */
-const singlePage = async (pagePath, lang) => {
+const singlePage = async (pagePath, lang, canonicalPath = pagePath) => {
   const file = pageFile(pagePath);
   if (!(await exists(file))) {
     throw new Error(`Missing generated page: ${pagePath}`);
@@ -427,8 +427,8 @@ const singlePage = async (pagePath, lang) => {
     throw new Error(`${pagePath} must be lang="${lang}".`);
   }
   const canonicals = linkTags(html, "canonical");
-  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(pagePath)) {
-    throw new Error(`${pagePath} must carry exactly one self-canonical.`);
+  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(canonicalPath)) {
+    throw new Error(`${pagePath} must carry exactly one canonical, ${canonicalPath}.`);
   }
   if (!/<meta\b[^>]*name="robots"[^>]*content="index,follow"/i.test(html)) {
     throw new Error(`${pagePath} must be index,follow.`);
@@ -771,6 +771,8 @@ if (quoteFiles.join(",") !== "index.html,onay.js") throw new Error(`Unexpected q
 console.log("HMM quote page: unlisted, noindex, strict CSP, single scoped script verified.");
 
 // Every public HTML page is a self-canonical, crawlable document represented in the sitemap.
+// The one exception: /notura/en/ is the page at /notura/ under a second address (checked with Notura below).
+const noturaTwin = "/notura/en/";
 const canonicalSet = new Set();
 for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !isQuote(f) && f !== notFoundPath)) {
   const html = await readFile(file, "utf8");
@@ -781,6 +783,7 @@ for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !
       throw Error("Measurement frame must be blank and not indexed");
     continue;
   }
+  if (urlPath === noturaTwin) continue;
   const canonical = linkTags(html, "canonical");
   if (canonical.length !== 1 || getAttribute(canonical[0], "href") !== absolute(urlPath)) throw new Error(`Incorrect canonical: ${urlPath}`);
   if (canonicalSet.has(absolute(urlPath))) throw new Error(`Duplicate canonical: ${urlPath}`);
@@ -952,7 +955,8 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
 console.log(`MomentBack Web 2.0: ${momentBackHomes.length} localized home pages, reciprocal hreflang, sitemap, share image, JSON-LD and the scoped replay script verified.`);
 
 /**
- * Notura: the English root (x-default) and four pages in the app's seven languages. The app opens the policy
+ * Notura: four pages in the app's seven languages. The English product page is /notura/ (x-default); /notura/en/
+ * answers with the same page, points its canonical there and stays out of the sitemap. The app opens the policy
  * and the terms at these exact addresses (`legal_links.dart`), Google Play the deletion page. The pages run no
  * script, link to no store until the app is listed, and version 1 has no community, friends or feed to promise.
  */
@@ -962,13 +966,15 @@ const noturaSocial = /community|topluluk|gemeinschaft|comuni(?:dad|tà)|communau
 const noturaBuilt = files.filter((f) => f.startsWith(path.join(dist, "notura") + path.sep) && f.endsWith(".html"));
 if (noturaBuilt.length !== 1 + noturaSegments.length * 4) throw new Error(`Notura must have 29 pages, found ${noturaBuilt.length}.`);
 for (const page of ["", "privacy/", "terms/", "delete-account/"]) {
-  const family = noturaSegments.map(([segment, lang]) => [lang, `/notura/${segment}/${page}`]);
-  const expected = new Map([...family, ["x-default", page ? `/notura/en/${page}` : "/notura/"]]);
-  for (const [lang, pagePath] of page ? family : [["en", "/notura/"], ...family]) {
-    const html = await singlePage(pagePath, lang);
+  const family = noturaSegments.map(([segment, lang]) => [lang, segment === "en" && !page ? "/notura/" : `/notura/${segment}/${page}`]);
+  const expected = new Map([...family, ["x-default", new Map(family).get("en")]]);
+  for (const [lang, pagePath] of page ? family : [["en", noturaTwin], ...family]) {
+    const canonicalPath = pagePath === noturaTwin ? "/notura/" : pagePath;
+    const html = await singlePage(pagePath, lang, canonicalPath);
     const fail = (message) => { throw new Error(`Notura ${pagePath}: ${message}`); };
     const alternates = new Map(linkTags(html, "alternate").map((tag) => [getAttribute(tag, "hreflang"), getAttribute(tag, "href")]));
-    const entry = sitemapXml.split("<url>").find((part) => part.includes(`<loc>${absolute(pagePath)}</loc>`));
+    if (sitemapPaths.has(noturaTwin)) fail(`the sitemap lists ${noturaTwin}`);
+    const entry = sitemapXml.split("<url>").find((part) => part.includes(`<loc>${absolute(canonicalPath)}</loc>`));
     if (alternates.size !== expected.size || !entry) fail("incomplete hreflang set or sitemap entry");
     for (const [hreflang, target] of expected) {
       if (alternates.get(hreflang) !== absolute(target) || !entry.includes(`hreflang="${hreflang}" href="${absolute(target)}"`)) fail(`invalid ${hreflang} alternate`);
@@ -978,6 +984,7 @@ for (const page of ["", "privacy/", "terms/", "delete-account/"]) {
     for (const link of [`${own}privacy/`, `${own}terms/`, `${own}delete-account/`, "mailto:support@sarperstudios.com"]) {
       if (!html.includes(`href="${link}"`)) fail(`missing link to ${link}`);
     }
+    if (html.includes(`href="${noturaTwin}"`)) fail(`links to ${noturaTwin} instead of /notura/`);
     if (!noturaListed && /play\.google\.com/i.test(html)) fail("links to Google Play before the app is listed");
     const text = html.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
     const social = text.match(noturaSocial);

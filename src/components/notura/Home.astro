@@ -172,6 +172,20 @@ const questionSize = { tr: 7.25, en: 7.25, de: 6.25, es: 7.25, fr: 5.4, it: 6.5,
   </div>
 </section>
 
+<section class="nt-questions nt-shell" aria-labelledby="questions-title">
+  <h2 id="questions-title">{copy.questions.heading}</h2>
+  <div>
+    {
+      copy.questions.items.map((item) => (
+        <div>
+          <h3>{item.name}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
 <section class="nt-facts nt-shell" aria-labelledby="facts-title">
   <h2 id="facts-title">{copy.facts.heading}</h2>
   <dl>

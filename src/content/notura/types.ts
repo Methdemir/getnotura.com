@@ -60,6 +60,8 @@ export interface NoturaCopy {
       notes: string[];
     };
     data: { heading: string; intro: string; items: NamedText[] };
+    /** Short answers a search or AI tool can quote; visible text, no FAQ markup. */
+    questions: { heading: string; items: NamedText[] };
     facts: { heading: string; rows: { label: string; value: RichText }[] };
   };
   privacy: {

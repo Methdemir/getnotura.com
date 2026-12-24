@@ -13,17 +13,17 @@ export const de: NoturaCopy = {
     studio: "Alle Apps von Sarper Studios",
     updated: "Zuletzt aktualisiert: 24. Dezember 2026",
     contents: "Auf dieser Seite",
-    tagline: "Kalorien- und Mahlzeitentagebuch für Android.",
+    tagline: "Kalorienzähler und Ernährungstagebuch für Android.",
   },
   home: {
     meta: {
-      title: "Notura: Kalorien- und Mahlzeitentagebuch für Android",
+      title: "Notura: Kalorienzähler mit Foto und Ernährungstagebuch",
       description:
-        "Fotografiere dein Essen, beschreib es oder scanne den Barcode. Notura schätzt Kalorien, Protein, Kohlenhydrate und Fett und rechnet deinen Tag zusammen. Bald bei Google Play.",
+        "Teller fotografieren, Mahlzeit beschreiben oder Barcode scannen: Notura schätzt Kalorien, Protein, Kohlenhydrate und Fett. Bald bei Google Play.",
     },
     hero: {
       question: "Was hast du gegessen?",
-      lead: "Notura ist ein Kalorien- und Mahlzeitentagebuch für Android. Zeig deinen Teller oder beschreib ihn in deinen Worten. Die App schätzt Kalorien, Protein, Kohlenhydrate und Fett und rechnet sie zu deinem Tag.",
+      lead: "Notura ist ein Kalorienzähler und Ernährungstagebuch von Sarper Studios für Android. Fotografiere deinen Teller oder beschreib ihn in deinen Worten. Die KI schätzt Kalorien, Protein, Kohlenhydrate und Fett; du prüfst das Ergebnis und trägst es ein.",
       soon: "Bald bei Google Play",
       how: "So funktioniert’s",
     },
@@ -99,6 +99,15 @@ export const de: NoturaCopy = {
         { name: "KI nur, wenn du sie nutzt", text: "Ein Foto oder Text geht an die KI, wenn du ihn zur Analyse schickst. Dein Name und deine E-Mail-Adresse gehen nicht mit." },
         { name: "Zum Mitnehmen", text: "Exportiere deine Einträge als Datei, wann immer du willst." },
         { name: "Löschen", text: "Lösch dein Konto in der App, dann verschwindet alles darin auch von unserem Server." },
+      ],
+    },
+    questions: {
+      heading: "Häufige Fragen",
+      items: [
+        { name: "Kann man Kalorien per Foto zählen?", text: "Ja, als Schätzung. Du fotografierst deinen Teller, und die KI von Notura erkennt die Lebensmittel und schätzt Mengen und Kalorien. Vor dem Speichern kannst du eine Menge ändern oder ein Lebensmittel entfernen." },
+        { name: "Wie genau ist das?", text: "Es ist eine Schätzung. Öl, Soßen und Mengen, die man auf dem Foto nicht sieht, verändern das Ergebnis. Bei verpackten Produkten gilt das Etikett: Barcode-Angaben kommen aus einer öffentlichen Datenbank und können veraltet sein." },
+        { name: "Ist Notura kostenlos?", text: "Tagebuch, Barcode-Scanner, Wasser und Gewicht sind kostenlos. Die KI kannst du kostenlos 15-mal am Tag und bis zu 100-mal im Monat nutzen, mit Premium öfter." },
+        { name: "Gibt es Notura fürs iPhone?", text: "Nein, Notura gibt es nur für Android." },
       ],
     },
     facts: {

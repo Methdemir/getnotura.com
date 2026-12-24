@@ -47,17 +47,21 @@ export const noturaMeta: Record<NoturaLocale, { lang: string; ogLocale: string; 
   "pt-br": { lang: "pt-BR", ogLocale: "pt_BR", name: "Português (Brasil)" },
 };
 
-/** The neutral entry: the English product page, and x-default of the product pages. */
+/**
+ * The English product page, and x-default of the product pages. `/notura/en/` still answers with the same
+ * page for whoever types it, but its canonical, the language links and the sitemap all say `/notura/`.
+ */
 export const noturaRoot = "/notura/";
 
 const segments: Record<NoturaPage, string> = { home: "", privacy: "privacy/", terms: "terms/", delete: "delete-account/" };
 export const noturaPages = Object.keys(segments) as NoturaPage[];
 
-export const noturaPath = (locale: NoturaLocale, page: NoturaPage = "home") => `${noturaRoot}${locale}/${segments[page]}`;
+export const noturaPath = (locale: NoturaLocale, page: NoturaPage = "home") =>
+  locale === "en" && page === "home" ? noturaRoot : `${noturaRoot}${locale}/${segments[page]}`;
 
 export const noturaAlternates = (page: NoturaPage) => [
   ...noturaLocales.map((locale) => ({ hreflang: noturaMeta[locale].lang, href: noturaPath(locale, page) })),
-  { hreflang: "x-default", href: page === "home" ? noturaRoot : noturaPath("en", page) },
+  { hreflang: "x-default", href: noturaPath("en", page) },
 ];
 
 export const noturaStaticPaths = () => noturaLocales.map((locale) => ({ params: { locale }, props: { locale } }));
