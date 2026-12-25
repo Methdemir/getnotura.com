@@ -1,0 +1,78 @@
+---
+/** Privacy policy, terms and account deletion: one reading column with a list of its sections. */
+import { notura, noturaCopy, type NoturaLocale } from "../../content/notura";
+import Rich from "./Rich.astro";
+
+interface Props {
+  locale: NoturaLocale;
+  page: "privacy" | "terms" | "delete";
+}
+const { locale, page } = Astro.props;
+const { ui, home, privacy, terms, deletion } = noturaCopy[locale];
+const doc = page === "privacy" ? privacy : page === "terms" ? terms : deletion;
+const mail = `mailto:${notura.email}?subject=${encodeURIComponent(deletion.mailSubject)}`;
+---
+
+<article class={`nt-shell nt-article nt-article--${page}`}>
+  <header>
+    <h1>{doc.heading}</h1>
+    <p class="nt-lead">{doc.intro}</p>
+    <p class="nt-note">{ui.updated}</p>
+  </header>
+
+  <nav class="nt-contents" aria-labelledby="contents-title">
+    <h2 id="contents-title">{ui.contents}</h2>
+    <ol>
+      {doc.sections.map((section) => <li><a href={`#${section.id}`}>{section.heading}</a></li>)}
+    </ol>
+  </nav>
+
+  <div class="nt-text">
+    {
+      page === "privacy" && (
+        <section class="nt-glance" aria-labelledby="glance">
+          <h2 id="glance">{privacy.glance.heading}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{privacy.glance.what}</th>
+                <th scope="col">{privacy.glance.where}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {privacy.glance.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.what}</th>
+                  <td>{row.where}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )
+    }
+    {
+      doc.sections.map((section) => (
+        <section class:list={{ "nt-with-shot": section.id === "in-app" }} aria-labelledby={section.id}>
+          <h2 id={section.id}>{section.heading}</h2>
+          {section.body.map((block) =>
+            typeof block === "string" ? (
+              <p><Rich text={block} locale={locale} /></p>
+            ) : "steps" in block ? (
+              <ol class="nt-steps">{block.steps.map((step) => <li><span><Rich text={step} locale={locale} /></span></li>)}</ol>
+            ) : (
+              <ul>{block.list.map((item) => <li><Rich text={item} locale={locale} /></li>)}</ul>
+            ),
+          )}
+          {section.id === "in-app" && (
+            <picture class="nt-account">
+              <source type="image/avif" srcset={`/notura/screens/account-${locale}-720.avif`} />
+              <img src={`/notura/screens/account-${locale}-720.webp`} width="720" height="880" alt={home.shots.account} decoding="async" />
+            </picture>
+          )}
+          {section.id === "by-email" && <p><a class="nt-button" href={mail}>{deletion.mailButton}</a></p>}
+        </section>
+      ))
+    }
+  </div>
+</article>

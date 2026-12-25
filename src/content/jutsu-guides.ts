@@ -31,7 +31,7 @@ export const guideIndex = {
     "description": "Aprende los gestos de seis jutsus gratuitos y graba un Rasengan o clones de sombra en Android."
   },
   en: { title: "Anime camera guides", description: "Find the hand sign for Rasengan, film shadow clones and record a jutsu clip with your Android camera." },
-  tr: { title: "Anime kamera rehberleri", description: "Android kameranda anime efektleri oluştur, gölge klon sahneni kadraja al ve jutsu klibini kaydet." },
+  tr: { title: "Anime kamera rehberleri", description: "Naruto el işaretlerini öğren, kamerada Rasengan yap, gölge klon sahneni çek ve jutsu klibini kaydet." },
 };
 
 interface Guide {
@@ -49,8 +49,8 @@ export const jutsuGuides: Guide[] = [
     "id": "orb",
     "locale": "en",
     "slug": "rasengan-camera-effect",
-    "title": "How to make a Rasengan with your Android camera",
-    "description": "In Ninja Jutsu, hold an open palm toward the camera until the ring fills. Wait for the sphere to grow, then push forward. Rasengan is free.",
+    "title": "How to do Naruto’s Rasengan on your Android camera",
+    "description": "Make Naruto’s Rasengan appear in your palm on video. Hold an open hand to the camera, wait for the sphere to grow, then push. Free in Ninja Jutsu.",
     "lab": "rasengan",
     "sections": [
       {
@@ -75,12 +75,12 @@ export const jutsuGuides: Guide[] = [
     "id": "signs",
     "locale": "en",
     "slug": "jutsu-hand-signs",
-    "title": "Jutsu hand signs for six free Android camera effects",
-    "description": "Start with Rasengan for one hand or Kage Bunshin for two. Learn the six free hand signs that Ninja Jutsu recognizes on your Android camera.",
+    "title": "Naruto Hand Signs: 12 Basic Seals, Shadow Clone, Fireball",
+    "description": "The 12 basic Naruto hand signs, plus the ones for Shadow Clone and Fireball. Rasengan needs no hand sign in the series. Try six jutsu on your Android camera.",
     "lab": "kamui",
     "sections": [
       {
-        "title": "Which hand sign should I start with?",
+        "title": "Which technique should I start with?",
         "body": "For a close-up, try Kamui. For a wider shot with room on both sides, choose Kage Bunshin. Open the matching technique before you try its sign."
       },
       {
@@ -89,7 +89,7 @@ export const jutsuGuides: Guide[] = [
       },
       {
         "title": "Which effects can I use for free?",
-        "body": "The six techniques shown here are always unlocked. The free plan includes 10 casts a day and a rotating PRO technique each week. All 20 video guides are open to everyone."
+        "body": "The six techniques in the videos above are always unlocked. The free plan includes 10 casts a day and a rotating PRO technique each week. All 20 video guides are open to everyone."
       }
     ]
   },
@@ -97,8 +97,8 @@ export const jutsuGuides: Guide[] = [
     "id": "orb",
     "locale": "de",
     "slug": "rasengan-kamera",
-    "title": "Rasengan mit der Android-Kamera aufnehmen",
-    "description": "Halte in Ninja Jutsu die Handfläche zur Kamera, bis der Ring voll ist. Lass die Kugel wachsen und stoße die Hand nach vorn. Rasengan ist kostenlos.",
+    "title": "Naruto-Rasengan mit der Android-Kamera machen",
+    "description": "So erscheint das Rasengan aus Naruto in deiner Hand: Handfläche zur Kamera halten, die Kugel wachsen lassen und nach vorn stoßen. Kostenlos in Ninja Jutsu.",
     "lab": "rasengan",
     "sections": [
       {
@@ -111,7 +111,7 @@ export const jutsuGuides: Guide[] = [
       },
       {
         "title": "Clip aufnehmen",
-        "body": "Aktiviere den Clip-Modus und zeige das Handzeichen. Sieh dir vor dem Speichern die ganze Aufnahme und, falls verfügbar, die kurze Schleife an."
+        "body": "Aktiviere den Clip-Modus und mach die Geste. Sieh dir vor dem Speichern die ganze Aufnahme und, falls verfügbar, die kurze Schleife an."
       },
       {
         "title": "Kann ich Rasengan in ein vorhandenes Foto einfügen?",
@@ -145,12 +145,12 @@ export const jutsuGuides: Guide[] = [
     "id": "signs",
     "locale": "de",
     "slug": "jutsu-handzeichen",
-    "title": "Jutsu-Handzeichen für sechs kostenlose Kameraeffekte",
-    "description": "Für Rasengan reicht eine Hand, für Kage Bunshin brauchst du beide. Diese sechs Jutsus sind mit dem Tageslimit kostenlos.",
+    "title": "Naruto-Fingerzeichen: 12 Siegel, Schattendoppelgänger, Feuerkugel",
+    "description": "Die 12 Fingerzeichen aus Naruto, dazu Schattendoppelgänger und Feuerkugel. Das Rasengan braucht in der Serie keins. Sechs Jutsus zum Ausprobieren vor der Kamera.",
     "lab": "kamui",
     "sections": [
       {
-        "title": "Mit welchem Handzeichen fange ich an?",
+        "title": "Mit welcher Technik fange ich an?",
         "body": "Wähle für eine Nahaufnahme Kamui. Hast du links und rechts viel Platz, probiere Kage Bunshin. Öffne zuerst das passende Jutsu."
       },
       {
@@ -159,7 +159,7 @@ export const jutsuGuides: Guide[] = [
       },
       {
         "title": "Was ist kostenlos?",
-        "body": "Diese sechs Techniken bleiben freigeschaltet. Du hast täglich zehn Einsätze. Jede Woche kommt vorübergehend eine PRO-Technik dazu. Alle 20 Videoanleitungen sind frei zugänglich."
+        "body": "Die sechs Techniken aus den Videos oben sind immer freigeschaltet. Du kannst sie zehnmal am Tag nutzen. Jede Woche ist zusätzlich eine andere PRO-Technik frei. Alle 20 Videoanleitungen sind frei zugänglich."
       }
     ]
   },
@@ -167,8 +167,8 @@ export const jutsuGuides: Guide[] = [
     "id": "orb",
     "locale": "fr",
     "slug": "rasengan-camera",
-    "title": "Comment faire un Rasengan avec la caméra sur Android ?",
-    "description": "Présente ta paume à la caméra dans Ninja Jutsu. Attends que le cercle se ferme et que la sphère grossisse, puis pousse la main en avant.",
+    "title": "Comment faire le Rasengan de Naruto en vidéo sur Android ?",
+    "description": "Fais apparaître le Rasengan de Naruto dans ta paume : ouvre la main face à la caméra, laisse la sphère grossir, puis pousse. Gratuit dans Ninja Jutsu.",
     "lab": "rasengan",
     "sections": [
       {
@@ -215,8 +215,8 @@ export const jutsuGuides: Guide[] = [
     "id": "signs",
     "locale": "fr",
     "slug": "signes-de-mains-jutsu",
-    "title": "Quels signes de mains pour lancer un jutsu sur Android ?",
-    "description": "Pour le Rasengan, une main suffit. Pour le Multiclonage, il en faut deux. Voici les six signes à essayer gratuitement sur Android.",
+    "title": "Signes de mains de Naruto : 12 mudras, Multiclonage, Katon",
+    "description": "Les 12 mudras de base de Naruto et les signes du Multiclonage et de la boule de feu. Le Rasengan n’en demande aucun dans la série. Six jutsus à essayer en vidéo.",
     "lab": "kamui",
     "sections": [
       {
@@ -225,11 +225,11 @@ export const jutsuGuides: Guide[] = [
       },
       {
         "title": "Que faire si le signe ne déclenche rien ?",
-        "body": "Essaie le Rasengan en montrant toute la paume. Pour un signe à deux mains, vérifie ensuite que tes doigts restent visibles. Tu peux aussi choisir un effet débloqué et appuyer sur le déclencheur."
+        "body": "Essaie le Rasengan en montrant toute la paume. Pour un signe à deux mains, vérifie que tes doigts restent visibles. Tu peux aussi choisir un effet débloqué et appuyer sur le déclencheur."
       },
       {
         "title": "Quels jutsus sont gratuits ?",
-        "body": "Ces six techniques restent accessibles avec dix utilisations par jour. Chaque semaine, tu peux aussi essayer gratuitement une technique PRO différente. Les 20 guides vidéo sont accessibles à tous."
+        "body": "Les six techniques des vidéos ci-dessus restent accessibles, avec dix utilisations par jour. Chaque semaine, tu peux aussi essayer gratuitement une technique PRO différente. Les 20 guides vidéo sont accessibles à tous."
       }
     ]
   },
@@ -237,8 +237,8 @@ export const jutsuGuides: Guide[] = [
     "id": "orb",
     "locale": "it",
     "slug": "rasengan-fotocamera",
-    "title": "Come fare il Rasengan con la fotocamera su Android",
-    "description": "Mostra il palmo alla fotocamera in Ninja Jutsu. Aspetta che l’anello si riempia e che la sfera cresca, poi spingi la mano in avanti.",
+    "title": "Come fare il Rasengan di Naruto con la fotocamera Android",
+    "description": "Fai apparire il Rasengan di Naruto nel palmo: mano aperta verso la fotocamera, aspetta che la sfera cresca e spingi. Gratis in Ninja Jutsu.",
     "lab": "rasengan",
     "sections": [
       {
@@ -285,8 +285,8 @@ export const jutsuGuides: Guide[] = [
     "id": "signs",
     "locale": "it",
     "slug": "sigilli-jutsu",
-    "title": "Sei jutsu gratuiti e i loro sigilli su Android",
-    "description": "Per il Rasengan basta una mano. Per Kage Bunshin ne servono due. Ecco i gesti che Ninja Jutsu riconosce per i sei effetti gratuiti entro il limite giornaliero.",
+    "title": "Sigilli di Naruto: 12 segni delle mani, cloni, palla di fuoco",
+    "description": "I 12 segni delle mani di Naruto, più quelli per i cloni e la palla di fuoco. Nella serie il Rasengan non ne richiede. Sei jutsu da provare con la fotocamera.",
     "lab": "kamui",
     "sections": [
       {
@@ -294,12 +294,12 @@ export const jutsuGuides: Guide[] = [
         "body": "Per un primo piano prova Kamui. Se hai spazio ai lati scegli Kage Bunshin. Seleziona la tecnica prima di fare il gesto."
       },
       {
-        "title": "Cosa faccio se il sigillo non viene riconosciuto?",
-        "body": "Prova il Rasengan con tutto il palmo in vista. Nei sigilli a due mani, controlla che le dita non si coprano. Puoi anche selezionare un effetto sbloccato e toccare il pulsante di scatto."
+        "title": "Cosa faccio se il gesto non viene riconosciuto?",
+        "body": "Prova il Rasengan con tutto il palmo in vista. Nei gesti a due mani, controlla che le dita non si coprano. Puoi anche selezionare un effetto sbloccato e toccare il pulsante di scatto."
       },
       {
         "title": "Quali tecniche sono gratuite?",
-        "body": "Queste sei tecniche rimangono sbloccate con dieci utilizzi al giorno. Ogni settimana puoi provare anche una tecnica PRO a rotazione. Le 20 videoguide sono accessibili a tutti."
+        "body": "Le sei tecniche dei video qui sopra restano sempre sbloccate, con dieci utilizzi al giorno. Ogni settimana puoi provare anche una tecnica PRO a rotazione. Le 20 videoguide sono accessibili a tutti."
       }
     ]
   },
@@ -307,8 +307,8 @@ export const jutsuGuides: Guide[] = [
     "id": "orb",
     "locale": "es",
     "slug": "rasengan-camara",
-    "title": "Cómo hacer un Rasengan con la cámara en Android",
-    "description": "Muestra la palma a la cámara en Ninja Jutsu. Cuando se cierre el círculo y crezca la esfera, empuja la mano hacia delante. El Rasengan es gratis.",
+    "title": "Cómo hacer el Rasengan de Naruto con la cámara en Android",
+    "description": "Haz aparecer el Rasengan de Naruto en tu palma: abre la mano hacia la cámara, deja crecer la esfera y empuja. Gratis en Ninja Jutsu.",
     "lab": "rasengan",
     "sections": [
       {
@@ -355,8 +355,8 @@ export const jutsuGuides: Guide[] = [
     "id": "signs",
     "locale": "es",
     "slug": "sellos-jutsu",
-    "title": "Sellos de manos para seis jutsus gratis en Android",
-    "description": "Para el Rasengan basta una mano. Para Kage Bunshin necesitas las dos. Estos son los gestos que reconoce Ninja Jutsu para sus seis efectos gratuitos con límite diario.",
+    "title": "Sellos de manos de Naruto: los 12, clones y bola de fuego",
+    "description": "Los 12 sellos y posiciones de manos de Naruto, más los de los clones de sombra y la bola de fuego. El Rasengan no lleva sello. Prueba seis jutsus con tu cámara.",
     "lab": "kamui",
     "sections": [
       {
@@ -364,12 +364,12 @@ export const jutsuGuides: Guide[] = [
         "body": "Para un primer plano, prueba Kamui. Si tienes espacio a ambos lados, elige Kage Bunshin. Selecciona la técnica antes de hacer el gesto."
       },
       {
-        "title": "¿Qué hago si no se reconoce el sello?",
-        "body": "Prueba el Rasengan con toda la palma a la vista. En los sellos a dos manos, comprueba que los dedos no se tapen entre sí. También puedes seleccionar un efecto desbloqueado y tocar el disparador."
+        "title": "¿Qué hago si no se reconoce el gesto?",
+        "body": "Prueba el Rasengan con toda la palma a la vista. En los gestos a dos manos, comprueba que los dedos no se tapen entre sí. También puedes seleccionar un efecto desbloqueado y tocar el disparador."
       },
       {
         "title": "¿Qué jutsus son gratuitos?",
-        "body": "Estas seis técnicas siempre están disponibles con diez usos al día. Cada semana se desbloquea temporalmente una técnica PRO. Puedes ver las 20 guías de vídeo gratis."
+        "body": "Las seis técnicas de los vídeos de arriba siempre están disponibles, con diez usos al día. Cada semana se desbloquea temporalmente una técnica PRO. Puedes ver las 20 guías de vídeo gratis."
       }
     ]
   },
@@ -477,7 +477,34 @@ export const jutsuGuides: Guide[] = [
       { title: "Klipte klonların ortaya çıkışına yer ver", body: "Bir deneme çek ve dikey kadrajın kenarlarına bak. Sonuç içini sindirince KLİP’i aç ve hareketi tekrarla. İzleyenlerin el işaretini de görmesini istiyorsan tam klibi seç. Kısa bir klon sahnesi için döngüyü dene." },
     ],
   },
+  {
+    id: "orb", locale: "tr", slug: "rasengan-nasil-yapilir",
+    title: "Naruto’daki Rasengan kamerada nasıl yapılır?",
+    description: "Rasengan’ı kendi avucunda gör: elini kameraya aç, kürenin büyümesini bekle, sonra ileri it. Ninja Jutsu’da ücretsiz.",
+    lab: "rasengan",
+    sections: [
+      { title: "Telefonu nereye koymalı?", body: "Yüzün ve elin aynı karede olsun. Avucunu çenenin yanında tutarsan küre daha net görünür, yüzünü de kapatmaz. Loş bir oda ve sade bir duvar, mavi ışığı öne çıkarır." },
+      { title: "Küre erken kayboluyorsa", body: "Önce elini hiç itmeden bir deneme yap. Halka doluyor ve küre büyüyorsa sorun zamanlamadadır. Küre iyice büyümeden, yaklaşık üç saniye geçmeden elini itme." },
+      { title: "Klip olarak kaydet", body: "KLİP’i aç ve hareketi yap. Kaydetmeden önce çekimin tamamını izle. Kısa döngü çıktıysa hangisinin daha iyi durduğuna bakıp seç." },
+      { title: "Var olan bir fotoğrafa Rasengan eklenir mi?", body: "Bu uygulama efekti çekim sırasında avucuna yerleştirir. Galerindeki bir fotoğrafa küre eklemek için fotoğraf düzenleyici gerekir." },
+    ],
+  },
+  {
+    id: "signs", locale: "tr", slug: "naruto-el-isaretleri",
+    title: "Naruto el işaretleri: 12 temel işaret, Gölge Klon, Ateş Topu",
+    description: "Naruto’daki 12 temel el işareti, Gölge Klon ve Ateş Topu nasıl yapılır? Rasengan’ın animede el işareti yok. Altı jutsuyu Android kameranda dene.",
+    lab: "kamui",
+    sections: [
+      { title: "Hangi jutsuyla başlamalı?", body: "Yakın çekimde Kamui’yi, iki yanında boşluk varsa Gölge Klon’u dene. Denemeden önce uygulamada o jutsuyu seç." },
+      { title: "Kamera işareti tanımıyorsa", body: "Önce avucunun tamamı görünecek şekilde Rasengan’ı dene. Rasengan çalışıyorsa iki elle yapılan işaretlerde bir elin ötekini kapatıp kapatmadığına bak. Kilidi açık bir jutsuyu seçip deklanşöre dokunarak da başlatabilirsin." },
+      { title: "Neler ücretsiz?", body: "Yukarıdaki videolarda gördüğün altı jutsu hep ücretsiz. Ücretsiz kullanımda günde 10 jutsu hakkın var, her hafta bir PRO jutsu da dönüşümlü olarak açılıyor. 20 jutsunun video rehberleri herkese açık." },
+    ],
+  },
 ];
+
+/** The most searched guides lead the hub, the related lists and the product page. */
+const guideOrder: GuideId[] = ["signs", "orb", "clones", "eye", "lightning", "effects", "clips"];
+jutsuGuides.sort((a, b) => guideOrder.indexOf(a.id) - guideOrder.indexOf(b.id));
 
 export const jutsuGuidePath = (guide: Guide) => jutsuGuidesPath(guide.locale) + guide.slug + "/";
 

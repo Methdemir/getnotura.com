@@ -1,0 +1,1000 @@
+/*
+ * Notura (`/notura/`). North star: "The table is set." The page opens on a dark
+ * green cloth with the reader's own dishes on it, and the app's question as the
+ * headline. Colours come from the app (`app_brand_colors.dart`); macro colours
+ * appear only inside the app's screens. Scoped under `nt` / `nt-`; see DESIGN.md.
+ */
+@font-face {
+  font-family: "Jakarta Notura";
+  src: url("/notura/fonts/jakarta-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jakarta Notura";
+  src: url("/notura/fonts/jakarta-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jakarta Notura";
+  src: url("/notura/fonts/jakarta-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Notura Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  size-adjust: 105%;
+  ascent-override: 99%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+.nt {
+  --cloth: #1e4a2e;
+  --cloth-deep: #163a23;
+  --forest: #2f5e3e;
+  --mint: #b7d8be;
+  --cream: #f7f1e6;
+  --linen: #e0d5cd;
+  --ink: #1b241e;
+  --soft: #4a584e;
+  --line: #d9cfbf;
+  /* The weave of the cloth, one thread in three. */
+  --weave: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font: 400 1.0625rem/1.6 "Jakarta Notura", "Notura Fallback", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+html:has(> .nt) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+.nt *,
+.nt *::before,
+.nt *::after {
+  box-sizing: border-box;
+}
+.nt :where(h1, h2, h3, p, ul, ol, dl, dd, table) {
+  margin: 0;
+  padding: 0;
+}
+.nt :where(ul, ol) {
+  list-style: none;
+}
+.nt :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.nt :where(a) {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.07em;
+}
+.nt :where(h1, h2, h3) {
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.nt :where(h2) {
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.nt :where(h3, dt) {
+  font-weight: 600;
+}
+.nt :where(p, dd, li) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.nt :focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.nt :where(.nt-hero, .nt--home .nt-head, .nt-estimate, .nt-foot) :focus-visible {
+  outline-color: var(--mint);
+}
+.nt main:focus {
+  outline: none;
+}
+.nt ::selection {
+  background: var(--cloth);
+  color: var(--cream);
+}
+.nt-shell {
+  width: min(100% - 2.5rem, 74rem);
+  margin-inline: auto;
+}
+.nt-hidden,
+.nt-skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nt-skip:focus {
+  position: fixed;
+  z-index: 10;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  color: var(--ink);
+  background: var(--mint);
+}
+.nt-note {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.nt-intro {
+  max-width: 34rem;
+}
+.nt-intro > p {
+  margin-top: 1.1rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+}
+
+/* Header */
+.nt-head__in {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 1.25rem;
+}
+.nt-brand {
+  margin-right: auto;
+}
+.nt-brand img {
+  width: auto;
+  height: 2.5rem;
+}
+.nt-nav {
+  display: none;
+  gap: 1.75rem;
+  font-size: 0.9375rem;
+}
+.nt-nav a,
+.nt-lang a {
+  text-decoration: none;
+}
+.nt-nav a:hover,
+.nt-nav [aria-current] {
+  text-decoration: underline;
+}
+.nt-lang {
+  position: relative;
+  z-index: 5;
+  font-size: 0.9375rem;
+}
+.nt-lang summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+}
+.nt-lang summary::-webkit-details-marker {
+  display: none;
+}
+.nt-lang summary::after {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.12rem) rotate(45deg);
+  content: "";
+}
+.nt-lang ul {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: max-content;
+  padding: 0.5rem;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgb(10 30 16 / 0.28);
+}
+.nt-lang li a {
+  display: block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+}
+.nt-lang li a:hover {
+  background: var(--linen);
+}
+.nt-lang [aria-current] {
+  font-weight: 600;
+}
+
+/* Home: the cloth runs under the header */
+.nt--home .nt-head {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  color: var(--cream);
+}
+.nt-hero {
+  overflow: clip;
+  color: var(--cream);
+  background: var(--weave), radial-gradient(90rem 50rem at 72% 30%, #2a5f3d, var(--cloth) 62%);
+}
+.nt-hero__in {
+  display: grid;
+  padding-top: 7rem;
+}
+.nt-hero h1 {
+  font-size: clamp(2.6rem, 0.9rem + 9.4vw, 6rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+.nt-hero h1 span {
+  white-space: nowrap;
+}
+.nt-lead {
+  max-width: 33rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  line-height: 1.55;
+}
+.nt-soon {
+  margin-top: 1.75rem;
+  color: var(--mint);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.nt-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1rem;
+}
+.nt-hero__links a,
+.nt-data__links a {
+  padding-block: 0.4rem;
+}
+
+.nt-hero__note {
+  max-width: 30rem;
+  margin-top: 1.75rem;
+  color: var(--mint);
+  font-size: 0.875rem;
+}
+
+/* Plates on the cloth. Sizes and places are shares of the cloth, so they hold at any width. */
+.nt-cloth {
+  position: relative;
+  height: min(118vw, 34rem);
+  margin-top: 2.5rem;
+}
+.nt-cloth .nt-phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(62vw, 18.5rem);
+  translate: -50% 0;
+}
+.nt-plate {
+  position: absolute;
+  filter: drop-shadow(0 0.9rem 1rem rgb(6 22 11 / 0.5));
+}
+.nt-plate--1 {
+  top: 4%;
+  left: -24%;
+  width: 52%;
+}
+.nt-plate--2 {
+  top: 34%;
+  right: -28%;
+  width: 60%;
+}
+.nt-plate--3 {
+  bottom: -9%;
+  left: -20%;
+  width: 50%;
+}
+.nt-phone {
+  overflow: hidden;
+  padding: 0.5rem;
+  background: #0d130f;
+  border-radius: 2.4rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 1.75rem 3.5rem rgb(6 22 11 / 0.4);
+}
+.nt-phone img {
+  width: 100%;
+  border-radius: 1.95rem;
+}
+
+/* Ways to log a meal */
+.nt-ways,
+.nt-plans,
+.nt-facts,
+.nt-progress {
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
+}
+.nt-ledger {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.nt-ledger li {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.nt-ledger h3 {
+  color: var(--forest);
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+.nt-ledger p {
+  color: var(--soft);
+}
+.nt-after {
+  max-width: 34rem;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Explore: the linen of the meal pictures is the ground, so six pictures read as one table */
+.nt-explore {
+  overflow: clip;
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8rem) clamp(3rem, 2rem + 4vw, 5rem);
+  background: var(--linen);
+}
+.nt-explore__head {
+  display: grid;
+  gap: 2.5rem;
+}
+.nt-explore .nt-phone,
+.nt-progress .nt-phone {
+  width: min(62vw, 17.5rem);
+  margin-inline: auto;
+}
+.nt-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 0;
+  max-width: 96rem;
+  margin: 3rem auto 0;
+}
+.nt-table li {
+  text-align: center;
+}
+.nt-table img {
+  width: 100%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 9% 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 9% 91%, transparent);
+  mask-composite: intersect;
+}
+.nt-table :where(h3, p) {
+  padding-inline: 0.75rem;
+}
+.nt-table h3 {
+  margin-top: 0.35rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+.nt-table p {
+  margin-top: 0.15rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.nt-table b {
+  color: var(--forest);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nt-table + .nt-note {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/* Progress */
+.nt-progress {
+  display: grid;
+  gap: 3rem;
+}
+.nt-pairs {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.nt-pairs dt {
+  font-size: 1.1875rem;
+}
+.nt-pairs dd {
+  max-width: 36rem;
+  margin-top: 0.2rem;
+  color: var(--soft);
+}
+
+/* The estimate */
+.nt-estimate {
+  padding-block: clamp(4rem, 3rem + 5vw, 7rem);
+  color: var(--cream);
+  background: var(--weave), var(--cloth);
+}
+.nt-estimate .nt-shell {
+  display: grid;
+  gap: 1.5rem 4rem;
+}
+.nt-estimate h2 span {
+  display: block;
+  color: var(--mint);
+  font-size: 2.6em;
+  line-height: 0.7;
+}
+.nt-estimate p + p {
+  margin-top: 1.1rem;
+}
+.nt-estimate p {
+  max-width: 38rem;
+  font-size: 1.125rem;
+}
+
+/* Free and Premium */
+.nt-plans table {
+  width: 100%;
+  margin-block: 2.5rem 1.75rem;
+  border-collapse: collapse;
+}
+.nt-plans :where(th, td) {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.nt-plans thead th {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.nt-plans tbody th {
+  padding-left: 0;
+  font-weight: 400;
+}
+.nt-plans :where(th, td):last-child {
+  background: #e3ecdd;
+}
+.nt-plans tr > :nth-child(n + 2) {
+  width: 27%;
+}
+.nt-plans td {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.nt-plans > .nt-note + .nt-note {
+  margin-top: 0.5rem;
+}
+.nt-mark {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nt-mark--yes::before {
+  display: block;
+  width: 0.55rem;
+  height: 1rem;
+  margin-left: 0.3rem;
+  border: solid var(--forest);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(42deg);
+  content: "";
+}
+.nt-mark--no::before {
+  display: block;
+  width: 0.9rem;
+  height: 0;
+  margin-top: 0.6rem;
+  border-top: 2px solid #737a70;
+  content: "";
+}
+
+/* Your data */
+.nt-data {
+  padding-block: clamp(4rem, 3rem + 5vw, 7rem);
+  background: #dceadd;
+}
+.nt-data__in {
+  display: grid;
+  gap: 1rem 4rem;
+}
+.nt-data :where(p, dd) {
+  color: #3d4c42;
+}
+.nt-data__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+.nt-data .nt-data__links a {
+  color: var(--cloth);
+  font-weight: 600;
+}
+
+/* Common questions, and good to know: one band, two lists */
+.nt-questions {
+  padding-top: clamp(4.5rem, 3rem + 6vw, 8rem);
+}
+.nt-questions > div {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.nt-questions > div > div {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+.nt-questions h3 {
+  font-size: 1.1875rem;
+}
+.nt-questions p {
+  max-width: 38rem;
+  margin-top: 0.35rem;
+  color: var(--soft);
+}
+.nt-facts dl {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.nt-facts dl > div {
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.nt-facts dt {
+  color: var(--soft);
+  font-weight: 400;
+}
+.nt-facts dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+.nt-foot {
+  padding-block: 3.5rem;
+  color: var(--cream);
+  background: var(--weave), var(--cloth-deep);
+  font-size: 0.9375rem;
+}
+.nt-foot__in {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+.nt-foot img {
+  width: auto;
+  height: 3rem;
+}
+.nt-foot p {
+  margin-top: 1rem;
+}
+.nt-foot nav {
+  display: grid;
+  gap: 1.5rem 4rem;
+}
+.nt-foot li + li {
+  margin-top: 0.35rem;
+}
+.nt-foot a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+/* Policy, terms and deletion */
+.nt--doc .nt-head {
+  border-bottom: 1px solid var(--line);
+}
+.nt-article {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(4rem, 3rem + 4vw, 7rem);
+}
+.nt-article h1 {
+  max-width: 18ch;
+  color: var(--cloth);
+  /* The longest single words, "Nutzungsbedingungen" and "Datenschutzerklärung", fit a 320 px screen. */
+  font-size: clamp(1.75rem, 0.4rem + 6.6vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.nt-article header .nt-note {
+  margin-top: 1.25rem;
+}
+.nt-article h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.nt-contents {
+  align-self: start;
+}
+.nt-contents h2 {
+  color: var(--soft);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.nt-contents ol {
+  margin-top: 0.6rem;
+}
+.nt-contents a {
+  display: block;
+  padding-block: 0.3rem;
+  text-decoration: none;
+}
+.nt-contents a:hover {
+  text-decoration: underline;
+}
+.nt-text {
+  max-width: 44rem;
+  min-width: 0;
+}
+.nt-text > section + section {
+  margin-top: 3rem;
+}
+.nt-text > section > * + :where(p, ul, ol) {
+  margin-top: 0.9rem;
+}
+.nt-text ul > li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.nt-text ul > li + li {
+  margin-top: 0.5rem;
+}
+.nt-text ul > li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0.1rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--forest);
+  border-radius: 50%;
+  content: "";
+}
+.nt-text a:not(.nt-button) {
+  color: var(--forest);
+}
+.nt-label {
+  font-weight: 600;
+}
+.nt-glance {
+  padding: 1.5rem;
+  background: #e3ecdd;
+  border-radius: 1.25rem;
+}
+.nt-glance table {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 0.9rem;
+  border-collapse: collapse;
+  line-height: 1.45;
+}
+.nt-glance :where(th, td) {
+  width: 50%;
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  border-top: 1px solid #c3d3c0;
+  text-align: left;
+  vertical-align: top;
+}
+.nt-glance thead th {
+  border-top: 0;
+  color: var(--soft);
+  font-weight: 400;
+}
+.nt-glance tbody th {
+  font-weight: 400;
+}
+.nt-glance td {
+  padding-right: 0;
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  .nt-glance {
+    padding-inline: 1.1rem;
+  }
+}
+.nt-steps {
+  counter-reset: step;
+}
+.nt-steps li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding-block: 0.6rem;
+  counter-increment: step;
+}
+.nt-steps li::before {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: var(--cream);
+  background: var(--cloth);
+  border-radius: 50%;
+  font-weight: 600;
+  content: counter(step);
+}
+.nt-steps span {
+  padding-top: 0.25rem;
+}
+.nt-account {
+  display: block;
+  max-width: 19rem;
+  margin-top: 1.25rem;
+}
+.nt-account img {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+.nt-button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  color: var(--cream);
+  background: var(--cloth);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nt-button:hover {
+  background: var(--forest);
+}
+
+@media (min-width: 40rem) {
+  .nt-ledger li {
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
+  }
+  .nt-foot nav {
+    grid-template-columns: repeat(2, max-content);
+  }
+  .nt-cloth {
+    width: 34rem;
+    max-width: 100%;
+    height: 32rem;
+    margin-inline: auto;
+  }
+  .nt-table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  /* The plan table becomes one block per feature. */
+  .nt-plans thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .nt-plans tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .nt-plans tr > * {
+    width: auto !important;
+    border: 0;
+  }
+  .nt-plans tbody th {
+    grid-column: 1 / -1;
+    padding-block: 1rem 0.25rem;
+    font-weight: 600;
+  }
+  .nt-plans td {
+    padding: 0.5rem 0.75rem 1rem 0;
+    font-weight: 400;
+  }
+  .nt-plans td:last-child {
+    padding-left: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0.6rem;
+    padding-bottom: 0.5rem;
+  }
+  .nt-plans td::before {
+    display: block;
+    color: var(--soft);
+    font-size: 0.875rem;
+    content: attr(data-plan);
+  }
+}
+
+@media (min-width: 60rem) {
+  .nt-nav {
+    display: flex;
+  }
+  .nt-hero__in {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 3rem;
+    padding-top: 0;
+  }
+  .nt-hero h1 {
+    font-size: min(var(--question) * 1rem, var(--question) * 1.1vw);
+  }
+  .nt-hero__copy {
+    align-self: center;
+    padding-block: 7.5rem 4rem;
+  }
+  .nt-cloth {
+    width: auto;
+    height: 46rem;
+    margin: 0;
+  }
+  .nt-cloth .nt-phone {
+    top: 7.5rem;
+    left: 48%;
+    width: 20.75rem;
+  }
+  .nt-plate--1 {
+    top: 9%;
+    left: -9%;
+    width: 46%;
+  }
+  .nt-plate--2 {
+    top: 25%;
+    right: -31%;
+    width: 64%;
+  }
+  .nt-plate--3 {
+    bottom: -8%;
+    left: -20%;
+    width: 52%;
+  }
+  .nt-ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 0 5rem;
+  }
+  .nt-ways .nt-intro {
+    position: sticky;
+    top: 3rem;
+    align-self: start;
+  }
+  .nt-ledger {
+    margin-top: 0;
+  }
+  .nt-after {
+    grid-column: 2;
+  }
+  .nt-explore__head {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+  }
+  .nt-table {
+    margin-top: 4rem;
+  }
+  .nt-table h3 {
+    font-size: 1.25rem;
+  }
+  .nt-progress {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .nt-estimate .nt-shell,
+  .nt-data__in {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .nt-data .nt-pairs {
+    margin-top: 0.4rem;
+  }
+  .nt-questions,
+  .nt-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 5rem;
+  }
+  .nt-questions > div,
+  .nt-facts dl {
+    margin-top: 0;
+  }
+  .nt-facts dl > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+  .nt-foot__in {
+    grid-template-columns: 1fr auto;
+  }
+  .nt-article {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 4rem 5rem;
+  }
+  .nt-article header {
+    grid-column: 1 / -1;
+  }
+  .nt-with-shot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 2.5rem;
+    align-content: start;
+  }
+  .nt-with-shot > * {
+    grid-column: 1;
+  }
+  .nt-with-shot > .nt-account {
+    grid-row: 1 / span 5;
+    grid-column: 2;
+    margin: 0;
+  }
+  .nt-contents {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Plates are set down once, then turn a little as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .nt-plate {
+    animation: nt-set 700ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+  .nt-plate--1 {
+    animation-delay: 120ms;
+  }
+  .nt-plate--2 {
+    animation-delay: 260ms;
+  }
+  .nt-plate--3 {
+    animation-delay: 400ms;
+  }
+  @keyframes nt-set {
+    from {
+      opacity: 0;
+      scale: 1.12;
+      translate: 0 -1.5rem;
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .nt-plate img {
+      animation: nt-turn linear both;
+      animation-timeline: scroll();
+      animation-range: 0 60rem;
+    }
+    .nt-plate--2 img {
+      animation-direction: reverse;
+    }
+    @keyframes nt-turn {
+      to {
+        rotate: 34deg;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(> .nt) {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  .nt-head,
+  .nt-foot,
+  .nt-contents {
+    display: none;
+  }
+}

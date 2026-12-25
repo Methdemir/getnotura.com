@@ -34,7 +34,7 @@ export interface CatalogApp {
   screens?: Localized<{ file: string; alt: string }[]>;
   /** Backdrop of the card: a light and a deep tone from the app's own palette, and a line motif. */
   theme: { light: string; deep: string; motif?: Motif };
-  /** An app with no store URL is shown as in development. */
+  /** An app with no store URL is shown as coming soon. */
   stores: { googlePlay?: string | undefined; appStore?: string | undefined };
   text: Localized<{ kind: string; description: string }>;
 }
@@ -200,6 +200,33 @@ export const catalog: CatalogApp[] = [
       tr: { kind: "Tahmin oyunu", description: "Aklınızdan bir ünlü ya da karakter tutun, baykuş Puhu sorularla bulsun." },
     },
   },
+  {
+    id: "notura",
+    name: "Notura",
+    category: "utilities",
+    platforms: ["android"],
+    slug: { en: "/notura/", tr: "/notura/tr/" },
+    privacy: { en: "/notura/en/privacy/", tr: "/notura/tr/privacy/" },
+    icon: "/notura/icon-192.png",
+    screens: {
+      en: [
+        { file: "notura-en", alt: "Notura’s Today screen: calories left, protein, carbs and fat, and the day’s meals" },
+        { file: "notura-explore-en", alt: "Notura’s Explore screen: a dinner idea with its photo and calories" },
+        { file: "notura-progress-en", alt: "Notura’s Progress screen: calories over the last seven days" },
+      ],
+      tr: [
+        { file: "notura-tr", alt: "Notura’nın Bugün ekranı: kalan kalori, protein, karbonhidrat, yağ ve günün öğünleri" },
+        { file: "notura-explore-tr", alt: "Notura’nın Keşfet ekranı: fotoğrafı ve kalorisiyle bir akşam yemeği fikri" },
+        { file: "notura-progress-tr", alt: "Notura’nın İlerleme ekranı: son yedi günün kalorileri" },
+      ],
+    },
+    theme: { light: "#dfe9d6", deep: "#9dbd9f", motif: "rings" },
+    stores: { googlePlay: playListing("notura") },
+    text: {
+      en: { kind: "Calorie tracker", description: "Log meals by photo, text or barcode and see estimated calories, protein, carbs and fat." },
+      tr: { kind: "Kalori takibi", description: "Öğünlerinizi fotoğrafla, yazarak ya da barkodla ekleyin; kalori ve besin tahminini görün." },
+    },
+  },
 ];
 
 export const isReleased = (app: CatalogApp) => Object.values(app.stores).some(Boolean);
@@ -249,7 +276,7 @@ export const studioCopy = {
       count: { one: "app", other: "apps" },
       empty: "No apps match that search.",
       reset: "Show all apps",
-      development: "In development",
+      development: "Coming soon",
       details: "Details",
       privacy: "Privacy",
       detailsOf: (name: string) => `Details: ${name}`,
@@ -299,7 +326,7 @@ export const studioCopy = {
       count: { one: "uygulama", other: "uygulama" },
       empty: "Aradığınız uygulamayı bulamadık.",
       reset: "Tüm uygulamaları göster",
-      development: "Geliştiriliyor",
+      development: "Yakında",
       details: "İncele",
       privacy: "Gizlilik",
       detailsOf: (name: string) => `İncele: ${name}`,

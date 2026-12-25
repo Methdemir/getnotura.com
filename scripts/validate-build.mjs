@@ -461,7 +461,7 @@ if (await exists(path.join(dist, "_redirects"))) throw new Error("_redirects mus
  * English + Turkish product surfaces with reciprocal hreflang. All are public
  * so store and ad-network reviewers can read them.
  */
-const singlePage = async (pagePath, lang) => {
+const singlePage = async (pagePath, lang, canonicalPath = pagePath) => {
   const file = pageFile(pagePath);
   if (!(await exists(file))) {
     throw new Error(`Missing generated page: ${pagePath}`);
@@ -471,8 +471,8 @@ const singlePage = async (pagePath, lang) => {
     throw new Error(`${pagePath} must be lang="${lang}".`);
   }
   const canonicals = linkTags(html, "canonical");
-  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(pagePath)) {
-    throw new Error(`${pagePath} must carry exactly one self-canonical.`);
+  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(canonicalPath)) {
+    throw new Error(`${pagePath} must carry exactly one canonical, ${canonicalPath}.`);
   }
   if (!/<meta\b[^>]*name="robots"[^>]*content="index,follow"/i.test(html)) {
     throw new Error(`${pagePath} must be index,follow.`);
@@ -578,6 +578,7 @@ const jutsuGuideGroups = [
   },
   {
     "en": "/jutsu/guides/rasengan-camera-effect/",
+    "tr": "/jutsu/tr/rehberler/rasengan-nasil-yapilir/",
     "de": "/jutsu/de/guides/rasengan-kamera/",
     "fr": "/jutsu/fr/guides/rasengan-camera/",
     "it": "/jutsu/it/guides/rasengan-fotocamera/",
@@ -585,6 +586,7 @@ const jutsuGuideGroups = [
   },
   {
     "en": "/jutsu/guides/jutsu-hand-signs/",
+    "tr": "/jutsu/tr/rehberler/naruto-el-isaretleri/",
     "de": "/jutsu/de/guides/jutsu-handzeichen/",
     "fr": "/jutsu/fr/guides/signes-de-mains-jutsu/",
     "it": "/jutsu/it/guides/sigilli-jutsu/",
@@ -620,12 +622,32 @@ for (const group of [jutsuHomes, ...jutsuGuideGroups.map((g) => Object.entries(g
     }
   }
 }
+const jutsuLists = jutsuHomes.map(([language, homePath]) => [language, homePath + "naruto-jutsu-list/"]);
+for (const [language, pagePath] of jutsuLists) {
+  const html = await singlePage(pagePath, language);
+  const entry = sitemapXml.split("<url>").find((part) => part.includes("<loc>" + absolute(pagePath) + "</loc>"));
+  const tags = linkTags(html, "alternate");
+  const expected = [...jutsuLists, ["x-default", jutsuLists[0][1]]];
+  if (!entry || tags.length !== expected.length) throw new Error("Incomplete jutsu list alternates: " + pagePath);
+  for (const [tagLang, target] of expected) {
+    if (!tags.some((tag) => getAttribute(tag, "hreflang") === tagLang && getAttribute(tag, "href") === absolute(target))
+      || !entry.includes('hreflang="' + tagLang + '" href="' + absolute(target) + '"')) throw new Error("Invalid jutsu list alternate " + tagLang + ": " + pagePath);
+  }
+  if ((html.match(/<img src="\/jutsu\/w2\/clip\//g) ?? []).length !== 20 || !/<p class="note"/.test(html)) throw new Error("Jutsu list needs all 20 jutsu and the independence note: " + pagePath);
+  if (/<script\b(?![^>]*ld\+json)/.test(html)) throw new Error("Jutsu list must stay without client JavaScript: " + pagePath);
+}
+console.log("Jutsu list: " + jutsuLists.length + " languages, 20 jutsu each, alternates, sitemap and independence note verified.");
+// Pages that name the series must say the app is independent of it.
+for (const file of files.filter((f) => f.endsWith("index.html"))) {
+  const html = await readFile(file, "utf8");
+  if (/<h1[^>]*>[^<]*Naruto/.test(html) && !/<p class="note"[^>]*>[^<]*Naruto/.test(html)) throw new Error("Missing independence note: " + file);
+}
 const jutsuMediaDir = path.join(dist, "jutsu", "w2");
 for (const relative of await walk(jutsuMediaDir)) {
   if (relative.endsWith(".mp4") && (await stat(relative)).size > 1100 * 1024) throw new Error("Jutsu video over 1100 KiB: " + relative);
   if (/noto-.*\.woff2$/.test(relative) && (await stat(relative)).size > 170 * 1024) throw new Error("Jutsu locale font over 170 KiB: " + relative);
 }
-console.log("Jutsu: 12 product homes and 28 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
+console.log("Jutsu: 12 product homes and 30 guide pages, complete reciprocal HTML/sitemap alternates, static Lab cards and media budgets verified.");
 if (!sitemapPaths.has("/")) {
   throw new Error("The studio root is missing from the sitemap.");
 }
@@ -793,6 +815,8 @@ if (quoteFiles.join(",") !== "index.html,onay.js") throw new Error(`Unexpected q
 console.log("HMM quote page: unlisted, noindex, strict CSP, single scoped script verified.");
 
 // Every public HTML page is a self-canonical, crawlable document represented in the sitemap.
+// The one exception: /notura/en/ is the page at /notura/ under a second address (checked with Notura below).
+const noturaTwin = "/notura/en/";
 const canonicalSet = new Set();
 for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !isQuote(f) && f !== notFoundPath)) {
   const html = await readFile(file, "utf8");
@@ -803,6 +827,7 @@ for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !
       throw Error("Measurement frame must be blank and not indexed");
     continue;
   }
+  if (urlPath === noturaTwin) continue;
   const canonical = linkTags(html, "canonical");
   if (canonical.length !== 1 || getAttribute(canonical[0], "href") !== absolute(urlPath)) throw new Error(`Incorrect canonical: ${urlPath}`);
   if (canonicalSet.has(absolute(urlPath))) throw new Error(`Duplicate canonical: ${urlPath}`);
@@ -926,11 +951,12 @@ function checkMomentBackHomeContent(homePath, lang, html) {
   if (!html.includes(`src="${expectedBadge}"`)) fail(`localized Play badge ${expectedBadge} is missing`);
 }
 /**
- * MomentBack Editorial Wave 1: 6 EN/TR guides and use-case pages, each zero-JS, self-canonical,
+ * MomentBack Editorial: 8 EN/TR guides and use-case pages, each zero-JS, self-canonical,
  * reciprocal EN/TR + x-default hreflang, listed in sitemap, Article + BreadcrumbList JSON-LD,
  * localized Play badge, and verified UTM Play URL.
  */
 const editorialPairs = [
+  ["/momentback/guides/replay-cam-app-android/", "/momentback/tr/rehberler/replay-kamera-uygulamasi/", "web_guide_replaycam"],
   ["/momentback/guides/save-last-30-seconds-android/", "/momentback/tr/rehberler/son-30-saniyeyi-kaydetme/", "web_guide_save30s"],
   ["/momentback/uses/fishing/", "/momentback/tr/kullanim/balikcilik/", "web_use_fishing"],
   ["/momentback/uses/pets/", "/momentback/tr/kullanim/evcil-hayvanlar/", "web_use_pets"],
@@ -962,7 +988,7 @@ for (const [enPath, trPath, campaignBase] of editorialPairs) {
     if (!html.includes(`src="${wantBadge}"`)) throw new Error(`${pagePath} missing localized badge ${wantBadge}`);
   }
 }
-console.log("MomentBack Editorial Wave 1: 6 EN/TR pages verified (zero-JS, reciprocal hreflang, sitemap, Article/BreadcrumbList JSON-LD, badges & UTM Play links).");
+console.log("MomentBack Editorial: 8 EN/TR pages verified (zero-JS, reciprocal hreflang, sitemap, Article/BreadcrumbList JSON-LD, badges & UTM Play links).");
 if (!(await exists(path.join(dist, "momentback", "web2", "og-image.jpg")))) throw new Error("Missing MomentBack share image.");
 for (const file of files.filter((f) => f.endsWith(".html"))) {
   const relativePath = "/" + path.relative(dist, file).replaceAll(path.sep, "/").replace(/index\.html$/, "");
@@ -972,6 +998,52 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
   }
 }
 console.log(`MomentBack Web 2.0: ${momentBackHomes.length} localized home pages, reciprocal hreflang, sitemap, share image, JSON-LD and the scoped replay script verified.`);
+
+/**
+ * Notura: four pages in the app's seven languages. The English product page is /notura/ (x-default); /notura/en/
+ * answers with the same page, points its canonical there and stays out of the sitemap. The app opens the policy
+ * and the terms at these exact addresses (`legal_links.dart`), Google Play the deletion page. The pages run no
+ * script, link to no store until the app is listed, and version 1 has no community, friends or feed to promise.
+ */
+const noturaSegments = [["tr", "tr"], ["en", "en"], ["de", "de"], ["es", "es"], ["fr", "fr"], ["it", "it"], ["pt-br", "pt-BR"]];
+const noturaListed = /^\s*notura:\s*"/m.test(storeConfig);
+const noturaSocial = /community|topluluk|gemeinschaft|comuni(?:dad|tà)|communauté|arkadaş|\bfriends?\b|\bfreund|\bamig[oa]|\bamis?\b|\bamic[io]|follower|takipçi|news ?feed/i;
+const noturaBuilt = files.filter((f) => f.startsWith(path.join(dist, "notura") + path.sep) && f.endsWith(".html"));
+if (noturaBuilt.length !== 1 + noturaSegments.length * 4) throw new Error(`Notura must have 29 pages, found ${noturaBuilt.length}.`);
+for (const page of ["", "privacy/", "terms/", "delete-account/"]) {
+  const family = noturaSegments.map(([segment, lang]) => [lang, segment === "en" && !page ? "/notura/" : `/notura/${segment}/${page}`]);
+  const expected = new Map([...family, ["x-default", new Map(family).get("en")]]);
+  for (const [lang, pagePath] of page ? family : [["en", noturaTwin], ...family]) {
+    const canonicalPath = pagePath === noturaTwin ? "/notura/" : pagePath;
+    const html = await singlePage(pagePath, lang, canonicalPath);
+    const fail = (message) => { throw new Error(`Notura ${pagePath}: ${message}`); };
+    const alternates = new Map(linkTags(html, "alternate").map((tag) => [getAttribute(tag, "hreflang"), getAttribute(tag, "href")]));
+    if (sitemapPaths.has(noturaTwin)) fail(`the sitemap lists ${noturaTwin}`);
+    const entry = sitemapXml.split("<url>").find((part) => part.includes(`<loc>${absolute(canonicalPath)}</loc>`));
+    if (alternates.size !== expected.size || !entry) fail("incomplete hreflang set or sitemap entry");
+    for (const [hreflang, target] of expected) {
+      if (alternates.get(hreflang) !== absolute(target) || !entry.includes(`hreflang="${hreflang}" href="${absolute(target)}"`)) fail(`invalid ${hreflang} alternate`);
+    }
+    if (/<script\b(?![^>]*ld\+json)/i.test(html)) fail("must stay without client JavaScript");
+    const own = pagePath === "/notura/" ? "/notura/en/" : pagePath.slice(0, pagePath.length - page.length);
+    for (const link of [`${own}privacy/`, `${own}terms/`, `${own}delete-account/`, "mailto:support@sarperstudios.com"]) {
+      if (!html.includes(`href="${link}"`)) fail(`missing link to ${link}`);
+    }
+    if (html.includes(`href="${noturaTwin}"`)) fail(`links to ${noturaTwin} instead of /notura/`);
+    if (!noturaListed && /play\.google\.com/i.test(html)) fail("links to Google Play before the app is listed");
+    const text = html.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
+    const social = text.match(noturaSocial);
+    if (social) fail(`mentions "${social[0]}", which version 1 does not have`);
+    if (page === "delete-account/" && !/<ol class="nt-steps">/.test(html)) fail("the in-app steps are missing");
+    for (const [, list] of html.matchAll(/(?:srcset|src)="([^"]*\/notura\/[^"]*)"/g)) {
+      for (const candidate of list.split(",")) {
+        const asset = candidate.trim().split(" ")[0];
+        if (!(await exists(path.join(dist, asset)))) fail(`missing asset ${asset}`);
+      }
+    }
+  }
+}
+console.log("Notura: 29 pages in 7 languages, reciprocal alternates, sitemap, policy links, no scripts, no store link, no community wording.");
 
 const baseline = JSON.parse(await readFile(path.join(root, "docs/seo-domain-split/studio-baseline-hashes.json"), "utf8"));
 for (const [relative, hash] of Object.entries(baseline.hashes)) {

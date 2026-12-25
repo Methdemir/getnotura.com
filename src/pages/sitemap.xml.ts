@@ -6,11 +6,13 @@ import { rentPaths, reviewed } from "../content/vergi-rent";
 import { vhNewPaths } from "../content/vergi-tools";
 import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
+import { noturaAlternates, noturaLocales, noturaPages, noturaPath } from "../content/notura";
 import { zihinbaz } from "../content/zihinbaz";
 import { hmmAlternates, hmmPaths, type HmmPage } from "../content/hmm-lite";
 import { hmmLiteReleaseStatus } from "../config/site-release";
 import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
 import { jutsuAlternates, jutsuHomePath, jutsuLocales } from "../content/jutsu-web2";
+import { jutsuListAlternates, jutsuListPath } from "../content/jutsu-list";
 import { guideLocales, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides, jutsuGuidesPath } from "../content/jutsu-guides";
 import { editorialAlternates, editorialPages } from "../content/momentback-editorial";
 
@@ -49,9 +51,15 @@ const translatedEntry = (path: string, alternates: { hreflang: string; href: str
 
 const jutsuEntries = [
   ...jutsuLocales.map((locale) => translatedEntry(jutsuHomePath(locale), jutsuAlternates())),
+  ...jutsuLocales.map((locale) => translatedEntry(jutsuListPath(locale), jutsuListAlternates())),
   ...guideLocales.map((locale) => translatedEntry(jutsuGuidesPath(locale), jutsuGuideAlternates())),
   ...jutsuGuides.map((guide) => translatedEntry(jutsuGuidePath(guide), jutsuGuideAlternates(guide.id))),
 ];
+
+/** Notura: four pages in seven languages. The English product page is `/notura/`. */
+const noturaEntries = noturaPages.flatMap((page) =>
+  noturaLocales.map((locale) => translatedEntry(noturaPath(locale, page), noturaAlternates(page))),
+);
 
 /** MERGEKIN: an English product page and its policy in English and Turkish. */
 const mergekinPolicyAlternates = [
@@ -120,6 +128,7 @@ ${[
   ...[...vhNewPaths,...rentPaths].map(path=>plainEntry(path).replace("</loc>","</loc>\n    <lastmod>"+reviewed+"</lastmod>")),
   ...appEntries,
   ...jutsuEntries,
+  ...noturaEntries,
 ].join("\n")}
 </urlset>
 `;

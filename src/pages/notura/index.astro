@@ -1,0 +1,12 @@
+---
+/** The English product page, x-default of the seven languages. */
+import Home from "../../components/notura/Home.astro";
+import { noturaCopy } from "../../content/notura";
+import NoturaLayout from "../../layouts/NoturaLayout.astro";
+
+const { meta } = noturaCopy.en.home;
+---
+
+<NoturaLayout locale="en" page="home" title={meta.title} description={meta.description}>
+  <Home locale="en" />
+</NoturaLayout>

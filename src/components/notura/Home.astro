@@ -1,0 +1,201 @@
+---
+import { noturaCopy, noturaPath, noturaPlates, noturaTable, type NoturaLocale } from "../../content/notura";
+import Rich from "./Rich.astro";
+import Shot from "./Shot.astro";
+
+interface Props {
+  locale: NoturaLocale;
+}
+const { locale } = Astro.props;
+const { home: copy, ui } = noturaCopy[locale];
+const plates = noturaPlates[locale];
+const table = noturaTable[locale];
+const number = new Intl.NumberFormat(locale);
+/** Largest size of the question in rem, so that it stays on two lines beside the cloth. */
+const questionSize = { tr: 7.25, en: 7.25, de: 6.25, es: 7.25, fr: 5.4, it: 6.5, "pt-br": 6.25 }[locale];
+---
+
+<section class="nt-hero" aria-labelledby="question">
+  <div class="nt-shell nt-hero__in">
+    <div class="nt-hero__copy">
+      <h1 id="question" style={`--question:${questionSize}`}>
+        {copy.hero.question.split(" ").map((word, index) => <Fragment>{index > 0 && " "}<span>{word}</span></Fragment>)}
+      </h1>
+      <p class="nt-lead">{copy.hero.lead}</p>
+      <p class="nt-soon">{copy.hero.soon}</p>
+      <p class="nt-hero__links">
+        <a href="#how">{copy.hero.how}</a>
+        <a href={noturaPath(locale, "privacy")}>{ui.privacy}</a>
+      </p>
+      <p class="nt-hero__note">{copy.shots.note}</p>
+    </div>
+    <div class="nt-cloth">
+      {
+        plates.map((plate, index) => (
+          <picture class={`nt-plate nt-plate--${index + 1}`}>
+            <source type="image/avif" srcset={`/notura/plates/${plate}.avif`} />
+            <img src={`/notura/plates/${plate}.webp`} width="560" height="560" alt="" decoding="async" />
+          </picture>
+        ))
+      }
+      <Shot file={`today-${locale}`} alt={copy.shots.today} sizes="(min-width: 60rem) 300px, 62vw" eager />
+    </div>
+  </div>
+</section>
+
+<section class="nt-ways nt-shell" id="how" aria-labelledby="how-title">
+  <div class="nt-intro">
+    <h2 id="how-title">{copy.ways.heading}</h2>
+    <p>{copy.ways.intro}</p>
+  </div>
+  <ul class="nt-ledger">
+    {
+      copy.ways.items.map((way) => (
+        <li>
+          <h3>{way.name}</h3>
+          <p>{way.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="nt-after">{copy.ways.after}</p>
+</section>
+
+<section class="nt-explore" id="explore" aria-labelledby="explore-title">
+  <div class="nt-shell nt-explore__head">
+    <div class="nt-intro">
+      <h2 id="explore-title">{copy.explore.heading}</h2>
+      <p>{copy.explore.intro}</p>
+      <p>{copy.explore.more}</p>
+    </div>
+    <Shot file={`explore-${locale}`} alt={copy.shots.explore} sizes="(min-width: 60rem) 280px, 62vw" />
+  </div>
+  <ul class="nt-table">
+    {
+      table.map((dish) => (
+        <li>
+          <picture>
+            <source type="image/avif" srcset={`/notura/dishes/${dish.photo}-420.avif 420w, /notura/dishes/${dish.photo}-720.avif 720w`} sizes="(min-width: 60rem) 34vw, 78vw" />
+            <img src={`/notura/dishes/${dish.photo}-720.webp`} width="720" height="480" alt="" loading="lazy" decoding="async" />
+          </picture>
+          <h3>{dish.name}</h3>
+          <p><b>{number.format(dish.kcal)} kcal</b> · {copy.explore.protein(dish.protein)}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="nt-shell nt-note">{copy.explore.note}</p>
+</section>
+
+<section class="nt-progress nt-shell" aria-labelledby="progress-title">
+  <Shot file={`progress-${locale}`} alt={copy.shots.progress} sizes="(min-width: 60rem) 280px, 62vw" />
+  <div>
+    <div class="nt-intro">
+      <h2 id="progress-title">{copy.progress.heading}</h2>
+      <p>{copy.progress.intro}</p>
+    </div>
+    <dl class="nt-pairs">
+      {
+        copy.progress.items.map((item) => (
+          <div>
+            <dt>{item.name}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="nt-estimate" aria-labelledby="estimate-title">
+  <div class="nt-shell">
+    <h2 id="estimate-title"><span aria-hidden="true">≈</span>{copy.estimate.heading}</h2>
+    <div>{copy.estimate.body.map((text) => <p>{text}</p>)}</div>
+  </div>
+</section>
+
+<section class="nt-plans nt-shell" id="plans" aria-labelledby="plans-title">
+  <div class="nt-intro">
+    <h2 id="plans-title">{copy.plans.heading}</h2>
+    <p>{copy.plans.intro}</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="nt-hidden">{copy.plans.feature}</span></th>
+        <th scope="col">{copy.plans.free}</th>
+        <th scope="col">{copy.plans.premium}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        copy.plans.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.feature}</th>
+            {[row.free, row.premium].map((value, index) => (
+              <td data-plan={index ? copy.plans.premium : copy.plans.free}>
+                {value === "yes" || value === "no" ? (
+                  <span class={`nt-mark nt-mark--${value}`} role="img" aria-label={value === "yes" ? copy.plans.included : copy.plans.notIncluded} />
+                ) : (
+                  value
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {copy.plans.notes.map((note) => <p class="nt-note">{note}</p>)}
+</section>
+
+<section class="nt-data" aria-labelledby="data-title">
+  <div class="nt-shell nt-data__in">
+    <div class="nt-intro">
+      <h2 id="data-title">{copy.data.heading}</h2>
+      <p>{copy.data.intro}</p>
+      <p class="nt-data__links">
+        <a href={noturaPath(locale, "privacy")}>{ui.privacy}</a>
+        <a href={noturaPath(locale, "delete")}>{ui.deleteAccount}</a>
+      </p>
+    </div>
+    <dl class="nt-pairs">
+      {
+        copy.data.items.map((item) => (
+          <div>
+            <dt>{item.name}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="nt-questions nt-shell" aria-labelledby="questions-title">
+  <h2 id="questions-title">{copy.questions.heading}</h2>
+  <div>
+    {
+      copy.questions.items.map((item) => (
+        <div>
+          <h3>{item.name}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="nt-facts nt-shell" aria-labelledby="facts-title">
+  <h2 id="facts-title">{copy.facts.heading}</h2>
+  <dl>
+    {
+      copy.facts.rows.map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd><Rich text={row.value} locale={locale} /></dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
