@@ -409,6 +409,50 @@ if (!zihinbazHome.includes("id=com.sarperstudios.zihinbaz") || /Henüz mağazada
   throw new Error("/zihinbaz/ must link to its Google Play listing.");
 }
 
+/**
+ * HMM Lite: a Turkish product page plus privacy and account deletion pages in
+ * Turkish and English. Search visibility and the sitemap must agree, and Google
+ * Play requires the deletion page to name the app, the developer and a contact.
+ */
+const hmmLitePages = [
+  ["/hmm-lite/", "tr", null],
+  ["/hmm-lite/privacy/", "tr", "/hmm-lite/en/privacy/"],
+  ["/hmm-lite/en/privacy/", "en", "/hmm-lite/privacy/"],
+  ["/hmm-lite/delete-account/", "tr", "/hmm-lite/en/delete-account/"],
+  ["/hmm-lite/en/delete-account/", "en", "/hmm-lite/delete-account/"],
+];
+const hmmLiteStates = new Set();
+for (const [pagePath, lang, pair] of hmmLitePages) {
+  if (!(await exists(pageFile(pagePath)))) throw new Error(`Missing generated page: ${pagePath}`);
+  const html = await readFile(pageFile(pagePath), "utf8");
+  if (html.match(/<html\b[^>]*lang="([^"]+)"/i)?.[1] !== lang) throw new Error(`${pagePath} must be lang="${lang}".`);
+  const canonicals = linkTags(html, "canonical");
+  if (canonicals.length !== 1 || getAttribute(canonicals[0], "href") !== absolute(pagePath)) {
+    throw new Error(`${pagePath} must carry exactly one self-canonical.`);
+  }
+  const alternates = linkTags(html, "alternate").map((tag) => getAttribute(tag, "href"));
+  if (alternates.length !== (pair ? 3 : 0) || (pair && !alternates.includes(absolute(pair)))) {
+    throw new Error(`${pagePath} has the wrong hreflang set.`);
+  }
+  if ((html.match(/<h1\b/gi) ?? []).length !== 1) throw new Error(`${pagePath} must contain exactly one h1.`);
+  const indexed = /<meta\b[^>]*name="robots"[^>]*content="index,follow"/i.test(html);
+  if (indexed !== sitemapPaths.has(pagePath)) throw new Error(`${pagePath}: robots meta and sitemap disagree.`);
+  hmmLiteStates.add(indexed);
+  for (const text of ["HMM Lite", "Sarper Studios", "support@sarperstudios.com"]) {
+    if (!html.includes(text)) throw new Error(`${pagePath} must mention ${text}.`);
+  }
+  if (/IBAN|havale|₺|\bTL\b/.test(html)) throw new Error(`${pagePath} must not carry price or payment details.`);
+}
+if (hmmLiteStates.size !== 1) throw new Error("HMM Lite pages must share one release status.");
+const hmmLitePreview = hmmLiteStates.has(false);
+if (hmmLitePreview) {
+  for (const file of files.filter((f) => f.endsWith(".html") && !path.relative(dist, f).startsWith("hmm-lite"))) {
+    if (/href=["'][^"']*\/hmm-lite\//.test(await readFile(file, "utf8"))) {
+      throw new Error("A public page links to HMM Lite while it is in preview.");
+    }
+  }
+}
+
 /** The studio site publishes no redirect rules. */
 if (await exists(path.join(dist, "_redirects"))) throw new Error("_redirects must not exist: the studio site publishes no redirects.");
 
@@ -762,6 +806,7 @@ for (const file of files.filter((f) => f.endsWith(".html") && !isTracker(f) && !
   const canonical = linkTags(html, "canonical");
   if (canonical.length !== 1 || getAttribute(canonical[0], "href") !== absolute(urlPath)) throw new Error(`Incorrect canonical: ${urlPath}`);
   if (canonicalSet.has(absolute(urlPath))) throw new Error(`Duplicate canonical: ${urlPath}`);
+  if (hmmLitePreview && hmmLitePages.some(([pagePath]) => pagePath === urlPath)) continue; // checked above
   canonicalSet.add(absolute(urlPath));
   if (!sitemapPaths.has(urlPath)) throw new Error(`Public HTML missing from sitemap: ${urlPath}`);
   if (!/<meta\b[^>]*name="robots"[^>]*content="index,follow"/i.test(html)) throw new Error(`Public page is not indexable: ${urlPath}`);

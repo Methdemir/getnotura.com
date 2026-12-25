@@ -7,6 +7,8 @@ import { vhNewPaths } from "../content/vergi-tools";
 import { vergiHesabim } from "../content/vergi-hesabim";
 import { momentBackLocales, momentBackPath, momentBackAlternates, type MomentBackPage } from "../content/momentback";
 import { zihinbaz } from "../content/zihinbaz";
+import { hmmAlternates, hmmPaths, type HmmPage } from "../content/hmm-lite";
+import { hmmLiteReleaseStatus } from "../config/site-release";
 import { web2Alternates, web2HomePath, web2Locales } from "../content/momentback-web2";
 import { jutsuAlternates, jutsuHomePath, jutsuLocales } from "../content/jutsu-web2";
 import { guideLocales, jutsuGuideAlternates, jutsuGuidePath, jutsuGuides, jutsuGuidesPath } from "../content/jutsu-guides";
@@ -98,6 +100,11 @@ const momentBackEntries = (["privacy", "terms"] as const).flatMap((page: MomentB
   );
 });
 
+/** HMM Lite: listed only once the surface is public. */
+const hmmLiteEntries = hmmLiteReleaseStatus !== "public" ? [] : (Object.keys(hmmPaths) as HmmPage[]).flatMap((page) =>
+  Object.values(hmmPaths[page]).map((path) =>
+    page === "home" ? plainEntry(path) : translatedEntry(path, hmmAlternates(page))));
+
 export const GET: APIRoute = () => {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -105,6 +112,7 @@ ${[
   ...Object.values(studioPaths).map((path) => translatedEntry(path, studioAlternates)),
   ...mergekinEntries,
   ...Object.values(zihinbaz.paths).map(plainEntry),
+  ...hmmLiteEntries,
   ...momentBackHomeEntries,
   ...momentBackEditorialEntries,
   ...momentBackEntries,

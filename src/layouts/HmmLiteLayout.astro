@@ -1,0 +1,88 @@
+---
+import SeoHead from "../components/SeoHead.astro";
+import { hmmLiteRobotsPolicy } from "../config/site-release";
+import { hmmAlternates, hmmLite, hmmPaths, type HmmLocale, type HmmPage } from "../content/hmm-lite";
+import "../styles/hmm-lite.css";
+
+interface Props {
+  page: HmmPage;
+  locale?: HmmLocale;
+  title: string;
+  description: string;
+}
+
+const { page, locale = "tr", title, description } = Astro.props;
+const group = hmmPaths[page] as Partial<Record<HmmLocale, string>>;
+const canonicalPath = group[locale]!;
+const other = locale === "tr" ? "en" : "tr";
+const otherPath = page === "home" ? undefined : group[other];
+const text = {
+  tr: { skip: "İçeriğe geç", nav: "HMM Lite", home: "Uygulama", privacy: "Gizlilik", remove: "Hesap silme", other: "English" },
+  en: { skip: "Skip to content", nav: "HMM Lite", home: "App (Turkish)", privacy: "Privacy", remove: "Account deletion", other: "Türkçe" },
+}[locale];
+const links = [
+  { href: hmmPaths.home.tr, label: text.home },
+  { href: hmmPaths.privacy[locale], label: text.privacy },
+  { href: hmmPaths.deleteAccount[locale], label: text.remove },
+];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      alternates={hmmAlternates(page)}
+      ogLocale={locale === "tr" ? "tr_TR" : "en_US"}
+      robots={hmmLiteRobotsPolicy}
+      siteName={hmmLite.name}
+      iconHref="/hmm-lite/icon-192.png"
+      themeColor="#F5F6FA"
+      colorScheme="light"
+    />
+  </head>
+  <body class="hl">
+    <a class="hl-skip" href="#icerik">{text.skip}</a>
+    <header class="hl-head">
+      <div class="hl-shell hl-head__inner">
+        <a class="hl-brand" href={hmmPaths.home.tr}>
+          <img src="/hmm-lite/icon-64.png" width="36" height="36" alt="" />
+          <span>{hmmLite.name}</span>
+        </a>
+        <nav aria-label={text.nav}>
+          <ul class="hl-nav">
+            {
+              links.map((link) => (
+                <li>
+                  <a href={link.href} aria-current={link.href === canonicalPath ? "page" : undefined}>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+            {
+              otherPath && (
+                <li>
+                  <a href={otherPath} hreflang={other} lang={other}>
+                    {text.other}
+                  </a>
+                </li>
+              )
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="icerik" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="hl-foot">
+      <div class="hl-shell hl-foot__inner">
+        <p>© 2026 <a href="/">{hmmLite.publisher}</a></p>
+        <p><a href={`mailto:${hmmLite.supportEmail}`}>{hmmLite.supportEmail}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

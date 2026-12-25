@@ -1,0 +1,60 @@
+---
+import { hmmDelete, hmmLite, hmmPrivacy, type HmmLocale } from "../../content/hmm-lite";
+import HmmLiteLayout from "../../layouts/HmmLiteLayout.astro";
+
+interface Props {
+  page: "privacy" | "deleteAccount";
+  locale: HmmLocale;
+}
+
+const { page, locale } = Astro.props;
+const doc = page === "privacy" ? hmmPrivacy[locale] : hmmDelete[locale];
+const request = page === "deleteAccount" ? hmmDelete[locale] : undefined;
+const mailto = `mailto:${hmmLite.supportEmail}`;
+const requestHref =
+  request && `${mailto}?subject=${encodeURIComponent(request.mailSubject)}&body=${encodeURIComponent(request.mailBody)}`;
+---
+
+<HmmLiteLayout page={page} locale={locale} title={doc.metaTitle} description={doc.description}>
+  <article class="hl-shell hl-doc">
+    <header class="hl-doc__head">
+      <h1>{doc.title}</h1>
+      <p class="hl-doc__date">
+        {hmmLite.name} · Android · {doc.dateLabel}:{" "}
+        <time datetime={hmmLite.effectiveDateIso}>{hmmLite.effectiveDate[locale]}</time>
+      </p>
+      <p class="hl-lede">{doc.intro}</p>
+      {
+        request && (
+          <p>
+            <a class="hl-button" href={requestHref}>
+              {request.mailLabel}
+            </a>
+            <span class="hl-doc__address">{hmmLite.supportEmail}</span>
+          </p>
+        )
+      }
+    </header>
+    {
+      doc.sections.map((section) => (
+        <section id={section.id}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          {section.list && (
+            <ul>
+              {section.list.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+          {section.after?.map((paragraph) => <p>{paragraph}</p>)}
+          {(section.id === "iletisim" || section.id === "contact") && (
+            <p>
+              <a href={mailto}>{hmmLite.supportEmail}</a>
+            </p>
+          )}
+        </section>
+      ))
+    }
+  </article>
+</HmmLiteLayout>

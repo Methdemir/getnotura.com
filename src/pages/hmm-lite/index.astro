@@ -1,0 +1,58 @@
+---
+import { hmmFeatures, hmmLite, hmmPaths, hmmSteps } from "../../content/hmm-lite";
+import HmmLiteLayout from "../../layouts/HmmLiteLayout.astro";
+---
+
+<HmmLiteLayout
+  page="home"
+  title="HMM Lite — Oto Servis Takip Uygulaması | Sarper Studios"
+  description="Araç kabulünden teslime oto servis takibi: plaka ve şasi okuma, parça ve işçilik, stok, KDV dahil servis belgesi. Android için, davetle."
+>
+  <section class="hl-shell hl-hero">
+    <div>
+      <h1>Araç kabulünden teslime servis takibi</h1>
+      <p class="hl-lede">
+        HMM Lite, oto servislerinin günlük işini telefondan yürütmesi için hazırlandı: aracı kabul edin, parçayı ve
+        işçiliği yazın, belgeyi müşteriye gönderin. İnternet kesilse de kayıt almaya devam eder.
+      </p>
+      <p class="hl-note">Hesaplar davetle açılır. Servisiniz için kod almak üzere bize yazın.</p>
+      <p><a class="hl-button" href={`mailto:${hmmLite.supportEmail}?subject=HMM%20Lite`}>{hmmLite.supportEmail}</a></p>
+    </div>
+    <div class="hl-shots">
+      <img src="/hmm-lite/home.webp" width="540" height="1062" alt="HMM Lite ana sayfası: Araç Kabulü, Kayıtlı Araçlar ve Stok" />
+      <img src="/hmm-lite/job.webp" width="540" height="1062" alt="İş ekranı: parça listesi, işçilik bedeli ve KDV dahil genel toplam" />
+    </div>
+  </section>
+
+  <section class="hl-shell hl-block" aria-labelledby="ozellikler">
+    <h2 id="ozellikler">Bir işin tamamı tek yerde</h2>
+    <dl class="hl-features">
+      {
+        hmmFeatures.map((feature) => (
+          <div>
+            <dt>{feature.title}</dt>
+            <dd>{feature.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="hl-shell hl-block" aria-labelledby="baslangic">
+    <h2 id="baslangic">Nasıl başlanır?</h2>
+    <ol class="hl-steps">
+      {
+        hmmSteps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p>
+      Hangi bilgilerin nerede tutulduğu <a href={hmmPaths.privacy.tr}>gizlilik politikasında</a>, hesabınızı kapatma adımları
+      <a href={hmmPaths.deleteAccount.tr}>hesap silme sayfasında</a> yazıyor.
+    </p>
+  </section>
+</HmmLiteLayout>

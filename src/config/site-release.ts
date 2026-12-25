@@ -53,3 +53,14 @@ export const zihinbazReleaseStatus = "public" as const;
 
 export const zihinbazRobotsPolicy =
   zihinbazReleaseStatus === "public" ? "index,follow" : "noindex,follow";
+
+/**
+ * HMM Lite at /hmm-lite/: invite-only business app. "preview" keeps its five
+ * pages out of search and out of sitemap.xml. Google Play needs the privacy and
+ * account deletion pages to be LIVE before the app is submitted; flip to
+ * "public" when the store listing is published.
+ */
+export const hmmLiteReleaseStatus = "preview" as "preview" | "public";
+
+export const hmmLiteRobotsPolicy =
+  hmmLiteReleaseStatus === "public" ? "index,follow" : "noindex,follow";
