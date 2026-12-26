@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/VergiWebLayout.astro";
 import { vhHome, vhSources, vhCatalog } from "../../content/vergi-tools";
+import AppBanner from "../../components/vergi-hesabim/AppBanner.astro";
 ---
 <Layout title="Vergi hesaplama yöntemi | Vergi Hesabım" description="Vergi Hesabım’da matrah, dönem, kuruş yuvarlaması ve ters hesaplama nasıl çalışır? Maaş ve kira örnekleriyle sonuçları kontrol edin." path={vhHome+"hesaplama-yontemi/"} crumbs={[{name:"Vergi hesaplama yöntemi"}]}>
 <h1>Vergi hesaplama yöntemi</h1>
@@ -16,4 +17,5 @@ import { vhHome, vhSources, vhCatalog } from "../../content/vergi-tools";
 <a href={vhHome+"mevzuat-guncellemeleri/"}>Kural sürümleri ve değişiklikler</a>
 <p><a href={vhSources}>Resmî kaynakları inceleyin</a></p>
 </div>
+<AppBanner source="hesaplama-yontemi" />
 </Layout>

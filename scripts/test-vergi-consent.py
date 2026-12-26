@@ -45,7 +45,10 @@ with sync_playwright() as pw:
   if any('page_view' in q for q in requests):break
  assert all('78912345' not in q and 'private_marker' not in q for q in requests)
  print('tag and collect requests',[(urlsplit(q).hostname,'page_view' in q,origin+path in q) for q in requests])
- assert any('page_view' in q and origin+path in q for q in requests)
+ page.wait_for_timeout(1500)
+ views=[q for q in requests if 'en=page_view' in q]
+ assert len(views)==1 and origin+path in views[0], 'Expected exactly one canonical pageview'
+ assert not any('78912345' in q or 'private_marker' in q for q in requests)
  choose('deny')
  assert not page.context.cookies()
  page.wait_for_timeout(500)

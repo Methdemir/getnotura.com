@@ -39,8 +39,7 @@ if (canonical && location.origin === 'https://sarperstudios.com' &&
       gtag('consent','default',{ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied',analytics_storage:'denied'});
       gtag('js',new Date());
       gtag('config',id,{page_location:canonical,page_title:doc.title,page_referrer:'',
-        send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,ignore_referrer:true});
-      gtag('event','page_view',{send_to:id,page_location:canonical,page_referrer:''});
+        send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,ignore_referrer:true});
       const tag=doc.createElement('script');
       tag.referrerPolicy='no-referrer';
       tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
@@ -67,4 +66,3 @@ if (canonical && location.origin === 'https://sarperstudios.com' &&
   restore();
   addEventListener('pageshow',event=>{if(event.persisted)restore()});
 }
-export {};

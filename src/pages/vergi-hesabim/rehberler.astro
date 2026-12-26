@@ -3,6 +3,7 @@ import {rentGuides,rentPath} from "../../content/vergi-rent";
 import Layout from "../../layouts/VergiWebLayout.astro";
 import {learning} from "../../content/vergi-learning";
 import { activeTools, guides, sources, vhGuides, gmsi, toolPath } from "../../content/vergi-tools";
+import AppBanner from "../../components/vergi-hesabim/AppBanner.astro";
 ---
 <Layout title="Vergi Hesaplama Rehberleri | Vergi Hesabım" description="Kira, ücret, KDV ve vergi araçlarında kullanılan yöntemler, örnekler ve kaynaklar." path={vhGuides} crumbs={[{name:"Rehberler"}]}>
   <h1>Vergi rehberleri</h1>
@@ -25,4 +26,5 @@ import { activeTools, guides, sources, vhGuides, gmsi, toolPath } from "../../co
     </article>
     {activeTools.filter(t=>t.id!=="gmsi").map(t=><article id={t.slug}><h2>{t.title}</h2><p>{learning[t.id]!.formula}</p><p><a href={toolPath(t)}>{t.title} aracını aç →</a></p></article>)}
   </div>
+  <AppBanner source="rehberler" />
 </Layout>

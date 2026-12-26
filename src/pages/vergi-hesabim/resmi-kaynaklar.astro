@@ -1,9 +1,11 @@
 ---
 import Layout from "../../layouts/VergiWebLayout.astro";
+import AppBanner from "../../components/vergi-hesabim/AppBanner.astro";
 import { sources, vhSources } from "../../content/vergi-tools";
 ---
 <Layout title="Resmî Vergi Kaynakları | Vergi Hesabım" description="Gelir, ücret, KDV, MTV, tapu ve diğer hesaplar için resmî tarife ve mevzuat bağlantıları." path={vhSources} crumbs={[{name:"Resmî kaynaklar"}]}>
   <h1>Resmî kaynaklar</h1>
   <p class="vx-lede">Hesaplarda kullanılan GİB, SGK ve TKGM kaynakları ile tamamlayıcı TSB kasko arşivi.</p>
   <ul class="vx-link-list vx-section">{Object.values(sources).map(source=><li><a href={source.href} rel="noreferrer"><span>{source.name}</span><span aria-hidden="true">↗</span></a></li>)}</ul>
+  <AppBanner source="resmi-kaynaklar" />
 </Layout>

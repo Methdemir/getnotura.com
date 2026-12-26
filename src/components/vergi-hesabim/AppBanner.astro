@@ -1,6 +1,35 @@
 ---
 import { playListings } from "../../config/store-availability";
-const playHref = playListings["vergi-hesabim"];
+import { activeTools } from "../../content/vergi-tools";
+import { rentGuides } from "../../content/vergi-rent";
+
+interface Props {
+  /** Static page slug used only for Google Play install attribution. */
+  source?: string;
+}
+
+const { source = "anasayfa" } = Astro.props;
+const campaignSources = new Set([
+  "anasayfa",
+  "hesaplayicilar",
+  "rehberler",
+  "hesaplama-yontemi",
+  "mevzuat-guncellemeleri",
+  "resmi-kaynaklar",
+  ...activeTools.map(tool => tool.slug),
+  ...rentGuides.map(guide => guide.slug),
+]);
+if (!campaignSources.has(source)) {
+  throw new Error("Google Play campaign source must be a known static page slug.");
+}
+
+const playUrl = new URL(playListings["vergi-hesabim"]);
+playUrl.searchParams.set("referrer", new URLSearchParams({
+  utm_source: "vergi-hesabim-web",
+  utm_medium: "owned",
+  utm_campaign: source,
+}).toString());
+const playHref = playUrl.toString();
 ---
 <aside class="vx-app" id="uygulama">
   <img src="/vergi-hesabim/icon-64.png" alt="" width="44" height="44" loading="lazy" />

@@ -6,6 +6,7 @@ import { vhHome, vhCatalog, vhGuides, vhSources, vhPolicy, activeTools, toolPath
 import "../styles/vergi-web.css";
 import "../styles/vergi-editorial.css";
 import { rentPaths } from "../content/vergi-rent";
+import { playListings } from "../config/store-availability";
 interface Props {
   title: string;
   description: string;
@@ -16,6 +17,21 @@ const { title, description, path, crumbs = [] } = Astro.props;
 const pageTool=activeTools.find(tool=>toolPath(tool)===path);
 const shareKey=pageTool?.id ?? (rentPaths.includes(path)?path.split("/").at(-2):path===vhCatalog?"catalog":path===vhGuides?"guides":"home");
 const image=vhHome+"share/"+shareKey+".png";
+const mobileAppUrl=new URL(vhHome,Astro.site!).href;
+const mobileAppSchema=path===vhHome ? {
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "@id":mobileAppUrl+"#mobile-application",
+  name:"Vergi Hesabım",
+  description:"Android telefonlarda vergi ve maaş hesapları için mobil uygulama.",
+  applicationCategory:"FinanceApplication",
+  operatingSystem:"Android",
+  inLanguage:"tr-TR",
+  url:mobileAppUrl,
+  mainEntityOfPage:mobileAppUrl,
+  downloadUrl:playListings["vergi-hesabim"],
+  sameAs:[playListings["vergi-hesabim"]],
+} : undefined;
 const collection = path===vhCatalog || path===vhGuides;
 const collectionLinks=path===vhGuides ? rentPaths : activeTools.map(toolPath);
 const nav = [
@@ -34,9 +50,9 @@ const crumbsData = [{name:"Vergi Hesabım",href:vhHome}, ...crumbs].map((item,in
 <head>
   <meta name="referrer" content="no-referrer" />
   <SeoHead {title} {description} canonicalPath={path} ogLocale="tr_TR" robots={import.meta.env.DEV ? "noindex,follow" : "index,follow"} siteName="Vergi Hesabım" iconHref="/vergi-hesabim/icon-192.png" colorScheme="light dark" themeColor="#08283d" ogImage={{src:image,width:1200,height:630,alt:title}} />
-  <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <link rel="preload" as="font" href="/vergi-hesabim/Inter.woff2" type="font/woff2" crossorigin="anonymous" />
   {pageTool && <link rel="preload" as="script" href="/vergi-hesabim/tax-engine.js" />}
+  {mobileAppSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(mobileAppSchema)} />}
   {collection && <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context":"https://schema.org","@type":"CollectionPage",name:title,inLanguage:"tr-TR",
     url:new URL(path,Astro.site!).href,description,

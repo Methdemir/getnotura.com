@@ -224,6 +224,17 @@ for (const url of playUrlsInOutput) {
   if (allowedPlayUrls.has(url)) continue;
   const parsed = new URL(url);
   const basePlayUrl = `${parsed.origin}${parsed.pathname}?id=${parsed.searchParams.get("id") ?? ""}`;
+  // Vergi uses only static page slugs in its Play install attribution.
+  if (basePlayUrl === "https://play.google.com/store/apps/details?id=com.taxai.vergi_hesabi") {
+    const keys = [...parsed.searchParams.keys()];
+    const referrer = parsed.searchParams.get("referrer") ?? "";
+    if (!allowedPlayUrls.has(basePlayUrl) || parsed.hash || keys.length !== 2 ||
+        !keys.includes("id") || !keys.includes("referrer") ||
+        !/^utm_source=vergi-hesabim-web&utm_medium=owned&utm_campaign=[a-z0-9]+(?:-[a-z0-9]+)*$/.test(referrer)) {
+      throw new Error(`Invalid Vergi Google Play attribution in ${url}.`);
+    }
+    continue;
+  }
   // MomentBack and Ninja Jutsu home pages carry store language and Play Console attribution.
   const attributedListings = [
     "https://play.google.com/store/apps/details?id=com.sarperstudios.momentback",

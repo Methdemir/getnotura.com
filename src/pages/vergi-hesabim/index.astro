@@ -44,5 +44,5 @@ const incomeYear = Math.max(...gmsi.years);
     <div class="vx-section-title"><h2>Vergi rehberleri</h2><a href={vhGuides}>Tüm rehberler <span aria-hidden="true">→</span></a></div>
     <ul class="vx-link-list">{guides.map(guide=><li><a href={vhGuides + "#" + guide.id}><Icon name="document" /><span>{guide.title}</span><span aria-hidden="true">→</span></a></li>)}</ul>
   </section>
-  <AppBanner />
+  <AppBanner source="anasayfa" />
 </Layout>

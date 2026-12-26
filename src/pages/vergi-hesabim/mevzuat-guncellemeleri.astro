@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/VergiWebLayout.astro";
+import AppBanner from "../../components/vergi-hesabim/AppBanner.astro";
 import { vhHome, vhSources } from "../../content/vergi-tools";
 import policy from "../../../tax-engine/rule-review.json";
 import {fileVersions} from "../../../tax-engine/snapshot/revision.json";
@@ -20,4 +21,5 @@ const files=Object.entries(fileVersions).map(([name,version])=>({name,version}))
 <a href={vhHome+"hesaplama-yontemi/"}>Sonuçları nasıl kontrol ederim?</a>
 <p><a href={vhSources}>Resmî kaynakları inceleyin</a></p>
 </div>
+<AppBanner source="mevzuat-guncellemeleri" />
 </Layout>

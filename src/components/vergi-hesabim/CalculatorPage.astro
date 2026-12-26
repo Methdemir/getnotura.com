@@ -57,5 +57,5 @@ const related = activeTools.filter(item=>page.related.includes(item.id));
     </aside>
   </div>
   {vhAdsEnabled && <aside class="vx-ad" aria-label="Reklam" data-ad-placement={adPlacement.slot} hidden></aside>}
-  <AppBanner />
+  <AppBanner source={tool.slug} />
 </Layout>
