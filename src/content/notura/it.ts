@@ -205,6 +205,7 @@ export const it: NoturaCopy = {
           "A queste richieste non aggiungiamo il tuo nome, la tua email o l’identificativo dell’account. Quello che scrivi o fotografi può comunque contenere informazioni personali: lascia fuori ciò che non vuoi inviare.",
           "OpenAI dichiara che, per impostazione predefinita, non usa i dati inviati in questo modo per addestrare i suoi modelli e che conserva i registri fino a 30 giorni per individuare abusi, o più a lungo se la legge lo richiede. Vedi [la pagina di OpenAI sui dati](openaiData).",
           "Il nostro server conserva la risposta e una traccia tecnica della richiesta (tipo, ora, modello, dimensione, eventuale errore e un’impronta non reversibile), così una richiesta ripetuta non viene contata due volte. Foto e testo non finiscono lì. La traccia scade dopo 30 minuti e viene eliminata la prossima volta che usi l’IA o quando elimini l’account. Contiamo anche quante volte usi l’IA, per applicare i limiti.",
+          "Se segnali un risultato dell’IA, riceviamo il motivo, la tua nota, una parte del testo dell’IA, la funzione da cui proviene, la lingua e la versione dell’app, ma nessuna foto. Usiamo le segnalazioni per correggere gli errori e le eliminiamo dopo 12 mesi, o quando elimini il tuo account.",
         ],
       },
       {

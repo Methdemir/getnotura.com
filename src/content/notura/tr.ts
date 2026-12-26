@@ -205,6 +205,7 @@ export const tr: NoturaCopy = {
           "Bu isteklere adını, e-postanı ya da hesap numaranı eklemeyiz. Yine de yazdığın metinde veya fotoğrafta kişisel bilgi olabilir; göndermek istemediğin şeyleri dışarıda bırak.",
           "OpenAI, bu yolla gönderilen verileri varsayılan olarak modellerini eğitmek için kullanmadığını, kötüye kullanımı saptamak için kayıtları 30 güne kadar, yasa gerektirirse daha uzun sakladığını belirtiyor. Bkz. [OpenAI’ın veri sayfası](openaiData).",
           "Sunucumuz, aynı isteğin iki kez sayılmaması için cevabı ve isteğin teknik kaydını (tür, zaman, model, boyut, varsa hata ve geri çevrilemeyen bir parmak izi) tutar. Fotoğraf ve yazı bu kayda girmez. Kaydın süresi 30 dakikada dolar; bir sonraki yapay zekâ kullanımında ya da hesabını sildiğinde silinir. Sınırları uygulamak için yapay zekâyı kaç kez kullandığını da sayarız.",
+          "Bir yapay zekâ sonucunu bildirdiğinde seçtiğin sebep, notun, yapay zekâ yazısının bir bölümü, hangi özellikten geldiği, uygulama dilin ve uygulama sürümü bize ulaşır; fotoğraf gönderilmez. Bildirimleri hataları düzeltmek için kullanırız; 12 ay sonra ya da hesabını sildiğinde sileriz.",
         ],
       },
       {

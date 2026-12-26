@@ -205,6 +205,7 @@ export const de: NoturaCopy = {
           "Deinen Namen, deine E-Mail-Adresse und deine Kontokennung fügen wir diesen Anfragen nicht hinzu. Dein Text oder Foto kann trotzdem Persönliches enthalten. Lass weg, was du nicht senden möchtest.",
           "OpenAI gibt an, so gesendete Daten standardmäßig nicht zum Training seiner Modelle zu nutzen und Protokolle bis zu 30 Tage aufzubewahren, um Missbrauch zu erkennen, oder länger, wenn das Gesetz es verlangt. Siehe [Datenseite von OpenAI](openaiData).",
           "Unser Server speichert die Antwort und einen technischen Eintrag zur Anfrage (Art, Zeit, Modell, Umfang, Fehler und einen nicht umkehrbaren Fingerabdruck), damit eine wiederholte Anfrage nicht doppelt zählt. Foto und Text landen dort nicht. Der Eintrag läuft nach 30 Minuten ab und wird gelöscht, wenn du die KI das nächste Mal nutzt oder dein Konto löschst. Wir zählen auch, wie oft du die KI nutzt, um die Limits anzuwenden.",
+          "Wenn du ein KI-Ergebnis meldest, erhalten wir den gewählten Grund, deine Anmerkung, einen Teil des KI-Textes, die Funktion, aus der er stammt, deine App-Sprache und die App-Version, aber kein Foto. Wir nutzen Meldungen, um Fehler zu beheben, und löschen sie nach 12 Monaten oder wenn du dein Konto löschst.",
         ],
       },
       {

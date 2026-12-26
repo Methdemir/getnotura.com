@@ -205,6 +205,7 @@ export const en: NoturaCopy = {
           "We don’t add your name, email address or account identifier to these requests. What you write or photograph can still contain personal information, so leave out anything you don’t want to send.",
           "OpenAI says that it doesn’t use data sent this way to train its models by default, and that it keeps logs for up to 30 days to detect abuse, or longer if the law requires it. See [OpenAI’s data page](openaiData).",
           "Our server keeps the answer and a technical record of the request (type, time, model, size, any error and a one-way fingerprint), so that a repeated request isn’t counted twice. It doesn’t store the photo or text there. This record expires after 30 minutes and is removed the next time you use AI or when you delete your account. We also count how often you use AI, to apply the limits.",
+          "If you report an AI result, we receive your reason, your note, part of the AI text, the feature it came from, your app language and the app version, but no photo. We use reports to fix mistakes and delete them after 12 months, or when you delete your account.",
         ],
       },
       {

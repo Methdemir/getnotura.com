@@ -205,6 +205,7 @@ export const ptBr: NoturaCopy = {
           "Não acrescentamos seu nome, seu e-mail nem o identificador da sua conta a esses pedidos. Mesmo assim, o que você escreve ou fotografa pode conter informações pessoais: deixe de fora o que não quiser enviar.",
           "A OpenAI informa que, por padrão, não usa os dados enviados assim para treinar seus modelos e que guarda registros por até 30 dias para detectar abusos, ou por mais tempo se a lei exigir. Veja [a página da OpenAI sobre dados](openaiData).",
           "Nosso servidor guarda a resposta e um registro técnico do pedido (tipo, horário, modelo, tamanho, eventual erro e uma impressão irreversível), para não contar duas vezes um pedido repetido. A foto e o texto não ficam nele. Esse registro expira em 30 minutos e é excluído na próxima vez que você usa a IA ou quando exclui a conta. Também contamos quantas vezes você usa a IA, para aplicar os limites.",
+          "Se você reportar um resultado da IA, recebemos o motivo, sua observação, parte do texto da IA, o recurso de onde ele veio, o idioma e a versão do app, mas nenhuma foto. Usamos esses relatos para corrigir erros e os apagamos depois de 12 meses, ou quando você exclui sua conta.",
         ],
       },
       {
