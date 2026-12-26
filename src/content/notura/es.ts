@@ -11,7 +11,7 @@ export const es: NoturaCopy = {
     terms: "Condiciones de uso",
     deleteAccount: "Eliminar cuenta",
     studio: "Todas las apps de Sarper Studios",
-    updated: "Última actualización: 24 de diciembre de 2026",
+    updated: "Última actualización: 26 de diciembre de 2026",
     contents: "En esta página",
     tagline: "Contador de calorías y diario de comidas para Android.",
   },
@@ -197,7 +197,8 @@ export const es: NoturaCopy = {
               "Foto: la foto y el idioma de tu app.",
               "Texto: lo que escribiste y el idioma de tu app.",
               "Ideas de comidas: qué comida es, las calorías y los nutrientes que te quedan del día, hasta ocho alimentos que comiste hace poco, las ideas ya mostradas y el país configurado en tu teléfono.",
-              "Comentarios sobre una comida: su nombre, hora, contenido y valores, los totales del día, tus metas y tu tipo de objetivo.",
+              "Comentarios sobre una comida: nombre, hora, contenido y valores de la comida, tus metas y tu tipo de objetivo, y la media de calorías, proteína y grasa de esa comida en las dos últimas semanas.",
+              "Comentarios sobre el día: nombres, horas, contenido y valores de las comidas del día, el agua del día, tus metas y tu tipo de objetivo, y medias de tus últimos siete días sin nombres de alimentos.",
               "Evaluación de un periodo (Premium): medias del periodo y de cada semana, reparto de las calorías entre comidas, tus metas, agua, tu peso al principio, por semana y al final, y tu tipo de objetivo. Sin nombres de alimentos.",
             ],
           },
@@ -290,7 +291,7 @@ export const es: NoturaCopy = {
       {
         id: "website",
         heading: "Este sitio web",
-        body: ["Las páginas de Notura no usan cookies, no ejecutan scripts y no miden las visitas. Cloudflare, que aloja el sitio, trata datos normales de conexión, como tu dirección IP, para servirlas."],
+        body: ["Las páginas de Notura no usan cookies y no miden las visitas. Cloudflare, que aloja el sitio, trata datos normales de conexión, como tu dirección IP, para servirlas, y añade un pequeño script que oculta nuestro correo a los bots."],
       },
       {
         id: "changes",

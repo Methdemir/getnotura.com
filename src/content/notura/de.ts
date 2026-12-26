@@ -11,7 +11,7 @@ export const de: NoturaCopy = {
     terms: "Nutzungsbedingungen",
     deleteAccount: "Konto löschen",
     studio: "Alle Apps von Sarper Studios",
-    updated: "Zuletzt aktualisiert: 24. Dezember 2026",
+    updated: "Zuletzt aktualisiert: 26. Dezember 2026",
     contents: "Auf dieser Seite",
     tagline: "Kalorienzähler und Ernährungstagebuch für Android.",
   },
@@ -197,7 +197,8 @@ export const de: NoturaCopy = {
               "Foto: das Foto und die Sprache deiner App.",
               "Text: was du geschrieben hast und die Sprache deiner App.",
               "Essensideen: die Mahlzeit, die übrigen Kalorien und Nährstoffe des Tages, bis zu acht zuletzt gegessene Lebensmittel, schon gezeigte Vorschläge und das Land, auf das dein Handy eingestellt ist.",
-              "Feedback zur Mahlzeit: Name, Uhrzeit, Bestandteile und Werte der Mahlzeit, die Tagessummen, deine Ziele und die Art deines Ziels.",
+              "Feedback zur Mahlzeit: Name, Uhrzeit, Inhalt und Werte der Mahlzeit, deine Ziele und die Art deines Ziels sowie die durchschnittlichen Kalorien, Eiweiß- und Fettwerte dieser Mahlzeit in den letzten zwei Wochen.",
+              "Feedback zum Tag: Namen, Uhrzeiten, Inhalt und Werte der Mahlzeiten des Tages, das Wasser des Tages, deine Ziele und die Art deines Ziels sowie Durchschnitte deiner letzten sieben Tage ohne Namen von Lebensmitteln.",
               "Auswertung eines Zeitraums (Premium): Durchschnitte des Zeitraums und jeder Woche, Verteilung der Kalorien auf die Mahlzeiten, deine Ziele, Wasser, dein Gewicht am Anfang, pro Woche und am Ende sowie die Art deines Ziels. Keine Namen von Lebensmitteln.",
             ],
           },
@@ -290,7 +291,7 @@ export const de: NoturaCopy = {
       {
         id: "website",
         heading: "Diese Website",
-        body: ["Die Seiten von Notura setzen keine Cookies, führen keine Skripte aus und messen keine Besuche. Unser Webhoster Cloudflare verarbeitet übliche Verbindungsdaten wie deine IP-Adresse, um sie auszuliefern."],
+        body: ["Die Seiten von Notura setzen keine Cookies und messen keine Besuche. Unser Webhoster Cloudflare verarbeitet übliche Verbindungsdaten wie deine IP-Adresse, um sie auszuliefern, und fügt ein kleines Skript hinzu, das unsere E-Mail-Adresse vor Bots verbirgt."],
       },
       {
         id: "changes",

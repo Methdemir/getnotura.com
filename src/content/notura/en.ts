@@ -11,7 +11,7 @@ export const en: NoturaCopy = {
     terms: "Terms of use",
     deleteAccount: "Delete account",
     studio: "All Sarper Studios apps",
-    updated: "Last updated: 24 December 2026",
+    updated: "Last updated: 26 December 2026",
     contents: "On this page",
     tagline: "A calorie counter and food diary for Android.",
   },
@@ -197,7 +197,8 @@ export const en: NoturaCopy = {
               "Photo: the photo and your app language.",
               "Text: what you wrote and your app language.",
               "Meal ideas: the meal, the calories and nutrients left for the day, up to eight foods you ate recently, ideas already shown and the country your phone is set to.",
-              "Meal feedback: the meal’s name, time, contents and values, the day’s totals, your targets and your goal type.",
+              "Meal feedback: the meal’s name, time, contents and values, your targets and your goal type, and the average calories, protein and fat of that meal over the last two weeks.",
+              "Day feedback: the names, times, contents and values of the day’s meals, the day’s water, your targets and your goal type, and averages of your last seven days without food names.",
               "Period review (Premium): averages for the period and for each week, how your calories split between meals, your targets, water, weight at the start, by week and at the end, and your goal type. No food names.",
             ],
           },
@@ -290,7 +291,7 @@ export const en: NoturaCopy = {
       {
         id: "website",
         heading: "This website",
-        body: ["Notura’s web pages set no cookies, run no scripts and don’t measure visits. Our web host, Cloudflare, processes ordinary connection data such as your IP address to deliver them."],
+        body: ["Notura’s web pages set no cookies and don’t measure visits. Our web host, Cloudflare, processes ordinary connection data such as your IP address to deliver them, and adds a small script that hides our email address from bots."],
       },
       {
         id: "changes",

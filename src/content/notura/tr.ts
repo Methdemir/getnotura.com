@@ -11,7 +11,7 @@ export const tr: NoturaCopy = {
     terms: "Kullanım koşulları",
     deleteAccount: "Hesabı sil",
     studio: "Tüm Sarper Studios uygulamaları",
-    updated: "Son güncelleme: 24 Aralık 2026",
+    updated: "Son güncelleme: 26 Aralık 2026",
     contents: "Bu sayfada",
     tagline: "Android için kalori sayacı ve öğün takibi.",
   },
@@ -197,7 +197,8 @@ export const tr: NoturaCopy = {
               "Fotoğraf: fotoğrafın ve uygulama dilin.",
               "Yazı: yazdığın metin ve uygulama dilin.",
               "Öğün fikirleri: hangi öğün olduğu, gün için kalan kalori ve besinler, son yediğin en çok sekiz yiyecek, daha önce gösterilen öneriler ve telefonunun ülke ayarı.",
-              "Öğün değerlendirmesi: öğünün adı, saati, içindekiler ve değerleri, günün toplamları, hedeflerin ve hedef türün.",
+              "Öğün değerlendirmesi: öğünün adı, saati, içindekiler ve değerleri, hedeflerin ve hedef türün, bir de aynı öğünün son iki haftadaki ortalama kalorisi, proteini ve yağı.",
+              "Gün değerlendirmesi: o günkü öğünlerin adı, saati, içindekiler ve değerleri, günün suyu, hedeflerin ve hedef türün, bir de son yedi günün ortalamaları. Bu ortalamalarda yiyecek adı olmaz.",
               "Dönem değerlendirmesi (Premium): dönemin ve her haftanın ortalamaları, kalorinin öğünlere dağılımı, hedeflerin, su, dönem başındaki, haftalık ve dönem sonundaki kilon, hedef türün. Yiyecek adları gitmez.",
             ],
           },
@@ -290,7 +291,7 @@ export const tr: NoturaCopy = {
       {
         id: "website",
         heading: "Bu web sitesi",
-        body: ["Notura’nın web sayfaları çerez bırakmaz, kod çalıştırmaz, ziyaretleri ölçmez. Siteyi barındıran Cloudflare, sayfaları sana ulaştırmak için IP adresi gibi olağan bağlantı bilgilerini işler."],
+        body: ["Notura’nın web sayfaları çerez bırakmaz, ziyaretleri ölçmez. Siteyi barındıran Cloudflare, sayfaları sana ulaştırmak için IP adresi gibi olağan bağlantı bilgilerini işler ve e-posta adresimizi botlardan gizleyen küçük bir kod ekler."],
       },
       {
         id: "changes",

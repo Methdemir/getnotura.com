@@ -11,7 +11,7 @@ export const it: NoturaCopy = {
     terms: "Condizioni d’uso",
     deleteAccount: "Elimina account",
     studio: "Tutte le app di Sarper Studios",
-    updated: "Ultimo aggiornamento: 24 dicembre 2026",
+    updated: "Ultimo aggiornamento: 26 dicembre 2026",
     contents: "In questa pagina",
     tagline: "Contacalorie e diario alimentare per Android.",
   },
@@ -197,7 +197,8 @@ export const it: NoturaCopy = {
               "Foto: la foto e la lingua dell’app.",
               "Testo: quello che hai scritto e la lingua dell’app.",
               "Idee per i pasti: il pasto, le calorie e i nutrienti rimasti per la giornata, fino a otto alimenti mangiati di recente, le idee già mostrate e il paese impostato sul telefono.",
-              "Commento a un pasto: nome, ora, contenuto e valori del pasto, i totali del giorno, i tuoi traguardi e il tipo di obiettivo.",
+              "Commento a un pasto: nome, ora, contenuto e valori del pasto, i tuoi traguardi e il tipo di obiettivo, e la media di calorie, proteine e grassi di quel pasto nelle ultime due settimane.",
+              "Commento alla giornata: nomi, orari, contenuto e valori dei pasti del giorno, l’acqua del giorno, i tuoi traguardi e il tipo di obiettivo, e le medie degli ultimi sette giorni senza nomi di alimenti.",
               "Valutazione di un periodo (Premium): medie del periodo e di ogni settimana, distribuzione delle calorie tra i pasti, i tuoi traguardi, acqua, il tuo peso all’inizio, per settimana e alla fine, e il tipo di obiettivo. Nessun nome di alimento.",
             ],
           },
@@ -290,7 +291,7 @@ export const it: NoturaCopy = {
       {
         id: "website",
         heading: "Questo sito",
-        body: ["Le pagine di Notura non usano cookie, non eseguono script e non misurano le visite. Cloudflare, che ospita il sito, tratta normali dati di connessione, come l’indirizzo IP, per mostrartele."],
+        body: ["Le pagine di Notura non usano cookie e non misurano le visite. Cloudflare, che ospita il sito, tratta normali dati di connessione, come l’indirizzo IP, per mostrartele, e aggiunge un piccolo script che nasconde la nostra email ai bot."],
       },
       {
         id: "changes",

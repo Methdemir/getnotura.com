@@ -11,7 +11,7 @@ export const ptBr: NoturaCopy = {
     terms: "Termos de uso",
     deleteAccount: "Excluir conta",
     studio: "Todos os apps da Sarper Studios",
-    updated: "Última atualização: 24 de dezembro de 2026",
+    updated: "Última atualização: 26 de dezembro de 2026",
     contents: "Nesta página",
     tagline: "Contador de calorias e diário alimentar para Android.",
   },
@@ -197,7 +197,8 @@ export const ptBr: NoturaCopy = {
               "Foto: a foto e o idioma do app.",
               "Texto: o que você escreveu e o idioma do app.",
               "Ideias de refeições: qual é a refeição, as calorias e os nutrientes que restam no dia, até oito alimentos que você comeu há pouco, as ideias já mostradas e o país configurado no celular.",
-              "Comentário sobre uma refeição: nome, horário, conteúdo e valores da refeição, os totais do dia, suas metas e o tipo de objetivo.",
+              "Comentário sobre uma refeição: nome, horário, conteúdo e valores da refeição, suas metas e o tipo de objetivo, e a média de calorias, proteínas e gorduras dessa refeição nas últimas duas semanas.",
+              "Comentário sobre o dia: nomes, horários, conteúdo e valores das refeições do dia, a água do dia, suas metas e o tipo de objetivo, e médias dos seus últimos sete dias, sem nomes de alimentos.",
               "Avaliação de um período (Premium): médias do período e de cada semana, divisão das calorias entre as refeições, suas metas, água, seu peso no início, por semana e no fim, e o tipo de objetivo. Sem nomes de alimentos.",
             ],
           },
@@ -290,7 +291,7 @@ export const ptBr: NoturaCopy = {
       {
         id: "website",
         heading: "Este site",
-        body: ["As páginas do Notura não usam cookies, não executam scripts e não medem visitas. A Cloudflare, que hospeda o site, trata dados comuns de conexão, como seu endereço IP, para exibi-las."],
+        body: ["As páginas do Notura não usam cookies e não medem visitas. A Cloudflare, que hospeda o site, trata dados comuns de conexão, como seu endereço IP, para exibi-las, e adiciona um pequeno script que esconde nosso e-mail de robôs."],
       },
       {
         id: "changes",
